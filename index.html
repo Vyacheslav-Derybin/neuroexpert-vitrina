@@ -212,6 +212,11 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 .dr .src{color:var(--s);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dr .w{color:var(--a1)}
 .dnote{font-size:12.5px;color:var(--s);margin-top:8px}
+.dnote a{color:inherit;text-underline-offset:2px}
+.dm.full{grid-column:1/-1}
+.dform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.dform .dq{margin:0;flex:1 1 220px;width:auto}
+.dform .b{white-space:nowrap}
 .dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap}
 .dtab{width:100%;border-collapse:collapse;font-size:13px;background:oklch(1 0 0/.04);border-radius:8px;overflow:hidden}
 .dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
@@ -300,7 +305,7 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <section id="demo"><div class="w">
 <h2>Демо инструментов</h2>
-<p class="lead">Два инструмента в работе прямо на этой странице — без регистрации и установки.</p>
+<p class="lead">Три инструмента в работе прямо на этой странице — без регистрации и установки.</p>
 <div class="dg">
 <article class="c dm">
 <h3>Парсер прайса</h3>
@@ -352,6 +357,15 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </table>
 </div>
 <div class="dnote">Итого по смете: 4 812 300 ₽ · стало строк: 7 · противоречий: 1 (помечено)</div>
+</article>
+<article class="c dm full">
+<h3>Аудит сайта по домену</h3>
+<p>12 проверок за минуту: DNS и регистрация, сертификат, заголовки безопасности, почта, стек и WAF, SEO, доступность, битые ссылки, редиректы, порты. На выходе — оценка A–F и список, что чинить первым.</p>
+<form class="dform" action="https://audit.ai-deryabin.ru/" method="get" target="_blank">
+<input class="dq" type="text" name="domain" placeholder="ваш-сайт.ру" aria-label="Домен для аудита" autocomplete="url" required>
+<button class="b" type="submit">Проверить сайт</button>
+</form>
+<div class="dnote">Открывается на audit.ai-deryabin.ru · примеры: <a href="https://audit.ai-deryabin.ru/?domain=ai-deryabin.ru" target="_blank" rel="noopener">ai-deryabin.ru</a>, <a href="https://audit.ai-deryabin.ru/?domain=vc.ru" target="_blank" rel="noopener">vc.ru</a> · отчёт сохраняется в PDF</div>
 </article>
 </div>
 </div></section>
@@ -439,6 +453,20 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </div>
 
 <figure class="shot wide"><img src="assets/case-grannat.webp" alt="ГРАННАТ: коммерческое предложение и экраны демо приложения" loading="lazy" width="1280" height="800"></figure>
+</article>
+<article class="k rv">
+<div class="m"><p>Кейс 4</p><h3>Аудит сайта по домену</h3>
+<a class="ch" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">открыть инструмент →</a>
+</div>
+<div class="t">
+<p>Инструмент, с которым я прихожу на первую встречу: вводите домен — через минуту отчёт из 12 проверок с оценкой A–F. Это демо моих возможностей, а не поставленный клиенту проект.</p>
+<p><b>Задача:</b> сделать разговор о сайте предметным. Не «давайте всё переделаем», а список конкретных проблем с приоритетом и весом каждой.</p>
+<p><b>Что сделано:</b> 12 блоков проверок — DNS и регистрация домена, TLS, заголовки безопасности, SPF/DMARC/MTA-STS, стек и WAF, SEO, доступность, битые ссылки, редиректы, порты. Оценка по весам, разбор по пунктам, частичный отчёт при медленном сайте, заявка на полный отчёт в PDF.</p>
+<p><b>Стек:</b> <span class="ch">Python</span><span class="ch">FastAPI</span><span class="ch">httpx</span><span class="ch">dnspython</span><span class="ch">Docker</span><span class="ch">Caddy</span></p>
+<p><b>Проверить:</b> введите любой домен на audit.ai-deryabin.ru — отчёт строится вживую, без регистрации и ключей API.</p>
+</div>
+
+<figure class="shot wide"><img src="assets/case-audit.webp" alt="Отчёт аудита: сводная оценка B, 12 блоков проверок с найденными проблемами" loading="lazy" width="1280" height="800"></figure>
 </article>
 </div>
 </div></section>
