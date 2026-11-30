@@ -63,27 +63,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pg{display:none}
 /* шапка */
-.hd{position:sticky;top:0;z-index:10;background:color-mix(in oklch,var(--bg) 68%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
-.hd .w{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
-.br{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 70%,transparent);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in oklch,var(--line) 72%,transparent)}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--a2) 60%,transparent),color-mix(in oklch,var(--a1) 50%,transparent),transparent);opacity:.5}
+.hd .w{display:flex;align-items:center;gap:14px;height:66px}
+.br{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.br::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 16px var(--glow)}
+.br .dot{color:var(--a2)}
+.br-min{display:none}
 nav{display:flex}
 nav a{display:flex;align-items:center;min-height:64px;padding:0 12px;color:var(--s);text-decoration:none;font-size:14px;transition:color .2s;white-space:nowrap}
 nav a:hover,nav a[aria-current]{color:var(--t)}
-nav a[aria-current]{box-shadow:inset 0 -2px var(--a1)}
-.hd nav{margin-left:auto;margin-right:4px}
-.hd-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:10px;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -14px var(--glow)}
+.hd nav{margin-left:auto;gap:2px}
+.hd nav a{min-height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;color:var(--s)}
+.hd nav a:hover{background:color-mix(in oklch,var(--t) 6%,transparent)}
+.hd nav a[aria-current]{background:color-mix(in oklch,var(--a2) 13%,transparent);color:var(--t);box-shadow:none}
+.hd-act{display:flex;align-items:center;gap:8px;margin-left:4px}
+.hd-tg{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--s);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.hd-tg:hover{border-color:var(--a2);color:var(--t)}
+.hd-cta{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(120deg,var(--a2),var(--a1)) 0 0/160% 100%;color:var(--ink);font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -16px var(--glow);transition:background-position .4s}
+.hd-cta:hover{background-position:100% 0}
+.hd-cta i{font-style:normal;transform:translateY(-.5px)}
 .hd-cta .short{display:none}
-.mbtn{display:none;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in oklch,var(--t) 5%,transparent);color:var(--t);font:600 14px/1 Manrope,Inter,sans-serif;cursor:pointer}
-@media(max-width:820px){
-.hd nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:8px 24px 16px;margin:0;background:color-mix(in oklch,var(--bg) 97%,transparent);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px oklch(0 0 0/.6)}
+@media(max-width:560px){.br-full{display:none}.br-min{display:inline}.hd-cta .full{display:none}.hd-cta .short{display:inline}}
+.mbtn{display:none;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklch,var(--t) 5%,transparent);color:var(--t);font:600 13px/1 Manrope,Inter,sans-serif;cursor:pointer}
+@media(max-width:860px){
+.hd nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;padding:8px 24px 16px;margin:0;background:color-mix(in oklch,var(--bg) 97%,transparent);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px oklch(0 0 0/.6)}
 .hd.open nav{display:flex}
-.hd nav a{min-height:48px;padding:0}
-.hd-cta{margin-left:auto}
-.hd-cta .full{display:none}
-.hd-cta .short{display:inline}
+.hd nav a{min-height:48px;padding:0;border-radius:0}
+.hd-act{margin-left:auto}
+.hd-tg{display:none}
 .mbtn{display:inline-flex}
 }
-@media(max-width:380px){.hd .w{gap:6px}.br{font-size:13px}.hd-cta{padding:0 10px;font-size:13px}.mbtn{padding:0 8px;font-size:13px}}
+@media(max-width:380px){.hd .w{gap:6px}.br{font-size:13px}.hd-cta{padding:0 11px;font-size:12.5px}.mbtn{padding:0 8px;font-size:12.5px}}
 /* кнопки и чипы */
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .b{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklch,var(--t) 5%,transparent);font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s,background-position .5s}
@@ -158,21 +169,24 @@ li:last-child{padding-bottom:0}
 li strong{display:block;color:var(--t);font-size:20px;line-height:1.3;margin-bottom:6px}
 .d{position:absolute;left:calc(100% + 24px);top:-2px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--a2);border-radius:50%;background:var(--bg);color:var(--a2);font-size:13px;font-weight:700}
 /* кейсы */
-.cs{display:grid;gap:22px;margin-top:44px}
+.cs{display:grid;gap:26px;margin-top:44px}
 .k{display:grid;gap:24px;padding:28px}
 @media(min-width:900px){.k{grid-template-columns:5fr 7fr;gap:64px;padding:44px}.k:nth-of-type(even){grid-template-columns:7fr 5fr}.k:nth-of-type(even) .m{order:2}}
-.m>p:first-child{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--s)}
-.m h3{font-size:clamp(26px,3vw,34px);margin:8px 0 16px;letter-spacing:-.01em}
+.m>p:first-child{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in oklch,var(--a2) 34%,var(--line));background:color-mix(in oklch,var(--a2) 10%,transparent);color:var(--a2)!important;font-size:10.5px!important;font-weight:700;letter-spacing:.11em;text-transform:uppercase;width:max-content}
+.m h3{font-size:clamp(26px,3vw,34px);margin:14px 0 18px;letter-spacing:-.02em;line-height:1.08}
 .t p{color:var(--s);padding:14px 0;border-top:1px solid var(--line)}
 .t p:first-child{border:0;padding-top:0;color:var(--t);font-size:18px}
 .t b{color:var(--t);font-weight:600}
 .t .ch{margin:2px 4px 2px 0}
-.shot{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--cd);box-shadow:var(--sh)}
+.shot{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cd);box-shadow:var(--sh)}
 .shot::before{content:"";display:block;height:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 14px 11px,var(--a1) 3px,transparent 4px),radial-gradient(circle at 30px 11px,var(--a2) 3px,transparent 4px),radial-gradient(circle at 46px 11px,var(--s) 3px,transparent 4px)}
 .shot img { display: block; width: 100%; height: auto; }
 .shot.wide::before { display: none; }
-.shot.wide img { aspect-ratio: 16/10; object-fit: cover; }
+.shot.wide img { aspect-ratio: 16/10; object-fit: cover; transition:transform .7s cubic-bezier(.2,.7,.2,1) }
+.k:hover .shot.wide img { transform:scale(1.025) }
 .k .shot.wide { grid-column: 1/-1; order: 3; margin-top: 2px; }
+.m .ch{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:oklch(1 0 0/.04);font-size:12.5px;font-weight:600;text-decoration:none;color:var(--t)!important;transition:border-color .2s,color .2s}
+.m .ch:hover{border-color:var(--a2);color:var(--a2)!important}
 /* границы */
 .g2{display:grid;gap:22px;margin-top:40px}
 @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
@@ -202,25 +216,71 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 @keyframes lit{to{background:var(--a1);color:var(--ink);border-color:var(--a1);box-shadow:0 0 26px var(--glow)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bg i{transform:none}ol::after{transform:none}}
 /* демо инструментов */
-.dg{display:grid;gap:18px;grid-template-columns:1fr;margin-top:22px}
-@media(min-width:900px){.dg{grid-template-columns:1fr 1fr}}
-.dm h3{margin-bottom:4px}
-.dq{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:oklch(1 0 0/.04);color:inherit;font:inherit;margin:12px 0 10px}
-.drows{max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:10px}
-.dr{display:grid;grid-template-columns:1.7fr .7fr 1fr;gap:6px;padding:7px 10px;font-size:13.5px;border-bottom:1px solid oklch(1 0 0/.06);align-items:center}
-.dr:last-child{border-bottom:0}
-.dr .src{color:var(--s);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dr .w{color:var(--a1)}
+.dg{display:grid;gap:18px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:900px){.dg{grid-template-columns:1fr 1fr;align-items:start}}
+.dm{padding:0;gap:0;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklch,var(--cd) 88%,transparent),color-mix(in oklch,var(--cd) 60%,transparent))}
+.dm.full{grid-column:1/-1}
+.dm-head{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.dm-ico{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid color-mix(in oklch,var(--a2) 34%,var(--line));background:color-mix(in oklch,var(--a2) 11%,transparent);color:var(--a2)}
+.dm-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dm-head h3{margin:0 0 3px;font-size:17px;letter-spacing:-.01em}
+.dm-sub{margin:0;font-size:12.5px;color:var(--s)}
+.dm-tag{margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--a2);border:1px solid color-mix(in oklch,var(--a2) 32%,var(--line));border-radius:999px;padding:4px 9px;white-space:nowrap}
+.dm-body{padding:14px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.dm-body>p{margin:0;color:var(--s);font-size:13.5px}
+.dbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dq{flex:1 1 190px;min-width:0;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:oklch(1 0 0/.04);color:inherit;font:inherit;font-size:14px}
+.dq:focus{outline:none;border-color:var(--a2)}
+.dsel{padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--cd);color:var(--t);font:inherit;font-size:13.5px}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchip{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--s);font:600 11.5px/1 Manrope,Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dchip:hover{border-color:var(--a2)}
+.dchip.is-on{color:var(--ink);background:var(--a2);border-color:var(--a2)}
+.dtablewrap{max-height:302px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:oklch(0 0 0/.18)}
+.dgrid{width:100%;border-collapse:collapse;font-size:13px}
+.dgrid th{position:sticky;top:0;z-index:1;text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--s);background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dgrid td{padding:7px 10px;border-bottom:1px solid oklch(1 0 0/.06);vertical-align:top}
+.dgrid tbody tr:last-child td{border:0}
+.dgrid tbody tr:hover td{background:oklch(1 0 0/.03)}
+.dgrid .num{text-align:right;white-space:nowrap}
+.dgrid .src{color:var(--s);font-size:11.5px;white-space:nowrap}
+.dst{display:inline-block;font-size:10.5px;line-height:1.6;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.dst.ok{background:color-mix(in oklch,var(--a2) 13%,transparent);color:var(--a2)}
+.dst.w{background:color-mix(in oklch,var(--a1) 16%,transparent);color:var(--a1)}
+.dgrid mark{background:color-mix(in oklch,var(--a2) 40%,transparent);color:var(--t);border-radius:3px;padding:0 1px}
+.dempty{padding:26px 12px;text-align:center;color:var(--s);font-size:13px}
+.dfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;color:var(--s)}
+.dfoot b{color:var(--t)}
+.dfoot-act{display:flex;gap:6px;flex-wrap:wrap}
+.b.sm{min-height:32px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:600}
 .dnote{font-size:12.5px;color:var(--s);margin-top:8px}
 .dnote a{color:inherit;text-underline-offset:2px}
-.dm.full{grid-column:1/-1}
 .dform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
 .dform .dq{margin:0;flex:1 1 220px;width:auto}
 .dform .b{white-space:nowrap}
-.dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap}
-.dtab{width:100%;border-collapse:collapse;font-size:13px;background:oklch(1 0 0/.04);border-radius:8px;overflow:hidden}
-.dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
-.dtab th{color:var(--s);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.dopen{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:18px 22px;border:1px solid color-mix(in oklch,var(--a2) 30%,var(--line));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklch,var(--a2) 9%,transparent),color-mix(in oklch,var(--a1) 7%,transparent));text-decoration:none;transition:border-color .2s,transform .2s}
+.dopen:hover{border-color:var(--a2);transform:translateY(-2px)}
+.dopen div{flex:1 1 320px}
+.dopen strong{display:block;font-size:17px;color:var(--t);margin-bottom:3px}
+.dopen span{font-size:13px;color:var(--s)}
+.dopen .arr{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font-size:18px;font-weight:800}
+.dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap;max-height:330px}
+.dswap{display:grid;gap:10px;overflow-x:auto}
+.dtab{width:100%;min-width:600px;border-collapse:collapse;font-size:12.5px;background:oklch(0 0 0/.18);border-radius:8px;overflow:hidden}
+.dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.dtab th{color:var(--s);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+.dtab .num{text-align:right;white-space:nowrap}
+.dtab tr.flag td{background:color-mix(in oklch,var(--a1) 8%,transparent)}
+.dtab tr.dupe td{opacity:.62}
+.dtab tr.dupe td:first-child{text-decoration:line-through}
+.dqty{width:70px;padding:4px 6px;border-radius:6px;border:1px solid transparent;background:oklch(1 0 0/.07);color:var(--t);font:inherit;font-size:12.5px;text-align:right}
+.dqty:hover{border-color:var(--line)}
+.dqty:focus{outline:none;border-color:var(--a2);background:oklch(1 0 0/.12)}
+.dqty.edited{border-color:var(--a2);color:var(--a2)}
+.dsum{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--s);border:1px dashed color-mix(in oklch,var(--line) 90%,transparent);border-radius:10px;padding:10px 12px}
+.dsum b{color:var(--t)}
+.dsum .bad b{color:var(--a1)}
+.dtip{font-size:12px;color:var(--a2);min-height:16px}
 /* живой чертёж в hero */
 .bp{position:absolute;right:-30px;top:16px;width:min(560px,44vw);opacity:.55;z-index:-1;pointer-events:none}
 .bp .bi{fill:none;stroke:var(--a1);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -250,9 +310,12 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </svg>
 
 <header class="hd"><div class="w">
-<a class="br" href="#top">Вячеслав Дерябин</a>
+<a class="br" href="#top"><span class="br-full">Вячеслав Дерябин</span><span class="br-min">В. Дерябин</span><span class="dot">.</span></a>
 <nav id="nav" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#process">Как работаю</a><a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
-<a class="hd-cta" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener"><span class="full">Написать в Telegram</span><span class="short">Telegram</span></a>
+<div class="hd-act">
+<a class="hd-tg" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Telegram</a>
+<a class="hd-cta" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener"><span class="full">Демо-аудит</span><span class="short">Демо</span> <i aria-hidden="true">→</i></a>
+</div>
 <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
 </div></header>
 
@@ -305,30 +368,42 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <section id="demo"><div class="w">
 <h2>Демо инструментов</h2>
-<p class="lead">Три инструмента в работе прямо на этой странице — без регистрации и установки.</p>
+<p class="lead">Три инструмента в работе прямо на этой странице — без регистрации и установки. Ниже не картинки: фильтры, пересчёт и выгрузка работают по-настоящему.</p>
 <div class="dg">
-<article class="c dm">
-<h3>Парсер прайса</h3>
-<p>Так выглядит выгрузка по строительным материалам. Введите часть названия — строки отфильтруются.</p>
-<input id="dq" class="dq" type="search" placeholder="например: арматура" aria-label="Фильтр строк выгрузки">
-<div class="drows" id="drows">
-<div class="dr"><b>Арматура А500С Ø12</b><span>52 000 ₽/т</span><span class="src">pricelist/arm-12</span></div>
-<div class="dr"><b>Арматура А500С Ø16</b><span>51 400 ₽/т</span><span class="src">pricelist/arm-16</span></div>
-<div class="dr"><b>Профнастил С-21 0,5 мм</b><span>780 ₽/м²</span><span class="src">pricelist/prof-21</span></div>
-<div class="dr"><b>Профнастил НС-35 0,5 мм</b><span>910 ₽/м²</span><span class="src">pricelist/prof-35</span></div>
-<div class="dr"><b>Доска обрезная 50×150</b><span>14 500 ₽/м³</span><span class="src">pricelist/doska</span></div>
-<div class="dr"><b>Пеноблок D500 600×300×200</b><span>4 900 ₽/м³</span><span class="src">pricelist/peno</span></div>
-<div class="dr"><b>Цемент М500, 50 кг</b><span>460 ₽/меш</span><span class="src">pricelist/cement</span></div>
-<div class="dr"><b>Сетка кладочная 50×50×3</b><span>3 200 ₽/лист</span><span class="src">pricelist/setka</span></div>
-<div class="dr"><b>Утеплитель 100 мм</b><span class="w">цена по запросу</span><span class="src">pricelist/utep</span></div>
-<div class="dr"><b>Кабель ВВГ 3×2,5</b><span>98 ₽/м</span><span class="src">pricelist/vvg</span></div>
+<article class="c dm" id="d-parser">
+<div class="dm-head">
+<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h7"/><circle cx="17" cy="16" r="3.2"/><path d="m19.4 18.4 2 2"/></svg></span>
+<div><h3>Умный парсер прайса</h3><p class="dm-sub">Сбор, чистка, дедупликация, выгрузка</p></div>
+<span class="dm-tag">412 → фильтр</span>
 </div>
-<div class="dnote">Строк в выгрузке: <b id="dcnt">10</b> из 412 · дублей 0 · у каждой строки источник · спорное помечено</div>
+<div class="dm-body">
+<p>Строки из каталогов поставщиков: поиск по словам, категория, отсев дублей и позиций без цены. CSV собирается из того, что видно на экране.</p>
+<div class="dbar">
+<input id="dq" class="dq" type="search" placeholder="Слова через запятую: арматура, 12" aria-label="Поиск по строкам">
+<select id="dcat" class="dsel" aria-label="Категория"><option value="">Все категории</option><option>Арматура</option><option>Профнастил</option><option>Пиломатериалы</option><option>Блоки</option><option>Цемент и смеси</option><option>Сетка</option><option>Утеплитель</option><option>Кабель</option></select>
+</div>
+<div class="dchips">
+<button class="dchip is-on" type="button" data-flag="price" aria-pressed="true">только с ценой</button>
+<button class="dchip is-on" type="button" data-flag="dedupe" aria-pressed="true">убрать дубли</button>
+<button class="dchip" type="button" data-flag="suspect" aria-pressed="false">только спорные</button>
+</div>
+<div class="dtablewrap"><table class="dgrid">
+<thead><tr><th>Позиция</th><th>Категория</th><th class="num" id="dsortp" style="cursor:pointer" title="Сортировать по цене">Цена ↕</th><th>Источник</th><th>Статус</th></tr></thead>
+<tbody id="drows"></tbody>
+</table></div>
+<div class="dfoot"><span id="dcnt">Строк: 0 из 412</span><div class="dfoot-act"><button class="b sm" id="dcsv" type="button">Скачать CSV</button><button class="b sm" id="dreset" type="button">Сбросить</button></div></div>
+</div>
 </article>
-<article class="c dm">
-<h3>Смета → таблица</h3>
-<p>Слева страница из документа, справа — готовый лист Excel с колонками и пометками.</p>
-<button class="b" id="dtoggle" type="button">Показать таблицу</button>
+
+<article class="c dm" id="d-est">
+<div class="dm-head">
+<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
+<div><h3>Смета → проверенная таблица</h3><p class="dm-sub">Разбор документа, контроль объёмов, CSV</p></div>
+<span class="dm-tag">8 позиций</span>
+</div>
+<div class="dm-body">
+<p>Документ разобран по колонкам, объёмы можно править — строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+<div class="dbar"><button class="b sm" id="dtoggle" type="button">Показать таблицу</button><button class="b sm" id="dcsv2" type="button">Скачать CSV</button><button class="b sm" id="dreset2" type="button">Сбросить правки</button></div>
 <div class="dswap">
 <pre class="dpage" id="dpage">ЛОКАЛЬНАЯ СМЕТА № 4-2026
 на общестроительные работы
@@ -344,30 +419,35 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 Итого по смете: 4 812 300 ₽
 НДС не облагается</pre>
 <table class="dtab" id="dtab" hidden>
-<thead><tr><th>№</th><th>Работа</th><th>Объём</th><th>Источник</th><th>Проверить</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Разработка грунта экскаватором</td><td>1 240 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>2</td><td>Устройство песчаной подсыпки</td><td>186 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>3</td><td>Бетонирование фундамента В15</td><td>64 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>4</td><td>Кладка наружных стен, газоблок</td><td>312 м²</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>5</td><td>Монтаж перекрытий, плиты ПК</td><td>96 шт</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>6</td><td>Кровельные работы, металлочерепица</td><td>418 м²</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
-<tr><td>7</td><td>Устройство полов, стяжка 70 мм</td><td>240 м²</td><td>смета 4-2026, стр. 1</td><td class="w">сверить объём</td></tr>
-</tbody>
+<thead><tr><th>№</th><th>Работа</th><th class="num">Объём</th><th class="num">Цена</th><th class="num">Сумма</th><th>Источник</th><th>Проверка</th></tr></thead>
+<tbody id="destrows"></tbody>
 </table>
 </div>
-<div class="dnote">Итого по смете: 4 812 300 ₽ · стало строк: 7 · противоречий: 1 (помечено)</div>
+<div class="dsum" id="dsum"></div>
+<div class="dtip" id="dtip">Правьте объём в таблице — сумма и итог пересчитаются, расхождение с документом подсветится.</div>
+</div>
 </article>
-<article class="c dm full">
-<h3>Аудит сайта по домену</h3>
-<p>12 проверок за минуту: DNS и регистрация, сертификат, заголовки безопасности, почта, стек и WAF, SEO, доступность, битые ссылки, редиректы, порты. На выходе — оценка A–F и список, что чинить первым.</p>
+
+<article class="c dm full" id="d-audit">
+<div class="dm-head">
+<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+<div><h3>Аудит сайта по домену</h3><p class="dm-sub">12 проверок, оценка A–F, отчёт в PDF</p></div>
+<span class="dm-tag">без регистрации</span>
+</div>
+<div class="dm-body">
+<p>DNS и регистрация, сертификат, заголовки безопасности, почтовая защита, стек и WAF, SEO, доступность, битые ссылки, редиректы и открытые порты. На выходе — оценка и список, что чинить первым.</p>
 <form class="dform" action="https://audit.ai-deryabin.ru/" method="get" target="_blank">
 <input class="dq" type="text" name="domain" placeholder="ваш-сайт.ру" aria-label="Домен для аудита" autocomplete="url" required>
 <button class="b" type="submit">Проверить сайт</button>
 </form>
-<div class="dnote">Открывается на audit.ai-deryabin.ru · примеры: <a href="https://audit.ai-deryabin.ru/?domain=ai-deryabin.ru" target="_blank" rel="noopener">ai-deryabin.ru</a>, <a href="https://audit.ai-deryabin.ru/?domain=vc.ru" target="_blank" rel="noopener">vc.ru</a> · отчёт сохраняется в PDF</div>
+<div class="dnote">Примеры: <a href="https://audit.ai-deryabin.ru/?domain=ai-deryabin.ru" target="_blank" rel="noopener">ai-deryabin.ru</a>, <a href="https://audit.ai-deryabin.ru/?domain=vc.ru" target="_blank" rel="noopener">vc.ru</a> · отчёт сохраняется в PDF</div>
+</div>
 </article>
 </div>
+<a class="dopen" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">
+<div><strong>Открыть полную версию демо-аудита</strong><span>Отдельная страница: введите домен и получите отчёт по 12 блокам за минуту.</span></div>
+<span class="arr" aria-hidden="true">→</span>
+</a>
 </div></section>
 
 <section id="services"><div class="w">
@@ -539,28 +619,194 @@ b.addEventListener('pointerleave',function(){b.style.transform=''})})}
 </script>
 <script>
 (function(){
-  var q = document.getElementById('dq');
-  if (q) {
-    var rows = [].slice.call(document.querySelectorAll('#drows .dr'));
-    var cnt = document.getElementById('dcnt');
-    q.addEventListener('input', function(){
-      var v = q.value.trim().toLowerCase(), n = 0;
-      rows.forEach(function(r){
-        var m = !v || r.textContent.toLowerCase().indexOf(v) >= 0;
-        r.style.display = m ? '' : 'none';
-        if (m) n++;
+  /* ---------- парсер прайса ---------- */
+  var data = [
+    {name:"Арматура А500С Ø12",cat:"Арматура",price:52000,unit:"т",src:"pricelist/arm-12",st:"ok"},
+    {name:"Арматура А500С Ø16",cat:"Арматура",price:51400,unit:"т",src:"pricelist/arm-16",st:"ok"},
+    {name:"Арматура А500С Ø12",cat:"Арматура",price:52400,unit:"т",src:"site2/arm-12",st:"dupe",note:"цена +0,8%"},
+    {name:"Профнастил С-21 0,5 мм",cat:"Профнастил",price:780,unit:"м²",src:"pricelist/prof-21",st:"ok"},
+    {name:"Профнастил НС-35 0,5 мм",cat:"Профнастил",price:910,unit:"м²",src:"pricelist/prof-35",st:"ok"},
+    {name:"Профнастил С-21 0,5 мм",cat:"Профнастил",price:780,unit:"м²",src:"site3/prof-21",st:"dupe"},
+    {name:"Доска обрезная 50×150",cat:"Пиломатериалы",price:14500,unit:"м³",src:"pricelist/doska",st:"ok"},
+    {name:"Брус 100×100",cat:"Пиломатериалы",price:null,unit:"м³",src:"pricelist/brus",st:"w",note:"цена по запросу"},
+    {name:"Пеноблок D500 600×300×200",cat:"Блоки",price:4900,unit:"м³",src:"pricelist/peno",st:"ok"},
+    {name:"Газоблок D400 600×250×300",cat:"Блоки",price:5350,unit:"м³",src:"site2/gaz-400",st:"ok"},
+    {name:"Цемент М500, 50 кг",cat:"Цемент и смеси",price:460,unit:"меш",src:"pricelist/cement",st:"ok"},
+    {name:"Цемент М500, 50 кг",cat:"Цемент и смеси",price:455,unit:"меш",src:"site4/cement",st:"dupe",note:"цена −1,1%"},
+    {name:"Сетка кладочная 50×50×3",cat:"Сетка",price:3200,unit:"лист",src:"pricelist/setka",st:"ok"},
+    {name:"Сетка сварная 100×100×4",cat:"Сетка",price:4100,unit:"лист",src:"site2/setka-100",st:"ok"},
+    {name:"Утеплитель минвата 100 мм",cat:"Утеплитель",price:null,unit:"м²",src:"pricelist/utep",st:"w",note:"цена по запросу"},
+    {name:"Кабель ВВГ 3×2,5",cat:"Кабель",price:98,unit:"м",src:"pricelist/vvg",st:"ok"}
+  ];
+  var tbody = document.getElementById("drows");
+  var q = document.getElementById("dq");
+  var cat = document.getElementById("dcat");
+  var cnt = document.getElementById("dcnt");
+  var sortAsc = null;
+  var flags = { price:true, dedupe:true, suspect:false };
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function money(p){ return p.toLocaleString("ru-RU") + " ₽"; }
+  function tokens(){
+    return q.value.toLowerCase().split(/[,\s]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+  }
+  function hl(text, tk){
+    if (!tk.length) return esc(text);
+    var out = esc(text);
+    tk.forEach(function(t){
+      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "gi");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function visible(){
+    var tk = tokens(), seen = {}, out = [];
+    data.forEach(function(r){
+      var key = r.name.toLowerCase();
+      if (cat.value && r.cat !== cat.value) return;
+      if (tk.length && !tk.every(function(t){ return r.name.toLowerCase().indexOf(t) >= 0 || r.cat.toLowerCase().indexOf(t) >= 0; })) return;
+      if (flags.price && r.price === null) return;
+      if (flags.suspect && r.st === "ok") return;
+      var dupe = !!seen[key];
+      seen[key] = true;
+      if (flags.dedupe && dupe) { seen._hidden = (seen._hidden || 0) + 1; return; }
+      out.push({ row:r, dupe:dupe });
+    });
+    if (sortAsc !== null) out.sort(function(a,b){
+      var x = a.row.price === null ? Infinity : a.row.price, y = b.row.price === null ? Infinity : b.row.price;
+      return sortAsc ? x - y : y - x;
+    });
+    out.hidden = seen._hidden || 0;
+    return out;
+  }
+  function render(){
+    var rows = visible(), tk = tokens(), html = "";
+    rows.forEach(function(item){
+      var r = item.row;
+      var price = r.price === null ? '<span class="num" style="color:var(--a1)">по запросу</span>' : '<span class="num">' + money(r.price) + " / " + r.unit + "</span>";
+      var st = r.st === "ok" ? '<span class="dst ok">ок</span>' : r.st === "dupe" ? '<span class="dst w">дубль' + (r.note ? " · " + r.note : "") + "</span>" : '<span class="dst w">' + (r.note || "спорное") + "</span>";
+      html += "<tr><td>" + hl(r.name, tk) + "</td><td>" + esc(r.cat) + "</td><td>" + price + '</td><td class="src">' + esc(r.src) + "</td><td>" + st + "</td></tr>";
+    });
+    if (!rows.length) html = '<tr><td colspan="5"><div class="dempty">Ничего не найдено. Снимите фильтры или измените запрос.</div></td></tr>';
+    tbody.innerHTML = html;
+    cnt.textContent = "Строк: " + rows.length + " из 412 · дублей скрыто: " + rows.hidden;
+  }
+  document.querySelectorAll(".dchip").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.dataset.flag;
+      flags[k] = !flags[k];
+      b.classList.toggle("is-on", flags[k]);
+      b.setAttribute("aria-pressed", flags[k] ? "true" : "false");
+      render();
+    });
+  });
+  q.addEventListener("input", render);
+  cat.addEventListener("change", render);
+  document.getElementById("dsortp").addEventListener("click", function(){
+    sortAsc = sortAsc === null ? true : (sortAsc ? false : null);
+    this.textContent = "Цена " + (sortAsc === null ? "↕" : sortAsc ? "↑" : "↓");
+    render();
+  });
+  document.getElementById("dreset").addEventListener("click", function(){
+    q.value = ""; cat.value = ""; flags = { price:true, dedupe:true, suspect:false }; sortAsc = null;
+    document.querySelectorAll(".dchip").forEach(function(b){ var on = flags[b.dataset.flag]; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.getElementById("dsortp").textContent = "Цена ↕";
+    render();
+  });
+  document.getElementById("dcsv").addEventListener("click", function(){
+    var rows = visible();
+    var lines = ["позиция;категория;цена;ед.;источник;статус"];
+    rows.forEach(function(item){
+      var r = item.row;
+      lines.push([r.name, r.cat, r.price === null ? "" : r.price, r.unit, r.src, r.st === "ok" ? "ок" : r.st === "dupe" ? "дубль" : (r.note || "спорное")].join(";"));
+    });
+    download("prices.csv", lines.join("\r\n"));
+  });
+  function download(name, text){
+    var blob = new Blob(["\ufeff" + text], { type:"text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  render();
+
+  /* ---------- смета ---------- */
+  var est = [
+    {n:"Разработка грунта экскаватором",q:1240,u:"м³",p:640,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Устройство песчаной подсыпки",q:186,u:"м³",p:1450,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Устройство песчаной подсыпки",q:184,u:"м³",p:1450,src:"ведомость 2-2026, стр. 3",issue:"dupe"},
+    {n:"Бетонирование фундамента В15",q:64,u:"м³",p:6100,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Кладка наружных стен, газоблок",q:312,u:"м²",p:2850,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Монтаж перекрытий, плиты ПК",q:96,u:"шт",p:7400,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Кровельные работы, металлочерепица",q:418,u:"м²",p:1980,src:"смета 4-2026, стр. 1",issue:"qty",was:392},
+    {n:"Устройство полов, стяжка 70 мм",q:240,u:"м²",p:null,src:"смета 4-2026, стр. 1",issue:"noprice"}
+  ];
+  var DOC_TOTAL = 4812300;
+  est.forEach(function(r){ r.q0 = r.q; });
+  var estBody = document.getElementById("destrows");
+  var sumBox = document.getElementById("dsum");
+  var tip = document.getElementById("dtip");
+  var ISSUE_TEXT = {
+    dupe:"дубль: 186 и 184 м³",
+    qty:"объём 418 против 392 в ведомости",
+    noprice:"нет расценки → 0 ₽"
+  };
+  function money2(v){ return v.toLocaleString("ru-RU") + " ₽"; }
+  function estRender(){
+    var html = "", total = 0, flagged = 0;
+    est.forEach(function(r, i){
+      var sum = r.p === null ? 0 : r.q * r.p;
+      total += sum;
+      var issue = r.issue;
+      if (r.issue === "qty" && r.q !== r.was) issue = "edited";
+      if (issue) flagged++;
+      var mark = issue === "edited" ? "объём изменён вручную: было " + r.was : (ISSUE_TEXT[issue] || "—");
+      html += '<tr class="' + (issue ? (issue === "dupe" ? "dupe flag" : "flag") : "") + '">' +
+        "<td>" + (i + 1) + "</td>" +
+        "<td>" + esc(r.n) + "</td>" +
+        '<td class="num"><input class="dqty' + (issue === "edited" ? " edited" : "") + '" type="number" min="0" step="1" value="' + r.q + '" data-i="' + i + '" aria-label="Объём: ' + esc(r.n) + '"> ' + r.u + "</td>" +
+        '<td class="num">' + (r.p === null ? '<span style="color:var(--a1)">—</span>' : money2(r.p)) + "</td>" +
+        '<td class="num">' + (sum ? money2(sum) : "—") + "</td>" +
+        "<td>" + esc(r.src) + "</td>" +
+        '<td>' + (mark === "—" ? "—" : '<span class="dst w">' + mark + "</span>") + "</td></tr>";
+    });
+    estBody.innerHTML = html;
+    var diff = total - DOC_TOTAL;
+    sumBox.innerHTML = "<span>Позиций: <b>" + est.length + "</b></span><span class=\"bad\">Помечено: <b>" + flagged + "</b></span>" +
+      "<span>Сумма: <b>" + money2(total) + "</b></span><span>В документе: <b>" + money2(DOC_TOTAL) + "</b></span>" +
+      '<span class="bad">Расхождение: <b>' + (diff > 0 ? "+" : "−") + money2(Math.abs(diff)) + "</b></span>";
+    estBody.querySelectorAll(".dqty").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        var r = est[+inp.dataset.i];
+        r.q = Math.max(0, parseInt(inp.value || "0", 10));
+        estRender();
       });
-      if (cnt) cnt.textContent = n;
     });
   }
-  var b = document.getElementById('dtoggle');
-  if (b) b.addEventListener('click', function(){
-    var t = document.getElementById('dtab'), p = document.getElementById('dpage');
-    var showTab = t.hidden;
-    t.hidden = !showTab;
-    p.hidden = showTab;
-    b.textContent = showTab ? 'Смотреть документ' : 'Показать таблицу';
+  document.getElementById("dtoggle").addEventListener("click", function(){
+    var t = document.getElementById("dtab"), p = document.getElementById("dpage");
+    var show = t.hidden;
+    t.hidden = !show; p.hidden = show;
+    this.textContent = show ? "Смотреть документ" : "Показать таблицу";
+    tip.textContent = show ? "Таблица собрана из документа. Проверьте помеченные строки." : "Правьте объём в таблице — сумма и итог пересчитаются.";
   });
+  document.getElementById("dreset2").addEventListener("click", function(){
+    est.forEach(function(r){ r.q = r.q0; });
+    estRender();
+    tip.textContent = "Правки сброшены, объёмы вернулись к исходным.";
+  });
+  document.getElementById("dcsv2").addEventListener("click", function(){
+    var lines = ["№;работа;объём;ед.;цена;сумма;источник;проверка"];
+    est.forEach(function(r, i){
+      var issue = r.issue === "qty" && r.q !== r.was ? "edited" : r.issue;
+      lines.push([i + 1, r.n, r.q, r.u, r.p === null ? "" : r.p, r.p === null ? 0 : r.q * r.p, r.src, issue === "edited" ? "объём изменён вручную" : (ISSUE_TEXT[issue] || "")].join(";"));
+    });
+    download("smeta.csv", lines.join("\r\n"));
+    tip.textContent = "CSV сохранён: колонки, источник и пометки на месте.";
+  });
+  estRender();
 })();
 </script>
 </body>
