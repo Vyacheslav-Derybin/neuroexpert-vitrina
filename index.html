@@ -157,7 +157,10 @@ li strong{display:block;color:var(--t);font-size:20px;line-height:1.3;margin-bot
 .t .ch{margin:2px 4px 2px 0}
 .shot{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--cd);box-shadow:var(--sh)}
 .shot::before{content:"";display:block;height:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 14px 11px,var(--a1) 3px,transparent 4px),radial-gradient(circle at 30px 11px,var(--a2) 3px,transparent 4px),radial-gradient(circle at 46px 11px,var(--s) 3px,transparent 4px)}
-.shot img{display:block;width:100%;height:auto}
+.shot img { display: block; width: 100%; height: auto; }
+.shot.wide::before { display: none; }
+.shot.wide img { aspect-ratio: 16/10; object-fit: cover; }
+.k .shot.wide { grid-column: 1/-1; order: 3; margin-top: 2px; }
 /* границы */
 .g2{display:grid;gap:22px;margin-top:40px}
 @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
@@ -386,21 +389,19 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <article class="k rv">
 <div class="m"><p>Кейс 1</p><h3>Арсенал</h3>
 <a class="ch" href="https://arsenalcom.ru" target="_blank" rel="noopener">живой сайт: arsenalcom.ru</a>
-<figure class="shot"><img src="assets/arsenal-home.webp" alt="Главная страница сайта Арсенал" loading="lazy"></figure>
-<figure class="shot"><img src="assets/arsenal-catalog.webp" alt="Каталог материалов на сайте Арсенал" loading="lazy"></figure>
-<figure class="shot"><img src="assets/arsenal-form.webp" alt="Форма заявки на сайте Арсенал" loading="lazy"></figure>
 </div>
 <div class="t">
 <p>Арсенал — сайт промышленного поставщика герметиков, компаундов и клеев. Реальный клиент, живой сайт: arsenalcom.ru.</p>
 <p><b>Задача:</b> показать каталог материалов, объяснить инженерный подбор и довести заявку до менеджера.</p>
 <p><b>Что сделано:</b> каталог с фильтрами, подбор по отрасли и типу задачи, форма заявки, адаптивная вёрстка, деплой на сервере клиента.</p>
 <p><b>Стек:</b> <span class="ch">React 19</span><span class="ch">TypeScript</span><span class="ch">Vite</span><span class="ch">Supabase</span></p>
-<p><b>Доказательства:</b> живая ссылка и скриншоты главной страницы, каталога и формы заявки.</p>
+<p><b>Проверить:</b> живой сайт, каталог, форма заявки — всё открыто для просмотра без регистрации.</p>
 </div>
+
+<figure class="shot wide"><img src="assets/case-arsenal.webp" alt="Сайт Арсенал: главная с подбором материала, каталог и форма заявки" loading="lazy" width="1280" height="800"></figure>
 </article>
 <article class="k rv">
 <div class="m"><p>Кейс 2</p><h3>Arbarea — мобильное приложение</h3>
-<figure class="shot"><img src="assets/arbarea-gallery.webp" alt="Изображение из галереи приложения Arbarea" loading="lazy"></figure>
 </div>
 <div class="t">
 <p>Arbarea — моё мобильное приложение для заказа изделий из дерева ручной работы. Это моя мастерская: каталог, заказ и оплата в одном месте. Приложение работает около года и ставится на телефон как PWA.</p>
@@ -408,24 +409,24 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <p><b>Задача:</b> показать галерею работ, помочь покупателю выбрать изделие и оформить заказ с доставкой.</p>
 <p><b>Что сделано:</b> каталог и галерея, PWA, AI-ассистент с ответами по заказу, онлайн-оплата через Т-Банк, выбор доставки на карте.</p>
 <p><b>Стек:</b> <span class="ch">React</span><span class="ch">Vite</span><span class="ch">Supabase</span><span class="ch">Vercel</span><span class="ch">Т-Банк</span></p>
-<p><b>Доказательства:</b> живая ссылка и скриншот галереи.</p>
+<p><b>Проверить:</b> приложение открывается в браузере, оплата и доставка — по-настоящему работают.</p>
 </div>
+
+<figure class="shot wide"><img src="assets/case-arbarea.webp" alt="Приложение Arbarea: вход, карточка товара с оплатой и ИИ-консультант" loading="lazy" width="1280" height="800"></figure>
 </article>
 <article class="k rv">
 <div class="m"><p>Кейс 3</p><h3>ГРАННАТ — демо приложения</h3>
 <a class="ch" href="demo/#/app">открыть приложение →</a>
-<figure class="shot"><img src="assets/grannat-kp.webp" alt="Коммерческое предложение с аудитом сайта фотостудии" loading="lazy"></figure>
-<figure class="shot"><img src="assets/grannat-login.webp" alt="Новогодний вход по коду в демо приложения" loading="lazy"></figure>
-<figure class="shot"><img src="assets/grannat-gallery.webp" alt="Галерея кадров и заказы демо приложения" loading="lazy"></figure>
-<figure class="shot"><img src="assets/grannat-lead.webp" alt="Карточка клиента и уведомление в мессенджере" loading="lazy"></figure>
 </div>
 <div class="t">
 <p>Демо приложения для детской фотостудии: родитель открывает кадры по коду из конверта, выбирает тариф и оставляет заявку. Это демонстрационный проект, а не поставленный клиенту.</p>
 <p><b>Задача:</b> показать студии декабрьский сценарий — подарки, быстрый заказ, понятные статусы — и подтвердить экспертизу аудитом их сайта.</p>
 <p><b>Что сделано:</b> аудит с шестью найденными проблемами, вход по коду и гостевой режим, галерея с избранным и заказами, тарифы, карточка клиента с выбором мессенджера, адаптив 320–1280 px.</p>
 <p><b>Стек:</b> <span class="ch">HTML</span><span class="ch">CSS</span><span class="ch">JavaScript</span><span class="ch">LocalStorage</span></p>
-<p><b>Доказательства:</b> живое демо, скриншоты входа, галереи и заявки; печать КП на 2 страницы.</p>
+<p><b>Проверить:</b> демо открывается по ссылке: вход по коду, галерея, тарифы, заявка.</p>
 </div>
+
+<figure class="shot wide"><img src="assets/case-grannat.webp" alt="ГРАННАТ: коммерческое предложение и экраны демо приложения" loading="lazy" width="1280" height="800"></figure>
 </article>
 </div>
 </div></section>
