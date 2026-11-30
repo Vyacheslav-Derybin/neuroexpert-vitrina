@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вячеслав Дерябин — парсинг, автоматизация, AI-интеграции</title>
-<meta name="description" content="Парсинг сайтов, документы в Excel, автоматизация таблиц и Telegram-боты на Python. Пилот на ваших данных до оплаты.">
+<title>Вячеслав Дерябин — автоматизация данных и документов</title>
+<meta name="description" content="15 лет в строительстве, 10 — инженером: сметы и проектная документация изнутри. Парсинг прайсов, документы в Excel, Telegram-боты, ИИ-агенты. Пилот на ваших данных до оплаты.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Вячеслав Дерябин — парсинг, автоматизация, AI-интеграции">
-<meta property="og:description" content="Парсинг сайтов, документы в Excel, автоматизация таблиц и Telegram-боты на Python. Пилот на ваших данных до оплаты.">
-<meta property="og:url" content="https://vyacheslav-derybin.github.io/neuroexpert-vitrina/">
-<meta property="og:image" content="https://vyacheslav-derybin.github.io/neuroexpert-vitrina/assets/og.jpg">
+<meta property="og:title" content="Вячеслав Дерябин — автоматизация данных и документов">
+<meta property="og:description" content="15 лет в строительстве, 10 — инженером: сметы и проектная документация изнутри. Парсинг прайсов, документы в Excel, Telegram-боты, ИИ-агенты. Пилот на ваших данных до оплаты.">
+<meta property="og:url" content="https://ai-deryabin.ru/">
+<link rel="canonical" href="https://ai-deryabin.ru/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
 <meta property="og:image:width" content="1101">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
@@ -17,7 +18,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1612">
 <link rel="icon" href="data:,">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Вячеслав Дерябин","jobTitle":"Парсинг, автоматизация, AI-интеграции","email":"mailto:neuroexpertv.d@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"},"sameAs":["https://kwork.ru/user/neuroexpertai","https://www.fl.ru/users/slava-derjbin/","https://github.com/Vyacheslav-Derybin"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Вячеслав Дерябин","jobTitle":"Автоматизация данных и документов","email":"mailto:neuroexpertv.d@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"},"sameAs":["https://kwork.ru/user/neuroexpertai","https://www.fl.ru/users/slava-derjbin/","https://github.com/Vyacheslav-Derybin"]}</script>
 <style>
 /* Тема меняется тремя числами: --h (основа), --h1 и --h2 (подсветки) */
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
@@ -51,13 +52,26 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opa
 .pg{display:none}
 /* шапка */
 .hd{position:sticky;top:0;z-index:10;background:color-mix(in oklch,var(--bg) 68%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
-.hd .w{display:flex;justify-content:space-between;align-items:center;height:64px}
-.br{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.hd .w{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.br{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
 nav{display:flex}
-nav a{display:flex;align-items:center;min-height:64px;padding:0 12px;color:var(--s);text-decoration:none;font-size:14px;transition:color .2s}
+nav a{display:flex;align-items:center;min-height:64px;padding:0 12px;color:var(--s);text-decoration:none;font-size:14px;transition:color .2s;white-space:nowrap}
 nav a:hover,nav a[aria-current]{color:var(--t)}
 nav a[aria-current]{box-shadow:inset 0 -2px var(--a1)}
-@media(max-width:699px){nav a:not(:first-child):not(:last-child){display:none}}
+.hd nav{margin-left:auto;margin-right:4px}
+.hd-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:10px;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -14px var(--glow)}
+.hd-cta .short{display:none}
+.mbtn{display:none;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in oklch,var(--t) 5%,transparent);color:var(--t);font:600 14px/1 Manrope,Inter,sans-serif;cursor:pointer}
+@media(max-width:820px){
+.hd nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:8px 24px 16px;margin:0;background:color-mix(in oklch,var(--bg) 97%,transparent);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px oklch(0 0 0/.6)}
+.hd.open nav{display:flex}
+.hd nav a{min-height:48px;padding:0}
+.hd-cta{margin-left:auto}
+.hd-cta .full{display:none}
+.hd-cta .short{display:inline}
+.mbtn{display:inline-flex}
+}
+@media(max-width:380px){.hd .w{gap:6px}.br{font-size:13px}.hd-cta{padding:0 10px;font-size:13px}.mbtn{padding:0 8px;font-size:13px}}
 /* кнопки и чипы */
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .b{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklch,var(--t) 5%,transparent);font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s,background-position .5s}
@@ -112,8 +126,8 @@ h1 .gr{background:linear-gradient(100deg,var(--a2),var(--a1) 45%,var(--a2) 90%) 
 .c:hover,.k:hover{transform:translateY(-2px)}
 .c:hover::before,.c:hover::after,.k:hover::before,.k:hover::after{opacity:1}
 .g{display:grid;gap:22px;margin-top:44px}
-@media(min-width:640px){.g{grid-template-columns:1fr 1fr}.g .c:last-child{grid-column:span 2}}
-@media(min-width:1000px){.g{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:640px){.g{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.g{grid-template-columns:repeat(2,1fr)}}
 .c{display:flex;flex-direction:column;gap:12px;padding:28px}
 .ic{width:32px;height:32px;margin-bottom:8px;fill:none;stroke:var(--a2);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .c:hover .ic{stroke:var(--a1)}
@@ -172,6 +186,21 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 @keyframes grow{to{transform:scaleY(1)}}
 @keyframes lit{to{background:var(--a1);color:var(--ink);border-color:var(--a1);box-shadow:0 0 26px var(--glow)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bg i{transform:none}ol::after{transform:none}}
+/* демо инструментов */
+.dg{display:grid;gap:18px;grid-template-columns:1fr;margin-top:22px}
+@media(min-width:900px){.dg{grid-template-columns:1fr 1fr}}
+.dm h3{margin-bottom:4px}
+.dq{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:oklch(1 0 0/.04);color:inherit;font:inherit;margin:12px 0 10px}
+.drows{max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.dr{display:grid;grid-template-columns:1.7fr .7fr 1fr;gap:6px;padding:7px 10px;font-size:13.5px;border-bottom:1px solid oklch(1 0 0/.06);align-items:center}
+.dr:last-child{border-bottom:0}
+.dr .src{color:var(--s);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr .w{color:var(--a1)}
+.dnote{font-size:12.5px;color:var(--s);margin-top:8px}
+.dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap}
+.dtab{width:100%;border-collapse:collapse;font-size:13px;background:oklch(1 0 0/.04);border-radius:8px;overflow:hidden}
+.dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
+.dtab th{color:var(--s);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -186,30 +215,29 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <header class="hd"><div class="w">
 <a class="br" href="#top">Вячеслав Дерябин</a>
-<nav aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#cases">Кейсы</a><a href="#contacts">Контакты</a></nav>
+<nav id="nav" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#process">Как работаю</a><a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+<a class="hd-cta" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener"><span class="full">Написать в Telegram</span><span class="short">Telegram</span></a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="w">
 <div class="identity"><img class="portrait" src="assets/portrait.webp" alt="Вячеслав Дерябин" width="78" height="78" decoding="async"><span>Вячеслав Дерябин · Нижний Новгород</span></div>
-<h1><span>Парсинг,</span> <span>автоматизация,</span> <span class="gr">AI-интеграции</span></h1>
+<h1><span>Автоматизирую</span> <span>рутину с данными</span> <span class="gr">и документами</span></h1>
 <div class="hg">
 <div>
-<p class="lead">Собираю данные, автоматизирую рутину, подключаю ИИ. Парсинг, сайты и приложения, агенты-секретари. Пилот на ваших данных — до оплаты.</p>
+<p class="lead">15 лет в строительной отрасли, 10 из них — инженером: сметы и проектную документацию знаю изнутри, руководил проектами. Собираю данные из прайсов и каталогов, перевожу документы и сметы в таблицы, делаю Telegram-ботов, ИИ-агентов и сайты. Пилот на ваших данных — до оплаты.</p>
 <div class="row">
-<a class="b" href="#services">Посмотреть услуги</a>
-<a class="b" href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
-<a class="b" href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
 <a class="b p" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Написать в Telegram</a>
+<a class="b" href="#example">Смотреть пример результата</a>
 </div>
 <div class="row">
-<span class="ch">Реальный клиентский сайт: <a href="https://arsenalcom.ru" target="_blank" rel="noopener">arsenalcom.ru</a></span>
-<span class="ch">5 услуг</span>
+<span class="ch">15 лет в стройке, 10 инженером</span>
+<span class="ch">2 продукта в продакшене</span>
 <span class="ch">пилот за 10–30 минут</span>
-<span class="ch">код и права — отдельным соглашением</span>
 </div>
 </div>
-<figure class="tbl">
+<figure class="tbl" id="example">
 <div class="th"><i>название</i><i>цена</i><i>источник</i><i>проверить</i></div>
 <div><span class="v">Герметик силиконовый АК-201</span><span class="v">420 ₽</span><span class="v mut">catalog/ak-201</span><span class="v mut">—</span></div>
 <div><span class="v">Компаунд эпоксидный ЭП-15</span><span class="v">1 250 ₽</span><span class="v mut">catalog/ep-15</span><span class="v mut">—</span></div>
@@ -222,38 +250,90 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </div>
 </div></section>
 
+<section id="demo"><div class="w">
+<h2>Демо инструментов</h2>
+<p class="lead">Два инструмента в работе прямо на этой странице — без регистрации и установки.</p>
+<div class="dg">
+<article class="c dm">
+<h3>Парсер прайса</h3>
+<p>Так выглядит выгрузка по строительным материалам. Введите часть названия — строки отфильтруются.</p>
+<input id="dq" class="dq" type="search" placeholder="например: арматура" aria-label="Фильтр строк выгрузки">
+<div class="drows" id="drows">
+<div class="dr"><b>Арматура А500С Ø12</b><span>52 000 ₽/т</span><span class="src">pricelist/arm-12</span></div>
+<div class="dr"><b>Арматура А500С Ø16</b><span>51 400 ₽/т</span><span class="src">pricelist/arm-16</span></div>
+<div class="dr"><b>Профнастил С-21 0,5 мм</b><span>780 ₽/м²</span><span class="src">pricelist/prof-21</span></div>
+<div class="dr"><b>Профнастил НС-35 0,5 мм</b><span>910 ₽/м²</span><span class="src">pricelist/prof-35</span></div>
+<div class="dr"><b>Доска обрезная 50×150</b><span>14 500 ₽/м³</span><span class="src">pricelist/doska</span></div>
+<div class="dr"><b>Пеноблок D500 600×300×200</b><span>4 900 ₽/м³</span><span class="src">pricelist/peno</span></div>
+<div class="dr"><b>Цемент М500, 50 кг</b><span>460 ₽/меш</span><span class="src">pricelist/cement</span></div>
+<div class="dr"><b>Сетка кладочная 50×50×3</b><span>3 200 ₽/лист</span><span class="src">pricelist/setka</span></div>
+<div class="dr"><b>Утеплитель 100 мм</b><span class="w">цена по запросу</span><span class="src">pricelist/utep</span></div>
+<div class="dr"><b>Кабель ВВГ 3×2,5</b><span>98 ₽/м</span><span class="src">pricelist/vvg</span></div>
+</div>
+<div class="dnote">Строк в выгрузке: <b id="dcnt">10</b> из 412 · дублей 0 · у каждой строки источник · спорное помечено</div>
+</article>
+<article class="c dm">
+<h3>Смета → таблица</h3>
+<p>Слева страница из документа, справа — готовый лист Excel с колонками и пометками.</p>
+<button class="b" id="dtoggle" type="button">Показать таблицу</button>
+<div class="dswap">
+<pre class="dpage" id="dpage">ЛОКАЛЬНАЯ СМЕТА № 4-2026
+на общестроительные работы
+
+1. Разработка грунта экскаватором ..... 1 240 м³
+2. Устройство песчаной подсыпки ....... 186 м³
+3. Бетонирование фундамента В15 ...... 64 м³
+4. Кладка наружных стен, газоблок ..... 312 м²
+5. Монтаж перекрытий, плиты ПК ....... 96 шт
+6. Кровельные работы, металлочерепица . 418 м²
+7. Устройство полов, стяжка 70 мм .... 240 м²
+
+Итого по смете: 4 812 300 ₽
+НДС не облагается</pre>
+<table class="dtab" id="dtab" hidden>
+<thead><tr><th>№</th><th>Работа</th><th>Объём</th><th>Источник</th><th>Проверить</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Разработка грунта экскаватором</td><td>1 240 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>2</td><td>Устройство песчаной подсыпки</td><td>186 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>3</td><td>Бетонирование фундамента В15</td><td>64 м³</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>4</td><td>Кладка наружных стен, газоблок</td><td>312 м²</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>5</td><td>Монтаж перекрытий, плиты ПК</td><td>96 шт</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>6</td><td>Кровельные работы, металлочерепица</td><td>418 м²</td><td>смета 4-2026, стр. 1</td><td>—</td></tr>
+<tr><td>7</td><td>Устройство полов, стяжка 70 мм</td><td>240 м²</td><td>смета 4-2026, стр. 1</td><td class="w">сверить объём</td></tr>
+</tbody>
+</table>
+</div>
+<div class="dnote">Итого по смете: 4 812 300 ₽ · стало строк: 7 · противоречий: 1 (помечено)</div>
+</article>
+</div>
+</div></section>
+
 <section id="services"><div class="w">
 <h2>Услуги</h2>
 <div class="g rv">
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i1"/></svg>
-<h3>Парсинг каталогов и прайсов</h3>
-<p>Собираю данные с открытых страниц: каталоги, прайсы, публичные карточки. Пагинация, динамическая загрузка, дедупликация. В каждой строке — колонка «источник» со ссылкой на страницу.</p>
+<h3>Парсинг и сбор данных</h3>
+<p>Собираю данные с открытых страниц: каталоги, прайсы, объявления, поисковые выдачи. Пагинация, динамическая загрузка, дедупликация. В каждой строке — колонка «источник» со ссылкой на страницу.</p>
 <p class="r"><b>Отдаю:</b> Excel или CSV. Скрипт повторного запуска — по отдельному соглашению.</p>
-<p class="r"><b>Ограничение:</b> без входа в аккаунты и обхода защиты сайта.</p></article>
+<p class="r"><b>Ограничение:</b> только публичные данные, без входа в аккаунты и обхода защиты. Телефоны и данные продавцов не собираю.</p></article>
 
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
-<h3>Документы в таблицу</h3>
-<p>PDF, Word, Excel и сканы (OCR) превращаю в таблицу по вашей схеме полей: название, тип, формат, что писать, если значения нет. Для точности нужны 2–3 образца документов.</p>
-<p class="r"><b>Отдаю:</b> Excel или CSV с колонками «источник» (файл и страница) и «проверить» — спорные значения помечены, а не угаданы.</p>
-<p class="r"><b>Ограничение:</b> паспорта и документы, удостоверяющие личность, не обрабатываю.</p></article>
-
-<article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg>
-<h3>Excel и Google Sheets</h3>
-<p>Сводные из нескольких файлов и листов, сверка выгрузок, отчёты по расписанию. В Google Sheets — Apps Script и триггеры, в Excel — формулы и Power Query.</p>
-<p class="r"><b>Отдаю:</b> готовый файл и инструкцию. Если отчёт должен запускаться без вашего участия — настраиваю планировщик Windows.</p>
-<p class="r"><b>Ограничение:</b> к 1С, банку и CRM не подключаюсь; работаю с выгрузками XLSX и CSV.</p></article>
+<h3>Документы, сметы и отчёты в таблицы</h3>
+<p>PDF, Word, Excel и сканы (OCR) перевожу в таблицу по вашей схеме полей. Сметы, ведомости, акты, КС-2 и КС-3 — знаю их структуру изнутри, поэтому поля собираю правильно с первого раза. Свожу несколько файлов и листов, делаю сверки и отчёты по расписанию: Excel, Google Sheets, Power Query, Apps Script.</p>
+<p class="r"><b>Отдаю:</b> Excel или CSV с колонками «источник» (файл и страница) и «проверить» — спорные значения помечены, а не угаданы. Плюс инструкцию по запуску.</p>
+<p class="r"><b>Ограничение:</b> персональные данные не обрабатываю. К 1С, банку и CRM не подключаюсь; работаю с выгрузками XLSX и CSV.</p></article>
 
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i4"/></svg>
-<h3>Telegram-боты</h3>
-<p>Заявки, меню, админ-панель внутри Telegram, приём оплаты по ссылке ЮKassa или Robokassa. Сценарий, команды и тексты согласуем до старта.</p>
+<h3>Telegram-боты и ИИ-агенты</h3>
+<p>Боты для заявок, меню и админ-панели внутри Telegram. ИИ-агенты для заявок и писем. Сценарий, команды и тексты согласуем до старта.</p>
 <p class="r"><b>Отдаю:</b> код и инструкцию по запуску. Хостинг в услугу не входит.</p>
 <p class="r"><b>Ограничение:</b> токен бота и ключи платёжной системы вы вносите в файл настроек сами.</p></article>
 
-<article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i5"/></svg>
-<h3>Скраперы объявлений и поисковых выдач</h3>
-<p>Публичные объявления и карточки товаров по вашей ссылке на категорию или выдачу: заголовок, цена, описание, регион, дата, ссылка на фото и колонка «источник».</p>
-<p class="r"><b>Отдаю:</b> CSV, который открывается в Excel.</p>
-<p class="r"><b>Ограничение:</b> только публичные данные, без входа в аккаунты и обхода авторизации. Телефоны и данные продавцов не собираю. Условия площадки и использование данных — на стороне заказчика; первый шаг — проверка осуществимости.</p></article>
+<article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg>
+<h3>Сайты и интерфейсы</h3>
+<p>Делаю сайты и приложения: каталоги, формы заявки, личные кабинеты, адаптивная вёрстка. Стек под задачу — от статической страницы до React, TypeScript и Supabase.</p>
+<p class="r"><b>Отдаю:</b> готовый сайт на вашем домене и инструкцию по правкам.</p>
+<p class="r"><b>Ограничение:</b> хостинг, домен и поддержка — отдельным соглашением.</p></article>
 </div>
 </div></section>
 
@@ -286,15 +366,16 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </div>
 </article>
 <article class="k rv">
-<div class="m"><p>Кейс 2</p><h3>Arbarea — приложение</h3>
+<div class="m"><p>Кейс 2</p><h3>Arbarea — мобильное приложение</h3>
 <figure class="shot"><img src="assets/arbarea-gallery.webp" alt="Изображение из галереи приложения Arbarea" loading="lazy"></figure>
 </div>
 <div class="t">
-<p>Arbarea — приложение для заказа изделий из дерева ручной работы.</p>
-<p><b>Живое приложение:</b> <a href="https://vyacheslav-derybin.github.io/ARBAREA/" target="_blank" rel="noopener">vyacheslav-derybin.github.io/ARBAREA</a></p>
-<p><b>Задача:</b> показать галерею работ, принять оплату и помочь покупателю выбрать изделие.</p>
-<p><b>Что сделано:</b> галерея и каталог, экран оплаты, AI-ассистент, адаптивный интерфейс.</p>
-<p><b>Доказательства:</b> живая ссылка, скриншот галереи, экрана оплаты с закрытыми платёжными данными и AI-ассистента.</p>
+<p>Arbarea — моё мобильное приложение для заказа изделий из дерева ручной работы. Это моя мастерская: каталог, заказ и оплата в одном месте. Приложение работает около года и ставится на телефон как PWA.</p>
+<p><b>Живое приложение:</b> <a href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">arbarea-mobile-app.vercel.app</a></p>
+<p><b>Задача:</b> показать галерею работ, помочь покупателю выбрать изделие и оформить заказ с доставкой.</p>
+<p><b>Что сделано:</b> каталог и галерея, PWA, AI-ассистент с ответами по заказу, онлайн-оплата через Т-Банк, выбор доставки на карте.</p>
+<p><b>Стек:</b> <span class="ch">React</span><span class="ch">Vite</span><span class="ch">Supabase</span><span class="ch">Vercel</span><span class="ch">Т-Банк</span></p>
+<p><b>Доказательства:</b> живая ссылка и скриншот галереи.</p>
 </div>
 </article>
 <article class="k rv">
@@ -306,11 +387,11 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <figure class="shot"><img src="assets/grannat-lead.webp" alt="Карточка клиента и уведомление в мессенджере" loading="lazy"></figure>
 </div>
 <div class="t">
-<p>Приложение для детской фотостудии: родитель открывает кадры по коду из конверта, выбирает тариф и оставляет заявку. Без навязчивых допродаж — только рабочий сценарий и доказательства.</p>
+<p>Демо приложения для детской фотостудии: родитель открывает кадры по коду из конверта, выбирает тариф и оставляет заявку. Это демонстрационный проект, а не поставленный клиенту.</p>
 <p><b>Задача:</b> показать студии декабрьский сценарий — подарки, быстрый заказ, понятные статусы — и подтвердить экспертизу аудитом их сайта.</p>
 <p><b>Что сделано:</b> аудит с шестью найденными проблемами, вход по коду и гостевой режим, галерея с избранным и заказами, тарифы, карточка клиента с выбором мессенджера, адаптив 320–1280 px.</p>
 <p><b>Стек:</b> <span class="ch">HTML</span><span class="ch">CSS</span><span class="ch">JavaScript</span><span class="ch">LocalStorage</span></p>
-<p><b>Доказательства:</b> живое демо, скриншоты входа, галереи и заявки; печать КП на 2 страницы, Lighthouse mobile 100/100.</p>
+<p><b>Доказательства:</b> живое демо, скриншоты входа, галереи и заявки; печать КП на 2 страницы.</p>
 </div>
 </article>
 </div>
@@ -320,7 +401,25 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <h2>Границы и стоимость</h2>
 <div class="g2 rv">
 <div class="c"><h3>Границы</h3><p><b>Не беру:</b> закрытые базы и данные за авторизацией без доступа заказчика; обход капч и антибота; персональные данные.</p></div>
-<div class="c"><h3>Стоимость</h3><p>Стоимость фиксируется после пилота. Точная цена услуги — <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">в кворке на Kwork</a>.</p></div>
+<div class="c"><h3>Стоимость</h3><p>Пилот для одного источника — бесплатно. После пилота фиксируем схему полей, объём, срок и стоимость. Дальше — работа по договору, наличный и безналичный расчёт. Если удобнее через площадку — <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>.</p></div>
+</div>
+</div></section>
+
+<section id="about"><div class="w pr">
+<h2>Обо мне</h2>
+<div class="c">
+<p>Вячеслав Дерябин, Нижний Новгород. 15 лет в строительной отрасли, из них 10 — инженером: прораб, руководитель бригад, работа на себя, руководитель проектов. Проектная документация и сметы — рабочая среда: читаю их так же свободно, как код.</p>
+<p>Знаю объект от анализа почвы до ввода в эксплуатацию. Теперь автоматизирую рутину с данными и документами — парсинг, таблицы, боты, ИИ-агенты, сайты. Два продукта работают в продакшене.</p>
+</div>
+</div></section>
+
+<section id="faq"><div class="w">
+<h2>Вопросы и ответы</h2>
+<div class="g2 rv">
+<div class="c"><h3>Что входит в пилот и сколько он длится?</h3><p>За 10–30 минут показываю 50–100 строк или 3–5 документов на ваших данных. Бесплатный пилот — в рамках одного источника.</p></div>
+<div class="c"><h3>Чьи права на код?</h3><p>Исходный код и права на него — отдельным соглашением. Правки после сдачи обсуждаются отдельно.</p></div>
+<div class="c"><h3>Как договор и оплата?</h3><p>Работаю по договору. Расчёт наличный или безналичный.</p></div>
+<div class="c"><h3>Что с моими данными?</h3><p>Работаю только с публичными данными или с файлами, которые вы прислали. Закрытые базы, аккаунты и персональные данные не трогаю.</p></div>
 </div>
 </div></section>
 
@@ -337,18 +436,22 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <li>Почта: <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a></li>
 <li>Telegram: <a href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">@Vyacheslav_Neuro</a></li>
 <li>Местоположение: Нижний Новгород, работаю удалённо.</li>
+<li>Работаю по договору, наличный и безналичный расчёт.</li>
 </ul>
 </div></section>
 </main>
 
-<footer><div class="w"><div>Вячеслав Дерябин — парсинг, автоматизация, AI-интеграции</div><div class="foot-note">Работаю по договору · наличный и безналичный расчёт</div></div></footer>
+<footer><div class="w"><div>Вячеслав Дерябин — автоматизация данных и документов</div><div class="foot-note">Работаю по договору · наличный и безналичный расчёт</div></div></footer>
 
 <script>
 document.documentElement.classList.add('js');
 var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.rv').forEach(function(e){o.observe(e)});
 var L=document.querySelectorAll('nav a'),so=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){L.forEach(function(a){a.removeAttribute('aria-current')});var a=document.querySelector('nav a[href="#'+x.target.id+'"]');if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
-['services','process','cases','contacts'].forEach(function(i){so.observe(document.getElementById(i))});
+['services','process','cases','about','contacts'].forEach(function(i){so.observe(document.getElementById(i))});
+var mb=document.querySelector('.mbtn'),hd=document.querySelector('.hd');
+if(mb){mb.addEventListener('click',function(){var open=hd.classList.toggle('open');mb.setAttribute('aria-expanded',open?'true':'false')});
+hd.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');mb.setAttribute('aria-expanded','false')})})}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 var r=document.documentElement,q=0;
 addEventListener('pointermove',function(e){
@@ -359,6 +462,32 @@ if(c){var b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.lef
 document.querySelectorAll('.b').forEach(function(b){
 b.addEventListener('pointermove',function(e){var t=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-t.left-t.width/2)*.12+'px,'+(e.clientY-t.top-t.height/2)*.22+'px)'});
 b.addEventListener('pointerleave',function(){b.style.transform=''})})}
+</script>
+<script>
+(function(){
+  var q = document.getElementById('dq');
+  if (q) {
+    var rows = [].slice.call(document.querySelectorAll('#drows .dr'));
+    var cnt = document.getElementById('dcnt');
+    q.addEventListener('input', function(){
+      var v = q.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function(r){
+        var m = !v || r.textContent.toLowerCase().indexOf(v) >= 0;
+        r.style.display = m ? '' : 'none';
+        if (m) n++;
+      });
+      if (cnt) cnt.textContent = n;
+    });
+  }
+  var b = document.getElementById('dtoggle');
+  if (b) b.addEventListener('click', function(){
+    var t = document.getElementById('dtab'), p = document.getElementById('dpage');
+    var showTab = t.hidden;
+    t.hidden = !showTab;
+    p.hidden = showTab;
+    b.textContent = showTab ? 'Смотреть документ' : 'Показать таблицу';
+  });
+})();
 </script>
 </body>
 </html>
