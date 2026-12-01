@@ -116,10 +116,10 @@ export function initVoiceAgent(root) {
           if (full) agentTurns.push(full);
           agentStream = "";
         } else if (line.text) {
-          agentStream += line.text;
+          agentStream = joinText(agentStream, line.text);
         }
       } else {
-        userStream = line.final ? (line.text || userStream).trim() : userStream + line.text;
+        userStream = line.final ? (line.text || userStream).trim() : joinText(userStream, line.text);
       }
       renderLines();
     },
@@ -138,6 +138,16 @@ export function initVoiceAgent(root) {
       ui.error.textContent = err.message + " (код " + err.code + ")";
     },
   });
+
+  // Склейка расшифровки: модель иногда отдаёт соседние фразы без пробела
+  // между ними, и субтитры читаются как «слышите?Вы на линии?».
+  // Ставим пробел только на границе предложений — это не рвёт слова.
+  function joinText(base, add) {
+    if (!base) return add;
+    if (!add) return base;
+    const needsSpace = /[.!?…:;]$/.test(base.trimEnd()) && !/^\s/.test(add);
+    return base + (needsSpace ? " " : "") + add;
+  }
 
   function renderLines() {
     const rows = [];

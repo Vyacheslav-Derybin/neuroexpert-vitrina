@@ -66,10 +66,10 @@ export default {
       .replace(/^ws:\/\//, "http://");
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
-    server.accept({ allowHalfOpen: true });
 
+    // Сначала рукопожатие с моделью, и только потом принимаем клиента: иначе
+    // при отказе апстрима посетитель получает слепой обрыв вместо причины.
     let upstream;
-    let upstreamError = "";
     try {
       const resp = await fetch(upstreamUrl, {
         headers: {
@@ -81,25 +81,22 @@ export default {
       });
       upstream = resp.webSocket;
       if (!upstream) {
-        // Ответ без WebSocket: покажем статус и тело, иначе диагностики нет
+        // Ответ без WebSocket: отдадим статус и тело, иначе диагностики нет.
         const body = await resp.text().catch(() => "");
-        upstreamError = "upstream " + resp.status + " " + body.slice(0, 200);
-        reject(server, 4401, upstreamError);
-        // Ответ с WebSocket обязан быть 101 — поэтому здесь обычный текст
-        return new Response(upstreamError, {
+        return new Response("upstream " + resp.status + " " + body.slice(0, 200), {
           status: 502,
           headers: { "content-type": "text/plain; charset=utf-8" },
         });
       }
       upstream.accept();
     } catch (err) {
-      upstreamError = "upstream unreachable: " + String(err).slice(0, 200);
-      reject(server, 4401, upstreamError);
-      return new Response(upstreamError, {
+      return new Response("upstream unreachable: " + String(err).slice(0, 200), {
         status: 502,
         headers: { "content-type": "text/plain; charset=utf-8" },
       });
     }
+
+    server.accept({ allowHalfOpen: true });
 
     const timer = setTimeout(() => reject(server, 1001, "session limit"), MAX_SESSION_MS);
 
