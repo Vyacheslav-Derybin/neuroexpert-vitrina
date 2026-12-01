@@ -4,7 +4,7 @@
  */
 
 import { VoiceAgent } from "./agent.js";
-import { AGENT, RELAY_READY } from "./scenario.js";
+import { AGENT, RELAY_READY, RELAY_URL } from "./scenario.js";
 
 const BAR_COUNT = 9;
 const STATE_TEXT = {
@@ -81,6 +81,7 @@ export function initVoiceAgent(root) {
 
   const agent = new VoiceAgent({
     scenario: AGENT,
+    relayUrl: RELAY_URL,
     onState: (state) => {
       root.dataset.state = state;
       ui.status.textContent = STATE_TEXT[state] || "";

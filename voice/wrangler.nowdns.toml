@@ -1,0 +1,14 @@
+name = "vitrina-voice-relay"
+main = "relay-worker.js"
+compatibility_date = "2026-12-01"
+
+# Вариант без правил зоны: Worker получает собственный адрес
+# https://vitrina-voice-relay.<subdomain>.workers.dev
+# Нужен, пока домен ai-deryabin.ru не проксирован через Cloudflare:
+# на DNS-only маршруты Worker не срабатывают, запросы уходят сразу на GitHub Pages.
+# Когда в DNS включат оранжевое облако, деплой из wrangler.toml
+# вернёт маршрут ai-deryabin.ru/realtime-relay*.
+
+[vars]
+POLY_UPSTREAM = "wss://api.studio.poly.ai/v1/realtime"
+POLY_ALLOWED_ORIGIN = "https://ai-deryabin.ru"

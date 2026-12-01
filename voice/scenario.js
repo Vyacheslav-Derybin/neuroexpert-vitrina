@@ -94,4 +94,13 @@ export const AGENT = {
  * показывается честная строка «подключаем»: публичная страница не должна
  * отдавать ошибку посетителю. Переключается после удачного теста сессии.
  */
-export const RELAY_READY = false;
+export const RELAY_READY = true;
+
+/**
+ * Адрес релея. Сейчас workers.dev: зона ai-deryabin.ru пока DNS-only,
+ * а на DNS-only маршруты Worker не срабатывают — запросы уходят сразу на
+ * GitHub Pages. Когда в DNS включат оранжевое облако, деплой из
+ * voice\wrangler.toml вернёт маршрут ai-deryabin.ru/realtime-relay*,
+ * и здесь достаточно поменять адрес на "wss://ai-deryabin.ru/realtime-relay".
+ */
+export const RELAY_URL = "wss://vitrina-voice-relay.slavaderjbin88.workers.dev";

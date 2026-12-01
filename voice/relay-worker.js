@@ -60,12 +60,16 @@ export default {
       });
     }
 
-    const upstreamUrl = env.POLY_UPSTREAM || DEFAULT_UPSTREAM;
+    // Workers не принимают схему wss:// в fetch: рукопожатие идёт через https://
+    const upstreamUrl = (env.POLY_UPSTREAM || DEFAULT_UPSTREAM)
+      .replace(/^wss:\/\//, "https://")
+      .replace(/^ws:\/\//, "http://");
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept({ allowHalfOpen: true });
 
     let upstream;
+    let upstreamError = "";
     try {
       const resp = await fetch(upstreamUrl, {
         headers: {
@@ -77,14 +81,24 @@ export default {
       });
       upstream = resp.webSocket;
       if (!upstream) {
+        // Ответ без WebSocket: покажем статус и тело, иначе диагностики нет
         const body = await resp.text().catch(() => "");
-        reject(server, 4401, "upstream refused: " + resp.status + " " + body.slice(0, 120));
-        return new Response(null, { status: resp.status, webSocket: client });
+        upstreamError = "upstream " + resp.status + " " + body.slice(0, 200);
+        reject(server, 4401, upstreamError);
+        // Ответ с WebSocket обязан быть 101 — поэтому здесь обычный текст
+        return new Response(upstreamError, {
+          status: 502,
+          headers: { "content-type": "text/plain; charset=utf-8" },
+        });
       }
       upstream.accept();
     } catch (err) {
-      reject(server, 4401, "upstream unreachable");
-      return new Response(null, { status: 502, webSocket: client });
+      upstreamError = "upstream unreachable: " + String(err).slice(0, 200);
+      reject(server, 4401, upstreamError);
+      return new Response(upstreamError, {
+        status: 502,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
     }
 
     const timer = setTimeout(() => reject(server, 1001, "session limit"), MAX_SESSION_MS);
