@@ -163,6 +163,28 @@ export function initVoiceAgent(root) {
     renderLines();
     agent.start();
   });
+
+  // Метки на странице ведут не просто к секции, а сразу запускают разговор:
+  // посетителю не надо искать кнопку второй раз.
+  document.querySelectorAll("[data-voice-start]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const card = document.getElementById("voice-agent");
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("va-attract");
+        setTimeout(() => card && card.classList.remove("va-attract"), 1600);
+      }
+      setTimeout(() => {
+        ui.error.hidden = true;
+        agentLines = [];
+        userLine = "";
+        renderLines();
+        agent.start();
+      }, 650);
+    });
+  });
   ui.stop.addEventListener("click", () => agent.stop());
   ui.mute.addEventListener("click", () => {
     muted = !muted;
