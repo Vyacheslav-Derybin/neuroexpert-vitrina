@@ -100,11 +100,21 @@ export class VoiceAgent {
     this.ws.onmessage = (event) => this._onMessage(event);
 
     this.ws.onclose = (event) => {
-      const reason = event.reason || "соединение закрыто";
+      // Пробный тариф пускает только два разговора одновременно, поэтому
+      // отказ — обычное дело. Голый код 1006 посетителю ничего не объяснит.
+      const FRIENDLY = {
+        1006: "Сервис не ответил вовремя — нажмите «Говорить» ещё раз",
+        4290: "Сейчас идут два разговора — на пробном тарифе это предел. Попробуйте через минуту",
+        4401: "Доступ к сервису отклонён",
+        4410: "Разговор вышел по времени — начните заново",
+        4408: "Разговор прерван: слишком долго тишина",
+        1001: "Разговор завершён",
+      };
+      const friendly = FRIENDLY[event.code] || event.reason || "соединение закрыто";
       if (this.state !== "idle") {
         this.setState("idle");
         if (event.code !== 1000) {
-          this.onError({ code: "relay-" + event.code, message: reason });
+          this.onError({ code: "relay-" + event.code, message: friendly });
         }
       }
       this._teardownAudio();
