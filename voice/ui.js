@@ -76,8 +76,11 @@ export function initVoiceAgent(root) {
   const ui = mount(root);
 
   let muted = false;
-  let agentLines = [];
-  let userLine = "";
+  // Завершённые реплики и текущая, которая ещё печатается: иначе ответы
+  // склеиваются в одну строку без разделения на ходы.
+  let agentTurns = [];
+  let agentStream = "";
+  let userStream = "";
 
   const agent = new VoiceAgent({
     scenario: AGENT,
@@ -96,18 +99,20 @@ export function initVoiceAgent(root) {
     },
     onLine: (line) => {
       if (line.clear) {
-        userLine = "";
+        userStream = "";
         return;
       }
       if (line.who === "agent") {
         if (line.final) {
-          if (line.text && line.text.trim()) agentLines.push(line.text.trim());
+          // сервер присылает полный текст хода — он authoritative
+          const full = (line.text || agentStream).trim();
+          if (full) agentTurns.push(full);
+          agentStream = "";
         } else if (line.text) {
-          agentLines[agentLines.length - 1] = (agentLines[agentLines.length - 1] || "") + line.text;
-          agentLines = agentLines.filter((l, i) => i === agentLines.length - 1 || l);
+          agentStream += line.text;
         }
       } else {
-        userLine = line.final ? line.text.trim() : userLine + line.text;
+        userStream = line.final ? (line.text || userStream).trim() : userStream + line.text;
       }
       renderLines();
     },
@@ -128,10 +133,16 @@ export function initVoiceAgent(root) {
   });
 
   function renderLines() {
-    const agent = agentLines.filter(Boolean).slice(-2);
     const rows = [];
-    for (const a of agent) rows.push(`<p class="va-line agent"><b>Агент</b><span>${escapeHtml(a)}</span></p>`);
-    if (userLine) rows.push(`<p class="va-line user"><b>Вы</b><span>${escapeHtml(userLine)}</span></p>`);
+    for (const a of agentTurns.slice(-2)) {
+      rows.push(`<p class="va-line agent"><b>Агент</b><span>${escapeHtml(a)}</span></p>`);
+    }
+    if (agentStream) {
+      rows.push(`<p class="va-line agent"><b>Агент</b><span>${escapeHtml(agentStream)}</span></p>`);
+    }
+    if (userStream) {
+      rows.push(`<p class="va-line user"><b>Вы</b><span>${escapeHtml(userStream)}</span></p>`);
+    }
     if (!rows.length) {
       ui.lines.innerHTML = `<p class="va-hint">Здесь появятся реплики: агент и вы.</p>`;
       return;
@@ -158,8 +169,8 @@ export function initVoiceAgent(root) {
 
   ui.start.addEventListener("click", () => {
     ui.error.hidden = true;
-    agentLines = [];
-    userLine = "";
+    agentTurns = []; agentStream = "";
+    userStream = "";
     renderLines();
     agent.start();
   });
@@ -178,8 +189,8 @@ export function initVoiceAgent(root) {
       }
       setTimeout(() => {
         ui.error.hidden = true;
-        agentLines = [];
-        userLine = "";
+        agentTurns = []; agentStream = "";
+        userStream = "";
         renderLines();
         agent.start();
       }, 650);
