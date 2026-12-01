@@ -85,8 +85,11 @@ export const AGENT = {
     },
   ],
 
-  // Звук: id голоса Cartesia. Пусто — говорит голос окружения по умолчанию.
-  voice: "",
+  // Голос: Cartesia UUID, а не VOICE-... из каталога PolyAI — с VOICE-...
+  // аудио не синтезируется вообще (сервер молча уходит в текст).
+  // Alexei: ru-RU, male, "polished Russian voice for capable transactional
+  // assistance". Альтернатива — Sergei 1e4176b1-3db9-44d6-a601-4fe68b041942.
+  voice: "069ff31a-5524-4945-a403-f746ee617507",
 };
 
 /**

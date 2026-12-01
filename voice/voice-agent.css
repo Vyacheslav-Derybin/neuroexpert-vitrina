@@ -1,6 +1,53 @@
 /* Голосовой агент: карточка, аватар-сфера, субтитры, управление.
    Цвета берутся из переменных витрины (--bg, --t, --s, --a1, --a2, --line, --glow). */
 
+/* --- метка в шапке: живая точка + подпись, ведёт к агенту --- */
+.hd-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in oklch, var(--a2) 34%, var(--line));
+  border-radius: 999px;
+  color: var(--t);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .2s, color .2s, box-shadow .2s;
+}
+.hd-voice:hover { border-color: var(--a2); box-shadow: 0 0 22px -8px var(--glow); }
+.hd-voice .pulse {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a2);
+  flex: none;
+}
+.hd-voice .pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--a2);
+  opacity: .5;
+  animation: va-hd-ring 2.4s ease-out infinite;
+}
+@keyframes va-hd-ring {
+  0% { transform: scale(.4); opacity: .7; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@media (max-width: 720px) {
+  .hd-voice { padding: 0 10px; }
+  .hd-voice .lbl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd-voice .pulse::after { animation: none; }
+}
+
 .va {
   position: relative;
   display: grid;
