@@ -1,0 +1,17 @@
+name = "vitrina-voice-relay"
+main = "relay-worker.js"
+compatibility_date = "2026-12-01"
+
+# Релей живёт на том же домене, что и витрина, поэтому в браузере
+# соединение same-origin: wss://ai-deryabin.ru/realtime-relay
+# Путь перехватывается здесь и до GitHub Pages не доходит.
+[[routes]]
+pattern = "ai-deryabin.ru/realtime-relay*"
+zone_name = "ai-deryabin.ru"
+
+[vars]
+POLY_UPSTREAM = "wss://api.studio.poly.ai/v1/realtime"
+POLY_ALLOWED_ORIGIN = "https://ai-deryabin.ru"
+
+# Секрет задаётся командой и в репозиторий не попадает:
+#   wrangler secret put POLY_API_KEY

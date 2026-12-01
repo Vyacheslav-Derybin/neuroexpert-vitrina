@@ -1,0 +1,173 @@
+/**
+ * Связка аватара и движка: состояния, субтитры, уровни, кнопки.
+ * Подключается на витрине после agent.js и scenario.js.
+ */
+
+import { VoiceAgent } from "./agent.js";
+import { AGENT, RELAY_READY } from "./scenario.js";
+
+const BAR_COUNT = 9;
+const STATE_TEXT = {
+  idle: "Нажмите «Говорить» — агент ответит голосом.",
+  connecting: "Подключаю микрофон и открываю сессию…",
+  live: "Слушаю вас. Говорите — можно перебивать.",
+};
+
+function mount(root, agent) {
+  root.innerHTML = `
+    <div class="va-orb">
+      <svg viewBox="0 0 104 104" aria-hidden="true">
+        <circle class="ring" cx="52" cy="52" r="48"></circle>
+        <circle class="pulse" cx="52" cy="52" r="48" style="--dash:${2 * Math.PI * 48}"></circle>
+      </svg>
+      <div class="mono">ВД</div>
+      <div class="bars">${Array.from({ length: BAR_COUNT }, () => "<i></i>").join("")}</div>
+    </div>
+    <div class="va-body">
+      <p class="va-title"><span class="va-dot"></span>${AGENT.name}</p>
+      <p class="va-status" data-role="status">${STATE_TEXT.idle}</p>
+      <p class="va-error" data-role="error" hidden></p>
+      <div class="va-lines" data-role="lines" aria-live="polite">
+        <p class="va-hint">Здесь появятся реплики: агент и вы.</p>
+      </div>
+      <div class="va-controls">
+        <button class="va-btn primary" data-role="start" type="button">Говорить</button>
+        <button class="va-btn ghost" data-role="mute" type="button" disabled>Заглушить меня</button>
+        <button class="va-btn ghost" data-role="stop" type="button" disabled>Завершить</button>
+      </div>
+      <p class="va-note">
+        Голос обрабатывается моделью PolyAI и остаётся на этой странице: запись не сохраняется.
+        Ассистент честно говорит, что он — ассистент.
+      </p>
+    </div>`;
+  return {
+    status: root.querySelector('[data-role="status"]'),
+    error: root.querySelector('[data-role="error"]'),
+    lines: root.querySelector('[data-role="lines"]'),
+    start: root.querySelector('[data-role="start"]'),
+    mute: root.querySelector('[data-role="mute"]'),
+    stop: root.querySelector('[data-role="stop"]'),
+    bars: [...root.querySelectorAll(".bars i")],
+    pulse: root.querySelector(".pulse"),
+    dash: 2 * Math.PI * 48,
+  };
+}
+
+export function initVoiceAgent(root) {
+  if (!root) return;
+
+  // Пока релей не отдан в эксплуатацию, кнопку не показываем: об ошибке
+  // посетитель узнавать не должен.
+  if (!RELAY_READY) {
+    root.innerHTML = `
+      <div class="va-orb" aria-hidden="true">
+        <svg viewBox="0 0 104 104"><circle class="ring" cx="52" cy="52" r="48"></circle></svg>
+        <div class="mono">ВД</div>
+      </div>
+      <div class="va-body">
+        <p class="va-title"><span class="va-dot"></span>${AGENT.name}</p>
+        <p class="va-status">Голосового ассистента подключаем — до конца недели
+        отвечать голосом. Пока написать: Telegram и почта ниже.</p>
+      </div>`;
+    root.dataset.state = "idle";
+    return;
+  }
+
+  const ui = mount(root);
+
+  let muted = false;
+  let agentLines = [];
+  let userLine = "";
+
+  const agent = new VoiceAgent({
+    scenario: AGENT,
+    onState: (state) => {
+      root.dataset.state = state;
+      ui.status.textContent = STATE_TEXT[state] || "";
+      ui.start.disabled = state !== "idle";
+      ui.mute.disabled = state === "idle";
+      ui.stop.disabled = state === "idle";
+      ui.mute.textContent = muted ? "Включить микрофон" : "Заглушить меня";
+      if (state === "idle") {
+        ui.bars.forEach((b) => (b.style.height = "3px"));
+        ui.pulse.style.strokeDashoffset = ui.dash;
+      }
+    },
+    onLine: (line) => {
+      if (line.clear) {
+        userLine = "";
+        return;
+      }
+      if (line.who === "agent") {
+        if (line.final) {
+          if (line.text && line.text.trim()) agentLines.push(line.text.trim());
+        } else if (line.text) {
+          agentLines[agentLines.length - 1] = (agentLines[agentLines.length - 1] || "") + line.text;
+          agentLines = agentLines.filter((l, i) => i === agentLines.length - 1 || l);
+        }
+      } else {
+        userLine = line.final ? line.text.trim() : userLine + line.text;
+      }
+      renderLines();
+    },
+    onLevel: (level) => {
+      // Уровень речи: полоски и дуга живы вместе с голосом.
+      const heights = ui.bars.map((_, i) => {
+        const wave = Math.sin((Date.now() / 220) + i * 0.9) * 0.5 + 0.5;
+        const h = 3 + level * (10 + wave * 24) * (0.55 + (i % 3) * 0.22);
+        return Math.min(34, h);
+      });
+      heights.forEach((h, i) => (ui.bars[i].style.height = h.toFixed(1) + "px"));
+      ui.pulse.style.strokeDashoffset = (ui.dash * (1 - Math.min(1, level * 1.4))).toFixed(1);
+    },
+    onError: (err) => {
+      ui.error.hidden = false;
+      ui.error.textContent = err.message + " (код " + err.code + ")";
+    },
+  });
+
+  function renderLines() {
+    const agent = agentLines.filter(Boolean).slice(-2);
+    const rows = [];
+    for (const a of agent) rows.push(`<p class="va-line agent"><b>Агент</b><span>${escapeHtml(a)}</span></p>`);
+    if (userLine) rows.push(`<p class="va-line user"><b>Вы</b><span>${escapeHtml(userLine)}</span></p>`);
+    if (!rows.length) {
+      ui.lines.innerHTML = `<p class="va-hint">Здесь появятся реплики: агент и вы.</p>`;
+      return;
+    }
+    ui.lines.innerHTML = rows.join("");
+    ui.lines.scrollTop = ui.lines.scrollHeight;
+  }
+
+  // Сущности собираем из кусков: в одном литерале они не выживают.
+  const AMP = "&" + "amp;";
+  const LT = "&" + "lt;";
+  const GT = "&" + "gt;";
+  const QUOT = "&" + "quot;";
+  const APOS = "&" + "#39;";
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, AMP)
+      .replace(/</g, LT)
+      .replace(/>/g, GT)
+      .replace(/"/g, QUOT)
+      .replace(/'/g, APOS);
+  }
+
+  ui.start.addEventListener("click", () => {
+    ui.error.hidden = true;
+    agentLines = [];
+    userLine = "";
+    renderLines();
+    agent.start();
+  });
+  ui.stop.addEventListener("click", () => agent.stop());
+  ui.mute.addEventListener("click", () => {
+    muted = !muted;
+    agent.mute(muted);
+    ui.mute.textContent = muted ? "Включить микрофон" : "Заглушить меня";
+  });
+
+  root.dataset.state = "idle";
+}
