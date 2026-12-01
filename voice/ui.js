@@ -98,6 +98,13 @@ export function initVoiceAgent(root) {
       }
     },
     onLine: (line) => {
+      if (line.boundary) {
+        // Начался новый ответ: незакрытый буфер становится отдельной репликой.
+        if (agentStream.trim()) agentTurns.push(agentStream.trim());
+        agentStream = "";
+        renderLines();
+        return;
+      }
       if (line.clear) {
         userStream = "";
         return;

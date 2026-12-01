@@ -186,6 +186,13 @@ export class VoiceAgent {
       return;
     }
 
+    if (type === "response.created") {
+      // Граница хода: сервер может присылать .done предыдущего ответа
+      // уже после начала следующего, поэтому делим по началу ответа.
+      this.onLine({ who: "agent", boundary: true });
+      return;
+    }
+
     if (type.endsWith("input_audio_transcription.delta")) {
       this.onLine({ who: "user", text: ev.delta || "", final: false });
       return;
