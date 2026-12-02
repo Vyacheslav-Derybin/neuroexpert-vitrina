@@ -14,19 +14,12 @@
   /* ------------------------------------------------------------- 1. primitive */
 
   /* Тема витрины крутится тремя числами: основа 165, подсветки 25 и 100 */
-  --va-hue-base: 165;
-  --va-hue-warm: 25;
-  --va-hue-lime: 100;
 
   /* Шкала отступов, шаг 4 px */
-  --va-space-1: 4px;
   --va-space-2: 8px;
   --va-space-3: 12px;
   --va-space-4: 16px;
   --va-space-5: 20px;
-  --va-space-6: 24px;
-  --va-space-7: 32px;
-  --va-space-8: 48px;
 
   /* Радиусы */
   --va-radius-sm: 8px;
@@ -40,25 +33,19 @@
   --va-font-size-sm: 13px;
   --va-font-size-md: 14px;
   --va-font-size-lg: 15.5px;
-  --va-font-size-xl: 21px;
 
   /* Начертания */
-  --va-weight-semibold: 600;
   --va-weight-bold: 700;
   --va-weight-black: 800;
 
   /* Движение */
-  --va-duration-fast: 120ms;
   --va-duration-base: 200ms;
-  --va-duration-slow: 300ms;
   --va-duration-pulse: 2400ms;
   --va-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* Геометрия сферы и полосок */
   --va-orb-size: 104px;
-  --va-orb-ring: 7px;
   --va-orb-mono: 21px;
-  --va-bar-count: 9;
   --va-bar-width: 3px;
   --va-bar-gap: 3px;
   --va-bar-min: 3px;
@@ -69,7 +56,6 @@
   --va-mic-icon: 20px;
   --va-dot-size: 7px;
   --va-ring-spread: 4px;
-  --va-ring-scale: 1.5;
 
   /* ------------------------------------------------------------- 2. semantic */
 
@@ -103,25 +89,22 @@
   --va-card-radius: var(--va-radius-xl);
 
   /* Сфера аватара */
-  --va-orb-bar-height: var(--va-bar-max);
 
   /* Субтитры */
   --va-lines-min-height: 44px;
-  --va-lines-radius: var(--va-radius-md);
+  --va-lines-pad: 10px 12px;
+  --va-lines-gap: 6px;
+  --va-lines-label-gap: 8px;
   --va-lines-font: var(--va-font-size-md);
   --va-lines-label-size: 10.5px;
   --va-lines-label-tracking: 0.1em;
 
   /* Кнопки агента */
   --va-btn-height: 40px;
-  --va-btn-radius: var(--va-radius-md);
   --va-btn-font: var(--va-font-size-md);
 
   /* Полоса в герое */
   --va-hero-margin-top: var(--va-space-5);
-  --va-hero-radius: var(--va-radius-xl);
-  --va-hero-mic-size: var(--va-mic-size);
-  --va-hero-mic-radius: var(--va-radius-lg);
 
   /* Метка в шапке */
   --va-pill-height: 38px;

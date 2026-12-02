@@ -8,7 +8,7 @@
   gap: var(--va-pill-gap);
   min-height: var(--va-pill-height);
   padding: 0 var(--va-space-3);
-  border: 1px solid color-mix(in oklch, var(--va-accent) 34%, var(--va-border));
+  border: 1px solid var(--va-border-accent);
   border-radius: var(--va-radius-pill);
   color: var(--va-text-primary);
   font-size: var(--va-font-size-sm);
@@ -55,10 +55,10 @@
   gap: var(--va-space-4);
   margin-top: var(--va-hero-margin-top);
   padding: 14px var(--va-space-4) 14px 14px;
-  border: 1px solid color-mix(in oklch, var(--va-accent) 38%, var(--va-border));
+  border: 1px solid var(--va-border-accent);
   border-radius: var(--va-card-radius);
   background:
-    radial-gradient(120% 180% at 0% 50%, color-mix(in oklch, var(--va-accent) 12%, transparent), transparent 60%),
+    radial-gradient(120% 180% at 0% 50%, var(--va-surface-mic), transparent 60%),
     color-mix(in oklch, var(--va-surface-glass) 82%, transparent);
   box-shadow: 0 18px 46px -26px var(--va-glow);
 }
@@ -70,8 +70,8 @@
   display: grid;
   place-items: center;
   border-radius: var(--va-radius-lg);
-  border: 1px solid color-mix(in oklch, var(--va-accent) 55%, var(--va-border));
-  background: color-mix(in oklch, var(--va-accent) 12%, transparent);
+  border: 1px solid var(--va-border-accent);
+  background: var(--va-surface-mic);
   color: var(--va-accent);
 }
 .va-hero .mic::after {
@@ -79,7 +79,7 @@
   position: absolute;
   inset: calc(var(--va-ring-spread) * -1);
   border-radius: var(--va-card-radius);
-  border: 1px solid color-mix(in oklch, var(--va-accent) 60%, transparent);
+  border: 1px solid var(--va-border-accent);
   animation: va-hd-ring var(--va-duration-pulse) var(--va-ease-out) infinite;
 }
 .va-hero .mic svg { width: var(--va-mic-icon); height: var(--va-mic-icon); }
@@ -125,7 +125,7 @@
 /* Лёгкая подсветка карточки, когда пришли по метке: глаз находит агента */
 .va.va-attract {
   border-color: var(--va-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--va-accent) 22%, transparent), var(--va-shadow);
+  box-shadow: 0 0 0 var(--va-focus-ring) var(--va-focus-ring-color), var(--va-shadow);
 }
 
 .va {
@@ -266,13 +266,13 @@
 .va-lines {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-height: 44px;
+  gap: var(--va-lines-gap);
+  min-height: var(--va-lines-min-height);
   margin: 0 0 12px;
-  padding: 10px 12px;
+  padding: var(--va-lines-pad);
   border: 1px solid var(--va-border);
   border-radius: var(--va-radius-md);
-  background: color-mix(in oklch, var(--va-text-primary) 4%, transparent);
+  background: var(--va-surface-sunken);
   font-size: var(--va-lines-font);
   line-height: 1.5;
 }
