@@ -44,6 +44,12 @@ export class VoiceAgent {
     this.micRms = 0;
     this.state = "idle";
     this.startedAt = 0;
+    this.maxSessionMs = 5 * 60 * 1000; // страховка для триального лимита сессий
+  }
+
+  /** Тишина и речь сбрасывают сторож: разговор живой, пока идёт диалог. */
+  _noteActivity() {
+    if (this._activityBump) this._activityBump();
   }
 
   setState(state, data) {
@@ -55,9 +61,15 @@ export class VoiceAgent {
     }
   }
 
-  async start() {
+  async start(sharedContext) {
     if (this.state === "connecting" || this.state === "live") return;
     this.setState("connecting");
+
+    // AudioContext создаём здесь, внутри цепочки клика: на iOS жест
+    // теряется после await, и браузер оставляет контекст в suspended.
+    this.ctx = sharedContext
+      || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+    if (this.ctx.state === "suspended") await this.ctx.resume();
 
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
@@ -68,9 +80,6 @@ export class VoiceAgent {
       this.onError({ code: "mic-denied", message: "Нет доступа к микрофону" });
       return;
     }
-
-    this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
-    if (this.ctx.state === "suspended") await this.ctx.resume();
 
     // Выход модели: 24 кГц PCM16. Анализатор держит уровень для аватара.
     this.gain = this.ctx.createGain();
@@ -85,7 +94,31 @@ export class VoiceAgent {
     this._openSocket();
     this._startMic();
     this.startedAt = Date.now();
+    this._startWatchdog();
     this.setState("live");
+  }
+
+  /** Страховка для триала: пустой разговор не должен занимать слот. */
+  _startWatchdog() {
+    let lastActivity = Date.now();
+    const bump = () => { lastActivity = Date.now(); };
+    this._activityBump = bump;
+
+    this._watchdog = setInterval(() => {
+      if (this.state === "idle") return;
+      const silentFor = Date.now() - lastActivity;
+      const tooLong = Date.now() - this.startedAt > this.maxSessionMs;
+      if (silentFor > 90000 || tooLong) {
+        this._autoStopped = true;
+        this.onError({
+          code: tooLong ? "session-long" : "session-idle",
+          message: tooLong
+            ? "Разговор шёл дольше лимита — чтобы освободить место другим, остановил его. Нажмите «Говорить» снова."
+            : "Микрофон молчит больше полутора минут — остановил разговор. Нажмите «Говорить», когда будете готовы.",
+        });
+        this.stop();
+      }
+    }, 10000);
   }
 
   _openSocket() {
@@ -141,6 +174,7 @@ export class VoiceAgent {
       poly_response_language: s.language || "ru",
       poly_first_assistant_message: s.greeting,
     };
+    if (this.tools && this.tools.length) session.tools = this.tools;
     if (s.voice) session.audio = { ...session.audio, output: { voice: s.voice } };
     if (s.knowledge && s.knowledge.length) session.poly_knowledge = s.knowledge;
 
@@ -233,6 +267,20 @@ export class VoiceAgent {
       // Перебивание: свой же голос глушит воспроизведение ответа.
       this._stopPlayback();
       this.onLine({ who: "user", text: "", final: false, clear: true });
+      this._noteActivity();
+      return;
+    }
+
+    if (type === "response.function_call_arguments.done") {
+      // Модель позвала инструмент: отдаём наружу, ждём результат.
+      this._noteActivity();
+      if (this.onToolCall) {
+        this.onToolCall({
+          name: ev.name || "",
+          arguments: ev.arguments || "{}",
+          callId: ev.call_id || "",
+        });
+      }
       return;
     }
 
@@ -298,6 +346,16 @@ export class VoiceAgent {
     requestAnimationFrame(step);
   }
 
+  /** Ответ инструменту: без него модель не продолжит разговор. */
+  sendToolResult(callId, output) {
+    this._send({
+      type: "conversation.item.create",
+      item: { type: "function_call_output", call_id: callId, output },
+    });
+    this._send({ type: "response.create" });
+    this._noteActivity();
+  }
+
   mute(on) {
     if (this.gain) this.gain.gain.value = on ? 0 : 1;
     if (this.worklet) this.worklet.port.postMessage({ mute: on });
@@ -307,6 +365,10 @@ export class VoiceAgent {
   }
 
   stop() {
+    if (this._watchdog) {
+      clearInterval(this._watchdog);
+      this._watchdog = null;
+    }
     this._teardownAudio();
     try {
       this.ws && this.ws.readyState === WebSocket.OPEN && this.ws.close(1000, "user ended");

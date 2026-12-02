@@ -27,10 +27,113 @@ function reject(webSocket, code, reason) {
   }
 }
 
+const LEAD_LIMIT_PER_HOUR = 30;
+const leadHits = new Map(); // ip -> [час, счётчик]
+
+/**
+ * Заявка из разговора. Проверяем origin и частоту, шлём в Telegram.
+ * Без TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID честно отвечаем, что не настроено:
+ * клиент тогда просит написать в Telegram вручную.
+ */
+async function handleLead(request, env) {
+  const allowed = env.POLY_ALLOWED_ORIGIN || DEFAULT_ORIGIN;
+  const origin = request.headers.get("Origin") || "";
+  if (!allowed.split(",").map((s) => s.trim()).includes(origin)) {
+    return json({ ok: false, error: "origin" }, 403);
+  }
+
+  const ip = request.headers.get("cf-connecting-ip") || "?";
+  const hour = new Date().toISOString().slice(0, 13);
+  const seen = leadHits.get(ip);
+  if (!seen || seen[0] !== hour) {
+    leadHits.set(ip, [hour, 1]);
+  } else if (seen[1] >= LEAD_LIMIT_PER_HOUR) {
+    return json({ ok: false, error: "rate_limit" }, 429);
+  } else {
+    seen[1] += 1;
+  }
+  if (leadHits.size > 500) leadHits.clear();
+
+  let lead;
+  try {
+    lead = await request.json();
+  } catch (_) {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+
+  const name = String(lead.name || "").trim().slice(0, 120);
+  const contact = String(lead.contact || "").trim().slice(0, 200);
+  const task = String(lead.task || "").trim().slice(0, 2000);
+  const when = String(lead.when || "").trim().slice(0, 200);
+  const page = String(lead.page || "").trim().slice(0, 300);
+
+  if (!name || !contact) {
+    return json({ ok: false, error: "missing_fields" }, 400);
+  }
+
+  const token = env.TELEGRAM_BOT_TOKEN;
+  const chat = env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) {
+    return json({ ok: false, error: "not_configured" }, 503);
+  }
+
+  const text = [
+    "<b>Заявка с витрины</b> (голосовой ассистент)",
+    "",
+    `Имя: ${escapeHtml(name)}`,
+    `Контакт: ${escapeHtml(contact)}`,
+    `Задача: ${escapeHtml(task || "—")}`,
+    when ? `Когда: ${escapeHtml(when)}` : "",
+    page ? `Страница: ${escapeHtml(page)}` : "",
+    new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }) + " МСК",
+  ].filter(Boolean).join("\n");
+
+  const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chat,
+      text,
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+    }),
+  }).catch(() => null);
+
+  if (!resp || !resp.ok) {
+    return json({ ok: false, error: "telegram_failed" }, 502);
+  }
+  return json({ ok: true });
+}
+
+function json(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+}
+
+// Сущности собираем из кусков: в одном литерале они не выживают.
+  const AMP = "&" + "amp;";
+  const LT = "&" + "lt;";
+  const GT = "&" + "gt;";
+  const QUOT = "&" + "quot;";
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, AMP).replace(/</g, LT)
+      .replace(/>/g, GT).replace(/"/g, QUOT);
+  }
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204 });
+    }
+
+    // Заявки из разговора: /realtime-relay-leads. Сюда же можно будет
+    // повесить хранение, но пока это труба в Telegram.
+    const url = new URL(request.url);
+    if (url.pathname === "/realtime-relay-leads") {
+      return handleLead(request, env);
     }
 
     const upgrade = (request.headers.get("Upgrade") || "").toLowerCase();

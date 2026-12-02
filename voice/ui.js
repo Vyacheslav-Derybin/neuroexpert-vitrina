@@ -4,7 +4,7 @@
  */
 
 import { VoiceAgent } from "./agent.js";
-import { AGENT, RELAY_READY, RELAY_URL } from "./scenario.js";
+import { AGENT, RELAY_READY, RELAY_URL, LEAD_TOOL } from "./scenario.js";
 
 const BAR_COUNT = 9;
 const STATE_TEXT = {
@@ -36,8 +36,9 @@ function mount(root, agent) {
         <button class="va-btn ghost" data-role="stop" type="button" disabled>Завершить</button>
       </div>
       <p class="va-note">
-        Голос обрабатывается моделью PolyAI и остаётся на этой странице: запись не сохраняется.
-        Ассистент честно говорит, что он — ассистент.
+        Голос уходит на обработку в модель PolyAI и не сохраняется: запись разговора не
+        ведётся. Если оставите заявку голосом — имя, контакт и задача придут Вячеславу
+        в Telegram. <a href="/privacy.html">Подробно о данных</a>
       </p>
     </div>`;
   return {
@@ -85,6 +86,74 @@ export function initVoiceAgent(root) {
   const agent = new VoiceAgent({
     scenario: AGENT,
     relayUrl: RELAY_URL,
+    tools: [LEAD_TOOL],
+    onToolCall: (call) => {
+      if (call.name !== "save_request") {
+        // Неизвестный инструмент: честно отвечаем, что не умеем.
+        agent.sendToolResult(call.callId, JSON.stringify({ ok: false, error: "unknown_tool" }));
+        return;
+      }
+      let args = {};
+      try {
+        args = JSON.parse(call.arguments || "{}");
+      } catch (_) {
+        args = {};
+      }
+
+      const lead = {
+        name: (args.name || "").trim(),
+        contact: (args.contact || "").trim(),
+        task: (args.task || "").trim(),
+        when: (args.when || "").trim(),
+        page: location.href,
+        ts: new Date().toISOString(),
+      };
+
+      const reply = (okText, failText) => {
+        if (!lead.name || !lead.contact) {
+          // Модель позвала инструмент без данных: просим уточнить.
+          agent.sendToolResult(
+            call.callId,
+            JSON.stringify({ ok: false, error: "missing_contact" })
+          );
+          agentLines.push(failText);
+          agentStream = "";
+          renderLines();
+          return;
+        }
+        fetch("/realtime-relay-leads", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(lead),
+        })
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error("http " + r.status))))
+          .then(() => {
+            agent.sendToolResult(
+              call.callId,
+              JSON.stringify({ ok: true, saved: "Заявка сохранена" })
+            );
+            agentLines.push(okText);
+            agentStream = "";
+            renderLines();
+          })
+          .catch(() => {
+            agent.sendToolResult(
+              call.callId,
+              JSON.stringify({ ok: false, error: "save_failed" })
+            );
+            agentLines.push(
+              "Заявку не удалось сохранить автоматически — напишите, пожалуйста, в Telegram, Вячеслав ответит."
+            );
+            agentStream = "";
+            renderLines();
+          });
+      };
+
+      reply(
+        `Записал: ${lead.name}${lead.contact ? ", " + lead.contact : ""}. Вячеслав свяжется.`,
+        "Чтобы оставить заявку, нужно имя и контакт для связи."
+      );
+    },
     onState: (state) => {
       root.dataset.state = state;
       ui.status.textContent = STATE_TEXT[state] || "";
@@ -221,4 +290,14 @@ export function initVoiceAgent(root) {
   });
 
   root.dataset.state = "idle";
+
+  // Уход со страницы или свёртывание вкладки: сессию закрываем сразу, иначе
+  // на пробном тарифе её слот висит пять минут.
+  const leave = () => {
+    if (root.dataset.state === "live" || root.dataset.state === "connecting") agent.stop();
+  };
+  window.addEventListener("pagehide", leave);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") leave();
+  });
 }
