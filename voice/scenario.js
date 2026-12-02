@@ -125,10 +125,8 @@ export const LEAD_TOOL = {
 export const RELAY_READY = true;
 
 /**
- * Адрес релея. Сейчас workers.dev: зона ai-deryabin.ru пока DNS-only,
- * а на DNS-only маршруты Worker не срабатывают — запросы уходят сразу на
- * GitHub Pages. Когда в DNS включат оранжевое облако, деплой из
- * voice\wrangler.toml вернёт маршрут ai-deryabin.ru/realtime-relay*,
- * и здесь достаточно поменять адрес на "wss://ai-deryabin.ru/realtime-relay".
+ * Адрес релея: свой домен, зона проксирована через Cloudflare.
+ * Раньше жил на workers.dev, потому что на DNS-only маршруты Worker
+ * не срабатывали — запросы уходили сразу на GitHub Pages.
  */
-export const RELAY_URL = "wss://vitrina-voice-relay.slavaderjbin88.workers.dev";
+export const RELAY_URL = "wss://ai-deryabin.ru/realtime-relay";
