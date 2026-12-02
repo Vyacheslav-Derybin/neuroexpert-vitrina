@@ -125,6 +125,10 @@
 
   /* Метка в шапке */
   --va-pill-height: 38px;
+  --va-pill-gap: 7px;
+
+  /* Заголовок карточки */
+  --va-card-title-size: 15px;
 
   /* Дисклеймер под кнопками */
   --va-note-size: var(--va-font-size-xs);
