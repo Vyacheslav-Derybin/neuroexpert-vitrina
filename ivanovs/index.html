@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zPuHXWse8HygPkVzpqmZJt0qVsD/hLiulyJBMUn6mLE=' 'sha256-eZM2pvScY+k9jkqkeSgRfFgmCoVw9EiuPaSXA9sH5no=' 'sha256-MlE/omaC8ttMS4BZyBhfg5JU2EHbgJgtP+oz03YA5jI='; style-src 'self' 'sha256-u2o73SZj9kjeuBXWu5kaKXxeKLjp9Ds1F0+6bzdz2t0='; img-src 'self' data:; connect-src 'self' https://ivanovs.example.ru http://127.0.0.1:* http://localhost:*; font-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zPuHXWse8HygPkVzpqmZJt0qVsD/hLiulyJBMUn6mLE=' 'sha256-eZM2pvScY+k9jkqkeSgRfFgmCoVw9EiuPaSXA9sH5no=' 'sha256-MlE/omaC8ttMS4BZyBhfg5JU2EHbgJgtP+oz03YA5jI='; style-src 'self' 'sha256-XVYm/r/TkfvIkyiiJcSEZYYDKBwZas8THiW1lSCGtVo='; img-src 'self' data:; connect-src 'self' https://ivanovs.example.ru http://127.0.0.1:* http://localhost:*; font-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232021">
 <title>Фотостудия Ивановых — запись online</title>
@@ -803,6 +803,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 [data-theme="cyber"] .ticket-head{background:#05060D}
 [data-theme="cyber"] .t-total b{color:#00E5FF}
 [data-theme="cyber"] .snow-cap{display:none}
+/* исправление: фиксированная панель итога внизу не должна перекрывать экран */
+#sticky{display:none!important}
+
 </style>
 </head>
 <body data-screen="demo">
