@@ -118,3 +118,8 @@
 
 /* Тема сайта тёмная, светлую не описываем. Если понадобится — она
    переопределяет только semantic-слой, компоненты не трогает. */
+/* выбор голоса агента */
+.va-voice{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted,#8a8296)}
+.va-voice select{min-height:36px;border:1px solid var(--line,#2a2438);border-radius:9px;background:var(--card,#14111f);
+  color:var(--ink,#f2eefc);font:inherit;font-size:13px;padding:4px 10px}
+.va-voice small{opacity:.75}

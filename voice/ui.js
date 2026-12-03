@@ -35,6 +35,11 @@ function mount(root, agent) {
         <button class="va-btn ghost" data-role="mute" type="button" disabled>Заглушить меня</button>
         <button class="va-btn ghost" data-role="stop" type="button" disabled>Завершить</button>
       </div>
+      <label class="va-voice" data-role="voice">
+        <span>Голос:</span>
+        <select data-role="voice-select" aria-label="Голос агента"></select>
+        <small data-role="voice-note"></small>
+      </label>
       <p class="va-note">
         Голос уходит на обработку в модель PolyAI и не сохраняется: запись разговора не
         ведётся. Если оставите заявку голосом — имя, контакт и задача придут Вячеславу
@@ -48,10 +53,38 @@ function mount(root, agent) {
     start: root.querySelector('[data-role="start"]'),
     mute: root.querySelector('[data-role="mute"]'),
     stop: root.querySelector('[data-role="stop"]'),
+    voiceBox: root.querySelector('[data-role="voice"]'),
+    voiceSelect: root.querySelector('[data-role="voice-select"]'),
+    voiceNote: root.querySelector('[data-role="voice-note"]'),
     bars: [...root.querySelectorAll(".bars i")],
     pulse: root.querySelector(".pulse"),
     dash: 2 * Math.PI * 48,
   };
+}
+
+/** Селектор голоса: список из scenario, выбор в localStorage. */
+function mountVoices(ui, agent) {
+  const list = (AGENT.voices || []).slice();
+  if (!list.length || !ui.voiceSelect) return;
+  let saved = "";
+  try { saved = localStorage.getItem("ivn.vitrine.voice") || ""; } catch (_) {}
+  list.forEach((v) => {
+    const o = document.createElement("option");
+    o.value = v.id;
+    o.textContent = v.name;
+    ui.voiceSelect.appendChild(o);
+  });
+  ui.voiceSelect.value = (saved && list.some((v) => v.id === saved) ? saved : AGENT.voice) || list[0].id;
+  const paintNote = () => {
+    const v = list.filter((x) => x.id === ui.voiceSelect.value)[0] || list[0];
+    if (ui.voiceNote) ui.voiceNote.textContent = v.note || "";
+  };
+  paintNote();
+  ui.voiceSelect.addEventListener("change", () => {
+    agent.setVoice(ui.voiceSelect.value);
+    try { localStorage.setItem("ivn.vitrine.voice", ui.voiceSelect.value); } catch (_) {}
+    paintNote();
+  });
 }
 
 export function initVoiceAgent(root) {
@@ -74,7 +107,8 @@ export function initVoiceAgent(root) {
     return;
   }
 
-  const ui = mount(root);
+  const ui = mount(root, agent);
+  mountVoices(ui, agent);
 
   let muted = false;
   // Завершённые реплики и текущая, которая ещё печатается: иначе ответы

@@ -175,10 +175,19 @@ export class VoiceAgent {
       poly_first_assistant_message: s.greeting,
     };
     if (this.tools && this.tools.length) session.tools = this.tools;
-    if (s.voice) session.audio = { ...session.audio, output: { voice: s.voice } };
+    // В session.audio.output уходит ТОЛЬКО voice: недокументированные ключи
+    // (speed/emotion) реалтайм-API может отвергнуть и сессия не начнётся.
+    const voice = this._voiceOverride || s.voice;
+    if (voice) session.audio = { ...session.audio, output: { voice } };
     if (s.knowledge && s.knowledge.length) session.poly_knowledge = s.knowledge;
 
     this._send({ type: "session.update", session });
+  }
+
+  /** Смена голоса на живую сессию: собеседник не прерывается. */
+  setVoice(id) {
+    this._voiceOverride = id || null;
+    if (this.state === "live") this._sendSession(this.ctx ? this.ctx.sampleRate : 48000);
   }
 
   async _startMic() {
