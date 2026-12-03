@@ -107,9 +107,6 @@ export function initVoiceAgent(root) {
     return;
   }
 
-  const ui = mount(root, agent);
-  mountVoices(ui, agent);
-
   let muted = false;
   // Завершённые реплики и текущая, которая ещё печатается: иначе ответы
   // склеиваются в одну строку без разделения на ходы.
@@ -241,6 +238,9 @@ export function initVoiceAgent(root) {
       ui.error.textContent = err.message + " (код " + err.code + ")";
     },
   });
+
+  const ui = mount(root, agent);
+  mountVoices(ui, agent);
 
   // Склейка расшифровки: модель иногда отдаёт соседние фразы без пробела
   // между ними, и субтитры читаются как «слышите?Вы на линии?».
