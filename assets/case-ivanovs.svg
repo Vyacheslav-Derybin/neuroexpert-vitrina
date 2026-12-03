@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <radialGradient id="g1" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="70%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#7b2c3f" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#7b2c3f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="50%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#256d6d" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#256d6d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#0a1612"/>
+  <circle cx="200" cy="180" r="220" fill="url(#g1)"/>
+  <circle cx="1050" cy="140" r="180" fill="url(#g2)"/>
+  <circle cx="640" cy="620" r="300" fill="url(#g3)"/>
+  <rect x="300" y="300" width="260" height="300" rx="12" fill="color-mix(in oklch, #1a1e1a 92%, transparent)" stroke="color-mix(in oklch, #7b2c3f 40%, #fff)" stroke-width="1"/>
+  <rect x="620" y="300" width="360" height="300" rx="12" fill="color-mix(in oklch, #1a1e1a 92%, transparent)" stroke="color-mix(in oklch, #256d6d 40%, #fff)" stroke-width="1"/>
+  <circle cx="430" cy="450" r="64" fill="none" stroke="#f5a623" stroke-width="3"/>
+  <circle cx="430" cy="450" r="30" fill="#f5a623"/>
+  <circle cx="800" cy="450" r="44" fill="none" stroke="#256d6d" stroke-width="3"/>
+  <rect x="340" y="560" width="180" height="12" rx="6" fill="color-mix(in oklch, #fff 18%, transparent)"/>
+  <rect x="340" y="584" width="120" height="12" rx="6" fill="color-mix(in oklch, #fff 14%, transparent)"/>
+  <rect x="660" y="560" width="220" height="12" rx="6" fill="color-mix(in oklch, #fff 18%, transparent)"/>
+  <rect x="660" y="584" width="150" height="12" rx="6" fill="color-mix(in oklch, #fff 14%, transparent)"/>
+  <text x="640" y="130" font-family="Manrope,Inter,sans-serif" font-size="34" font-weight="800" fill="#fff" letter-spacing=".06em" text-anchor="middle">Ивановы · онлайн-запись</text>
+  <text x="640" y="170" font-family="Manrope,Inter,sans-serif" font-size="16" font-weight="600" fill="color-mix(in oklch, #fff 55%, transparent)" letter-spacing=".14em" text-anchor="uppercase" style="text-transform:uppercase">фотостудия · две точки · слоты записи</text>
+</svg>
