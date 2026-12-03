@@ -39,6 +39,9 @@
   font-size:12px;color:var(--muted,#6E625E)}
 .va-voicebar select{flex:1;min-height:34px;border:1px solid var(--line,#E2D6C9);border-radius:8px;font:inherit;
   font-size:12px;background:#fff;color:inherit;padding:4px 8px}
+.va-voicebar .va-mute{flex:none;min-height:32px;padding:4px 10px;border:1px solid var(--line,#E2D6C9);
+  border-radius:980px;background:#fff;color:inherit;font-size:13px;line-height:1;cursor:pointer}
+.va-voicebar .va-mute:hover{background:var(--cream-2,#F3EAE0)}
 
 /* быстрые кнопки в переписке */
 #va-log .va-chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%;margin:2px 0 4px}

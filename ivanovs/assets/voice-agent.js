@@ -27,7 +27,9 @@
   /* ---------- голос ---------- */
   var voicePool = [];
   var chosenVoice = null;
+  var speechOff = false;
   try { chosenVoice = localStorage.getItem("ivn.voice") || null; } catch (e) {}
+  try { speechOff = localStorage.getItem("ivn.voice.off") === "1"; } catch (e) {}
 
   function scoreVoice(v) {
     var n = (v.name || "").toLowerCase();
@@ -39,9 +41,14 @@
     if (n.indexOf("premium") >= 0) s += 45;
     if (n.indexOf("google") >= 0) s += 40;
     if (n.indexOf("neural") >= 0) s += 40;
-    if (n.indexOf("microsoft") >= 0) s += 20;
     if (n.indexOf("yandex") >= 0) s += 25;
-    if (v.localService) s -= 5; // локальные голоса Windows часто «плоские»
+    if (n.indexOf("microsoft") >= 0) s += 20;
+    // на Windows доступны только системные SAPI; Павел спокойнее Ирины
+    if (/svetlana|dariya|milena|elena|anna|alena|алиса|alёна/.test(n)) s += 18;
+    if (/natural|neural|google|wavenet|premium/.test(n)) s += 20;
+    if (/pavel|павел/.test(n)) s += 12;
+    if (/irina|ирина/.test(n)) s += 4;
+    if (v.localService) s -= 2;
     return s;
   }
 
@@ -87,15 +94,17 @@
   }
 
   function speakBrowser(text) {
-    if (!("speechSynthesis" in window)) return;
+    if (!("speechSynthesis" in window) || speechOff) return;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "ru-RU";
-      u.rate = 1.03;
-      u.pitch = 1.0;
       var v = pickVoice();
       if (v) u.voice = v;
+      var n = v ? (v.name || "").toLowerCase() : "";
+      var natural = /natural|neural|google|wavenet|premium|yandex/.test(n);
+      u.rate = natural ? 1.0 : 0.95;
+      u.pitch = natural ? 1.0 : 0.96;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -116,6 +125,7 @@
 
   function speak(text) {
     engineLabel();
+    if (speechOff) return;
     if (window.IVN_TTS_URL) { speakNet(text); return; }
     speakBrowser(text);
   }
@@ -169,15 +179,23 @@
   /* ---------- диалог записи ---------- */
   var book = null;
 
-  function startBooking() {
+  function startBooking(text) {
     var svcs = (window.IVN_BOOK ? window.IVN_BOOK.services() : DATA.services);
     book = { step: "svc", data: {} };
+    var t = (text || "").toLowerCase();
+    if (/грин/.test(t)) book.data.svc = "gc";
+    else if (/докум|паспорт|виза|загран/.test(t)) book.data.svc = "docs";
+    else if (/портрет|бизнес/.test(t)) book.data.svc = "bp";
     say("Отлично, запишу. Сначала услуга — что снимаем?");
     quickChips(svcs.map(function (s) { return { label: s.title + " — " + rub(s.price), value: s.id }; }), function (v) {
       userSay(svcs.filter(function (s) { return s.id === v; })[0].title);
       book.data.svc = v;
       askLocation();
     });
+    if (book.data.svc) {
+      var pick = svcs.filter(function (s) { return s.id === book.data.svc; })[0];
+      if (pick) { say(pick.title + " — " + rub(pick.price) + ". В какую студию?"); askLocation(); }
+    }
   }
 
   function askLocation() {
@@ -305,6 +323,12 @@
     if (/^(привет|здравств|добрый|хай|hello)/.test(t)) {
       return "Привет! Я голосовой помощник фотостудии Ивановых. Спросите цены, адреса, расписание — или скажите «записаться», и я запишу голосом.";
     }
+    if (/запис(аться|ите|и|ь)|оформ(ить|ите) запись|хочу записаться|давай запиш/.test(t)) {
+      startBooking(t); return null;
+    }
+    if (/^(да|ага|конечно|давай|хочу|запишите|оформите|подтверждаю)\b/.test(t)) {
+      startBooking(t); return null;
+    }
     if (has("цен") || has("стоим") || has("сколько") || has("прайс")) {
       return "Наши цены: " + DATA.services.map(function (x) { return x.title + " — " + rub(x.price); }).join("; ") + ".";
     }
@@ -318,7 +342,6 @@
     if (/время|когда|распис|слот|график/.test(t)) return "Записываем с " + DATA.slots[0] + " до " + DATA.slots[DATA.slots.length - 1] + ", слот каждый час. Выберите дату и время на сайте.";
     if (/оплат|предоплат|карт|налич/.test(t)) return "Оплата в студии в день съёмки, предоплаты на сайте нет.";
     if (/отзыв|рейтинг|оценк/.test(t)) return "Рейтинг 5.0 — 643 отзыва и 136 оценок, награда «Хорошее место 2026».";
-    if (/запис|хочу|давай|оформ/.test(t)) { startBooking(); return null; }
     if (/отмен/.test(t)) {
       setTimeout(function () { var o = document.getElementById("orders"); if (o) o.scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
       return "Раздел «Мои записи» — там кнопка «Отменить» по коду заявки.";
@@ -340,6 +363,20 @@
     if (!book) return;
 
     var v = text.trim();
+    if (book.step === "svc") {
+      var sid = /грин/.test(v.toLowerCase()) ? "gc" : /докум|паспорт|виза|загран/.test(v.toLowerCase()) ? "docs" : /портрет|бизнес/.test(v.toLowerCase()) ? "bp" : "";
+      if (!sid) { say("Не разобрал услугу. Нажмите кнопку или скажите: документы, грин-карта или портрет."); return; }
+      book.data.svc = sid;
+      askLocation();
+      return;
+    }
+    if (book.step === "loc") {
+      var lid = /звезд/.test(v.toLowerCase()) ? "s2" : /студ/.test(v.toLowerCase()) ? "s1" : "";
+      if (!lid) { say("Выберите студию: Студёная, 35А или Звездинка, 9."); return; }
+      book.data.loc = lid;
+      askDate();
+      return;
+    }
     if (book.step === "date") {
       var iso = parseDate(v);
       if (!iso) { say("Не разобрал дату. Скажите «завтра», «послезавтра» или число с месяцем — например, «10 декабря»."); return; }
@@ -388,6 +425,21 @@
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 
   /* ---------- UI ---------- */
+  function voiceLabel(v) {
+    var n = (v.name || "");
+    var pretty = n.replace(/Microsoft |Google /, "").replace(/ - Russian \(Russia\)/, "");
+    var kind = /natural|neural/i.test(n) ? " · нейро" : (v.localService ? " · локальный" : " · сеть");
+    return pretty + kind;
+  }
+
+  function syncMute() {
+    var m = $("va-mute");
+    if (!m) return;
+    m.textContent = speechOff ? "🔈" : "🔊";
+    m.title = speechOff ? "Включить озвучку" : "Выключить озвучку";
+    m.setAttribute("aria-label", m.title);
+  }
+
   function voiceOptions() {
     var list = loadVoices();
     var box = $("va-voice");
@@ -401,13 +453,16 @@
     list.slice(0, 8).forEach(function (v) {
       var o = document.createElement("option");
       o.value = v.name;
-      o.textContent = v.name.replace(/Microsoft |Google /, "") + (v.localService ? " · лок" : " · сеть");
+      o.textContent = voiceLabel(v);
       box.appendChild(o);
     });
     box.value = (pickVoice() || {}).name || "";
     box.onchange = function () {
       chosenVoice = box.value || null;
       try { localStorage.setItem("ivn.voice", chosenVoice || ""); } catch (e) {}
+      speechOff = false;
+      try { localStorage.setItem("ivn.voice.off", ""); } catch (e) {}
+      syncMute();
       speak("Так слышно?");
     };
     if (!window.__vaVoicesBound) {
@@ -416,6 +471,7 @@
         if ($("va-voice").options.length <= 1) voiceOptions();
       };
     }
+    syncMute();
   }
 
   function ui() {
@@ -431,7 +487,8 @@
     panel.innerHTML =
       '<div class="va-head"><div><b>Голосовой агент</b><small>Ивановы · знает цены · запишет голосом</small></div>' +
       '<button class="va-x" type="button" aria-label="Закрыть">✕</button></div>' +
-      '<div class="va-voicebar"><span>Голос:</span><select id="va-voice" aria-label="Голос"></select></div>' +
+      '<div class="va-voicebar"><span>Голос:</span><select id="va-voice" aria-label="Голос"></select>' +
+      '<button id="va-mute" class="va-mute" type="button" aria-label="Выключить озвучку" title="Выключить озвучку">🔊</button></div>' +
       '<div id="va-log"></div>' +
       '<div class="va-foot">' +
       '<input id="va-in" type="text" placeholder="напишите или нажмите микрофон" aria-label="Сообщение">' +
@@ -461,6 +518,18 @@
       ask(v);
     }
     $("va-in").addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+
+    var mute = $("va-mute");
+    if (mute) {
+      mute.addEventListener("click", function () {
+        speechOff = !speechOff;
+        try { localStorage.setItem("ivn.voice.off", speechOff ? "1" : ""); } catch (e) {}
+        stopSpeak();
+        syncMute();
+        if (!speechOff) speak("Озвучка включена.");
+      });
+      syncMute();
+    }
 
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var mic = $("va-mic");

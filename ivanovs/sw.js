@@ -1,7 +1,7 @@
 /* Ивановы демо — оффлайн-оболочка.
    Правила: API и чужие origin — всегда сеть; навигации — сеть-first (кэш только офлайн);
    статика своего origin — cache-first с фоновым обновлением. */
-var CACHE = 'ivn-demo-v3';
+var CACHE = 'ivn-demo-v4';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './assets/photos.css', './api-config.js'];
 
 self.addEventListener('install', function (e) {
