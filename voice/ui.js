@@ -3,8 +3,8 @@
  * Подключается на витрине после agent.js и scenario.js.
  */
 
-import { VoiceAgent } from "./agent.js?v=13";
-import { AGENT, RELAY_READY, RELAY_URL, LEAD_TOOL } from "./scenario.js?v=13";
+import { VoiceAgent } from "./agent.js?v=14";
+import { AGENT, RELAY_READY, RELAY_URL, LEAD_TOOL } from "./scenario.js?v=14";
 
 const BAR_COUNT = 9;
 const STATE_TEXT = {
