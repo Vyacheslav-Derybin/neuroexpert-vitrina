@@ -136,6 +136,7 @@ h1 .gr{background:linear-gradient(100deg,var(--a2),var(--a1) 45%,var(--a2) 90%) 
 @media(max-width:600px){.tbl{overflow-x:auto}}
 .lead{color:var(--s);font-size:18px;max-width:32em;margin-bottom:32px}
 .hg .row+.row{margin-top:32px;gap:8px}
+#demo{scroll-margin-top:84px}
 /* таблица: идёт «сканирование», спорные ячейки пульсируют */
 .tbl{position:relative;overflow:hidden;background:color-mix(in oklch,var(--cd) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh),0 0 90px -30px var(--glow);padding:18px 16px 16px}
 .tbl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 42%,color-mix(in oklch,var(--a2) 20%,transparent) 50%,transparent 58%);transform:translateY(-100%);animation:scan 5s linear 1.6s infinite}
@@ -363,7 +364,7 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <div class="row">
 <a class="b p" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Написать в Telegram</a>
-<a class="b" href="#example">Смотреть пример результата</a>
+<a class="b" href="#demo">Смотреть результаты</a>
 </div>
 <div class="row">
 <span class="ch">15 лет в стройке, 10 инженером</span>
@@ -506,7 +507,7 @@ var L=document.querySelectorAll('nav a'),so=new IntersectionObserver(function(e)
 var mb=document.querySelector('.mbtn'),hd=document.querySelector('.hd');
 if(mb){mb.addEventListener('click',function(){var open=hd.classList.toggle('open');mb.setAttribute('aria-expanded',open?'true':'false')});
 hd.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');mb.setAttribute('aria-expanded','false')})})}
-/* плавный скролл к якорям (в т.ч. «Смотреть пример результата») */
+/* плавный скролл к якорям (в т.ч. «Смотреть результаты») */
 document.querySelectorAll('a[href^="#"]').forEach(function(a){
   a.addEventListener('click',function(e){
     var id=a.getAttribute('href');
