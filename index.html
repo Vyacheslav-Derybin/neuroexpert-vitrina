@@ -210,6 +210,11 @@ li strong{display:block;color:var(--t);font-size:20px;line-height:1.3;margin-bot
 .price-row:first-child{border-top:0;padding-top:2px}
 .price-row b{color:var(--t);font-weight:600}
 .price-row span{color:var(--a1);font-weight:700;white-space:nowrap}
+.csmini{display:grid;gap:22px;margin-top:44px}
+@media(min-width:900px){.csmini{grid-template-columns:repeat(3,1fr)}}
+.csmini .c{padding:26px}
+.csmini h3{font-size:20px;letter-spacing:-.01em;margin:0 0 2px}
+.cm-sub{margin:0 0 6px;font-size:13px;color:var(--s)}
 /* контакты */
 #contacts{position:relative;overflow:clip}
 #contacts::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-30%;width:min(1000px,130%);height:70%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 24%,transparent),transparent)}
@@ -363,7 +368,7 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <a class="va-hero" href="#voice" data-voice-start>
 <span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
-<span class="txt"><b>Голосовой ассистент — отвечает вслух</b><span>Задайте вопрос голосом: расскажет об услугах, сроках и пилоте. Как живая приёмная, только без ожидания.</span></span>
+<span class="txt"><b>Голосовой ассистент</b><span>покажет и расскажет об услугах, сроках и пилоте. Запись не ведётся.</span></span>
 <span class="go">Поговорить</span>
 </a>
 
@@ -408,25 +413,25 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <h3>Парсинг и сбор данных</h3>
 <p>Собираю данные с открытых страниц: каталоги, прайсы, объявления, поисковые выдачи. Пагинация, динамическая загрузка, дедупликация. В каждой строке — колонка «источник» со ссылкой на страницу.</p>
 <p class="r"><b>Отдаю:</b> Excel или CSV. Скрипт повторного запуска — по отдельному соглашению.</p>
-<p class="r"><b>Ограничение:</b> только публичные данные, без входа в аккаунты и обхода защиты. Телефоны и данные продавцов не собираю.</p></article>
+<p class="r"><b>Важно:</b> работаю только с публичными данными: без входа в аккаунты, обхода защиты и сбора личных данных продавцов.</p></article>
 
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
 <h3>Документы, сметы и отчёты в таблицы</h3>
 <p>PDF, Word, Excel и сканы (OCR) перевожу в таблицу по вашей схеме полей. Сметы, ведомости, акты, КС-2 и КС-3 — знаю их структуру изнутри, поэтому поля собираю правильно с первого раза. Свожу несколько файлов и листов, делаю сверки и отчёты по расписанию: Excel, Google Sheets, Power Query, Apps Script.</p>
 <p class="r"><b>Отдаю:</b> Excel или CSV с колонками «источник» (файл и страница) и «проверить» — спорные значения помечены, а не угаданы. Плюс инструкцию по запуску.</p>
-<p class="r"><b>Ограничение:</b> персональные данные не обрабатываю. К 1С, банку и CRM не подключаюсь; работаю с выгрузками XLSX и CSV.</p></article>
+<p class="r"><b>Важно:</b> персональные данные не обрабатываются. С 1С, банками и CRM работаю через выгрузки XLSX и CSV.</p></article>
 
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i4"/></svg>
 <h3>Telegram-боты и ИИ-агенты</h3>
 <p>Боты для заявок, меню и админ-панели внутри Telegram. ИИ-агенты для заявок и писем. Сценарий, команды и тексты согласуем до старта.</p>
-<p class="r"><b>Отдаю:</b> код и инструкцию по запуску. Хостинг в услугу не входит.</p>
-<p class="r"><b>Ограничение:</b> токен бота и ключи платёжной системы вы вносите в файл настроек сами.</p></article>
+<p class="r"><b>Отдаю:</b> рабочий код и инструкцию по запуску; права на код — отдельным соглашением. Хостинг в услугу не входит.</p>
+<p class="r"><b>Важно:</b> токен бота и ключи платёжной системы вы вносите в файл настроек сами.</p></article>
 
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg>
 <h3>Сайты и интерфейсы</h3>
 <p>Делаю сайты и приложения: каталоги, формы заявки, личные кабинеты, адаптивная вёрстка. Стек под задачу — от статической страницы до React, TypeScript и Supabase.</p>
 <p class="r"><b>Отдаю:</b> готовый сайт на вашем домене и инструкцию по правкам.</p>
-<p class="r"><b>Ограничение:</b> хостинг, домен и поддержка — отдельным соглашением.</p></article>
+<p class="r"><b>Важно:</b> хостинг, домен и поддержка — отдельным соглашением.</p></article>
 </div>
 </div></section>
 
@@ -442,7 +447,21 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <section id="cases"><div class="w">
 <h2>Портфолио</h2>
-<p class="lead">Работы и живые проекты — на странице инструментов, в категориях «Продакшн», «Демо» и «Инструменты», каждая с карточкой и прямой ссылкой.</p>
+<p class="lead">Три живых примера — как выглядит результат. Полный список — на странице инструментов.</p>
+<div class="csmini rv">
+<article class="c"><h3>Автоклуб8</h3><p class="cm-sub">демо: онлайн-запись для автосервиса</p>
+<p class="r"><b>Было:</b> запись вручную: звонки, журнал, перезвоны.</p>
+<p class="r"><b>Сделал:</b> клиент сам выбирает услугу и время, получает подтверждение и напоминание; администратор видит смену и статусы ремонта.</p>
+<p class="r"><b>Стало:</b> живое демо и страница предложения: ai-deryabin.ru/kp.</p></article>
+<article class="c"><h3>Арсенал</h3><p class="cm-sub">продакшн: корпоративный сайт</p>
+<p class="r"><b>Было:</b> сайт строительной компании.</p>
+<p class="r"><b>Сделал:</b> развернул и обслуживаю на собственном сервере (VPS).</p>
+<p class="r"><b>Стало:</b> работает в продакшене: arsenalcom.ru.</p></article>
+<article class="c"><h3>Arbarea Mobile</h3><p class="cm-sub">продакшн: мобильное приложение</p>
+<p class="r"><b>Было:</b> приложение готовилось к запуску.</p>
+<p class="r"><b>Сделал:</b> собрал фронтенд и настроил деплой на Vercel.</p>
+<p class="r"><b>Стало:</b> открывается с телефона в продакшене.</p></article>
+</div>
 <div class="row">
 <a class="ch" href="/tools/#prod">Продакшн: Арсенал, Arbarea</a>
 <a class="ch" href="/tools/#demo">Демо: Автоклуб8, Ивановы, ГРАННАТ, print</a>

@@ -117,6 +117,14 @@
 .va-hero .go:hover { filter: brightness(1.08); }
 .va-hero .go:active { transform: translateY(1px); }
 
+/* компактный вид плашки в герое: меньше шума на первом экране */
+.va-hero { gap: 10px; padding: 9px 10px 9px 11px; }
+.va-hero .mic { width: calc(var(--va-mic-size) * .82); height: calc(var(--va-mic-size) * .82); border-radius: 10px; }
+.va-hero .mic svg { width: calc(var(--va-mic-icon) * .82); height: calc(var(--va-mic-icon) * .82); }
+.va-hero .txt b { font-size: calc(var(--va-font-size-lg) * .86); }
+.va-hero .txt span { display: none; }
+.va-hero .go { min-height: 34px; padding: 0 12px; border-radius: 9px; font-size: calc(var(--va-btn-font) * .9); }
+
 @media (max-width: 640px) {
   .va-hero { flex-wrap: wrap; }
   .va-hero .go { width: 100%; justify-content: center; }
