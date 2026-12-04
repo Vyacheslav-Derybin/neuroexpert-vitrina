@@ -215,6 +215,16 @@ li strong{display:block;color:var(--t);font-size:20px;line-height:1.3;margin-bot
 .cm-sub{margin:0 0 6px;font-size:13px;color:var(--s)}
 .cm-shot{margin:-26px -26px 16px;border-radius:18px 18px 0 0;overflow:hidden;background:var(--cd);border-bottom:1px solid var(--line)}
 .cm-shot img{display:block;width:100%;height:auto}
+.ab{display:grid;gap:22px;margin-top:40px}
+@media(min-width:900px){.ab{grid-template-columns:1.15fr .85fr}}
+.ab .c{padding:28px}
+.ab-main p+p{margin-top:12px}
+.ab-facts h3{font-size:18px;margin-bottom:6px}
+.ab-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ab-list li{position:relative;padding-left:18px;color:var(--s);font-size:15px;line-height:1.5}
+.ab-list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1))}
+.ab-list b{color:var(--t)}
+.ab-q{margin-top:26px;padding:18px 22px;border-left:3px solid var(--a2);background:color-mix(in oklch,var(--cd) 60%,transparent);border-radius:0 14px 14px 0;font-size:17px;color:var(--t)}
 /* контакты */
 #contacts{position:relative;overflow:clip}
 #contacts::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-30%;width:min(1000px,130%);height:70%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 24%,transparent),transparent)}
@@ -480,10 +490,24 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <section id="about"><div class="w pr">
 <h2>Обо мне</h2>
-<div class="c">
-<p>Вячеслав Дерябин, Нижний Новгород. 15 лет в строительной отрасли, из них 10 — инженером: прораб, руководитель бригад, работа на себя, руководитель проектов. Проектная документация и сметы — рабочая среда: читаю их так же свободно, как код.</p>
-<p>Знаю объект от анализа почвы до ввода в эксплуатацию. Теперь автоматизирую рутину с данными и документами — парсинг, таблицы, боты, ИИ-агенты, сайты. Два продукта работают в продакшене.</p>
+<div class="ab rv">
+<div class="c ab-main">
+<p>Вячеслав Дерябин, Нижний Новгород. 15 лет в строительной отрасли, из них 10 — инженером: прораб, руководитель бригад, работа на себя, руководитель проектов.</p>
+<p>Проектная документация и сметы — рабочая среда: читаю их так же свободно, как код. Знаю объект от анализа почвы до ввода в эксплуатацию — поэтому понимаю, что именно и зачем вы автоматизируете.</p>
+<p>Теперь перекладываю этот опыт на данные: парсинг прайсов и каталогов, сметы и документы в таблицы, боты и ИИ-агенты, сайты. Не обещаю «магии» — показываю результат на ваших данных до оплаты.</p>
 </div>
+<div class="c ab-facts">
+<h3>Коротко</h3>
+<ul class="ab-list">
+<li><b>15</b> лет в стройке, <b>10</b> из них — инженером</li>
+<li><b>КС-2 / КС-3</b>, сметы, ведомости — читаю без подготовки</li>
+<li><b>2</b> продукта работают в продакшене</li>
+<li><b>Пилот бесплатно</b> — 10–30 минут на ваших данных</li>
+<li><b>Договор</b>: наличный и безналичный расчёт</li>
+</ul>
+</div>
+</div>
+<blockquote class="ab-q">«Сначала показываю результат на ваших данных — потом обсуждаем деньги»</blockquote>
 </div></section>
 
 <section id="faq"><div class="w">
