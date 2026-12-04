@@ -514,8 +514,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     var el=document.querySelector(id);
     if(!el)return;
     e.preventDefault();
-    var top=el.getBoundingClientRect().top+window.scrollY-88;
-    window.scrollTo({top:top,behavior:'smooth'});
+    el.scrollIntoView({behavior:'smooth',block:'start'});
   });
 });
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
