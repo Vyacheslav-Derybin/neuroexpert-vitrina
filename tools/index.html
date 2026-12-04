@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инструменты и демо — Вячеслав Дерябин</title>
+<meta name="description" content="Проекты в продакшне, демо и инструменты Вячеслава Дерябина: Автоклуб8, Ивановы, Арсенал, Arbarea, аудит сайтов и другие.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Инструменты и демо — Вячеслав Дерябин">
+<meta property="og:description" content="Проекты в продакшне, демо и инструменты: всё в одном дашборде.">
+<meta property="og:url" content="https://ai-deryabin.ru/tools/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1612">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--h:165;--h1:25;--h2:100;
+--bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));
+--a1:oklch(.74 .18 var(--h1));--a2:oklch(.9 .16 var(--h2));--ink:oklch(.2 .04 var(--h));
+--line:oklch(1 0 0/.1);--glow:color-mix(in oklch,var(--a1) 55%,transparent);--sh:0 24px 60px -20px oklch(0 0 0/.6)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:oklch(.4 .05 var(--h)) var(--bg)}
+body{background:var(--bg);color:var(--t);font:17px/1.6 Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--a1);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:56px 0}
+@media(min-width:760px){section{padding:88px 0}}
+h1{font-size:clamp(30px,5vw,60px);line-height:1.08;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-wrap:balance;margin-bottom:14px}
+h3{font-size:19px;line-height:1.3;font-weight:700}
+p,li{text-wrap:pretty}
+/* фон */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
+.bg i:nth-child(1){left:-25vmax;top:-32vmax;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 30%,transparent),transparent);animation:d1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){right:-32vmax;top:8vh;background:radial-gradient(closest-side,color-mix(in oklch,var(--a2) 20%,transparent),transparent);animation:d2 32s ease-in-out infinite alternate}
+.bg i:nth-child(3){left:8vw;bottom:-42vmax;background:radial-gradient(closest-side,oklch(.5 .12 var(--h)/.5),transparent);animation:d1 38s ease-in-out infinite alternate-reverse}
+@keyframes d1{to{transform:translate3d(14vmax,10vmax,0) scale(1.15)}}
+@keyframes d2{to{transform:translate3d(-16vmax,12vmax,0) scale(.9)}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--px,70%) var(--py,12%),color-mix(in oklch,var(--a2) 11%,transparent),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* шапка */
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 70%,transparent);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in oklch,var(--line) 72%,transparent)}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--a2) 60%,transparent),color-mix(in oklch,var(--a1) 50%,transparent),transparent);opacity:.5}
+.hd .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px}
+.br{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.br::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 16px var(--glow)}
+.br .dot{color:var(--a2)}
+.br-min{display:none}
+nav{display:flex}
+nav a{display:flex;align-items:center;min-height:64px;padding:0 12px;color:var(--s);text-decoration:none;font-size:14px;transition:color .2s;white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--t)}
+.hd nav{margin-left:auto;gap:2px}
+.hd nav a{min-height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;color:var(--s)}
+.hd nav a:hover{background:color-mix(in oklch,var(--t) 6%,transparent)}
+.hd nav a[aria-current]{background:color-mix(in oklch,var(--a2) 13%,transparent);color:var(--t);box-shadow:none}
+.hd-act{display:flex;align-items:center;gap:8px;margin-left:4px}
+.hd-tg{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--s);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.hd-tg:hover{border-color:var(--a2);color:var(--t)}
+.hd-cta{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border-radius:999px;background:linear-gradient(120deg,var(--a2),var(--a1)) 0 0/160% 100%;color:var(--ink);font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -16px var(--glow);transition:background-position .4s}
+.hd-cta:hover{background-position:100% 0}
+.hd-cta i{font-style:normal;transform:translateY(-.5px)}
+.hd-cta .short{display:none}
+@media(max-width:560px){.br-full{display:none}.br-min{display:inline}.hd-cta .full{display:none}.hd-cta .short{display:inline}}
+.mbtn{display:none;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklch,var(--t) 5%,transparent);color:var(--t);font:600 13px/1 Manrope,Inter,sans-serif;cursor:pointer}
+@media(max-width:1120px){
+.hd nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;padding:8px 24px 16px;margin:0;background:color-mix(in oklch,var(--bg) 97%,transparent);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px oklch(0 0 0/.6)}
+.hd.open nav{display:flex}
+.hd nav a{min-height:48px;padding:0;border-radius:0}
+.hd-act{margin-left:auto}
+.hd-tg{display:none}
+.mbtn{display:inline-flex}
+}
+@media(max-width:380px){.hd .w{gap:6px}.br{font-size:13px}.hd-cta{padding:0 11px;font-size:12.5px}.mbtn{padding:0 8px;font-size:12.5px}}
+@media(max-width:720px){.bg i{animation:none}.hd{backdrop-filter:none}}
+/* кнопки и чипы */
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.b{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklch,var(--t) 5%,transparent);font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s,background-position .5s}
+.b:hover{border-color:color-mix(in oklch,var(--a1) 70%,transparent);box-shadow:0 10px 30px -12px var(--glow)}
+.p{border-color:transparent;background:linear-gradient(120deg,var(--a2),var(--a1)) 0 0/160% 100%;color:var(--ink);box-shadow:0 10px 36px -10px var(--glow)}
+.p:hover{background-position:100% 0;box-shadow:0 14px 44px -8px var(--glow)}
+.ch{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:color-mix(in oklch,var(--t) 3%,transparent);font-size:13px;line-height:1.4;color:var(--s);text-decoration:none}
+a.ch{display:inline-flex;align-items:center;min-height:44px;color:var(--t)}
+a.ch::before{content:"";width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--a1);animation:pulse 2.2s infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--glow)}to{box-shadow:0 0 0 10px transparent}}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:56px 0 64px}
+.hero .lead{color:var(--s);font-size:18px;max-width:34em;margin-top:18px;margin-bottom:32px}
+.hero .stats{display:flex;flex-wrap:wrap;gap:10px}
+/* карточки */
+.cards{display:grid;gap:22px;margin-top:36px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;--mx:50%;--my:0;background:color-mix(in oklch,var(--cd) 72%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);transition:transform .3s;display:flex;flex-direction:column;gap:12px;padding:28px}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),var(--a2),var(--a1) 40%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in oklch,var(--a1) 15%,transparent),transparent 70%)}
+.card:hover{transform:translateY(-2px)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--s);white-space:nowrap;letter-spacing:.02em;text-transform:uppercase}
+.card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2.4s infinite}
+.card .tag.prod{color:var(--a2)}
+.card .tag.demo{color:var(--a1)}
+.card .tag.tool{color:var(--t)}
+.card p{color:var(--s);font-size:15.5px;flex:1}
+.card b{color:var(--t);font-weight:600}
+.card .stack{display:flex;flex-wrap:wrap;gap:8px}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.card .foot .note{font-size:13px;color:var(--s)}
+.card .foot .note b{color:var(--t)}
+/* группы */
+.group{margin-top:72px}
+.group .info{color:var(--s);max-width:40em;margin-bottom:8px}
+/* футер */
+footer{padding:44px 0 64px;border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--s);font-size:14px}
+footer .links{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--s);text-decoration:none}
+footer a:hover{color:var(--t)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="hd"><div class="w">
+<a class="br" href="/"><span class="br-full">Вячеслав Дерябин</span><span class="br-min">В. Дерябин</span><span class="dot">.</span></a>
+<nav id="nav" aria-label="Разделы"><a href="/">Главная</a><a href="/tools/" aria-current="page">Инструменты и демо</a><a href="/kp/">КП</a></nav>
+<div class="hd-act">
+<a class="hd-tg" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Telegram</a>
+<a class="hd-cta" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener"><span class="full">Демо-аудит</span><span class="short">Демо</span> <i aria-hidden="true">→</i></a>
+</div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+<h1>Инструменты и демо</h1>
+<p class="lead">Всё, что я сделал, в одном месте: проекты в продакшне — отдельно, демо и инструменты — отдельно. Каждую карточку можно открыть и пощупать.</p>
+<div class="stats">
+<a class="ch" href="#prod">Продакшн</a>
+<a class="ch" href="#demo">Демо</a>
+<a class="ch" href="#tools">Инструменты</a>
+</div>
+</div></section>
+
+<section id="prod"><div class="w">
+<div class="group">
+<h2>Продакшн</h2>
+<p class="info">Работающие проекты: реальные клиенты и живые продукты.</p>
+<div class="cards">
+
+<article class="card">
+<div class="head">
+<h3>Арсенал</h3>
+<span class="tag prod">Продакшн</span>
+</div>
+<p>Сайт промышленного поставщика герметиков, компаундов и клеев. Каталог с фильтрами, подбор по отрасли, форма заявки. Реальный клиент, живой сайт: <b>arsenalcom.ru</b>.</p>
+<div class="stack"><span class="ch">React 19</span><span class="ch">TypeScript</span><span class="ch">Vite</span><span class="ch">Supabase</span></div>
+<div class="foot">
+<span class="note">статус: <b>работает</b></span>
+<a class="b" href="https://arsenalcom.ru" target="_blank" rel="noopener">Открыть сайт →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="head">
+<h3>Arbarea Mobile</h3>
+<span class="tag prod">Продакшн</span>
+</div>
+<p>Моё приложение для заказа изделий из дерева ручной работы: каталог, онлайн-оплата через Т-Банк, доставка на карте, ИИ-консультант. Работает около года как PWA: <b>arbarea-mobile-app.vercel.app</b>.</p>
+<div class="stack"><span class="ch">React</span><span class="ch">Vite</span><span class="ch">Supabase</span><span class="ch">Vercel</span><span class="ch">Т-Банк</span></div>
+<div class="foot">
+<span class="note">статус: <b>работает</b></span>
+<a class="b" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">Открыть приложение →</a>
+</div>
+</article>
+
+</div>
+</div>
+</div></section>
+
+<section id="demo"><div class="w">
+<div class="group">
+<h2>Демо</h2>
+<p class="info">Демонстрационные проекты — как образцы под задачу клиента. Можно открыть и пощупать.</p>
+<div class="cards">
+
+<article class="card">
+<div class="head">
+<h3>Автоклуб8</h3>
+<span class="tag demo">Демо</span>
+</div>
+<p>Онлайн-запись для автосервиса: клиент выбирает услугу и время, получает подтверждение и напоминание, администратор видит смену и статусы, на монитор в цехе выводится живая панель записей.</p>
+<div class="stack"><span class="ch">Python</span><span class="ch">FastAPI</span><span class="ch">SQLite</span><span class="ch">PythonAnywhere</span></div>
+<div class="foot">
+<span class="note">статус: <b>онлайн</b></span>
+<a class="b" href="https://vyacheslavvvv.pythonanywhere.com/" target="_blank" rel="noopener">Открыть демо →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="head">
+<h3>Ивановы</h3>
+<span class="tag demo">Демо</span>
+</div>
+<p>Онлайн-запись для фотостудии (Нижний Новгород, две точки): свободные слоты, подтверждение брони, код брони, PWA, голосовой агент.</p>
+<div class="stack"><span class="ch">HTML</span><span class="ch">CSS</span><span class="ch">JS</span><span class="ch">Service Worker</span><span class="ch">PWA</span></div>
+<div class="foot">
+<span class="note">статус: <b>онлайн</b></span>
+<a class="b" href="https://ai-deryabin.ru/ivanovs/demo.html" target="_blank" rel="noopener">Открыть демо →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="head">
+<h3>ГРАННАТ</h3>
+<span class="tag demo">Демо</span>
+</div>
+<p>Приложение для детской фотостудии: родитель открывает кадры по коду из конверта, выбирает тариф и оставляет заявку. Декабрьский сценарий «подарки».</p>
+<div class="stack"><span class="ch">HTML</span><span class="ch">CSS</span><span class="ch">JS</span><span class="ch">LocalStorage</span></div>
+<div class="foot">
+<span class="note">статус: <b>показ по запросу</b></span>
+<a class="b" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Запросить показ →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="head">
+<h3>print-demo</h3>
+<span class="tag demo">Демо</span>
+</div>
+<p>Набор образцов печатной продукции: блокноты, сценарии, сверка макетов. Живой пример вёрстки под типографию.</p>
+<div class="stack"><span class="ch">HTML</span><span class="ch">CSS</span><span class="ch">JS</span><span class="ch">Surge</span></div>
+<div class="foot">
+<span class="note">статус: <b>онлайн</b></span>
+<a class="b" href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Открыть демо →</a>
+</div>
+</article>
+
+</div>
+</div>
+</div></section>
+
+<section id="tools"><div class="w">
+<div class="group">
+<h2>Инструменты</h2>
+<p class="info">Полезные вещи, которыми я пользуюсь в работе. Открыты без регистрации.</p>
+<div class="cards">
+
+<article class="card">
+<div class="head">
+<h3>Аудит сайта по домену</h3>
+<span class="tag tool">Инструмент</span>
+</div>
+<p>Введите любой домен — через минуту отчёт из 12 проверок с оценкой A–F: DNS, TLS, заголовки безопасности, SPF/DMARC, SEO, битые ссылки и другое. Отчёт сохраняется в PDF.</p>
+<div class="stack"><span class="ch">Python</span><span class="ch">FastAPI</span><span class="ch">httpx</span><span class="ch">dnspython</span><span class="ch">Docker</span></div>
+<div class="foot">
+<span class="note">статус: <b>работает</b></span>
+<a class="b" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">Открыть инструмент →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="head">
+<h3>Голосовой ассистент</h3>
+<span class="tag tool">Инструмент</span>
+</div>
+<p>Живая приёмная на главной странице: отвечает вслух на вопросы про услуги, сроки и пилот. Работает прямо в браузере.</p>
+<div class="stack"><span class="ch">Web Audio</span><span class="ch">WebSocket</span><span class="ch">AI</span></div>
+<div class="foot">
+<span class="note">статус: <b>работает</b></span>
+<a class="b" href="/" target="_blank" rel="noopener">Открыть на главной →</a>
+</div>
+</article>
+
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<div>Вячеслав Дерябин · Нижний Новгород · 2026</div>
+<div class="links">
+<a href="/">Главная</a>
+<a href="/kp/">КП</a>
+<a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+<a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
+<a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
+<a href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Telegram</a>
+</div>
+</div></footer>
+
+<script>
+/* подсветка карточек за курсором */
+document.querySelectorAll(".card").forEach(function(c){
+  function move(e){
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }
+  c.addEventListener("pointermove", move);
+});
+/* мобильное меню */
+document.querySelector(".mbtn").addEventListener("click", function(){
+  var hd = document.querySelector(".hd"), nav = document.getElementById("nav");
+  var open = hd.classList.toggle("open");
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) nav.querySelector("a").focus();
+});
+</script>
+</body>
+</html>
