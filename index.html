@@ -160,6 +160,10 @@ h1 .gr{background:linear-gradient(100deg,var(--a2),var(--a1) 45%,var(--a2) 90%) 
 .g{display:grid;gap:22px;margin-top:44px}
 @media(min-width:640px){.g{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.g{grid-template-columns:repeat(2,1fr)}}
+.sv-group{margin-top:48px}
+.sv-title{font-size:clamp(20px,2.5vw,26px);letter-spacing:-.015em;color:var(--t)}
+.sv-sub{margin-top:6px;color:var(--s);max-width:38em}
+.sv-group .g{margin-top:26px}
 .c{display:flex;flex-direction:column;gap:12px;padding:28px}
 .ic{width:32px;height:32px;margin-bottom:8px;fill:none;stroke:var(--a2);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .c:hover .ic{stroke:var(--a1)}
@@ -416,30 +420,37 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 
 <section id="services"><div class="w">
 <h2>Услуги</h2>
-<div class="g rv">
-<article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i1"/></svg>
-<h3>Парсинг и сбор данных</h3>
-<p>Собираю данные с открытых страниц: каталоги, прайсы, объявления, поисковые выдачи. Пагинация, динамическая загрузка, дедупликация. В каждой строке — колонка «источник» со ссылкой на страницу.</p>
-<p class="r"><b>Отдаю:</b> Excel или CSV. Скрипт повторного запуска — по отдельному соглашению.</p>
-<p class="r"><b>Важно:</b> работаю только с публичными данными: без входа в аккаунты, обхода защиты и сбора личных данных продавцов.</p></article>
-
+<div class="sv-group rv">
+<h3 class="sv-title">Строительный профиль</h3>
+<p class="sv-sub">Сметы, документы и каталоги стройматериалов — знаю их структуру изнутри, поэтому собираю поля правильно с первого раза.</p>
+<div class="g">
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i2"/></svg>
 <h3>Документы, сметы и отчёты в таблицы</h3>
 <p>PDF, Word, Excel и сканы (OCR) перевожу в таблицу по вашей схеме полей. Сметы, ведомости, акты, КС-2 и КС-3 — знаю их структуру изнутри, поэтому поля собираю правильно с первого раза. Свожу несколько файлов и листов, делаю сверки и отчёты по расписанию: Excel, Google Sheets, Power Query, Apps Script.</p>
 <p class="r"><b>Отдаю:</b> Excel или CSV с колонками «источник» (файл и страница) и «проверить» — спорные значения помечены, а не угаданы. Плюс инструкцию по запуску.</p>
 <p class="r"><b>Важно:</b> персональные данные не обрабатываются. С 1С, банками и CRM работаю через выгрузки XLSX и CSV.</p></article>
-
+<article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i1"/></svg>
+<h3>Парсинг каталогов и прайсов</h3>
+<p>Собираю данные с открытых страниц: прайсы и каталоги стройматериалов, объявления, поисковые выдачи. Пагинация, динамическая загрузка, дедупликация. В каждой строке — колонка «источник» со ссылкой на страницу.</p>
+<p class="r"><b>Отдаю:</b> Excel или CSV. Скрипт повторного запуска — по отдельному соглашению.</p>
+<p class="r"><b>Важно:</b> работаю только с публичными данными: без входа в аккаунты, обхода защиты и сбора личных данных продавцов.</p></article>
+</div>
+</div>
+<div class="sv-group rv">
+<h3 class="sv-title">Цифровые инструменты</h3>
+<p class="sv-sub">Заявки, клиенты, сайты — дорастаю рутину вокруг бизнеса.</p>
+<div class="g">
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i4"/></svg>
 <h3>Telegram-боты и ИИ-агенты</h3>
 <p>Боты для заявок, меню и админ-панели внутри Telegram. ИИ-агенты для заявок и писем. Сценарий, команды и тексты согласуем до старта.</p>
 <p class="r"><b>Отдаю:</b> рабочий код и инструкцию по запуску; права на код — отдельным соглашением. Хостинг в услугу не входит.</p>
 <p class="r"><b>Важно:</b> токен бота и ключи платёжной системы вы вносите в файл настроек сами.</p></article>
-
 <article class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3"/></svg>
-<h3>Сайты и интерфейсы</h3>
-<p>Делаю сайты и приложения: каталоги, формы заявки, личные кабинеты, адаптивная вёрстка. Стек под задачу — от статической страницы до React, TypeScript и Supabase.</p>
+<h3>Сайты, админки и CRM</h3>
+<p>Делаю сайты и приложения: лендинги, каталоги, личные кабинеты, админ-панели, интеграции с CRM и формами заявок. Стек под задачу — от статической страницы до React, TypeScript и Supabase.</p>
 <p class="r"><b>Отдаю:</b> готовый сайт на вашем домене и инструкцию по правкам.</p>
 <p class="r"><b>Важно:</b> хостинг, домен и поддержка — отдельным соглашением.</p></article>
+</div>
 </div>
 </div></section>
 
