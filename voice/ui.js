@@ -20,7 +20,7 @@ function mount(root, agent) {
         <circle class="ring" cx="52" cy="52" r="48"></circle>
         <circle class="pulse" cx="52" cy="52" r="48" style="--dash:${2 * Math.PI * 48}"></circle>
       </svg>
-      <div class="mono">ВД</div>
+      <img class="va-photo" src="/assets/voice-avatar.webp" alt="" width="104" height="104" decoding="async">
       <div class="bars">${Array.from({ length: BAR_COUNT }, () => "<i></i>").join("")}</div>
     </div>
     <div class="va-body">
@@ -96,7 +96,7 @@ export function initVoiceAgent(root) {
     root.innerHTML = `
       <div class="va-orb" aria-hidden="true">
         <svg viewBox="0 0 104 104"><circle class="ring" cx="52" cy="52" r="48"></circle></svg>
-        <div class="mono">ВД</div>
+        <img class="va-photo" src="/assets/voice-avatar.webp" alt="" width="104" height="104" decoding="async">
       </div>
       <div class="va-body">
         <p class="va-title"><span class="va-dot"></span>${AGENT.name}</p>

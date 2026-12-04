@@ -167,6 +167,18 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  z-index: 2;
+}
+
+.va-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 0;
+  box-shadow: 0 0 0 2px var(--va-border), 0 10px 28px -14px var(--va-glow);
 }
 
 .va-orb .ring {
