@@ -102,6 +102,7 @@ nav a:hover,nav a[aria-current]{color:var(--t)}
 .mbtn{display:inline-flex}
 }
 @media(max-width:380px){.hd .w{gap:6px}.br{font-size:13px}.hd-cta{padding:0 11px;font-size:12.5px}.mbtn{padding:0 8px;font-size:12.5px}}
+@media(max-width:480px){.hd-voice{display:none}}
 @media(max-width:720px){.bg i{animation:none}.hd{backdrop-filter:none}}
 /* кнопки и чипы */
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -130,7 +131,8 @@ h1 .gr{background:linear-gradient(100deg,var(--a2),var(--a1) 45%,var(--a2) 90%) 
 @keyframes rise{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}}
 @keyframes sheen{to{background-position:-200% 0}}
 .hg{display:grid;gap:48px;margin-top:36px;align-items:start}
-@media(min-width:900px){.hero{padding:88px 0 112px}.hg{grid-template-columns:1.1fr .9fr;gap:72px;margin-top:48px}}
+@media(min-width:900px){.hero{padding:88px 0 112px}.hg{grid-template-columns:1.1fr .9fr;gap:72px;margin-top:48px;align-items:center}}
+@media(max-width:600px){.tbl{overflow-x:auto}}
 .lead{color:var(--s);font-size:18px;max-width:32em;margin-bottom:32px}
 .hg .row+.row{margin-top:32px;gap:8px}
 /* таблица: идёт «сканирование», спорные ячейки пульсируют */
@@ -504,6 +506,17 @@ var L=document.querySelectorAll('nav a'),so=new IntersectionObserver(function(e)
 var mb=document.querySelector('.mbtn'),hd=document.querySelector('.hd');
 if(mb){mb.addEventListener('click',function(){var open=hd.classList.toggle('open');mb.setAttribute('aria-expanded',open?'true':'false')});
 hd.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');mb.setAttribute('aria-expanded','false')})})}
+/* плавный скролл к якорям (в т.ч. «Смотреть пример результата») */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href');
+    if(id.length<2)return;
+    var el=document.querySelector(id);
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 var r=document.documentElement,q=0;
 addEventListener('pointermove',function(e){
