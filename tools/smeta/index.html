@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смета → таблица — инструмент</title>
+<meta name="description" content="Разбор сметы в таблицу: контроль объёмов, пометки, выгрузка CSV.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1612">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>:root{color-scheme:dark;--h:165;--h1:25;--h2:100;
+--bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));
+--a1:oklch(.74 .18 var(--h1));--a2:oklch(.9 .16 var(--h2));--ink:oklch(.2 .04 var(--h));
+--line:oklch(1 0 0/.1);--glow:color-mix(in oklch,var(--a1) 55%,transparent);--sh:0 24px 60px -20px oklch(0 0 0/.6)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:17px/1.6 Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:48px 0}
+h1{font-size:clamp(28px,4.5vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,34px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-wrap:balance;margin-bottom:14px}
+h3{font-size:19px;line-height:1.3;font-weight:700}
+.lead{color:var(--s);font-size:18px;max-width:34em;margin-top:16px;margin-bottom:28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklch,var(--t) 5%,transparent);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .25s,box-shadow .25s}
+.b:hover{border-color:color-mix(in oklch,var(--a1) 70%,transparent)}
+.p{border-color:transparent;background:linear-gradient(120deg,var(--a2),var(--a1)) 0 0/160% 100%;color:var(--ink)}
+.ch{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:color-mix(in oklch,var(--t) 3%,transparent);font-size:13px;color:var(--s);text-decoration:none}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%}
+.bg i:nth-child(1){left:-25vmax;top:-32vmax;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 30%,transparent),transparent)}
+.bg i:nth-child(2){right:-32vmax;top:8vh;background:radial-gradient(closest-side,color-mix(in oklch,var(--a2) 20%,transparent),transparent)}
+.bg i:nth-child(3){left:8vw;bottom:-42vmax;background:radial-gradient(closest-side,oklch(.5 .12 var(--h)/.5),transparent)}
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in oklch,var(--line) 72%,transparent)}
+.hd .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px}
+.br{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+.br::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 16px var(--glow)}
+.br .dot{color:var(--a2)}
+nav{display:flex;margin-left:auto;gap:2px}
+nav a{display:flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;color:var(--s);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--t)}
+nav a[aria-current]{background:color-mix(in oklch,var(--a2) 13%,transparent)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--s);font-size:14px}
+footer a{color:var(--s);text-decoration:none}
+footer a:hover{color:var(--t)}
+/* демо инструментов */
+.dg{display:grid;gap:18px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:900px){.dg{grid-template-columns:1fr 1fr;align-items:start}}
+.dm{padding:0;gap:0;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklch,var(--cd) 88%,transparent),color-mix(in oklch,var(--cd) 60%,transparent))}
+.dm.full{grid-column:1/-1}
+.dm-head{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.dm-ico{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid color-mix(in oklch,var(--a2) 34%,var(--line));background:color-mix(in oklch,var(--a2) 11%,transparent);color:var(--a2)}
+.dm-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dm-head h3{margin:0 0 3px;font-size:17px;letter-spacing:-.01em}
+.dm-sub{margin:0;font-size:12.5px;color:var(--s)}
+.dm-tag{margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--a2);border:1px solid color-mix(in oklch,var(--a2) 32%,var(--line));border-radius:999px;padding:4px 9px;white-space:nowrap}
+.dm-body{padding:14px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.dm-body>p{margin:0;color:var(--s);font-size:13.5px}
+.dbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dq{flex:1 1 190px;min-width:0;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:oklch(1 0 0/.04);color:inherit;font:inherit;font-size:14px}
+.dq:focus{outline:none;border-color:var(--a2)}
+.dsel{padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--cd);color:var(--t);font:inherit;font-size:13.5px}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchip{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--s);font:600 11.5px/1 Manrope,Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dchip:hover{border-color:var(--a2)}
+.dchip.is-on{color:var(--ink);background:var(--a2);border-color:var(--a2)}
+.dtablewrap{max-height:302px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:oklch(0 0 0/.18)}
+.dgrid{width:100%;border-collapse:collapse;font-size:13px}
+.dgrid th{position:sticky;top:0;z-index:1;text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--s);background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dgrid td{padding:7px 10px;border-bottom:1px solid oklch(1 0 0/.06);vertical-align:top}
+.dgrid tbody tr:last-child td{border:0}
+.dgrid tbody tr:hover td{background:oklch(1 0 0/.03)}
+.dgrid .num{text-align:right;white-space:nowrap}
+.dgrid .src{color:var(--s);font-size:11.5px;white-space:nowrap}
+.dst{display:inline-block;font-size:10.5px;line-height:1.6;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.dst.ok{background:color-mix(in oklch,var(--a2) 13%,transparent);color:var(--a2)}
+.dst.w{background:color-mix(in oklch,var(--a1) 16%,transparent);color:var(--a1)}
+.dgrid mark{background:color-mix(in oklch,var(--a2) 40%,transparent);color:var(--t);border-radius:3px;padding:0 1px}
+.dempty{padding:26px 12px;text-align:center;color:var(--s);font-size:13px}
+.dfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;color:var(--s)}
+.dfoot b{color:var(--t)}
+.dfoot-act{display:flex;gap:6px;flex-wrap:wrap}
+.b.sm{min-height:32px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:600}
+.dnote{font-size:12.5px;color:var(--s);margin-top:8px}
+.dnote a{color:inherit;text-underline-offset:2px}
+.dform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.dform .dq{margin:0;flex:1 1 220px;width:auto}
+.dform .b{white-space:nowrap}
+.dopen{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:18px 22px;border:1px solid color-mix(in oklch,var(--a2) 30%,var(--line));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklch,var(--a2) 9%,transparent),color-mix(in oklch,var(--a1) 7%,transparent));text-decoration:none;transition:border-color .2s,transform .2s}
+.dopen:hover{border-color:var(--a2);transform:translateY(-2px)}
+.dopen div{flex:1 1 320px}
+.dopen strong{display:block;font-size:17px;color:var(--t);margin-bottom:3px}
+.dopen span{font-size:13px;color:var(--s)}
+.dopen .arr{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font-size:18px;font-weight:800}
+.dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap;max-height:330px}
+.dswap{display:grid;gap:10px;overflow-x:auto}
+.dtab{width:100%;min-width:600px;border-collapse:collapse;font-size:12.5px;background:oklch(0 0 0/.18);border-radius:8px;overflow:hidden}
+.dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.dtab th{color:var(--s);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+.dtab .num{text-align:right;white-space:nowrap}
+.dtab tr.flag td{background:color-mix(in oklch,var(--a1) 8%,transparent)}
+.dtab tr.dupe td{opacity:.62}
+.dtab tr.dupe td:first-child{text-decoration:line-through}
+.dqty{width:70px;padding:4px 6px;border-radius:6px;border:1px solid transparent;background:oklch(1 0 0/.07);color:var(--t);font:inherit;font-size:12.5px;text-align:right}
+.dqty:hover{border-color:var(--line)}
+.dqty:focus{outline:none;border-color:var(--a2);background:oklch(1 0 0/.12)}
+.dqty.edited{border-color:var(--a2);color:var(--a2)}
+.dsum{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--s);border:1px dashed color-mix(in oklch,var(--line) 90%,transparent);border-radius:10px;padding:10px 12px}
+.dsum b{color:var(--t)}
+.dsum .bad b{color:var(--a1)}
+.dtip{font-size:12px;color:var(--a2);min-height:16px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="hd"><div class="w">
+<a class="br" href="/"><span>Вячеслав Дерябин</span><span class="dot">.</span></a>
+<nav aria-label="Разделы"><a href="/">Главная</a><a href="/tools/" aria-current="page">Инструменты</a></nav>
+</div></header>
+<main>
+<section><div class="w">
+<p class="ch">Инструмент</p><h1>Смета → проверенная таблица</h1><p class="lead">Документ разобран по колонкам, объёмы можно править — строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+
+<div class="c dm" id="d-est">
+<div class="dm-head">
+<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
+<div><h3>Смета → проверенная таблица</h3><p class="dm-sub">Разбор документа, контроль объёмов, CSV</p></div>
+<span class="dm-tag">8 позиций</span>
+</div>
+<div class="dm-body">
+<p>Документ разобран по колонкам, объёмы можно править — строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+<div class="dbar"><button class="b sm" id="dtoggle" type="button">Показать таблицу</button><button class="b sm" id="dcsv2" type="button">Скачать CSV</button><button class="b sm" id="dreset2" type="button">Сбросить правки</button></div>
+<div class="dswap">
+<pre class="dpage" id="dpage">ЛОКАЛЬНАЯ СМЕТА № 4-2026
+на общестроительные работы
+
+1. Разработка грунта экскаватором ..... 1 240 м³
+2. Устройство песчаной подсыпки ....... 186 м³
+3. Бетонирование фундамента В15 ...... 64 м³
+4. Кладка наружных стен, газоблок ..... 312 м²
+5. Монтаж перекрытий, плиты ПК ....... 96 шт
+6. Кровельные работы, металлочерепица . 418 м²
+7. Устройство полов, стяжка 70 мм .... 240 м²
+
+Итого по смете: 4 812 300 ₽
+НДС не облагается</pre>
+<table class="dtab" id="dtab" hidden>
+<thead><tr><th>№</th><th>Работа</th><th class="num">Объём</th><th class="num">Цена</th><th class="num">Сумма</th><th>Источник</th><th>Проверка</th></tr></thead>
+<tbody id="destrows"></tbody>
+</table>
+</div>
+<div class="dsum" id="dsum"></div>
+<div class="dtip" id="dtip">Правьте объём в таблице — сумма и итог пересчитаются, расхождение с документом подсветится.</div>
+</div>
+</div>
+
+</div></section>
+</main>
+<footer><div class="w"><div>Вячеслав Дерябин · 2026</div><div><a href="/tools/">Все инструменты</a></div></div></footer>
+<script>function download(name, text){
+  var blob = new Blob(["\ufeff" + text], { type:"text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+/* ---------- смета ---------- */
+  var est = [
+    {n:"Разработка грунта экскаватором",q:1240,u:"м³",p:640,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Устройство песчаной подсыпки",q:186,u:"м³",p:1450,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Устройство песчаной подсыпки",q:184,u:"м³",p:1450,src:"ведомость 2-2026, стр. 3",issue:"dupe"},
+    {n:"Бетонирование фундамента В15",q:64,u:"м³",p:6100,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Кладка наружных стен, газоблок",q:312,u:"м²",p:2850,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Монтаж перекрытий, плиты ПК",q:96,u:"шт",p:7400,src:"смета 4-2026, стр. 1",issue:null},
+    {n:"Кровельные работы, металлочерепица",q:418,u:"м²",p:1980,src:"смета 4-2026, стр. 1",issue:"qty",was:392},
+    {n:"Устройство полов, стяжка 70 мм",q:240,u:"м²",p:null,src:"смета 4-2026, стр. 1",issue:"noprice"}
+  ];
+  var DOC_TOTAL = 4812300;
+  est.forEach(function(r){ r.q0 = r.q; });
+  var estBody = document.getElementById("destrows");
+  var sumBox = document.getElementById("dsum");
+  var tip = document.getElementById("dtip");
+  var ISSUE_TEXT = {
+    dupe:"дубль: 186 и 184 м³",
+    qty:"объём 418 против 392 в ведомости",
+    noprice:"нет расценки → 0 ₽"
+  };
+  function money2(v){ return v.toLocaleString("ru-RU") + " ₽"; }
+  function estRender(){
+    var html = "", total = 0, flagged = 0;
+    est.forEach(function(r, i){
+      var sum = r.p === null ? 0 : r.q * r.p;
+      total += sum;
+      var issue = r.issue;
+      if (r.issue === "qty" && r.q !== r.was) issue = "edited";
+      if (issue) flagged++;
+      var mark = issue === "edited" ? "объём изменён вручную: было " + r.was : (ISSUE_TEXT[issue] || "—");
+      html += '<tr class="' + (issue ? (issue === "dupe" ? "dupe flag" : "flag") : "") + '">' +
+        "<td>" + (i + 1) + "</td>" +
+        "<td>" + esc(r.n) + "</td>" +
+        '<td class="num"><input class="dqty' + (issue === "edited" ? " edited" : "") + '" type="number" min="0" step="1" value="' + r.q + '" data-i="' + i + '" aria-label="Объём: ' + esc(r.n) + '"> ' + r.u + "</td>" +
+        '<td class="num">' + (r.p === null ? '<span style="color:var(--a1)">—</span>' : money2(r.p)) + "</td>" +
+        '<td class="num">' + (sum ? money2(sum) : "—") + "</td>" +
+        "<td>" + esc(r.src) + "</td>" +
+        '<td>' + (mark === "—" ? "—" : '<span class="dst w">' + mark + "</span>") + "</td></tr>";
+    });
+    estBody.innerHTML = html;
+    var diff = total - DOC_TOTAL;
+    sumBox.innerHTML = "<span>Позиций: <b>" + est.length + "</b></span><span class=\"bad\">Помечено: <b>" + flagged + "</b></span>" +
+      "<span>Сумма: <b>" + money2(total) + "</b></span><span>В документе: <b>" + money2(DOC_TOTAL) + "</b></span>" +
+      '<span class="bad">Расхождение: <b>' + (diff > 0 ? "+" : "−") + money2(Math.abs(diff)) + "</b></span>";
+    estBody.querySelectorAll(".dqty").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        var r = est[+inp.dataset.i];
+        r.q = Math.max(0, parseInt(inp.value || "0", 10));
+        estRender();
+      });
+    });
+  }
+  document.getElementById("dtoggle").addEventListener("click", function(){
+    var t = document.getElementById("dtab"), p = document.getElementById("dpage");
+    var show = t.hidden;
+    t.hidden = !show; p.hidden = show;
+    this.textContent = show ? "Смотреть документ" : "Показать таблицу";
+    tip.textContent = show ? "Таблица собрана из документа. Проверьте помеченные строки." : "Правьте объём в таблице — сумма и итог пересчитаются.";
+  });
+  document.getElementById("dreset2").addEventListener("click", function(){
+    est.forEach(function(r){ r.q = r.q0; });
+    estRender();
+    tip.textContent = "Правки сброшены, объёмы вернулись к исходным.";
+  });
+  document.getElementById("dcsv2").addEventListener("click", function(){
+    var lines = ["№;работа;объём;ед.;цена;сумма;источник;проверка"];
+    est.forEach(function(r, i){
+      var issue = r.issue === "qty" && r.q !== r.was ? "edited" : r.issue;
+      lines.push([i + 1, r.n, r.q, r.u, r.p === null ? "" : r.p, r.p === null ? 0 : r.q * r.p, r.src, issue === "edited" ? "объём изменён вручную" : (ISSUE_TEXT[issue] || "")].join(";"));
+    });
+    download("smeta.csv", lines.join("\r\n"));
+    tip.textContent = "CSV сохранён: колонки, источник и пометки на месте.";
+  });
+  estRender();
+})();
+</script>
+</script>
+</body>
+</html>

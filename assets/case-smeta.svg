@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Смета → таблица">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1f19"/><stop offset="1" stop-color="#123127"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#g)"/>
+  <circle cx="150" cy="700" r="240" fill="#25d493" opacity="0.08"/>
+  <text x="80" y="130" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700" fill="#f2faf6">Смета → таблица</text>
+  <text x="80" y="172" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#8fb8a8">разбор документа · контроль объёмов · CSV</text>
+  <rect x="80" y="220" width="520" height="480" rx="18" fill="#ffffff" opacity="0.05"/>
+  <text x="108" y="272" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#e8f4ef">ЛОКАЛЬНАЯ СМЕТА № 4-2026</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#cfe9dd">
+    <text x="108" y="316">1. Разработка грунта экскаватором ..... 1 240 м³</text>
+    <text x="108" y="352">2. Устройство песчаной подсыпки ....... 186 м³</text>
+    <text x="108" y="388">3. Бетонирование фундамента В15 ...... 64 м³</text>
+    <text x="108" y="424">4. Кладка наружных стен, газоблок ..... 312 м²</text>
+    <text x="108" y="460">5. Монтаж перекрытий, плиты ПК ....... 96 шт</text>
+    <text x="108" y="496">6. Кровельные работы, металлочерепица . 418 м²</text>
+    <text x="108" y="532">7. Устройство полов, стяжка 70 мм .... 240 м²</text>
+  </g>
+  <text x="108" y="596" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#f2faf6">Итого по смете: 4 812 300 ₽</text>
+  <rect x="660" y="220" width="540" height="480" rx="18" fill="#ffffff" opacity="0.05"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="17">
+    <text x="688" y="262" fill="#8fb8a8">№ · Работа · Объём · Цена · Сумма</text>
+    <rect x="688" y="286" width="484" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+    <text x="708" y="316" fill="#cfe9dd">1 · Разработка грунта</text>
+    <text x="1010" y="316" fill="#cfe9dd">1 240</text>
+    <text x="1080" y="316" fill="#cfe9dd">640</text>
+    <text x="1140" y="316" fill="#cfe9dd">793 600</text>
+    <rect x="688" y="344" width="484" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+    <text x="708" y="374" fill="#cfe9dd">2 · Устройство подсыпки</text>
+    <text x="1010" y="374" fill="#cfe9dd">186</text>
+    <text x="1080" y="374" fill="#cfe9dd">1 450</text>
+    <text x="1140" y="374" fill="#cfe9dd">269 700</text>
+    <rect x="688" y="402" width="484" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+    <text x="708" y="432" fill="#cfe9dd">2 · Устройство подсыпки</text>
+    <text x="1010" y="432" fill="#cfe9dd">184</text>
+    <text x="1080" y="432" fill="#cfe9dd">1 450</text>
+    <text x="1140" y="432" fill="#cfe9dd">266 800</text>
+    <rect x="1140" y="410" width="48" height="30" rx="15" fill="#f0a04b" opacity="0.9"/>
+    <text x="1164" y="431" fill="#241c1a" text-anchor="middle" font-size="13" font-weight="700">дубль</text>
+    <rect x="688" y="460" width="484" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+    <text x="708" y="490" fill="#cfe9dd">3 · Бетонирование В15</text>
+    <text x="1010" y="490" fill="#cfe9dd">64</text>
+    <text x="1080" y="490" fill="#cfe9dd">6 100</text>
+    <text x="1140" y="490" fill="#cfe9dd">390 400</text>
+    <rect x="688" y="518" width="484" height="48" rx="10" fill="#ffffff" opacity="0.06"/>
+    <text x="708" y="548" fill="#cfe9dd">6 · Кровельные работы</text>
+    <text x="1010" y="548" fill="#cfe9dd">418</text>
+    <text x="1080" y="548" fill="#cfe9dd">1 980</text>
+    <text x="1140" y="548" fill="#cfe9dd">827 640</text>
+    <rect x="1140" y="526" width="56" height="30" rx="15" fill="#f0a04b" opacity="0.9"/>
+    <text x="1168" y="547" fill="#241c1a" text-anchor="middle" font-size="13" font-weight="700">объём</text>
+  </g>
+  <rect x="660" y="640" width="540" height="60" rx="14" fill="#16c98a" opacity="0.14"/>
+  <text x="700" y="676" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#8fb8a8">Расхождение: <tspan fill="#f0a04b" font-weight="700">+38 660 ₽</tspan></text>
+</svg>

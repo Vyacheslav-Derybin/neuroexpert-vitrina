@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Парсер прайса">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1f19"/><stop offset="1" stop-color="#123127"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#g)"/>
+  <circle cx="1150" cy="90" r="230" fill="#25d493" opacity="0.10"/>
+  <text x="80" y="130" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700" fill="#f2faf6">Парсер прайса</text>
+  <text x="80" y="172" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#8fb8a8">поиск · категории · дедупликация · CSV</text>
+  <rect x="80" y="210" width="500" height="56" rx="12" fill="#ffffff" opacity="0.07"/>
+  <text x="104" y="245" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#cfe9dd">арматура, 12</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="19">
+    <rect x="620" y="210" width="200" height="56" rx="12" fill="#ffffff" opacity="0.07"/>
+    <text x="720" y="245" fill="#cfe9dd" text-anchor="middle">Арматура</text>
+    <rect x="840" y="210" width="360" height="56" rx="12" fill="url(#g)" opacity="0.35"/>
+    <text x="1020" y="245" fill="#e8f4ef" text-anchor="middle">только с ценой</text>
+  </g>
+  <rect x="80" y="292" width="1120" height="60" rx="12" fill="#ffffff" opacity="0.05"/>
+  <text x="104" y="328" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#8fb8a8">Позиция · Категория · Цена · Источник · Статус</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="19">
+    <rect x="80" y="366" width="1120" height="56" rx="10" fill="#ffffff" opacity="0.05"/>
+    <text x="104" y="400" fill="#cfe9dd">Арматура А500С Ø12</text>
+    <text x="620" y="400" fill="#8fb8a8">Арматура</text>
+    <text x="860" y="400" fill="#cfe9dd">52 000 ₽/т</text>
+    <text x="1040" y="400" fill="#8fb8a8">pricelist/arm-12</text>
+    <rect x="1150" y="378" width="34" height="30" rx="15" fill="#25d493" opacity="0.85"/>
+    <text x="1167" y="399" fill="#0b1f18" text-anchor="middle" font-size="14" font-weight="700">ok</text>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="19">
+    <rect x="80" y="432" width="1120" height="56" rx="10" fill="#ffffff" opacity="0.05"/>
+    <text x="104" y="466" fill="#cfe9dd">Профнастил С-21 0,5 мм</text>
+    <text x="620" y="466" fill="#8fb8a8">Профнастил</text>
+    <text x="860" y="466" fill="#cfe9dd">780 ₽/м²</text>
+    <text x="1040" y="466" fill="#8fb8a8">pricelist/prof-21</text>
+    <rect x="1150" y="444" width="34" height="30" rx="15" fill="#25d493" opacity="0.85"/>
+    <text x="1167" y="465" fill="#0b1f18" text-anchor="middle" font-size="14" font-weight="700">ok</text>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="19">
+    <rect x="80" y="498" width="1120" height="56" rx="10" fill="#ffffff" opacity="0.05"/>
+    <text x="104" y="532" fill="#cfe9dd">Профнастил С-21 0,5 мм</text>
+    <text x="620" y="532" fill="#8fb8a8">Профнастил</text>
+    <text x="860" y="532" fill="#cfe9dd">780 ₽/м²</text>
+    <text x="1040" y="532" fill="#8fb8a8">site3/prof-21</text>
+    <rect x="1150" y="510" width="64" height="30" rx="15" fill="#f0a04b" opacity="0.9"/>
+    <text x="1182" y="531" fill="#241c1a" text-anchor="middle" font-size="14" font-weight="700">дубль</text>
+  </g>
+  <rect x="80" y="616" width="280" height="52" rx="12" fill="#16c98a"/>
+  <text x="220" y="649" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#0b1f18" text-anchor="middle">Скачать CSV</text>
+</svg>
