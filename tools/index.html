@@ -17,6 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/voice/tokens.css?v=15">
+<link rel="stylesheet" href="/voice/voice-agent.css?v=3">
 <style>
 :root{color-scheme:dark;--h:165;--h1:25;--h2:100;
 --bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));
@@ -318,16 +320,22 @@ footer a:hover{color:var(--t)}
 <h3>Голосовой ассистент</h3>
 <span class="tag tool">Инструмент</span>
 </div>
-<p>Живая приёмная на главной странице: отвечает вслух на вопросы про услуги, сроки и пилот. Работает прямо в браузере.</p>
+<p>Живая приёмная: отвечает вслух на вопросы про услуги, сроки и пилот. Работает прямо в браузере.</p>
 <div class="stack"><span class="ch">Web Audio</span><span class="ch">WebSocket</span><span class="ch">AI</span></div>
 <div class="foot">
 <span class="note">статус: <b>работает</b></span>
-<a class="b" href="/" target="_blank" rel="noopener">Открыть на главной →</a>
+<a class="b" href="#voice">Поговорить →</a>
 </div>
 </article>
 
 </div>
 </div>
+</div></section>
+
+<section id="voice"><div class="w">
+<h2>Поговорить с ассистентом</h2>
+<p class="lead">Задайте вопрос голосом: расскажу об услугах, сроках и пилоте. Ассистент говорит от имени Вячеслава и честно предупреждает, что он — ассистент.</p>
+<div class="va" id="voice-agent"></div>
 </div></section>
 </main>
 
@@ -358,6 +366,10 @@ document.querySelector(".mbtn").addEventListener("click", function(){
   this.setAttribute("aria-expanded", open ? "true" : "false");
   if (open) nav.querySelector("a").focus();
 });
+</script>
+<script type="module">
+import { initVoiceAgent } from "/voice/ui.js?v=14";
+initVoiceAgent(document.getElementById("voice-agent"));
 </script>
 </body>
 </html>

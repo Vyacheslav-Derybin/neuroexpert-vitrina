@@ -334,7 +334,7 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <a class="br" href="#top"><span class="br-full">Вячеслав Дерябин</span><span class="br-min">В. Дерябин</span><span class="dot">.</span></a>
 <nav id="nav" aria-label="Разделы страницы"><a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a><a href="/tools/">Инструменты</a></nav>
 <div class="hd-act">
-<a class="hd-voice" href="#voice" data-voice-start title="Голосовой ассистент — отвечает вслух"><span class="pulse" aria-hidden="true"></span><span class="lbl">Голосовой ассистент</span></a>
+<a class="hd-voice" href="/tools/#voice" title="Голосовой ассистент — на странице инструментов"><span class="pulse" aria-hidden="true"></span><span class="lbl">Голосовой ассистент</span></a>
 <a class="hd-tg" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Telegram</a>
 <a class="hd-cta" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener"><span class="full">Демо-аудит</span><span class="short">Демо</span> <i aria-hidden="true">→</i></a>
 </div>
@@ -365,12 +365,6 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <div class="hg">
 <div>
 <p class="lead">15 лет в строительной отрасли, 10 из них — инженером: сметы и проектную документацию знаю изнутри, руководил проектами. Собираю данные из прайсов и каталогов, перевожу документы и сметы в таблицы, делаю Telegram-ботов, ИИ-агентов и сайты. Пилот на ваших данных — до оплаты.</p>
-
-<a class="va-hero" href="#voice" data-voice-start>
-<span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
-<span class="txt"><b>Голосовой ассистент</b><span>покажет и расскажет об услугах, сроках и пилоте. Запись не ведётся.</span></span>
-<span class="go">Поговорить</span>
-</a>
 
 <div class="row">
 <a class="b p" href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">Написать в Telegram</a>
@@ -503,12 +497,6 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 </div>
 </div></section>
 
-<section id="voice"><div class="w">
-<h2>Поговорить с ассистентом</h2>
-<p class="lead">Задайте вопрос голосом: расскажу об услугах, сроках и пилоте. Ассистент говорит от имени Вячеслава и честно предупреждает, что он — ассистент.</p>
-<div class="va" id="voice-agent"></div>
-</div></section>
-
 <section id="contacts"><div class="w rv">
 <h2>Начнём с пилота на ваших данных</h2>
 <div class="row">
@@ -559,10 +547,6 @@ if(c){var b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.lef
 document.querySelectorAll('.b').forEach(function(b){
 b.addEventListener('pointermove',function(e){var t=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-t.left-t.width/2)*.12+'px,'+(e.clientY-t.top-t.height/2)*.22+'px)'});
 b.addEventListener('pointerleave',function(){b.style.transform=''})})}
-</script>
-<script type="module">
-import { initVoiceAgent } from "/voice/ui.js?v=14";
-initVoiceAgent(document.getElementById("voice-agent"));
 </script>
 </body>
 </html>
