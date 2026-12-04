@@ -213,6 +213,8 @@ li strong{display:block;color:var(--t);font-size:20px;line-height:1.3;margin-bot
 .csmini .c{padding:26px}
 .csmini h3{font-size:20px;letter-spacing:-.01em;margin:0 0 2px}
 .cm-sub{margin:0 0 6px;font-size:13px;color:var(--s)}
+.cm-shot{margin:-26px -26px 16px;border-radius:18px 18px 0 0;overflow:hidden;background:var(--cd);border-bottom:1px solid var(--line)}
+.cm-shot img{display:block;width:100%;height:auto}
 /* контакты */
 #contacts{position:relative;overflow:clip}
 #contacts::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-30%;width:min(1000px,130%);height:70%;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 24%,transparent),transparent)}
@@ -440,15 +442,15 @@ ol::after{transform:scaleY(0);animation:grow linear both;animation-timeline:view
 <h2>Портфолио</h2>
 <p class="lead">Три живых примера — как выглядит результат. Полный список — на странице инструментов.</p>
 <div class="csmini rv">
-<article class="c"><h3>Автоклуб8</h3><p class="cm-sub">демо: онлайн-запись для автосервиса</p>
+<article class="c"><figure class="cm-shot"><img src="assets/case-avtoklub8.svg" alt="Автоклуб8: онлайн-запись для автосервиса" loading="lazy" width="1280" height="800"></figure><h3>Автоклуб8</h3><p class="cm-sub">демо: онлайн-запись для автосервиса</p>
 <p class="r"><b>Было:</b> запись вручную: звонки, журнал, перезвоны.</p>
 <p class="r"><b>Сделал:</b> клиент сам выбирает услугу и время, получает подтверждение и напоминание; администратор видит смену и статусы ремонта.</p>
 <p class="r"><b>Стало:</b> живое демо и страница предложения: ai-deryabin.ru/kp.</p></article>
-<article class="c"><h3>Арсенал</h3><p class="cm-sub">продакшн: корпоративный сайт</p>
+<article class="c"><figure class="cm-shot"><img src="assets/case-arsenal.webp" alt="Сайт Арсенал: главная, каталог и форма заявки" loading="lazy" width="1280" height="800"></figure><h3>Арсенал</h3><p class="cm-sub">продакшн: корпоративный сайт</p>
 <p class="r"><b>Было:</b> сайт строительной компании.</p>
 <p class="r"><b>Сделал:</b> развернул и обслуживаю на собственном сервере (VPS).</p>
 <p class="r"><b>Стало:</b> работает в продакшене: arsenalcom.ru.</p></article>
-<article class="c"><h3>Arbarea Mobile</h3><p class="cm-sub">продакшн: мобильное приложение</p>
+<article class="c"><figure class="cm-shot"><img src="assets/case-arbarea.webp" alt="Приложение Arbarea: каталог, оплата, ИИ-консультант" loading="lazy" width="1280" height="800"></figure><h3>Arbarea Mobile</h3><p class="cm-sub">продакшн: мобильное приложение</p>
 <p class="r"><b>Было:</b> приложение готовилось к запуску.</p>
 <p class="r"><b>Сделал:</b> собрал фронтенд и настроил деплой на Vercel.</p>
 <p class="r"><b>Стало:</b> открывается с телефона в продакшене.</p></article>
