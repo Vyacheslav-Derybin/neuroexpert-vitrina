@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Автоклуб8: онлайн-запись для автосервиса">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1f19"/>
+      <stop offset="1" stop-color="#123127"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fd6a4"/>
+      <stop offset="1" stop-color="#16c98a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <circle cx="1180" cy="80" r="260" fill="#25d493" opacity="0.10"/>
+  <circle cx="80" cy="740" r="300" fill="#25d493" opacity="0.07"/>
+  <!-- шапка -->
+  <rect x="80" y="56" width="1120" height="64" rx="14" fill="#ffffff" opacity="0.04"/>
+  <circle cx="108" cy="88" r="10" fill="#16c98a"/>
+  <text x="132" y="95" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#e8f4ef">Автоклуб8</text>
+  <text x="1080" y="95" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#8fb8a8" text-anchor="end">онлайн-запись</text>
+  <!-- заголовок -->
+  <text x="80" y="200" font-family="Segoe UI,Arial,sans-serif" font-size="44" font-weight="700" fill="#f2faf6">Запись на ТО и ремонт</text>
+  <text x="80" y="246" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#8fb8a8">Услуга · время · подтверждение · напоминание · панель в цехе</text>
+  <!-- карточка выбора -->
+  <rect x="80" y="290" width="520" height="420" rx="20" fill="#ffffff" opacity="0.05"/>
+  <text x="116" y="348" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#e8f4ef">Выберите услугу</text>
+  <rect x="116" y="376" width="448" height="58" rx="12" fill="#ffffff" opacity="0.07"/>
+  <text x="140" y="413" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#cfe9dd">Замена масла и фильтров · 45 мин · 3 900 ₽</text>
+  <rect x="116" y="448" width="448" height="58" rx="12" fill="#ffffff" opacity="0.07"/>
+  <text x="140" y="485" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#cfe9dd">Шиномонтаж сезонный · 60 мин · от 2 800 ₽</text>
+  <rect x="116" y="520" width="448" height="58" rx="12" fill="#ffffff" opacity="0.07"/>
+  <text x="140" y="557" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#cfe9dd">Диагностика подвески · 40 мин · 2 400 ₽</text>
+  <rect x="116" y="592" width="448" height="58" rx="12" fill="#ffffff" opacity="0.07"/>
+  <text x="140" y="629" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#cfe9dd">Замена тормозных колодок · 50 мин · 3 200 ₽</text>
+  <!-- сетка слотов -->
+  <text x="700" y="348" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#e8f4ef">Сегодня, 5 декабря</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="19">
+    <rect x="700" y="372" width="150" height="48" rx="10" fill="url(#accent)"/>
+    <text x="775" y="403" fill="#0b1f18" text-anchor="middle" font-weight="700">09:00</text>
+    <rect x="862" y="372" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="937" y="403" fill="#cfe9dd" text-anchor="middle">10:00</text>
+    <rect x="1024" y="372" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="1099" y="403" fill="#cfe9dd" text-anchor="middle">11:00</text>
+    <rect x="700" y="432" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="775" y="463" fill="#cfe9dd" text-anchor="middle">12:00</text>
+    <rect x="862" y="432" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="937" y="463" fill="#cfe9dd" text-anchor="middle">13:00</text>
+    <rect x="1024" y="432" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="1099" y="463" fill="#cfe9dd" text-anchor="middle">14:00</text>
+    <rect x="700" y="492" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="775" y="523" fill="#cfe9dd" text-anchor="middle">15:00</text>
+    <rect x="862" y="492" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="937" y="523" fill="#cfe9dd" text-anchor="middle">16:00</text>
+    <rect x="1024" y="492" width="150" height="48" rx="10" fill="#ffffff" opacity="0.08"/>
+    <text x="1099" y="523" fill="#cfe9dd" text-anchor="middle">17:00</text>
+  </g>
+  <!-- подтверждение -->
+  <rect x="700" y="580" width="474" height="130" rx="16" fill="#16c98a" opacity="0.10"/>
+  <circle cx="740" cy="632" r="20" fill="#16c98a"/>
+  <path d="M730 632 l8 8 16-18" stroke="#0b1f18" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="776" y="628" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#e8f4ef">Заявка подтверждена</text>
+  <text x="776" y="660" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#8fb8a8">Код брони 4F2K · напомним за 2 часа</text>
+  <text x="776" y="690" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#8fb8a8">9:00 · замена масла и фильтров</text>
+</svg>

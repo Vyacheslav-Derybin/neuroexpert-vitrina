@@ -91,17 +91,24 @@ a.ch::before{content:"";width:7px;height:7px;margin-right:9px;border-radius:50%;
 @keyframes pulse{from{box-shadow:0 0 0 0 var(--glow)}to{box-shadow:0 0 0 10px transparent}}
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:56px 0 64px}
+.identity{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.identity .portrait{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--line);box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
+.identity span{font-size:14px;letter-spacing:.04em;color:var(--s)}
+.identity b{display:block;color:var(--t);font-size:16px;letter-spacing:0}
 .hero .lead{color:var(--s);font-size:18px;max-width:34em;margin-top:18px;margin-bottom:32px}
 .hero .stats{display:flex;flex-wrap:wrap;gap:10px}
 /* карточки */
-.cards{display:grid;gap:22px;margin-top:36px}
+.cards{display:grid;gap:26px;margin-top:36px}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
-.card{position:relative;--mx:50%;--my:0;background:color-mix(in oklch,var(--cd) 72%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);transition:transform .3s;display:flex;flex-direction:column;gap:12px;padding:28px}
+.card{position:relative;--mx:50%;--my:0;background:color-mix(in oklch,var(--cd) 72%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);transition:transform .3s;display:flex;flex-direction:column;gap:14px;padding:18px 22px 24px}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),var(--a2),var(--a1) 40%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in oklch,var(--a1) 15%,transparent),transparent 70%)}
 .card:hover{transform:translateY(-2px)}
 .card:hover::before,.card:hover::after{opacity:1}
+.thumb{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;background:color-mix(in oklch,var(--t) 4%,transparent)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.card:hover .thumb img{transform:scale(1.04)}
 .card .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .card .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--s);white-space:nowrap;letter-spacing:.02em;text-transform:uppercase}
 .card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2.4s infinite}
@@ -140,6 +147,7 @@ footer a:hover{color:var(--t)}
 
 <main>
 <section class="hero"><div class="w">
+<div class="identity"><img class="portrait" src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="72" height="72" decoding="async"><span><b>Вячеслав Дерябин</b>Нижний Новгород · автоматизация данных и документов</span></div>
 <h1>Инструменты и демо</h1>
 <p class="lead">Всё, что я сделал, в одном месте: проекты в продакшне — отдельно, демо и инструменты — отдельно. Каждую карточку можно открыть и пощупать.</p>
 <div class="stats">
@@ -156,6 +164,7 @@ footer a:hover{color:var(--t)}
 <div class="cards">
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-arsenal.webp" alt="Сайт Арсенал: главная, каталог и форма заявки" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Арсенал</h3>
 <span class="tag prod">Продакшн</span>
@@ -169,6 +178,7 @@ footer a:hover{color:var(--t)}
 </article>
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-arbarea.webp" alt="Приложение Arbarea: каталог, оплата, ИИ-консультант" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Arbarea Mobile</h3>
 <span class="tag prod">Продакшн</span>
@@ -192,6 +202,7 @@ footer a:hover{color:var(--t)}
 <div class="cards">
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-avtoklub8.svg" alt="Автоклуб8: онлайн-запись для автосервиса" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Автоклуб8</h3>
 <span class="tag demo">Демо</span>
@@ -205,6 +216,7 @@ footer a:hover{color:var(--t)}
 </article>
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-ivanovs-photo.webp" alt="Ивановы: онлайн-запись для фотостудии" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Ивановы</h3>
 <span class="tag demo">Демо</span>
@@ -218,6 +230,7 @@ footer a:hover{color:var(--t)}
 </article>
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-grannat.webp" alt="ГРАННАТ: приложение для детской фотостудии" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>ГРАННАТ</h3>
 <span class="tag demo">Демо</span>
@@ -231,6 +244,7 @@ footer a:hover{color:var(--t)}
 </article>
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-print.png" alt="print-demo: образцы печатной продукции" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>print-demo</h3>
 <span class="tag demo">Демо</span>
@@ -254,6 +268,7 @@ footer a:hover{color:var(--t)}
 <div class="cards">
 
 <article class="card">
+<figure class="thumb"><img src="/assets/case-audit.webp" alt="Аудит сайта: отчёт с оценкой A–F" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Аудит сайта по домену</h3>
 <span class="tag tool">Инструмент</span>
@@ -267,6 +282,7 @@ footer a:hover{color:var(--t)}
 </article>
 
 <article class="card">
+<figure class="thumb"><img src="/assets/voice-avatar.webp" alt="Голосовой ассистент: аватар" loading="lazy" width="1280" height="800"></figure>
 <div class="head">
 <h3>Голосовой ассистент</h3>
 <span class="tag tool">Инструмент</span>
@@ -297,7 +313,6 @@ footer a:hover{color:var(--t)}
 </div></footer>
 
 <script>
-/* подсветка карточек за курсором */
 document.querySelectorAll(".card").forEach(function(c){
   function move(e){
     var r = c.getBoundingClientRect();
@@ -306,7 +321,6 @@ document.querySelectorAll(".card").forEach(function(c){
   }
   c.addEventListener("pointermove", move);
 });
-/* мобильное меню */
 document.querySelector(".mbtn").addEventListener("click", function(){
   var hd = document.querySelector(".hd"), nav = document.getElementById("nav");
   var open = hd.classList.toggle("open");
