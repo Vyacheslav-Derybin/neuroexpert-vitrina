@@ -37,21 +37,15 @@ h1{font-size:clamp(30px,5vw,60px);line-height:1.08;letter-spacing:-.025em;font-w
 h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-wrap:balance;margin-bottom:14px}
 h3{font-size:19px;line-height:1.3;font-weight:700}
 p,li{text-wrap:pretty}
-/* голосовой ассистент: компактная кнопка в правом верхнем углу + панель */
-.va-fab{position:fixed;top:84px;right:24px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.va-fab-btn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;border:1px solid color-mix(in oklch,var(--a2) 40%,var(--line));border-radius:999px;background:color-mix(in oklch,var(--cd) 86%,transparent);backdrop-filter:blur(12px);color:var(--t);font:700 13.5px/1 Manrope,Inter,sans-serif;cursor:pointer;box-shadow:0 12px 30px -14px var(--glow);transition:transform .2s,border-color .2s;white-space:nowrap}
-.va-fab-btn:hover{border-color:var(--a2);transform:translateY(-1px)}
-.va-fab-btn:active{transform:translateY(0)}
-.va-fab-mic{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink)}
-.va-fab-mic svg{width:13px;height:13px}
-.va-panel{width:min(370px,calc(100vw - 40px));padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in oklch,var(--cd) 90%,transparent);backdrop-filter:blur(14px);box-shadow:var(--sh),0 0 60px -24px var(--glow)}
-.va-panel[hidden]{display:none}
-.va-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.va-panel-head b{font-size:15px;color:var(--t)}
-.va-panel-close{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--s);font:600 12px/1 Manrope,Inter,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
-.va-panel-close:hover{border-color:var(--a2);color:var(--t)}
-.va-panel-note{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--s)}
-@media(max-width:640px){.va-fab{top:auto;bottom:16px;right:16px;left:16px;align-items:stretch}.va-fab-btn{justify-content:center}.va-panel{width:100%}}
+/* голосовой ассистент: всегда открытый аккуратный прямоугольный блок */
+.va-box{max-width:860px;margin:0 auto;padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:color-mix(in oklch,var(--cd) 88%,transparent);backdrop-filter:blur(14px);box-shadow:var(--sh),0 0 70px -30px var(--glow)}
+.va-box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.va-box-head h2{margin:0}
+.va-box-online{display:inline-flex;align-items:center;gap:7px;color:var(--s);font-size:13px;white-space:nowrap}
+.va-box-online i{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 12px var(--glow);animation:va-blink 2.4s ease-in-out infinite}
+@keyframes va-blink{50%{opacity:.35}}
+.va-box-note{margin:0 0 14px;color:var(--s);font-size:13.5px;max-width:44em}
+@media(max-width:640px){.va-box{padding:18px 16px}}
 /* фон */
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,oklch(.22 .04 var(--h)/.5),var(--bg) 72%)}
 .bg i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform,opacity;opacity:.5}
@@ -177,17 +171,13 @@ footer a:hover{color:var(--t)}
 </div>
 </div></section>
 
-<div class="va-fab" id="vaFab">
-<button class="va-fab-btn" type="button" aria-expanded="false" aria-controls="vaPanel">
-<span class="va-fab-mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
-<span class="va-fab-lbl">Голосовой ассистент</span>
-</button>
-<div class="va-panel" id="vaPanel" hidden>
-<div class="va-panel-head"><b>Голосовой ассистент</b><button class="va-panel-close" type="button" aria-label="Закрыть">Закрыть ×</button></div>
-<p class="va-panel-note">Отвечает вслух: услуги, сроки, пилот. Запись не ведётся.</p>
+<section id="voice" class="rv"><div class="w">
+<div class="va-box">
+<div class="va-box-head"><h2>Голосовой ассистент</h2><span class="va-box-online"><i aria-hidden="true"></i>онлайн</span></div>
+<p class="va-box-note">Отвечает вслух: услуги, сроки, пилот. Запись не ведётся.</p>
 <div class="va" id="voice-agent"></div>
 </div>
-</div>
+</div></section>
 
 <section id="prod"><div class="w">
 <div class="group">
@@ -351,7 +341,7 @@ footer a:hover{color:var(--t)}
 <div class="stack"><span class="ch">Web Audio</span><span class="ch">WebSocket</span><span class="ch">AI</span></div>
 <div class="foot">
 <span class="note">статус: <b>работает</b></span>
-<button class="b" type="button" data-va-open>Поговорить →</button>
+<a class="b" href="#voice">Поговорить →</a>
 </div>
 </article>
 
@@ -387,23 +377,6 @@ document.querySelector(".mbtn").addEventListener("click", function(){
   this.setAttribute("aria-expanded", open ? "true" : "false");
   if (open) nav.querySelector("a").focus();
 });
-(function(){
-  var fab = document.getElementById("vaFab");
-  if (!fab) return;
-  var btn = fab.querySelector(".va-fab-btn");
-  var panel = document.getElementById("vaPanel");
-  var close = fab.querySelector(".va-panel-close");
-  function setOpen(open){
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) setTimeout(function(){ panel.querySelector("button, a") && panel.querySelector("button, a").focus(); }, 50);
-  }
-  btn.addEventListener("click", function(){ setOpen(panel.hidden); });
-  close.addEventListener("click", function(){ setOpen(false); });
-  document.querySelectorAll("[data-va-open]").forEach(function(el){
-    el.addEventListener("click", function(){ setOpen(true); });
-  });
-})();
 </script>
 <script type="module">
 import { initVoiceAgent } from "/voice/ui.js?v=14";
