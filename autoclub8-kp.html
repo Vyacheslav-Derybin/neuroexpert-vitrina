@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Автоклуб8 — коммерческое предложение</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { background: var(--paper); }
+  .kp-wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+  .kp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .kp-logo { width: 46px; height: 46px; display: grid; place-items: center; background: var(--brand); color: #fff; font: 700 19px/1 var(--font-num); border-radius: var(--r); }
+  .kp-head strong { font-size: 18px; display: block; }
+  .kp-head small { color: var(--ink-3); }
+  .kp-hero { border-top: 4px solid var(--brand); background: var(--surface); padding: 26px 28px; box-shadow: var(--shadow); }
+  .kp-hero h1 { font-size: 30px; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .kp-hero p { color: var(--ink-2); margin: 0; font-size: 15px; }
+  .kp-section { margin-top: 26px; background: var(--surface); border: 1px solid var(--line); padding: 22px 26px; }
+  .kp-section h2 { font-size: 18px; margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; }
+  .kp-section h2 .n { color: var(--brand); font: 700 14px/1 var(--font-num); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 9px; }
+  .kp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .kp-card { border: 1px solid var(--line); border-top: 3px solid var(--brand); padding: 14px 16px; background: var(--brand-tint); }
+  .kp-card h3 { margin: 0 0 6px; font-size: 15px; }
+  .kp-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .kp-list { margin: 0; padding: 0; list-style: none; }
+  .kp-list li { padding: 9px 0 9px 22px; position: relative; border-bottom: 1px solid var(--grid-line); font-size: 14.5px; }
+  .kp-list li:last-child { border-bottom: 0; }
+  .kp-list li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+  .kp-price { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px; }
+  .kp-price .kp-card { text-align: center; }
+  .kp-price .big { font: 700 26px/1.1 var(--font-num); color: var(--brand-deep); display: block; margin-bottom: 6px; }
+  .kp-links { margin-top: 30px; background: var(--surface); border: 1px solid var(--line); padding: 24px 26px; text-align: center; }
+  .kp-links h2 { margin: 0 0 6px; font-size: 20px; }
+  .kp-links p { color: var(--ink-2); margin: 0 0 18px; font-size: 14px; }
+  .kp-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .kp-buttons .btn { min-width: 220px; justify-content: center; }
+  .kp-note { margin-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+  .kp-foot { margin-top: 24px; text-align: center; color: var(--ink-3); font-size: 12.5px; }
+  .kp-contacts { margin-top: 10px; font-size: 14px; }
+  .kp-contacts a { color: var(--brand-deep); }
+  @media (max-width: 560px) {
+    .kp-wrap { padding: 24px 16px 48px; }
+    .kp-hero, .kp-section, .kp-links { padding: 18px 18px; }
+    .kp-hero h1 { font-size: 24px; }
+    .kp-buttons .btn { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="kp-wrap">
+
+  <div class="kp-head">
+    <span class="kp-logo">A8</span>
+    <div><strong>Автоклуб8</strong><small>коммерческое предложение · онлайн-запись</small></div>
+  </div>
+
+  <section class="kp-hero">
+    <h1>Клиент записывается сам.<br>Администратор видит смену. Все получают сообщения.</h1>
+    <p>Готовый комплект для автосервиса: онлайн-запись, админка, напоминания в Telegram/MAX, панель для монитора. Всё на одной базе, без установки и без доступа к вашей CRM.</p>
+  </section>
+
+  <section class="kp-section">
+    <h2><span class="n">01</span> Что входит в комплект</h2>
+    <div class="kp-grid">
+      <div class="kp-card"><h3>Онлайн-запись</h3><p>Клиент за 4 шага выбирает услугу, свободное время, автомобиль и оставляет телефон. Подтверждение с номером и «в календарь».</p></div>
+      <div class="kp-card"><h3>Админка смены</h3><p>Колонки статусов: записан → подтверждён → в работе → готов → выдан. Неявки, загрузка постов, корпоративные парки.</p></div>
+      <div class="kp-card"><h3>Сообщения клиенту</h3><p>Подтверждение, «в работе», «готово», напоминания за день и за 2 часа — в Telegram и российском MAX.</p></div>
+      <div class="kp-card"><h3>Панель для монитора</h3><p>Живой дашборд: расписание дня, «что сейчас в работе», KPI. Открывается одной кнопкой рядом с админкой.</p></div>
+    </div>
+  </section>
+
+  <section class="kp-section">
+    <h2><span class="n">02</span> Как это выглядит</h2>
+    <ul class="kp-list">
+      <li><b>Клиент</b> — форма записи: услуга, дата, свободное время, марка/модель с поиском, телефон.</li>
+      <li><b>Администратор</b> — смена в колонках статусов, лента сообщений клиенту, напоминания на завтра.</li>
+      <li><b>Панель</b> — живой экран для монитора в цехе или офисе.</li>
+      <li><b>Бот</b> — клиент записывается прямо в мессенджере, статусы приходят туда же.</li>
+    </ul>
+  </section>
+
+  <section class="kp-section">
+    <h2><span class="n">03</span> Этапы</h2>
+    <ul class="kp-list">
+      <li><b>Пилот (бесплатно)</b> — показываю демо на ваших данных за 10–30 минут.</li>
+      <li><b>Согласование</b> — услуги и цены с вашего сайта, схема полей, срок и стоимость.</li>
+      <li><b>Подключение</b> — токены мессенджеров, публикация, настройка мастеров и постов.</li>
+      <li><b>Обучение и поддержка</b> — 30 минут администратору, памятка, бэкапы и обновления.</li>
+    </ul>
+  </section>
+
+  <section class="kp-section">
+    <h2><span class="n">04</span> Стоимость (ориентиры)</h2>
+    <div class="kp-price">
+      <div class="kp-card"><span class="big">0 ₽</span>Пилот на ваших данных</div>
+      <div class="kp-card"><span class="big">20–35 тыс ₽</span>Постоянная версия комплекта, разово</div>
+      <div class="kp-card"><span class="big">3–5 тыс ₽</span>Поддержка и канал уведомлений, в месяц</div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--ink-2)">Точные условия фиксируем в договоре до старта.</p>
+  </section>
+
+  <section class="kp-section">
+    <h2><span class="n">05</span> Кто я</h2>
+    <p style="margin:0 0 10px;font-size:14.5px;color:var(--ink-2)"><b style="color:var(--ink)">Вячеслав Дерябин</b>, Нижний Новгород. 15 лет в строительстве, 10 — инженером: сметы и проектная документация изнутри. Делаю автоматизацию данных и документов, ботов, ИИ-агентов и сайты.</p>
+    <div class="kp-contacts">
+      Витрина работ: <a href="https://ai-deryabin.ru" target="_blank" rel="noopener">ai-deryabin.ru</a> · Telegram: <a href="https://t.me/Vyacheslav_Neuro" target="_blank" rel="noopener">@Vyacheslav_Neuro</a> · Почта: <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
+    </div>
+  </section>
+
+  <section class="kp-links">
+    <h2>Посмотрите сами</h2>
+    <p>Демо работающее: запись, админка и панель. Ниже две кнопки — демо и моя витрина с другими работами.</p>
+    <div class="kp-buttons">
+      <a class="btn btn-primary" href="https://tracy-fired-attachments-disco.trycloudflare.com/">Смотреть демо</a>
+      <a class="btn btn-ghost" href="https://ai-deryabin.ru/" target="_blank" rel="noopener">Мое портфолио</a>
+    </div>
+    <p class="kp-note">Демо показывается на встрече; после подключения домена и токенов станет доступно по ссылке.</p>
+  </section>
+
+  <div class="kp-foot">Автоклуб8 · демо-данные тестовые · без доступа к вашей CRM</div>
+
+</main>
+</body>
+</html>
