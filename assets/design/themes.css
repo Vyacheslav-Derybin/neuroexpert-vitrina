@@ -31,7 +31,7 @@ html[data-theme="glass"]{
 
 /* шапка и панели: плоский цвет и волоск, никакого blur */
 html[data-theme="glass"] .site-header{background:var(--paper-2);border-bottom-color:var(--line-2)}
-html[data-theme="glass"] .site-header.is-scrolled{box-shadow:0 10px 30px -26px rgb(0 0 0 / .7)}
+html[data-theme="glass"] .site-header.is-scrolled{box-shadow:var(--shadow-header-dark)}
 html[data-theme="glass"] .top .cta{background:var(--ink);color:var(--paper)}
 
 html[data-theme="glass"] .case-card,

@@ -30,6 +30,9 @@
   /* тени */
   --shadow-soft:0 24px 48px -34px rgb(21 21 16 / .38);
   --shadow-panel:0 18px 40px -30px rgb(21 21 16 / .28);
+  --shadow-header:0 10px 30px -26px rgb(21 21 16 / .45);
+  --shadow-header-dark:0 10px 30px -26px rgb(0 0 0 / .7);
+  --header-h:72px;
 
   /* шрифты */
   --font-display:"Unbounded","Arial Black",sans-serif;
