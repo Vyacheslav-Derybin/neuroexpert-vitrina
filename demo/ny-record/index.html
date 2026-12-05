@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Праздничная запись + подарочный сертификат — демо</title>
+<meta name="description" content="Демо новогоднего пакета для салонов и студий: онлайн-запись на праздничные даты и подарочные сертификаты с кодами.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/base.css">
+<style>
+:root{--ny:#1f4d3b;--ny-deep:#0f2b21;--ny-gold:#c9a227;--ny-gold-ink:#8a6d14;--ny-line:rgb(15 43 33/.16)}
+body{background:var(--paper)}
+.ny-hero{background:var(--ny-deep);color:var(--paper-3);padding:clamp(40px,6vw,80px) 0 clamp(32px,5vw,56px)}
+.ny-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center}
+.ny-hero h1{color:var(--paper-3);font-size:clamp(30px,4.6vw,56px);line-height:.98;letter-spacing:-.04em;max-width:18ch;margin:var(--sp-4) 0 0}
+.ny-hero .lead{color:var(--paper-on-dark);max-width:46ch;margin-top:var(--sp-5);font-size:var(--text-lg)}
+.ny-hero .chip{display:inline-flex;align-items:center;gap:var(--sp-2);font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ny-gold)}
+.ny-hero .chip::before{content:"";width:7px;height:7px;background:var(--ny-gold)}
+.ny-card{background:var(--paper-3);border:1px solid var(--ny-line);box-shadow:var(--shadow-soft);padding:var(--sp-6)}
+.ny-card h2{margin:0 0 var(--sp-3);font-size:var(--text-md);font-family:var(--font-mono);font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ny-deep)}
+.actions{display:grid;gap:var(--sp-3)}
+.svc{display:flex;justify-content:space-between;gap:var(--sp-4);align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.svc:last-of-type{border-bottom:0}
+.svc b{font-size:var(--text-base);font-weight:600}
+.svc span{font:400 var(--text-xs)/1.4 var(--font-mono);color:var(--muted);white-space:nowrap}
+.svc .pick{width:18px;height:18px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:all var(--dur-1) var(--ease)}
+.svc.on .pick{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
+.svc:hover{background:var(--paper-2)}
+.ny-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-4)}
+.slot{border:1px solid var(--line-2);padding:10px 8px;text-align:center;font:400 var(--text-sm)/1.2 var(--font-mono);cursor:pointer;transition:all var(--dur-1) var(--ease)}
+.slot small{display:block;color:var(--muted);font-size:var(--text-2xs);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
+.slot.on{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
+.slot.on small{color:var(--paper-on-dark)}
+.slot.taken{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.book{padding:10px 0 0;border-top:1px solid var(--line-2);margin-top:var(--sp-5)}
+.book .btn{width:100%}
+.confirm{margin-top:var(--sp-4);border:1px solid var(--ny);padding:var(--sp-4);font-size:var(--text-md);line-height:1.6}
+.confirm b{color:var(--ny)}
+.ny-body{padding:var(--section) 0}
+.ny-body h2{font-size:clamp(24px,3.4vw,38px);margin:0 0 var(--sp-4);max-width:22ch}
+.ny-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);margin-top:var(--sp-6)}
+.ny-facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
+.ny-facts li{display:flex;justify-content:space-between;gap:var(--sp-4);padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--text-md)}
+.ny-facts b{font-family:var(--font-mono);font-weight:500;color:var(--ny-deep)}
+.gift{background:linear-gradient(135deg,var(--paper-3),#f7f0d9);border:1px solid var(--ny-line);padding:var(--sp-6)}
+.gift .codeout{margin:var(--sp-4) 0;padding:var(--sp-4);border:2px dashed var(--ny-gold);text-align:center;font:600 clamp(26px,4vw,40px)/1 var(--font-mono);letter-spacing:.12em;color:var(--ny-deep)}
+.gift input{width:100%;min-height:44px;background:var(--paper);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-md) var(--font-mono)}
+.gift .row{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}
+.gift .check{margin-top:var(--sp-3);font-size:var(--text-md)}
+.gift .check.ok{color:var(--ny)}
+.gift .check.bad{color:var(--danger)}
+.ny-final{background:var(--ink);color:var(--paper-3);padding:var(--sp-8);margin-top:var(--sp-12)}
+.ny-final h3{color:var(--paper-3);font-size:clamp(22px,3vw,32px);margin:0 0 var(--sp-3)}
+.ny-final p{color:var(--paper-on-dark);max-width:48ch;margin:0 0 var(--sp-5)}
+@media(max-width:900px){.ny-hero .wrap{grid-template-columns:1fr}.ny-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.ny-slots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<section class="ny-hero">
+<div class="wrap">
+<div>
+<p class="chip">Новогодний пакет · демо</p>
+<h1>Запись на праздник — без звонков</h1>
+<p class="lead">Клиент сам выбирает свободные даты и получает подтверждение. Вы — уведомление в Telegram. Подарочные сертификаты с кодами — в подарок к запуску.</p>
+</div>
+<div class="ny-card">
+<h2>Запись · пример</h2>
+<div class="actions">
+<div class="svc on" data-svc="Семейная фотосессия" tabindex="0" role="button" aria-pressed="true"><b>Семейная фотосессия</b><span>3 500 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
+<div class="svc" data-svc="Предпраздничная укладка" tabindex="0" role="button" aria-pressed="false"><b>Предпраздничная укладка</b><span>1 800 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
+<div class="svc" data-svc="Праздничный маникюр" tabindex="0" role="button" aria-pressed="false"><b>Праздничный маникюр</b><span>2 200 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
+</div>
+<div class="ny-slots">
+<div class="slot" data-day="Сегодня" data-time="18:00"><span>18:00</span><small>сегодня</small></div>
+<div class="slot on" data-day="Завтра" data-time="12:30"><span>12:30</span><small>завтра</small></div>
+<div class="slot taken"><span>15:00</span><small>завтра</small></div>
+<div class="slot" data-day="Пн" data-time="10:00"><span>10:00</span><small>27.12</small></div>
+<div class="slot" data-day="Ср" data-time="14:30"><span>14:30</span><small>29.12</small></div>
+<div class="slot" data-day="Пт" data-time="11:00"><span>11:00</span><small>31.12</small></div>
+</div>
+<div class="book"><button class="btn p" id="bookBtn" type="button">Записаться</button></div>
+<div class="confirm" id="confirm" hidden></div>
+</div>
+</div>
+</section>
+
+<main id="main" class="ny-body">
+<div class="wrap">
+<h2>Что входит в пакет</h2>
+<div class="ny-grid">
+<div>
+<ul class="ny-facts">
+<li><span>Онлайн-запись на праздничные даты</span><b>24/7</b></li>
+<li><span>Подтверждение и код брони клиенту</span><b>авто</b></li>
+<li><span>Уведомления владельцу</span><b>Telegram</b></li>
+<li><span>Панель администратора: даты, статусы</span><b>включено</b></li>
+<li><span>Запуск</span><b>3–5 дней</b></li>
+</ul>
+</div>
+<div class="gift">
+<h2 style="font-size:var(--text-lg)">Подарочный сертификат</h2>
+<p style="color:var(--muted);font-size:var(--text-sm);max-width:44ch;margin:0 0 var(--sp-3)">Генератор кодов: вручите клиентам подарок, который не потеряется.</p>
+<button class="btn" id="genBtn" type="button">Сгенерировать код</button>
+<div class="codeout" id="codeOut">NY-----</div>
+<div class="row"><input id="codeIn" placeholder="Введите код, например NY-A1B2" aria-label="Код сертификата"><button class="btn sm" id="checkBtn" type="button">Проверить</button></div>
+<div class="check" id="checkOut"></div>
+</div>
+</div>
+
+<div class="ny-final">
+<h3>Это демо. Соберу такое под вашу нишу — до оплаты</h3>
+<p>Даты, услуги, цены и дизайн — под вас. Клиент видит рабочую запись до того, как вы заплатите.</p>
+<div class="row"><a class="btn p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="/tools/">Другие демо</a></div>
+</div>
+</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var svc=null,day=null;
+var svcs=[].slice.call(document.querySelectorAll(".svc"));
+var slots=[].slice.call(document.querySelectorAll(".slot"));
+var $=function(id){return document.getElementById(id)};
+function setSvc(el){svcs.forEach(function(s){s.classList.toggle("on",s===el);s.setAttribute("aria-pressed",s===el?"true":"false")});svc=el.dataset.svc}
+function setSlot(el){slots.forEach(function(s){s.classList.toggle("on",s===el)});day=el.dataset.day+" "+el.dataset.time}
+svcs.forEach(function(el){el.addEventListener("click",function(){setSvc(el)});el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSvc(el)}})});
+slots.forEach(function(el){el.addEventListener("click",function(){if(!el.classList.contains("taken"))setSlot(el)})});
+$("bookBtn").addEventListener("click",function(){
+  if(!svc||!day){$("confirm").hidden=false;$("confirm").innerHTML="<b>Выберите услугу и свободное время.</b>";return}
+  var code="NY-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  $("confirm").hidden=false;
+  $("confirm").innerHTML="Запись подтверждена:<br><b>"+svc+"</b> · "+day+"<br>Код брони: <b>"+code+"</b><br>Уведомление владельцу отправлено (в демо — имитация).";
+  $("bookBtn").textContent="Записаться ещё";
+});
+var codes={};
+$("genBtn").addEventListener("click",function(){
+  var code="NY-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  codes[code]=true;$("codeOut").textContent=code;$("checkOut").textContent="Код активен. Передайте его клиенту.";
+  $("checkOut").className="check ok";
+});
+$("checkBtn").addEventListener("click",function(){
+  var v=$("codeIn").value.trim().toUpperCase();
+  var out=$("checkOut");
+  if(codes[v]){out.textContent="Сертификат действителен. Сумма к списанию — по номиналу.";out.className="check ok"}
+  else{out.textContent="Код не найден или уже использован.";out.className="check bad"}
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комплект КС-2 / КС-3: форма заказчика + проверки — демо</title>
+<meta name="description" content="Демо автоматизации сдачи документов: загрузите форму заказчика, вставьте данные сметы — комплект КС-2/КС-3 с контурами проверок.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/base.css">
+<link rel="stylesheet" href="/assets/design/app.css">
+<style>
+.app-body{max-width:1080px}
+.file-in{display:block;min-height:44px;border:1px dashed var(--line-2);background:var(--paper);padding:var(--sp-3);font:400 var(--text-sm)/1.4 var(--font-mono);color:var(--muted);width:100%;margin-bottom:var(--sp-3);cursor:pointer}
+.mapbox{display:grid;gap:var(--sp-2);margin-top:var(--sp-4)}
+.mapline{display:grid;grid-template-columns:180px 1fr;gap:var(--sp-3);align-items:center;font-size:var(--text-sm)}
+.mapline span{font-family:var(--font-mono);color:var(--muted)}
+.mapline select{min-height:38px;background:var(--paper-3);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-sm) var(--font-mono)}
+@media(max-width:560px){.mapline{grid-template-columns:1fr;gap:var(--sp-1)}.mapline select{width:100%}}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
+.params label{display:grid;gap:4px;font-size:var(--text-xs);color:var(--muted);font-family:var(--font-mono)}
+.params input,.params select{min-height:40px;background:var(--paper-3);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-md) var(--font-body)}
+.docs{display:grid;gap:var(--sp-6);margin-top:var(--sp-8)}
+.docs>*{min-width:0}
+.doc{border:1px solid var(--line-2);background:var(--paper-3);box-shadow:var(--shadow-panel)}
+.doc-head{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line-2)}
+.doc-head h3{margin:0;font-size:var(--text-md);font-family:var(--font-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.doc-head .hint{margin-left:auto;font:400 var(--text-2xs)/1.4 var(--font-mono);color:var(--muted)}
+.doc-body{padding:var(--sp-5);overflow-x:auto;font-family:var(--font-mono);font-size:var(--text-xs)}
+.doc-body table{width:100%;border-collapse:collapse;min-width:760px}
+.doc-body th,.doc-body td{border:1px solid var(--line-2);padding:6px 8px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--paper-2);font-weight:500}
+.doc-body .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-body .b td{background:var(--paper-2);font-weight:600}
+.doc-body td.warn{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.doc-body td.err{background:color-mix(in srgb,var(--danger) 16%,transparent)}
+.summ{font-size:var(--text-sm)}
+.checklist{display:grid;gap:var(--sp-2)}
+.cl{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-2);font-size:var(--text-sm)}
+.cl .dot{flex:none;width:10px;height:10px;margin-top:5px;background:var(--green)}
+.cl.err .dot{background:var(--danger)}
+.cl.warn .dot{background:var(--accent)}
+.cl b{font-weight:600;color:var(--ink)}
+.cl.err b{color:var(--danger)}
+.cl.warn b{color:var(--accent-ink)}
+.cl span{color:var(--muted)}
+.cl[hidden]{display:none}
+.print-btn{margin-top:var(--sp-6)}
+@media print{.no-print{display:none!important}body{background:#fff}.app-body{max-width:none}.doc{box-shadow:none;border:none;page-break-after:always}.doc-body{padding:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+<nav class="site-nav" id="site-nav" aria-label="Разделы">
+<a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/" aria-current="page">Инструменты</a><a href="/blog/">Блог</a>
+</nav>
+<a class="header-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
+</div>
+</header>
+
+<main id="main">
+<section class="app-head"><div class="wrap">
+<p class="crumb"><a href="/">Главная</a><span>/</span><a href="/tools/">Инструменты</a><span>/</span><span aria-current="page">Комплект КС-2 / КС-3</span></p>
+<p class="eyebrow mt-4">Демо · стройка</p>
+<h1>Комплект КС-2 / КС-3: форма заказчика + проверки</h1>
+<p class="lead">Загрузите форму заказчика (шаблон), вставьте данные из сметы — документы соберутся по вашей форме, а контуры проверок поймают ошибки до отправки.</p>
+<p class="meta">Работает в браузере, ничего не отправляется на сервер. Первая строка шаблона и данных — заголовки. Разделитель — табуляция, точка с запятой или запятая.</p>
+</div></section>
+
+<div class="wrap app-body">
+
+<div class="card no-print">
+<h2>Форма заказчика</h2>
+<p class="dm-sub" style="color:var(--muted);font-size:var(--text-sm);max-width:70ch;margin-bottom:var(--sp-3)">Заказчик прислал свой шаблон? Загрузите его — система сопоставит колонки и будет строить комплект по этой форме. Шаблон: текст с заголовками в первой строке.</p>
+<input type="file" id="formFile" class="file-in" accept=".csv,.txt,text/plain,text/csv" aria-label="Загрузить шаблон формы">
+<textarea id="formSrc" rows="4" spellcheck="false" aria-label="Шаблон формы заказчика"></textarea>
+<div class="controls">
+<button class="btn" id="formEx" type="button">Пример формы</button>
+<button class="btn" id="mapBtn" type="button">Сопоставить колонки</button>
+<button class="btn p" id="formUse" type="button">Применить форму</button>
+</div>
+<div class="mapbox" id="mapBox"></div>
+</div>
+
+<div class="card no-print">
+<h2>Исходные данные</h2>
+<div class="params">
+<label>Подрядчик<input id="pContractor" value="ООО «СтройУслуга»"></label>
+<label>Заказчик / генподрядчик<input id="pClient" value="ООО «ГенСтройИнвест»"></label>
+<label>Объект<input id="pObject" value="Жилой дом № 4, корпус 2"></label>
+<label>Договор №<input id="pDogovor" value="17/26-СМР"></label>
+<label>Сумма договора, ₽<input id="pDogSum" type="number" value="5000000"></label>
+<label>Отчётный период<input id="pPeriod" value="Декабрь 2026"></label>
+<label>Накопление с начала работ, ₽<input id="pAccum" type="number" value="1830000"></label>
+<label>НДС<select id="pNds"><option value="20">20%</option><option value="0">без НДС</option></select></label>
+</div>
+<textarea id="src" rows="8" spellcheck="false" aria-label="Таблица сметы">Код;Наименование;Ед.;Кол-во;Цена;Сумма
+1;Разработка грунта экскаватором;м³;1240;180;223200
+2;Устройство песчаной подсыпки;м³;186;520;96720
+3;Бетонирование фундамента В15;м³;64;3900;249600
+4;Кладка наружных стен, газоблок;м²;312;1450;452400
+5;Монтаж перекрытий, плиты ПК;шт;96;3400;326400
+6;Кровельные работы, металлочерепица;м²;418;1260;526680
+7;Устройство полов, стяжка 70 мм;м²;240;790;189600</textarea>
+<div class="controls">
+<button class="btn p" id="gen" type="button">Сформировать комплект и проверить</button>
+<button class="btn" id="ex" type="button">Пример</button>
+<button class="btn" id="clear" type="button">Очистить</button>
+</div>
+</div>
+
+<div class="card no-print" id="checkCard" hidden>
+<h2>Контуры проверок</h2>
+<div class="checklist" id="checklist"></div>
+</div>
+
+<div class="docs" id="docs"></div>
+
+<div class="row print-btn no-print"><button class="btn p" id="print" type="button">Печать / сохранить PDF</button><a class="btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Нужен на ваших данных → Telegram</a></div>
+
+<p class="note no-print">Это демо форматов и проверок. Под ваши формы, шапки и требования генподрядчика собираю комплект за 1–2 дня. Один комплект документов — 500 ₽, без ежемесячной платы.</p>
+
+</div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
+<span class="footer-links"><a href="/">Главная</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a></span>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SAMPLE="Код;Наименование;Ед.;Кол-во;Цена;Сумма\n1;Разработка грунта экскаватором;м³;1240;180;223200\n2;Устройство песчаной подсыпки;м³;186;520;96720\n3;Бетонирование фундамента В15;м³;64;3900;249600\n4;Кладка наружных стен, газоблок;м²;312;1450;452400\n5;Монтаж перекрытий, плиты ПК;шт;96;3400;326400\n6;Кровельные работы, металлочерепица;м²;418;1260;526680\n7;Устройство полов, стяжка 70 мм;м²;240;790;189600";
+var FORM_SAMPLE="№ п/п;Наименование работ;Обоснование;Ед. изм.;Объём;Стоимость, руб.\n1;Разработка грунта;ТЕР 01-01-030;м³;1240;223200\n2;Подсыпка песчаная;ТЕР 01-02-001;м³;186;96720\n3;Бетонирование фундамента;ТЕР 06-01-001;м³;64;249600\n4;Кладка газоблок;ТЕР 08-02-001;м²;312;452400\n5;Монтаж плит перекрытий;ТЕР 07-05-011;шт;96;326400\n6;Кровля из металлочерепицы;ТЕР 12-01-007;м²;418;526680\n7;Стяжка полов 70 мм;ТЕР 11-01-009;м²;240;189600";
+
+function splitLines(t){return t.replace(/\r/g,"").split("\n").filter(function(x){return x.trim()!==""})}
+function delim(line){if(line.indexOf("\t")>=0)return"\t";if(line.indexOf(";")>=0)return";";return","}
+function table(t){
+  var lines=splitLines(t);if(!lines.length)return null;
+  var d=delim(lines[0]);
+  return lines.map(function(l){return l.split(d).map(function(c){return c.trim()})});
+}
+function norm(s){return String(s).toLowerCase().replace(/[ё]/g,"е").replace(/[^a-zа-я0-9]/g,"")}
+var SYN={
+  code:["код","номер","шифр","позиция","кодпозиции","пп","nпп"],
+  name:["наименование","работы","наименованиеработ","составработ","видработ"],
+  unit:["ед","еденизмерения","единица","ед.изм","измерение","едизм","едизмерения"],
+  qty:["кол-во","количество","объём","объем","кол"],
+  price:["цена","расценка","ценазаед"],
+  sum:["сумма","стоимость","стоимостьработ","итого","всего"]
+};
+function findHeader(h,key){
+  var hn=norm(h);
+  var syn=SYN[key];
+  for(var i=0;i<syn.length;i++){if(hn===norm(syn[i]))return true}
+  if(key==="code"&&(hn==="n"||hn==="nпп"||hn==="пп"))return true;
+  if(key==="qty"&&hn.indexOf("кол")>=0)return true;
+  if(key==="sum"&&(hn.indexOf("стоимость")>=0||hn.indexOf("сумма")>=0))return true;
+  return false;
+}
+function detectHeaders(headers){
+  var map={code:-1,name:-1,unit:-1,qty:-1,price:-1,sum:-1};
+  headers.forEach(function(h,i){
+    for(var k in map){if(map[k]<0&&findHeader(h,k))map[k]=i}
+  });
+  return map;
+}
+/* --- состояние формы --- */
+var form={headers:[],map:detectHeaders(["Код","Наименование","Ед.","Кол-во","Цена","Сумма"])};
+function useForm(){
+  var rows=table($("formSrc").value);
+  if(!rows||!rows.length){alert("Вставьте шаблон формы (первая строка — заголовки).");return}
+  form.headers=rows[0];
+  var map=detectHeaders(rows[0]);
+  var missing=[];
+  if(map.name<0)missing.push("наименование");
+  if(map.qty<0)missing.push("кол-во/объём");
+  if(map.sum<0&&map.price<0)missing.push("сумма/цена");
+  if(missing.length){alert("В форме не найдены колонки: "+missing.join(", ")+". Заполните сопоставление вручную и нажмите «Сопоставить колонки».")}
+  form.map=map;
+  renderMap();
+}
+function renderMap(){
+  var box=$("mapBox");
+  if(!form.headers.length){box.innerHTML="";return}
+  var labels={code:"Код позиции",name:"Наименование",unit:"Ед. изм.",qty:"Кол-во / объём",price:"Цена",sum:"Сумма / стоимость"};
+  var lines=Object.keys(labels).map(function(k){
+    var sel=form.headers.map(function(h,i){
+      var sel2=i===form.map[k]?" selected":"";
+      return '<option value="'+i+'"'+sel2+'>'+h+'</option>';
+    }).join("");
+    return '<div class="mapline"><span>'+labels[k]+'</span><select data-key="'+k+'">'+sel+'</select></div>';
+  }).join("");
+  box.innerHTML="<div class='mapline' style='grid-template-columns:180px 1fr'><span style='font-weight:600'>Колонка формы</span><span style='color:var(--muted)'>поле документа</span></div>"+lines;
+  box.querySelectorAll("select").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      form.map[sel.dataset.key]=+sel.value;
+    });
+  });
+}
+function applyForm(){
+  var rows=table($("formSrc").value);
+  if(!rows||!rows.length){alert("Сначала загрузите или вставьте форму.");return}
+  form.headers=rows[0];
+  form.map=detectHeaders(rows[0]);
+  renderMap();
+  var s="Форма применена: "+form.headers.length+" колонок. Документы будут собираться по ней.";
+  $("formUse").textContent="✓ Применена";
+  setTimeout(function(){$("formUse").textContent="Применить форму"},1600);
+}
+/* --- парсинг данных по текущей форме --- */
+function parseData(t){
+  var rows=table(t);if(!rows)return null;
+  var headers=rows[0];
+  var map=detectHeaders(headers);
+  if(map.name<0)return null;
+  var extra=[];
+  headers.forEach(function(h,i){if(["code","name","unit","qty","price","sum"].every(function(k){return map[k]!==i}))extra.push({header:h,index:i})});
+  var out=rows.slice(1).map(function(r){
+    var g=function(i){return i>=0&&i<r.length?r[i]:""};
+    var qty=parseFloat(String(g(map.qty)).replace(",","."))||0;
+    var price=parseFloat(String(g(map.price)).replace(",","."))||0;
+    var sum=parseFloat(String(g(map.sum)).replace(",","."))||0;
+    if(!sum&&qty&&price)sum=qty*price;
+    var row={code:g(map.code),name:g(map.name),unit:g(map.unit),qty:qty,price:price,sum:sum,raw:r};
+    if(map.code<0)row.code="";
+    return row;
+  }).filter(function(r){return r.name});
+  return {headers:headers,map:map,extra:extra,rows:out};
+}
+function money(v){return Math.round(v*100)/100}
+function fmt(v){return v.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}
+var HUND=["","сто","двести","триста","четыреста","пятьсот","шестьсот","семьсот","восемьсот","девятьсот"];
+var TENS=["","десять","двадцать","тридцать","сорок","пятьдесят","шестьдесят","семьдесят","восемьдесят","девяносто"];
+var ONES=["","один","два","три","четыре","пять","шесть","семь","восемь","девять","десять","одиннадцать","двенадцать","тринадцать","четырнадцать","пятнадцать","шестнадцать","семнадцать","восемнадцать","девятнадцать"];
+function trio(n,sex){
+  var s="";
+  var h=Math.floor(n/100),r=n%100;
+  if(h)s+=HUND[h]+" ";
+  if(r<20&&r>0)s+=ONES[r]+" ";
+  else if(r){
+    s+=TENS[Math.floor(r/10)]+" ";
+    var u=r%10;
+    if(u)s+=ONES[u]+" ";
+  }
+  return s.trim();
+}
+function wordNum(n){
+  if(n===0)return "ноль";
+  var s="";
+  var m=Math.floor(n/1000000),t=Math.floor((n%1000000)/1000),r=n%1000;
+  if(m){
+    s+=trio(m,false)+" миллион"+(m%10===1&&m%100!==11?"":m%10>=2&&m%10<=4&&(m%100<12||m%100>14)?"а":"ов")+" ";
+  }
+  if(t){
+    var u=t%10,t1=t%100;
+    s+=trio(t,false)+" тысяч"+(u===1&&t1!==11?"а":u>=2&&u<=4&&(t1<12||t1>14)?"и":"")+" ";
+  }
+  if(r)s+=trio(r,true)+" ";
+  return s.trim();
+}
+function propis(v){
+  var rub=Math.floor(v),kop=Math.round((v-rub)*100);
+  var s=wordNum(rub)+" рубль"+(rub%10===1&&rub%100!==11?"":rub%10>=2&&rub%10<=4&&(rub%100<12||rub%100>14)?"я":"ей");
+  if(kop)s+=" "+kop+" копеек";
+  return s;
+}
+function cell(v,sev){return sev?(sev==="err"?"err":"warn"):""}
+/* --- проверки --- */
+function runChecks(data,params,sum){
+  var checks=[];
+  // контур 1: структура
+  if(data.map.name<0)checks.push({sev:"err",b:"Форма данных",t:"не найдена колонка «наименование»"});
+  else checks.push({sev:"ok",b:"Форма данных",t:"заголовки распознаны: "+data.headers.length+" колонок"});
+  if(data.map.qty<0)checks.push({sev:"warn",b:"Форма данных",t:"не найдена колонка «кол-во» — суммы будут приниматься как есть"});
+  // контур 2: арифметика
+  var arErr=0,arWarn=0;
+  data.rows.forEach(function(r){
+    if(r.qty&&r.price){
+      var calc=money(r.qty*r.price);
+      if(Math.abs(calc-r.sum)>Math.max(1,calc*0.005)){arWarn++;r._sev="warn"}
+    }
+    if(!isFinite(r.sum)||r.sum<0){arErr++}
+    if(r.qty<0||r.price<0){arErr++}
+  });
+  if(arErr)checks.push({sev:"err",b:"Арифметика",t:"найдено ошибок: "+arErr+" (отрицательные/некорректные значения)"});
+  else checks.push({sev:"ok",b:"Арифметика",t:"значения корректны"});
+  if(arWarn)checks.push({sev:"warn",b:"Арифметика",t:"расхождений «кол-во × цена ≠ сумма»: "+arWarn+" — помечены в акте"});
+  // контур 3: итоги
+  var calcSum=data.rows.reduce(function(a,r){return a+r.sum},0);
+  if(Math.abs(money(calcSum)-sum)>1)checks.push({sev:"err",b:"Итоги",t:"сумма позиций ("+fmt(calcSum)+") ≠ итогу акта ("+fmt(sum)+")"});
+  else checks.push({sev:"ok",b:"Итоги",t:"сумма позиций равна итогу: "+fmt(sum)});
+  // контур 4: договорные лимиты
+  if(params.dogSum>0){
+    var all=params.accum+sum;
+    if(all>params.dogSum*1.02)checks.push({sev:"err",b:"Лимиты договора",t:"накопление с начала работ ("+fmt(all)+") превышает сумму договора ("+fmt(params.dogSum)+")"});
+    else if(all>params.dogSum)checks.push({sev:"warn",b:"Лимиты договора",t:"накопление ("+fmt(all)+") близко к сумме договора ("+fmt(params.dogSum)+")"});
+    else checks.push({sev:"ok",b:"Лимиты договора",t:"накопление "+fmt(all)+" ≤ договора "+fmt(params.dogSum)});
+  }
+  // контур 5: дубли
+  var seen={},dups=0;
+  data.rows.forEach(function(r){if(r.code){if(seen[r.code])dups++;else seen[r.code]=true}});
+  if(dups)checks.push({sev:"warn",b:"Дубликаты",t:"повторяющиеся коды позиций: "+dups});
+  else checks.push({sev:"ok",b:"Дубликаты",t:"дубликатов нет"});
+  // контур 6: НДС
+  var n=params.nds?1.2:1;
+  var withNds=money(sum*n);
+  if(!params.nds)checks.push({sev:"ok",b:"НДС",t:"без НДС"});
+  else checks.push({sev:"ok",b:"НДС",t:"20% включён: "+fmt(withNds)+" ₽"});
+  return checks;
+}
+function renderChecks(checks){
+  var card=$("checkCard"),list=$("checklist");
+  card.hidden=false;
+  list.innerHTML=checks.map(function(c){
+    var cls=c.sev==="err"?"err":c.sev==="warn"?"warn":"ok";
+    return '<div class="cl '+cls+'"><i class="dot"></i><div><b>'+c.b+'</b> · <span>'+c.t+'</span></div></div>';
+  }).join("");
+}
+/* --- генерация --- */
+function ks2(data,sum){
+  var cols=["№","Наименование работ и затрат","№ позиции по смете","Ед.","Кол-во","Цена, ₽","Стоимость, ₽"];
+  var extra=data.extra.map(function(e){return e.header});
+  var head="<tr><th>"+cols.join("</th><th>")+"</th>"+extra.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr>";
+  var body=data.rows.map(function(r,i){
+    var cls=cell(0,r._sev);
+    var tds="<td>"+(i+1)+'</td><td>'+r.name+'</td><td>'+r.code+'</td><td>'+r.unit+'</td><td class="r '+cls+'">'+fmt(r.qty)+'</td><td class="r '+cls+'">'+fmt(r.price)+'</td><td class="r '+cls+'">'+fmt(r.sum)+'</td>';
+    tds+=extra.map(function(h,j){return "<td>"+(r.raw[data.extra[j].index]||"")+"</td>"}).join("");
+    return "<tr>"+tds+"</tr>";
+  }).join("");
+  var total='<tr class="b"><td colspan="6">Итого по акту</td><td class="r">'+fmt(sum)+'</td>'+extra.map(function(){return "<td></td>"}).join("")+"</tr>";
+  return head+body+total;
+}
+function ks3(data,sum,accum,nds){
+  var all=accum+sum;
+  var head="<tr><th>№</th><th>Наименование видов работ</th><th class=\"r\">Стоимость с начала работ, ₽</th><th class=\"r\">В т.ч. за отчётный период, ₽</th></tr>";
+  var body=data.rows.map(function(r,i){
+    return "<tr><td>"+(i+1)+'</td><td>'+r.name+'</td><td class="r">'+fmt(accum+r.sum)+'</td><td class="r">'+fmt(r.sum)+'</td></tr>';
+  }).join("");
+  var total='<tr class="b"><td colspan="2">Итого по справке</td><td class="r">'+fmt(all)+'</td><td class="r">'+fmt(sum)+'</td></tr>';
+  var ndsLine=nds?'<tr><td colspan="2">НДС 20%</td><td class="r">'+fmt(all*0.2)+'</td><td class="r">'+fmt(sum*0.2)+'</td></tr><tr class="b"><td colspan="2">Всего с НДС</td><td class="r">'+fmt(all*1.2)+'</td><td class="r">'+fmt(sum*1.2)+'</td></tr>':"";
+  return head+body+total+ndsLine;
+}
+function letter(p,sum,nds){
+  var total=nds?sum*1.2:sum;
+  return '<div class="summ"><p>Исх. № ______ от «___» _________ 2026 г.</p><p>Генподрядчику: <b>'+p.client+'</b></p>'+
+    '<p>Направляем Вам комплект документов по договору № <b>'+p.dogovor+'</b>, объект «<b>'+p.object+'</b>» за отчётный период: <b>'+p.period+'</b>.</p>'+
+    '<p>Стоимость выполненных работ за отчётный период — <b>'+fmt(sum)+'</b> ₽ ('+propis(sum)+')'+(nds?", в т.ч. НДС 20% — <b>"+fmt(sum*0.2)+"</b> ₽":"")+'.</p>'+
+    '<p>Всего по комплекту с учётом НДС — <b>'+fmt(total)+'</b> ₽.</p><p>Приложения:</p>'+
+    '<ol><li>Акт о приёмке выполненных работ по форме КС-2 — на '+p.rows+' л.</li><li>Справка о стоимости выполненных работ по форме КС-3 — на 1 л.</li><li>Реестр документов — на 1 л.</li></ol>'+
+    '<p>Подрядчик: ____________________ / '+p.contractor+' /</p></div>';
+}
+function render(){
+  var data=parseData($("src").value);
+  var out=$("docs");
+  if(!data||!data.rows.length){out.innerHTML='<div class="empty">Вставьте таблицу сметы или загрузите данные в форме заказчика.</div>';$("checkCard").hidden=true;return}
+  var p={contractor:$("pContractor").value.trim(),client:$("pClient").value.trim(),object:$("pObject").value.trim(),dogovor:$("pDogovor").value.trim(),period:$("pPeriod").value.trim(),rows:data.rows.length};
+  var sum=data.rows.reduce(function(a,r){return a+r.sum},0);
+  var nds=$("pNds").value==="20";
+  var accum=parseFloat($("pAccum").value)||0;
+  var dogSum=parseFloat($("pDogSum").value)||0;
+  var checks=runChecks(data,{nds:nds,accum:accum,dogSum:dogSum},sum);
+  renderChecks(checks);
+  out.innerHTML=
+    '<div class="doc"><div class="doc-head"><h3>Сопроводительное письмо</h3><span class="hint">форма: '+form.headers.length+' колонок</span></div><div class="doc-body">'+letter(p,sum,nds)+'</div></div>'+
+    '<div class="doc"><div class="doc-head"><h3>Акт КС-2 · по форме заказчика</h3><span class="hint">'+p.period+'</span></div><div class="doc-body"><table>'+ks2(data,sum)+'</table><p class="summ mt-4">Итого по акту: <b>'+fmt(sum)+'</b> ₽ ('+propis(sum)+').</p></div></div>'+
+    '<div class="doc"><div class="doc-head"><h3>Справка КС-3 · форма</h3><span class="hint">'+p.period+' · накопление '+fmt(accum)+' ₽</span></div><div class="doc-body"><table>'+ks3(data,sum,accum,nds)+'</table></div></div>'+
+    '<div class="doc"><div class="doc-head"><h3>Реестр документов</h3></div><div class="doc-body"><table><tr><th>№</th><th>Наименование</th><th>Форма</th><th>Листов</th></tr><tr><td>1</td><td>Акт о приёмке выполненных работ</td><td>КС-2</td><td>'+p.rows+'</td></tr><tr><td>2</td><td>Справка о стоимости выполненных работ</td><td>КС-3</td><td>1</td></tr><tr><td>3</td><td>Сопроводительное письмо</td><td>—</td><td>1</td></tr></table></div></div>';
+}
+/* --- события --- */
+$("gen").addEventListener("click",render);
+$("ex").addEventListener("click",function(){$("src").value=SAMPLE;render()});
+$("clear").addEventListener("click",function(){$("src").value="";$("docs").innerHTML="";$("checkCard").hidden=true});
+$("print").addEventListener("click",function(){window.print()});
+$("formEx").addEventListener("click",function(){$("formSrc").value=FORM_SAMPLE;applyForm()});
+$("mapBtn").addEventListener("click",renderMap);
+$("formUse").addEventListener("click",applyForm);
+$("formFile").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    $("formSrc").value=String(reader.result||"");
+    applyForm();
+  };
+  reader.readAsText(f);
+});
+var firstForm=localStorage.getItem("ks23-form");
+if(firstForm){$("formSrc").value=firstForm;applyForm()}
+else{$("formSrc").value=FORM_SAMPLE;applyForm()}
+$("src").value=SAMPLE;
+render();
+})();
+</script>
+<script src="/assets/design/site.js" defer></script>
+</body>
+</html>
