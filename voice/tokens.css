@@ -119,7 +119,7 @@
 /* Тема сайта тёмная, светлую не описываем. Если понадобится — она
    переопределяет только semantic-слой, компоненты не трогает. */
 /* выбор голоса агента */
-.va-voice{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted,#8a8296)}
+.va-voice{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted,#8a8296);flex-wrap:wrap}
 .va-voice select{min-height:36px;border:1px solid var(--line,#2a2438);border-radius:9px;background:var(--card,#14111f);
   color:#f2eefc;font:inherit;font-size:13px;padding:4px 34px 4px 10px;appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2eefc' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -128,4 +128,4 @@
 .va-voice select:hover{border-color:var(--va-accent,#a78bfa)}
 .va-voice select:focus-visible{outline:2px solid var(--va-accent,#a78bfa);outline-offset:2px}
 .va-voice option{color:#f2eefc;background:#14111f}
-.va-voice small{opacity:.75}
+.va-voice small{opacity:.75;flex:1 1 120px;min-width:0}

@@ -19,6 +19,25 @@ const STATE_TEXT = {
   live: "Слушаю вас. Говорите — можно перебивать.",
 };
 
+// Экранирование для шаблона mount: функции объявлены до вызова.
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&" + "amp;")
+    .replace(/</g, "&" + "lt;")
+    .replace(/>/g, "&" + "gt;")
+    .replace(/"/g, "&" + "quot;")
+    .replace(/'/g, "&" + "#39;");
+}
+
+// Экранирование для шаблона mount: функция объявлена до её вызова.
+function escapeAttr(s) {
+  return String(s)
+    .replace(/&/g, "&" + "amp;")
+    .replace(/"/g, "&" + "quot;")
+    .replace(/</g, "&" + "lt;")
+    .replace(/>/g, "&" + "gt;");
+}
+
 function mount(root, agent) {
   root.innerHTML = `
     <div class="va-orb">

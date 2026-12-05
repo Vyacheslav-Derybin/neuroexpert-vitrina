@@ -6,76 +6,42 @@
 <title>Сверка сметы и КС-2 — демо</title>
 <meta name="description" content="Демо сверки сметы и КС-2: вставьте две таблицы, получите расхождения по позициям и суммам. Тестовые данные.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1612">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-:root{color-scheme:dark;--h:165;--h1:25;--h2:100;--bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));--a1:oklch(.74 .18 var(--h1));--a2:oklch(.9 .16 var(--h2));--ink:oklch(.2 .04 var(--h));--line:oklch(1 0 0/.1);--glow:color-mix(in oklch,var(--a1) 55%,transparent)}
-*{box-sizing:border-box;margin:0}
-body{background:radial-gradient(110% 70% at 50% 0%,oklch(.23 .045 var(--h)/.55),var(--bg) 70%) fixed;color:var(--t);font:16px/1.6 Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word;overflow-x:clip}
-a{color:var(--a2)}
-:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:10;background:color-mix(in oklch,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;color:var(--t);white-space:nowrap}
-.brand::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 14px var(--glow)}
-.top nav{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:14px}
-.top nav a{color:var(--s);text-decoration:none}
-.top nav a:hover{color:var(--t)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--t);font:700 14px/1 Manrope,Inter,sans-serif;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .2s}
-.btn:hover{border-color:var(--a2);transform:translateY(-1px)}
-.btn.p{background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);border:0;box-shadow:0 12px 30px -18px var(--glow)}
-.btn.sm{min-height:34px;padding:0 14px;font-size:13px}
-main{padding:38px 0 80px}
-h1{font-size:clamp(28px,4.6vw,48px);line-height:1.1;letter-spacing:-.028em;font-weight:800;margin:8px 0 14px;text-wrap:balance}
-.lead{font-size:18px;color:color-mix(in oklch,var(--t) 86%,var(--s));max-width:820px;margin-bottom:8px}
-.meta{color:var(--s);font-size:13.5px;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:color-mix(in oklch,var(--cd) 82%,transparent);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.card h2 span{font-size:12px;color:var(--s);font-weight:500}
-textarea{width:100%;min-height:210px;resize:vertical;background:oklch(.13 .02 var(--h));color:var(--t);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:8}
-textarea:focus{outline:2px solid var(--a2);outline-offset:1px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
-label{font-size:14px;color:var(--s)}
-select{background:oklch(.13 .02 var(--h));color:var(--t);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:14px Manrope,Inter,sans-serif}
-.summary{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.chip{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--s)}
-.chip b{color:var(--t)}
-.chip.ok{border-color:color-mix(in oklch,var(--a2) 40%,transparent)}
-.chip.bad{border-color:color-mix(in oklch,var(--a1) 50%,transparent)}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:color-mix(in oklch,var(--cd) 70%,transparent)}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--s);font-weight:700;position:sticky;top:0;background:color-mix(in oklch,var(--cd) 96%,transparent)}
-tr:last-child td{border-bottom:0}
-td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.diff td{background:color-mix(in oklch,var(--a1) 9%,transparent)}
-tr.miss td{background:color-mix(in oklch,var(--a2) 7%,transparent)}
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;white-space:nowrap}
-.badge.d{background:color-mix(in oklch,var(--a1) 18%,transparent);color:var(--a1)}
-.badge.m{background:color-mix(in oklch,var(--a2) 16%,transparent);color:var(--a2)}
-.badge.o{background:color-mix(in oklch,var(--s) 14%,transparent);color:var(--s)}
-.empty{padding:26px;text-align:center;color:var(--s);font-size:14.5px}
-.note{color:var(--s);font-size:13.5px;margin-top:16px;border-left:2px solid var(--a1);padding-left:14px}
-.cta{margin-top:30px;padding:24px;border-radius:20px;border:1px solid color-mix(in oklch,var(--a2) 25%,transparent);background:linear-gradient(125deg,color-mix(in oklch,var(--a2) 10%,var(--cd)),color-mix(in oklch,var(--a1) 8%,var(--cd)))}
-.cta h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
-.cta p{color:var(--s);margin-bottom:16px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--s);font-size:13.5px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}body{font-size:15.5px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/base.css">
+<link rel="stylesheet" href="/assets/design/app.css">
+<script src="/assets/design/boot.js"></script>
 </head>
 <body>
-<header class="top"><div class="w">
-<a class="brand" href="/">Вячеслав Дерябин<span style="color:var(--a2)">.</span></a>
-<nav><a href="/stroyka/">Автоматизация для стройки</a><a href="/tools/">Демо</a><a class="btn sm p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a></nav>
-</div></header>
-<main><div class="w">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+<nav class="site-nav" id="site-nav" aria-label="Разделы">
+<a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a><a href="/blog/">Блог</a>
+</nav>
+<a class="header-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
+</div>
+</header>
+
+<main id="main">
+<section class="app-head"><div class="wrap">
+<p class="crumb"><a href="/">Главная</a><span>/</span><a href="/stroyka/">Стройка</a><span>/</span><span aria-current="page">Сверка сметы и КС-2</span></p>
+<p class="eyebrow mt-4">Демо · стройка</p>
 <h1>Сверка сметы и КС-2</h1>
 <p class="lead">Вставьте две таблицы из Excel — демо сопоставит позиции и покажет расхождения по количествам и суммам. Ничего не отправляется на сервер: всё считается в браузере.</p>
-<p class="meta">Демо на тестовых данных. Формат: первая строка — заголовки, дальше строки. Разделитель — табуляция, точка с запятой или запятая.</p>
+<p class="meta">Тестовые данные. Первая строка — заголовки, дальше строки. Разделитель — табуляция, точка с запятой или запятая.</p>
+</div></section>
+
+<div class="wrap app-body">
 
 <div class="grid">
 <div class="card"><h2>Смета <span>эталон</span></h2><textarea id="a" spellcheck="false" aria-label="Таблица сметы"></textarea></div>
@@ -101,8 +67,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--s);font-
 <p>Пришлите один пример сметы и КС-2 — покажу результат на ваших данных до оплаты. Пилот: 1 500 ₽, 1–2 дня.</p>
 <div class="row"><a class="btn p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="/stroyka/">Услуги для стройки</a></div>
 </div>
-</div></main>
-<footer><div class="w">Вячеслав Дерябин · Нижний Новгород · 2026 · <a href="/">Главная</a> · <a href="/tools/">Демо</a></div></footer>
+
+</div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
+<span class="footer-links"><a href="/">Главная</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a></span>
+</div></footer>
+
 <script>
 (function(){
 "use strict";
@@ -190,5 +163,6 @@ $("clear").addEventListener("click",function(){A.value="";B.value="";OUT.innerHT
 EX.addEventListener("click",exportCsv);
 })();
 </script>
+<script src="/assets/design/site.js" defer></script>
 </body>
 </html>

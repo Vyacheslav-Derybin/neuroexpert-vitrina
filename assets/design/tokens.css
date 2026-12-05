@@ -1,0 +1,89 @@
+/* Дизайн-система «Чертёж».
+   Единственное место, где живут цвета, шрифты, размеры и отступы.
+   Страницы используют только переменные отсюда. */
+
+:root{
+  color-scheme:light;
+
+  /* поверхность и текст */
+  --paper:#f4f1e8;
+  --paper-2:#eae5d8;
+  --paper-3:#fbf9f3;
+  --ink:#151510;
+  --ink-2:#24241d;
+  --muted:#6b665a;
+  --muted-2:#8a8475;
+  --line:rgb(21 21 16 / .14);
+  --line-2:rgb(21 21 16 / .34);
+  --line-on-dark:rgb(251 249 243 / .18);
+  --paper-on-dark:rgb(251 249 243 / .72);
+
+  /* акценты */
+  --accent:#d9481c;
+  --accent-ink:#8f2c10;
+  --green:#1f4d3b;
+  --danger:#a12d1a;
+  --grid:rgb(21 21 16 / .055);
+  --paper-shine:rgb(251 249 243 / .18);
+
+  /* тени */
+  --shadow-soft:0 24px 48px -34px rgb(21 21 16 / .38);
+  --shadow-panel:0 18px 40px -30px rgb(21 21 16 / .28);
+
+  /* шрифты */
+  --font-display:"Unbounded","Arial Black",sans-serif;
+  --font-body:"Onest","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono","Consolas",monospace;
+
+  /* типографическая шкала */
+  --text-2xs:10px;
+  --text-xs:11px;
+  --text-sm:12px;
+  --text-md:14px;
+  --text-base:15px;
+  --text-lg:17px;
+  --text-xl:19px;
+  --text-2xl:clamp(22px,2.4vw,28px);
+  --text-3xl:clamp(26px,3.6vw,40px);
+  --text-4xl:clamp(32px,4.8vw,56px);
+  --text-display:clamp(38px,7.4vw,92px);
+  --leading-tight:1.02;
+  --leading-snug:1.15;
+  --leading-body:1.62;
+  --leading-relaxed:1.72;
+  --tracking-tight:-.035em;
+  --tracking-label:.12em;
+
+  /* отступы */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:20px;
+  --sp-6:24px;
+  --sp-8:32px;
+  --sp-10:40px;
+  --sp-12:48px;
+  --sp-16:64px;
+  --sp-20:80px;
+  --section:clamp(56px,8vw,104px);
+  --gutter:28px;
+
+  /* форма */
+  --r-0:0;
+  --r-1:2px;
+  --r-2:4px;
+  --r-pill:999px;
+
+  /* движение */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-1:160ms;
+  --dur-2:240ms;
+  --dur-3:650ms;
+
+  /* сетка */
+  --wrap:1280px;
+  --wrap-text:860px;
+  --z-header:30;
+  --z-skip:100;
+}

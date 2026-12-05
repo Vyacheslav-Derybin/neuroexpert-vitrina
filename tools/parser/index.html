@@ -6,130 +6,39 @@
 <title>Парсер прайса — инструмент</title>
 <meta name="description" content="Интерактивный парсер прайсов: поиск, категории, дедупликация, выгрузка CSV.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a1612">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>:root{color-scheme:dark;--h:165;--h1:25;--h2:100;
---bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));
---a1:oklch(.74 .18 var(--h1));--a2:oklch(.9 .16 var(--h2));--ink:oklch(.2 .04 var(--h));
---line:oklch(1 0 0/.1);--glow:color-mix(in oklch,var(--a1) 55%,transparent);--sh:0 24px 60px -20px oklch(0 0 0/.6)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--t);font:17px/1.6 Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:48px 0}
-h1{font-size:clamp(28px,4.5vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(22px,2.8vw,34px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-wrap:balance;margin-bottom:14px}
-h3{font-size:19px;line-height:1.3;font-weight:700}
-.lead{color:var(--s);font-size:18px;max-width:34em;margin-top:16px;margin-bottom:28px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.b{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklch,var(--t) 5%,transparent);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .25s,box-shadow .25s}
-.b:hover{border-color:color-mix(in oklch,var(--a1) 70%,transparent)}
-.p{border-color:transparent;background:linear-gradient(120deg,var(--a2),var(--a1)) 0 0/160% 100%;color:var(--ink)}
-.ch{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:color-mix(in oklch,var(--t) 3%,transparent);font-size:13px;color:var(--s);text-decoration:none}
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,oklch(.22 .04 var(--h)/.5),var(--bg) 72%)}
-.bg i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform,opacity;opacity:.5}
-.bg i:nth-child(1){width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(closest-side,color-mix(in oklch,var(--a1) 26%,transparent),transparent);animation:d1 44s ease-in-out infinite alternate}
-.bg i:nth-child(2){width:54vmax;height:54vmax;right:-24vmax;top:6vh;background:radial-gradient(closest-side,color-mix(in oklch,var(--a2) 16%,transparent),transparent);animation:d2 56s ease-in-out infinite alternate}
-.bg i:nth-child(3){width:46vmax;height:46vmax;left:14vw;bottom:-30vmax;background:radial-gradient(closest-side,oklch(.5 .12 var(--h)/.45),transparent);animation:d3 68s ease-in-out infinite alternate-reverse}
-.bg i:nth-child(4){width:34vmax;height:34vmax;right:18vw;top:38vh;background:radial-gradient(closest-side,oklch(.62 .14 var(--h2)/.28),transparent);animation:d4 80s ease-in-out infinite alternate}
-@keyframes d1{to{transform:translate3d(10vmax,8vmax,0) scale(1.18)}}
-@keyframes d2{to{transform:translate3d(-12vmax,10vmax,0) scale(.86)}}
-@keyframes d3{to{transform:translate3d(14vmax,-9vmax,0) scale(1.25)}}
-@keyframes d4{to{transform:translate3d(-8vmax,-11vmax,0) scale(1.12)}}
-.hd{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in oklch,var(--line) 72%,transparent)}
-.hd .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px}
-.br{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
-.br::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 16px var(--glow)}
-.br .dot{color:var(--a2)}
-nav{display:flex;margin-left:auto;gap:2px}
-nav a{display:flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;color:var(--s);text-decoration:none;white-space:nowrap}
-nav a:hover,nav a[aria-current]{color:var(--t)}
-nav a[aria-current]{background:color-mix(in oklch,var(--a2) 13%,transparent)}
-footer{padding:40px 0 56px;border-top:1px solid var(--line)}
-footer .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--s);font-size:14px}
-footer a{color:var(--s);text-decoration:none}
-footer a:hover{color:var(--t)}
-/* демо инструментов */
-.dg{display:grid;gap:18px;grid-template-columns:1fr;margin-top:26px}
-@media(min-width:900px){.dg{grid-template-columns:1fr 1fr;align-items:start}}
-.dm{padding:0;gap:0;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklch,var(--cd) 88%,transparent),color-mix(in oklch,var(--cd) 60%,transparent))}
-.dm.full{grid-column:1/-1}
-.dm-head{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
-.dm-ico{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid color-mix(in oklch,var(--a2) 34%,var(--line));background:color-mix(in oklch,var(--a2) 11%,transparent);color:var(--a2)}
-.dm-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.dm-head h3{margin:0 0 3px;font-size:17px;letter-spacing:-.01em}
-.dm-sub{margin:0;font-size:12.5px;color:var(--s)}
-.dm-tag{margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--a2);border:1px solid color-mix(in oklch,var(--a2) 32%,var(--line));border-radius:999px;padding:4px 9px;white-space:nowrap}
-.dm-body{padding:14px 22px 20px;display:flex;flex-direction:column;gap:12px}
-.dm-body>p{margin:0;color:var(--s);font-size:13.5px}
-.dbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.dq{flex:1 1 190px;min-width:0;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:oklch(1 0 0/.04);color:inherit;font:inherit;font-size:14px}
-.dq:focus{outline:none;border-color:var(--a2)}
-.dsel{padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--cd);color:var(--t);font:inherit;font-size:13.5px}
-.dchips{display:flex;gap:6px;flex-wrap:wrap}
-.dchip{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--s);font:600 11.5px/1 Manrope,Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.dchip:hover{border-color:var(--a2)}
-.dchip.is-on{color:var(--ink);background:var(--a2);border-color:var(--a2)}
-.dtablewrap{max-height:302px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:oklch(0 0 0/.18)}
-.dgrid{width:100%;border-collapse:collapse;font-size:13px}
-.dgrid th{position:sticky;top:0;z-index:1;text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--s);background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.dgrid td{padding:7px 10px;border-bottom:1px solid oklch(1 0 0/.06);vertical-align:top}
-.dgrid tbody tr:last-child td{border:0}
-.dgrid tbody tr:hover td{background:oklch(1 0 0/.03)}
-.dgrid .num{text-align:right;white-space:nowrap}
-.dgrid .src{color:var(--s);font-size:11.5px;white-space:nowrap}
-.dst{display:inline-block;font-size:10.5px;line-height:1.6;padding:1px 7px;border-radius:999px;white-space:nowrap}
-.dst.ok{background:color-mix(in oklch,var(--a2) 13%,transparent);color:var(--a2)}
-.dst.w{background:color-mix(in oklch,var(--a1) 16%,transparent);color:var(--a1)}
-.dgrid mark{background:color-mix(in oklch,var(--a2) 40%,transparent);color:var(--t);border-radius:3px;padding:0 1px}
-.dempty{padding:26px 12px;text-align:center;color:var(--s);font-size:13px}
-.dfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;color:var(--s)}
-.dfoot b{color:var(--t)}
-.dfoot-act{display:flex;gap:6px;flex-wrap:wrap}
-.b.sm{min-height:32px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:600}
-.dnote{font-size:12.5px;color:var(--s);margin-top:8px}
-.dnote a{color:inherit;text-underline-offset:2px}
-.dform{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
-.dform .dq{margin:0;flex:1 1 220px;width:auto}
-.dform .b{white-space:nowrap}
-.dopen{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:18px 22px;border:1px solid color-mix(in oklch,var(--a2) 30%,var(--line));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklch,var(--a2) 9%,transparent),color-mix(in oklch,var(--a1) 7%,transparent));text-decoration:none;transition:border-color .2s,transform .2s}
-.dopen:hover{border-color:var(--a2);transform:translateY(-2px)}
-.dopen div{flex:1 1 320px}
-.dopen strong{display:block;font-size:17px;color:var(--t);margin-bottom:3px}
-.dopen span{font-size:13px;color:var(--s)}
-.dopen .arr{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font-size:18px;font-weight:800}
-.dpage{font-size:12.5px;line-height:1.55;background:oklch(.97 .012 95);color:#26261f;padding:14px 16px;border-radius:8px;overflow:auto;white-space:pre-wrap;max-height:330px}
-.dswap{display:grid;gap:10px;overflow-x:auto}
-.dtab{width:100%;min-width:600px;border-collapse:collapse;font-size:12.5px;background:oklch(0 0 0/.18);border-radius:8px;overflow:hidden}
-.dtab th,.dtab td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.dtab th{color:var(--s);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
-.dtab .num{text-align:right;white-space:nowrap}
-.dtab tr.flag td{background:color-mix(in oklch,var(--a1) 8%,transparent)}
-.dtab tr.dupe td{opacity:.62}
-.dtab tr.dupe td:first-child{text-decoration:line-through}
-.dqty{width:70px;padding:4px 6px;border-radius:6px;border:1px solid transparent;background:oklch(1 0 0/.07);color:var(--t);font:inherit;font-size:12.5px;text-align:right}
-.dqty:hover{border-color:var(--line)}
-.dqty:focus{outline:none;border-color:var(--a2);background:oklch(1 0 0/.12)}
-.dqty.edited{border-color:var(--a2);color:var(--a2)}
-.dsum{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--s);border:1px dashed color-mix(in oklch,var(--line) 90%,transparent);border-radius:10px;padding:10px 12px}
-.dsum b{color:var(--t)}
-.dsum .bad b{color:var(--a1)}
-.dtip{font-size:12px;color:var(--a2);min-height:16px}
-</style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/base.css">
+<link rel="stylesheet" href="/assets/design/app.css">
+<script src="/assets/design/boot.js"></script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="hd"><div class="w">
-<a class="br" href="/"><span>Вячеслав Дерябин</span><span class="dot">.</span></a>
-<nav aria-label="Разделы"><a href="/">Главная</a><a href="/tools/" aria-current="page">Инструменты</a></nav>
-</div></header>
-<main>
-<section><div class="w">
-<p class="ch">Инструмент</p><h1>Умный парсер прайса</h1><p class="lead">Строки из каталогов поставщиков: поиск по словам, категория, отсев дублей и позиций без цены. CSV собирается из того, что видно на экране.</p>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+<nav class="site-nav" id="site-nav" aria-label="Разделы">
+<a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/" aria-current="page">Инструменты</a><a href="/blog/">Блог</a>
+</nav>
+<a class="header-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
+</div>
+</header>
+<main id="main">
+<section class="app-head"><div class="wrap">
+<p class="eyebrow">Демо · инструмент</p>
+<h1>Умный парсер прайса</h1><p class="lead">Строки из каталогов поставщиков: поиск по словам, категория, отсев дублей и позиций без цены. CSV собирается из того, что видно на экране.</p>
 
-<div class="c dm" id="d-parser">
+</div></section>
+
+<div class="wrap app-body">
+<div class="dm" id="d-parser">
 <div class="dm-head">
 <span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h7"/><circle cx="17" cy="16" r="3.2"/><path d="m19.4 18.4 2 2"/></svg></span>
 <div><h3>Умный парсер прайса</h3><p class="dm-sub">Сбор, чистка, дедупликация, выгрузка</p></div>
@@ -147,16 +56,19 @@ footer a:hover{color:var(--t)}
 <button class="dchip" type="button" data-flag="suspect" aria-pressed="false">только спорные</button>
 </div>
 <div class="dtablewrap"><table class="dgrid">
-<thead><tr><th>Позиция</th><th>Категория</th><th class="num" id="dsortp" style="cursor:pointer" title="Сортировать по цене">Цена ↕</th><th>Источник</th><th>Статус</th></tr></thead>
+<thead><tr><th>Позиция</th><th>Категория</th><th class="num" id="dsortp" class="sortable" title="Сортировать по цене">Цена ↕</th><th>Источник</th><th>Статус</th></tr></thead>
 <tbody id="drows"></tbody>
 </table></div>
 <div class="dfoot"><span id="dcnt">Строк: 0 из 412</span><div class="dfoot-act"><button class="b sm" id="dcsv" type="button">Скачать CSV</button><button class="b sm" id="dreset" type="button">Сбросить</button></div></div>
 </div>
 </div>
 
-</div></section>
+</div>
 </main>
-<footer><div class="w"><div>Вячеслав Дерябин · 2026</div><div><a href="/tools/">Все инструменты</a></div></div></footer>
+<footer class="site-footer"><div class="wrap">
+<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
+<span class="footer-links"><a href="/">Главная</a><a href="/tools/">Все инструменты</a><a href="/stroyka/">Стройка</a><a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a></span>
+</div></footer>
 <script>
 (function(){
   /* ---------- парсер прайса ---------- */
@@ -223,7 +135,7 @@ footer a:hover{color:var(--t)}
     var rows = visible(), tk = tokens(), html = "";
     rows.forEach(function(item){
       var r = item.row;
-      var price = r.price === null ? '<span class="num" style="color:var(--a1)">по запросу</span>' : '<span class="num">' + money(r.price) + " / " + r.unit + "</span>";
+      var price = r.price === null ? '<span class="num no-price">по запросу</span>' : '<span class="num">' + money(r.price) + " / " + r.unit + "</span>";
       var st = r.st === "ok" ? '<span class="dst ok">ок</span>' : r.st === "dupe" ? '<span class="dst w">дубль' + (r.note ? " · " + r.note : "") + "</span>" : '<span class="dst w">' + (r.note || "спорное") + "</span>";
       html += "<tr><td>" + hl(r.name, tk) + "</td><td>" + esc(r.cat) + "</td><td>" + price + '</td><td class="src">' + esc(r.src) + "</td><td>" + st + "</td></tr>";
     });
@@ -271,6 +183,8 @@ footer a:hover{color:var(--t)}
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }
   render();
+})();
 </script>
+<script src="/assets/design/site.js" defer></script>
 </body>
 </html>

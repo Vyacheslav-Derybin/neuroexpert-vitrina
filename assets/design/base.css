@@ -1,0 +1,145 @@
+/* База «Чертёж»: сброс, типографика, шапка, подвал, кнопки. */
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;color-scheme:light}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font:var(--text-lg)/var(--leading-body) var(--font-body);
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:var(--paper-3)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-1)}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;text-wrap:balance;letter-spacing:var(--tracking-tight)}
+p,li{text-wrap:pretty}
+p{max-width:72ch}
+:target{scroll-margin-top:88px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.wrap-text{width:100%;max-width:var(--wrap-text);margin:0 auto;padding:0 var(--gutter)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ml-auto{margin-left:auto}
+.page-pad{padding-top:var(--sp-12);padding-bottom:var(--sp-12)}
+.mt-3{margin-top:var(--sp-3)}
+.mt-4{margin-top:var(--sp-4)}
+.mt-5{margin-top:var(--sp-5)}
+.mt-6{margin-top:var(--sp-6)}
+.mt-8{margin-top:var(--sp-8)}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:var(--z-skip);background:var(--ink);color:var(--paper-3);padding:var(--sp-3) var(--sp-5)}
+.skip:focus{left:var(--sp-4);top:var(--sp-4)}
+
+.mono{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.04em;color:var(--muted)}
+.eyebrow{
+  display:flex;align-items:center;gap:var(--sp-3);
+  font:500 var(--text-xs)/1 var(--font-mono);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--muted);
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);flex:none}
+
+/* шапка */
+.site-header{
+  position:sticky;top:0;z-index:var(--z-header);
+  background:var(--paper);border-bottom:1px solid var(--line-2);
+  transition:box-shadow var(--dur-2) var(--ease);
+}
+.site-header.is-scrolled{box-shadow:0 10px 30px -26px rgb(21 21 16 / .45)}
+.site-header .wrap{display:flex;align-items:center;gap:var(--sp-5);min-height:72px;flex-wrap:wrap}
+.brand{
+  display:flex;align-items:center;gap:var(--sp-3);
+  font:600 var(--text-base)/1.2 var(--font-body);letter-spacing:-.01em;white-space:nowrap;
+}
+.brand-mark{width:9px;height:9px;background:var(--accent);flex:none}
+.brand-role{color:var(--muted);font-weight:400}
+.site-nav{display:flex;gap:2px;margin-left:auto}
+.site-nav a{
+  display:inline-flex;align-items:center;min-height:38px;padding:0 var(--sp-4);
+  font-size:var(--text-md);color:var(--muted);
+  transition:color var(--dur-1) var(--ease);
+}
+.site-nav a:hover{color:var(--ink)}
+.site-nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.header-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:0 var(--sp-5);
+  background:var(--ink);color:var(--paper-3);
+  font:600 var(--text-md)/1 var(--font-body);
+  transition:background var(--dur-1) var(--ease);
+}
+.header-cta:hover{background:var(--accent)}
+.menu-btn{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;border:1px solid var(--line-2);
+  background:transparent;color:var(--ink);
+  font:600 var(--text-sm)/1 var(--font-body);
+}
+@media(max-width:980px){
+  .site-nav{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    flex-direction:column;background:var(--paper);
+    border-bottom:1px solid var(--line-2);padding:var(--sp-2) var(--gutter) var(--sp-5);
+  }
+  .site-header.open .site-nav{display:flex}
+  .site-nav a{min-height:46px;padding:0}
+  .header-cta{display:none}
+  .menu-btn{display:inline-flex;margin-left:auto}
+}
+@media(max-width:560px){.brand-role{display:none}}
+
+/* кнопки */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  min-height:48px;padding:0 var(--sp-6);
+  border:1px solid var(--line-2);background:transparent;color:var(--ink);
+  font:600 var(--text-base)/1 var(--font-body);
+  transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease);
+}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.p,.btn--primary{background:var(--ink);border-color:var(--ink);color:var(--paper-3)}
+.btn.p:hover,.btn--primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.sm,.btn--small{min-height:38px;padding:0 var(--sp-4);font-size:var(--text-md)}
+.arrow-link{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  font-size:var(--text-md);font-weight:600;
+  border-bottom:1px solid var(--ink);padding-bottom:2px;
+  transition:color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);
+}
+.arrow-link:hover{color:var(--accent-ink);border-color:var(--accent)}
+
+/* метки */
+.tag{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  font:400 var(--text-xs)/1.2 var(--font-mono);color:var(--muted);
+}
+.tag::before{content:"";width:7px;height:7px;background:var(--ink);flex:none}
+.tag--prod::before{background:var(--green)}
+.tag--demo::before{background:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+.tag--tool::before{background:var(--accent)}
+
+/* подвал */
+.site-footer{border-top:1px solid var(--line-2);padding:var(--sp-8) 0 var(--sp-12);margin-top:var(--section)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-8);align-items:center;font:400 var(--text-sm)/1.6 var(--font-mono);color:var(--muted);letter-spacing:.02em}
+.site-footer a{color:var(--ink)}
+.site-footer a:hover{color:var(--accent-ink)}
+.footer-links{margin-left:auto;display:flex;flex-wrap:wrap;gap:var(--sp-5)}
+@media(max-width:640px){.footer-links{margin-left:0}}
+
+/* появление */
+.js .reveal,.js .rv{opacity:0;transform:translateY(18px)}
+.js .reveal.is-in,.js .rv.is-in{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .rv{opacity:1!important;transform:none!important}
+}

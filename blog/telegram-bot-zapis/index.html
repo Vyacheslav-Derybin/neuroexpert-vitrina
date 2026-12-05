@@ -15,21 +15,36 @@
 <meta name="robots" content="index, follow, max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="theme-color" content="#0a1612">
+<meta name="theme-color" content="#f4f1e8">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="/blog/shared.css">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/base.css">
+<link rel="stylesheet" href="/assets/design/pages.css">
+<script src="/assets/design/boot.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Telegram-бот для записи клиентов: сценарий, уведомления, запуск","description":"Что делает Telegram-бот для записи клиентов и как он запускается.","image":"https://ai-deryabin.ru/assets/og.jpg","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"ru-RU","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин"},"mainEntityOfPage":"https://ai-deryabin.ru/blog/telegram-bot-zapis/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://ai-deryabin.ru/blog/"},{"@type":"ListItem","position":3,"name":"Telegram-бот для записи клиентов"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем бот отличается от обычного чата в Telegram?","acceptedAnswer":{"@type":"Answer","text":"Обычный чат требует, чтобы владелец сам отвечал на вопросы и фиксировал запись. Бот собирает услугу, дату, время и контакт по шагам и сразу присылает владельцу уведомление."}},{"@type":"Question","name":"Бот заменяет администратора?","acceptedAnswer":{"@type":"Answer","text":"Нет. Бот берёт рутинные шаги: приветствие, вопросы, сбор контакта и подтверждение. Нестандартные ситуации остаются за человеком."}},{"@type":"Question","name":"Где хранятся заявки?","acceptedAnswer":{"@type":"Answer","text":"Запись уходит владельцу в уведомлении; при необходимости дублируется в таблицу, которую он сам контролирует."}},{"@type":"Question","name":"Можно ли запустить бот без сайта?","acceptedAnswer":{"@type":"Answer","text":"Да. Бот работает внутри Telegram, ссылку на него можно поставить в профиле соцсетей или в закрепе."}}]}</script>
 </head>
 <body>
-<header class="top"><div class="w">
-<a class="brand" href="/">Вячеслав Дерябин<span class="dot">.</span></a>
-<nav><a href="/blog/">Статьи</a><a href="/tools/">Демо</a><a class="btn sm p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a></nav>
-</div></header>
-<div class="w">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+<nav class="site-nav" id="site-nav" aria-label="Разделы">
+<a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a><a href="/blog/" aria-current="page">Блог</a>
+</nav>
+<a class="header-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
+</div>
+</header>
+<div class="wrap-text">
 <div class="crumb"><a href="/">Главная</a><span>/</span><a href="/blog/">Статьи</a><span>/</span><span>Telegram-бот</span></div>
-<main>
+<main id="main" class="prose">
 <h1>Telegram-бот для записи клиентов: сценарий, уведомления, запуск</h1>
 <p class="lead">Бот полезен не тогда, когда «умеет общаться», а когда снимает с владельца четыре повторяющихся шага и не теряет заявку.</p>
 <div class="meta"><span>Автор: <b>Вячеслав Дерябин</b></span><span>Обновлено: <b>05.12.2026</b></span><span>Чтение: <b>5 минут</b></span></div>
@@ -86,6 +101,10 @@
 </div>
 </main>
 </div>
-<footer><div class="w"><div>Вячеслав Дерябин · Нижний Новгород · 2026</div><div><a href="/">Главная</a><a href="/blog/">Статьи</a><a href="/tools/">Демо</a></div></div></footer>
+<footer class="site-footer"><div class="wrap">
+<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
+<span class="footer-links"><a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a><a href="/blog/">Блог</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a></span>
+</div></footer>
+<script src="/assets/design/site.js" defer></script>
 </body>
 </html>
