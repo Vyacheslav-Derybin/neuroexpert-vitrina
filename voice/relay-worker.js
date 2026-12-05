@@ -18,6 +18,8 @@ const DEFAULT_UPSTREAM = "wss://api.studio.poly.ai/v1/realtime";
 const DEFAULT_ORIGIN = "https://ai-deryabin.ru";
 const USER_AGENT = "vitrina-voice-relay/1.0 (+ai-deryabin.ru)";
 const MAX_SESSION_MS = 10 * 60 * 1000; // страховка: один разговор не больше 10 минут
+const MAX_SESSIONS_PER_IP = 2; // потолок расходов: не больше двух разговоров с одного адреса
+const activeSessions = new Map(); // ip -> число открытых разговоров
 
 function reject(webSocket, code, reason) {
   try {
@@ -156,6 +158,17 @@ export default {
       });
     }
 
+    // Лимит одновременных разговоров с одного IP: ограничивает расход на модель.
+    const ip = request.headers.get("cf-connecting-ip") || "?";
+    const active = activeSessions.get(ip) || 0;
+    if (active >= MAX_SESSIONS_PER_IP) {
+      return new Response("Слишком много одновременных разговоров.\n", {
+        status: 429,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
+    }
+    activeSessions.set(ip, active + 1);
+
     if (!env.POLY_API_KEY) {
       return new Response("Релей не настроен: нет POLY_API_KEY.\n", {
         status: 500,
@@ -220,8 +233,14 @@ export default {
       }
     });
 
+    let closed = false;
     const closeBoth = () => {
       clearTimeout(timer);
+      if (!closed) {
+        closed = true;
+        const left = (activeSessions.get(ip) || 1) - 1;
+        if (left > 0) activeSessions.set(ip, left); else activeSessions.delete(ip);
+      }
       reject(server, 1000, "closed");
       reject(upstream, 1000, "closed");
     };

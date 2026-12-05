@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Отзыв о проекте · Вячеслав Дерябин</title>
+<meta name="description" content="Оставьте отзыв о проекте по персональной ссылке.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1612">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+/* Hallmark v1 — тёмная тема витрины, токены через :root */
+:root{color-scheme:dark;--h:165;--h1:25;--h2:100;
+--bg:oklch(.15 .028 var(--h));--cd:oklch(.2 .032 var(--h));--t:oklch(.96 .012 140);--s:oklch(.76 .035 var(--h));
+--a1:oklch(.74 .18 var(--h1));--a2:oklch(.9 .16 var(--h2));--ink:oklch(.2 .04 var(--h));
+--line:oklch(1 0 0/.1);--field:oklch(1 0 0/.04);--glow:color-mix(in oklch,var(--a1) 55%,transparent);--sh:0 24px 60px -20px oklch(0 0 0/.6)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--t);font:17px/1.6 Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:6px}
+.w{max-width:760px;margin:0 auto;padding:0 24px;width:100%}
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 70%,transparent);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;min-height:66px}
+.br{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.br::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(120deg,var(--a2),var(--a1));box-shadow:0 0 16px var(--glow)}
+.br .dot{color:var(--a2)}
+main{flex:1;padding:48px 0 72px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px;text-wrap:balance}
+.lead{color:var(--s);font-size:16px;max-width:34em;margin-bottom:28px}
+.card{background:color-mix(in oklch,var(--cd) 72%,transparent);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--sh)}
+.field{margin-bottom:18px}
+label{display:block;font-size:13.5px;color:var(--s);margin-bottom:6px;font-weight:600}
+input[type=text],textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--t);font:inherit;font-size:15px}
+input:focus,textarea:focus{outline:none;border-color:var(--a2)}
+textarea{min-height:140px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--s)}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--a2)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--a2),var(--a1));color:var(--ink);font:800 15px/1 Manrope,Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.b:hover{transform:translateY(-1px)}
+.b:disabled{opacity:.55;cursor:not-allowed}
+.msg{margin-top:16px;font-size:14.5px;color:var(--s)}
+.msg.ok{color:var(--a2)}
+.msg.err{color:var(--a1)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.banner{background:color-mix(in oklch,var(--a1) 14%,transparent);border:1px solid color-mix(in oklch,var(--a1) 35%,var(--line));color:var(--a1);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:22px}
+.hidden{display:none}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:13.5px;color:var(--s)}
+@media(max-width:560px){.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+<a class="br" href="/"><span>Вячеслав Дерябин</span><span class="dot">.</span></a>
+</div></header>
+
+<main class="w">
+<div id="invalid" class="hidden">
+<h1>Ссылка недействительна</h1>
+<p class="lead">Эта ссылка устарела, уже использована или не существует. Если вы получили её от Вячеслава — попросите новую.</p>
+</div>
+
+<div id="setup" class="hidden">
+<h1>Форма отзывов настраивается</h1>
+<p class="lead">Серверная часть отзывов будет подключена в ближайшее время. Спасибо за готовность оставить отзыв!</p>
+</div>
+
+<form id="form" class="card hidden" novalidate>
+<div class="banner">Демо-режим: текст сохранится после подключения сервера отзывов.</div>
+<h1>Отзыв о проекте</h1>
+<p class="lead" id="project-line"></p>
+
+<input type="text" class="hp" name="company" tabindex="-1" autocomplete="off">
+
+<div class="field">
+<label for="name">Имя (как показать)</label>
+<input type="text" id="name" name="name" maxlength="80" placeholder="Например: Мария" required>
+</div>
+
+<div class="field">
+<label for="role">Роль или компания (необязательно)</label>
+<input type="text" id="role" name="role" maxlength="120" placeholder="Например: администратор салона">
+</div>
+
+<div class="field">
+<label for="text">Текст отзыва (30–1000 знаков)</label>
+<textarea id="text" name="text" minlength="30" maxlength="1000" required></textarea>
+</div>
+
+<label class="check">
+<input type="checkbox" id="consent" required>
+<span>Согласен(на) на публикацию имени и текста отзыва на сайте ai-deryabin.ru. Текст публикуется дословно, без изменений.</span>
+</label>
+
+<button type="submit" class="b" id="send" style="margin-top:20px">Отправить отзыв</button>
+<div class="msg hidden" id="msg"></div>
+</form>
+</main>
+
+<footer><div class="w">Вячеслав Дерябин · ai-deryabin.ru</div></footer>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var token = params.get("t") || "";
+  var invalid = document.getElementById("invalid");
+  var setup = document.getElementById("setup");
+  var form = document.getElementById("form");
+  var msg = document.getElementById("msg");
+  var projectLine = document.getElementById("project-line");
+
+  // Без токена форма не открывается.
+  if (token.length < 16) {
+    invalid.classList.remove("hidden");
+    return;
+  }
+
+  // API отзывов ещё не развёрнут: честно сообщаем, что сервер появится позже.
+  // Когда сервер будет подключён, здесь будет запрос к /api/review/info?t=…
+  // и, при успехе, активация формы с подстановкой проекта.
+  setup.classList.remove("hidden");
+  form.classList.add("hidden");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "msg";
+    msg.textContent = "Отправка станет доступна после подключения сервера отзывов.";
+    msg.classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
