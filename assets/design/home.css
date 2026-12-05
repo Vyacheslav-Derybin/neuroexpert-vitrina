@@ -11,7 +11,7 @@ h3{font-size:var(--text-2xl);line-height:var(--leading-snug)}
 /* герой */
 .hero{position:relative;border-bottom:1px solid var(--line-2);overflow:clip;padding:0}
 .hero .wrap{position:relative;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(36px,5vw,60px)}
-.bp{position:absolute;right:-20px;top:24px;width:min(44vw,520px);height:auto;opacity:.5;pointer-events:none}
+.bp{position:absolute;right:-20px;top:8px;width:min(44vw,520px);height:auto;opacity:.42;pointer-events:none}
 .bi{fill:none;stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke}
 .bi.dr{stroke:var(--line-2)}
 .bi.dot{fill:var(--accent);stroke:none}
@@ -30,7 +30,7 @@ h3{font-size:var(--text-2xl);line-height:var(--leading-snug)}
 .hero h1 span{display:block}
 .hero h1 .gr{margin-top:.08em}
 .hero .lead{position:relative;margin-top:var(--sp-6);max-width:48ch;font-size:var(--text-xl)}
-.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:var(--sp-12);align-items:start;margin-top:var(--sp-8)}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:var(--sp-12);align-items:center;margin-top:var(--sp-8)}
 .hg .lead{margin-top:0}
 .b{
   display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
@@ -83,7 +83,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 #services .r a:hover{border-color:var(--accent)}
 
 /* кейсы */
-#cases{background:var(--paper-3)}
+#cases{background:var(--paper-2)}
 .csmini{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-10) var(--sp-8);margin-top:var(--sp-10)}
 .csmini .c{display:flex;flex-direction:column}
 .cm-shot{margin:0 0 var(--sp-4);border:1px solid var(--line);background:var(--paper-2);overflow:hidden;transition:border-color var(--dur-1) var(--ease)}
@@ -92,7 +92,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 .cm-sub{font:400 var(--text-xs)/1.4 var(--font-mono);color:var(--muted);margin-bottom:var(--sp-3)}
 .csmini p{font-size:var(--text-base);line-height:1.62;color:var(--ink-2);max-width:48ch}
 .csmini .row{margin-top:var(--sp-6)}
-.cs-more{margin-top:var(--sp-10)}
+.cs-more{margin-top:var(--sp-6)}
 .cs-more .b{min-height:52px;padding:0 var(--sp-8)}
 
 /* процесс */
@@ -132,9 +132,9 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 #limits .lt li{font-size:var(--text-md)}
 #limits .c>p.r{font-size:var(--text-sm);line-height:1.6;color:var(--muted);margin-top:var(--sp-4);max-width:48ch}
 .price{margin-top:var(--sp-2)}
-.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4);padding:10px 0;border-bottom:1px dotted var(--line-2)}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
 .price-row b{font-size:var(--text-md);font-weight:500}
-.price-row span{font:400 var(--text-md)/1 var(--font-mono);white-space:nowrap}
+.price-row span{font:500 var(--text-md)/1 var(--font-mono);white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* обо мне */
 #about .ab{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--sp-12);margin-top:var(--sp-8)}
@@ -151,6 +151,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 }
 
 /* вопросы */
+#faq{border-top:1px solid var(--line-2)}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-10);margin-top:var(--sp-8)}
 .faq details{border-top:1px solid var(--line-2);padding:var(--sp-4) 0}
 .faq summary{display:flex;justify-content:space-between;gap:var(--sp-4);cursor:pointer;list-style:none;font-family:var(--font-display);font-size:var(--text-lg);font-weight:500;letter-spacing:-.015em}
@@ -160,6 +161,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 .faq p{margin-top:var(--sp-3);font-size:var(--text-base);line-height:1.66;color:var(--muted);max-width:52ch}
 
 /* блог */
+#blog{border-top:1px solid var(--line-2)}
 #blog .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-10);margin-top:var(--sp-8)}
 #blog .c{border-top:1px solid var(--line-2);padding:var(--sp-5) 0 var(--sp-6)}
 #blog h3{font-size:var(--text-xl);margin-bottom:var(--sp-2)}
