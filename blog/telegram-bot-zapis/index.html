@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-бот для записи клиентов: сценарий, уведомления, запуск — Вячеслав Дерябин</title>
+<meta name="description" content="Что делает Telegram-бот для записи клиентов: сценарий диалога, уведомления владельцу, ответы на вопросы и запуск за несколько дней.">
+<link rel="canonical" href="https://ai-deryabin.ru/blog/telegram-bot-zapis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Telegram-бот для записи клиентов: сценарий, уведомления, запуск">
+<meta property="og:description" content="Сценарий диалога, уведомления и границы бота, который принимает заявки вместо звонка.">
+<meta property="og:url" content="https://ai-deryabin.ru/blog/telegram-bot-zapis/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#0a1612">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/blog/shared.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Telegram-бот для записи клиентов: сценарий, уведомления, запуск","description":"Что делает Telegram-бот для записи клиентов и как он запускается.","image":"https://ai-deryabin.ru/assets/og.jpg","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"ru-RU","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин"},"mainEntityOfPage":"https://ai-deryabin.ru/blog/telegram-bot-zapis/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://ai-deryabin.ru/blog/"},{"@type":"ListItem","position":3,"name":"Telegram-бот для записи клиентов"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем бот отличается от обычного чата в Telegram?","acceptedAnswer":{"@type":"Answer","text":"Обычный чат требует, чтобы владелец сам отвечал на вопросы и фиксировал запись. Бот собирает услугу, дату, время и контакт по шагам и сразу присылает владельцу уведомление."}},{"@type":"Question","name":"Бот заменяет администратора?","acceptedAnswer":{"@type":"Answer","text":"Нет. Бот берёт рутинные шаги: приветствие, вопросы, сбор контакта и подтверждение. Нестандартные ситуации остаются за человеком."}},{"@type":"Question","name":"Где хранятся заявки?","acceptedAnswer":{"@type":"Answer","text":"Запись уходит владельцу в уведомлении; при необходимости дублируется в таблицу, которую он сам контролирует."}},{"@type":"Question","name":"Можно ли запустить бот без сайта?","acceptedAnswer":{"@type":"Answer","text":"Да. Бот работает внутри Telegram, ссылку на него можно поставить в профиле соцсетей или в закрепе."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="brand" href="/">Вячеслав Дерябин<span class="dot">.</span></a>
+<nav><a href="/blog/">Статьи</a><a href="/tools/">Демо</a><a class="btn sm p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a></nav>
+</div></header>
+<div class="w">
+<div class="crumb"><a href="/">Главная</a><span>/</span><a href="/blog/">Статьи</a><span>/</span><span>Telegram-бот</span></div>
+<article>
+<h1>Telegram-бот для записи клиентов: сценарий, уведомления, запуск</h1>
+<p class="lead">Бот полезен не тогда, когда «умеет общаться», а когда снимает с владельца четыре повторяющихся шага и не теряет заявку.</p>
+<div class="meta"><span>Автор: <b>Вячеслав Дерябин</b></span><span>Обновлено: <b>05.12.2026</b></span><span>Чтение: <b>5 минут</b></span></div>
+<div class="toc"><b>В этой статье</b><ol>
+<li><a href="#task">Какая задача у бота</a></li>
+<li><a href="#scenario">Сценарий диалога</a></li>
+<li><a href="#notice">Уведомление владельцу</a></li>
+<li><a href="#not">Что боту не стоит делать</a></li>
+<li><a href="#start">Как запускается</a></li>
+<li><a href="#faq">Вопросы и ответы</a></li>
+</ol></div>
+
+<h2 id="task">Какая задача у бота</h2>
+<p>Клиент пишет в Telegram владельцу: «сколько стоит и когда можно?» — и ждёт. Владелец отвечает, потом уточняет время, потом просит телефон. Часть людей не доживает до третьего сообщения.</p>
+<p>Бот берёт на себя рутинные шаги: приветствие, список услуг, свободные даты, контакт и подтверждение. На выходе владелец получает готовую заявку, а не переписку, которую надо ещё разобрать.</p>
+<div class="box"><h3>Что считать результатом</h3><p>Не «бот ответил на 20 сообщений», а «заявка с услугой, датой, временем и контактом пришла владельцу и зафиксирована».</p></div>
+
+<h2 id="scenario">Сценарий диалога</h2>
+<ol class="steps">
+<li><b>Приветствие.</b> Коротко: что бот умеет и какие услуги есть.</li>
+<li><b>Выбор услуги.</b> Кнопками, без ввода текста — меньше опечаток и недопонимания.</li>
+<li><b>Выбор времени.</b> Сначала дата, потом свободный слот.</li>
+<li><b>Контакт.</b> Имя и телефон или username — только то, что реально нужно для записи.</li>
+<li><b>Подтверждение.</b> Бот повторяет детали и просит согласия; после этого заявка уходит владельцу.</li>
+</ol>
+<p>Важно, чтобы сценарий можно было прервать: кнопка «вернуться в начало» и переход к живому человеку, если клиент пишет не по шаблону. Иначе бот начинает спорить с человеком там, где нужно просто переключиться.</p>
+
+<h2 id="notice">Уведомление владельцу</h2>
+<p>В сообщении должны быть четыре вещи: услуга, дата, время и контакт. Этого достаточно, чтобы понять заявку без чтения всей переписки. Если нужно, дублируем в таблицу — тогда записи можно фильтровать и переносить в календарь.</p>
+<p class="note">Уведомление приходит даже ночью. Утром владелец видит список заявок и решает, что подтвердить, а что перенести.</p>
+
+<h2 id="not">Что боту не стоит делать</h2>
+<ul>
+<li>Спор с клиентом и длинные объяснения «почему так» — лучше коротко позвать человека.</li>
+<li>Сбор лишних данных. Не нужны паспорт, адрес и прочее, если запись требует только имя и телефон.</li>
+<li>Обещания скидок и сроков, которые владелец не подтверждал.</li>
+<li>Попытки обойти капчи и чужие системы — это отдельные задачи, здесь их нет.</li>
+</ul>
+
+<h2 id="start">Как запускается</h2>
+<p>Сначала фиксируется сценарий и данные: услуги, цены, часы работы, куда присылать уведомление. Затем собирается бот, проверяется на тестовых заявках и только потом даётся ссылка клиентам. Обычно это занимает несколько дней — точный срок зависит от числа шагов и интеграций.</p>
+<p>Посмотреть, как бот или ИИ-секретарь отвечает на вопросы об услугах, можно на странице <a href="/tools/">инструментов и демо</a>: там же есть голосовой ассистент. С соседним сценарием — страница <a href="/blog/online-zapis/">онлайн-записи</a>: бот и страница с записью решают одну задачу разными способами.</p>
+
+<h2 id="faq">Вопросы и ответы</h2>
+<details><summary>Чем бот отличается от обычного чата?</summary><p>Обычный чат требует, чтобы владелец сам отвечал и фиксировал запись. Бот собирает данные по шагам и сразу присылает готовое уведомление.</p></details>
+<details><summary>Бот заменяет администратора?</summary><p>Нет. Он берёт повторяющиеся шаги; нестандартные вопросы остаются за человеком.</p></details>
+<details><summary>Где хранятся заявки?</summary><p>Уведомление уходит владельцу; при необходимости заявки дублируются в контролируемую им таблицу.</p></details>
+<details><summary>Можно ли запустить бот без сайта?</summary><p>Да. Бот живёт в Telegram, ссылку на него достаточно поставить в профиль или закреп.</p></details>
+
+<div class="cta">
+<h2>Нужен бот под ваши задачи?</h2>
+<p>Опишите, как сейчас приходят заявки и что повторяется чаще всего — покажу сценарий и демо до оплаты.</p>
+<div class="row"><a class="btn p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="/tools/">Смотреть демо</a></div>
+</div>
+</article>
+</div>
+<footer><div class="w"><div>Вячеслав Дерябин · Нижний Новгород · 2026</div><div><a href="/">Главная</a><a href="/blog/">Статьи</a><a href="/tools/">Демо</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы в Excel: выгрузка данных из PDF, DOCX и XLSX — Вячеслав Дерябин</title>
+<meta name="description" content="Как автоматизировать перенос данных из PDF, DOCX и XLSX в таблицу: что работает, где нужна проверка человека и какие задачи подходят.">
+<link rel="canonical" href="https://ai-deryabin.ru/blog/excel-dokumenty/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Документы в Excel: выгрузка данных из PDF, DOCX и XLSX">
+<meta property="og:description" content="Что автоматизируется при переносе документов в таблицы и где нужна ручная проверка.">
+<meta property="og:url" content="https://ai-deryabin.ru/blog/excel-dokumenty/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#0a1612">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/blog/shared.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Документы в Excel: выгрузка данных из PDF, DOCX и XLSX","description":"Как автоматизировать перенос данных из документов в таблицы и где нужна проверка человека.","image":"https://ai-deryabin.ru/assets/og.jpg","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"ru-RU","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин"},"mainEntityOfPage":"https://ai-deryabin.ru/blog/excel-dokumenty/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://ai-deryabin.ru/blog/"},{"@type":"ListItem","position":3,"name":"Документы в Excel"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие документы можно перевести в таблицу?","acceptedAnswer":{"@type":"Answer","text":"PDF, DOCX, XLSX и похожие форматы, где данные уже структурированы: таблицы, сметы, ведомости, каталоги, счета."}},{"@type":"Question","name":"Нужно ли проверять результат вручную?","acceptedAnswer":{"@type":"Answer","text":"Да. Автоматизация убирает рутинный ввод, но спорные строки и нестандартные форматы стоит просматривать. В таблице помечаются источник и сомнительные позиции."}},{"@type":"Question","name":"Работает ли это со сканками?","acceptedAnswer":{"@type":"Answer","text":"Работает с читаемыми сканами: текст распознаётся, потом разбирается по колонкам. Размытые и кривые копии требуют большего участия человека."}},{"@type":"Question","name":"Что не входит в задачу?","acceptedAnswer":{"@type":"Answer","text":"Закрытые базы и доступы, персональные данные, обход капч и антибот-защит. Работаем только с публичными данными или файлами, которые прислал заказчик."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="brand" href="/">Вячеслав Дерябин<span class="dot">.</span></a>
+<nav><a href="/blog/">Статьи</a><a href="/tools/">Демо</a><a class="btn sm p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a></nav>
+</div></header>
+<div class="w">
+<div class="crumb"><a href="/">Главная</a><span>/</span><a href="/blog/">Статьи</a><span>/</span><span>Документы в Excel</span></div>
+<article>
+<h1>Документы в Excel: выгрузка данных из PDF, DOCX и XLSX</h1>
+<p class="lead">Самая частая задача — не «прочитать файл», а получить из него таблицу, с которой можно работать: сортировать, считать, сверять.</p>
+<div class="meta"><span>Автор: <b>Вячеслав Дерябин</b></span><span>Обновлено: <b>05.12.2026</b></span><span>Чтение: <b>6 минут</b></span></div>
+<div class="toc"><b>В этой статье</b><ol>
+<li><a href="#tasks">Какие задачи подходят</a></li>
+<li><a href="#how">Как устроена выгрузка</a></li>
+<li><a href="#check">Где нужна проверка</a></li>
+<li><a href="#limits">Границы</a></li>
+<li><a href="#faq">Вопросы и ответы</a></li>
+</ol></div>
+
+<h2 id="tasks">Какие задачи подходят</h2>
+<ul>
+<li><b>Сметы и ведомости → таблица.</b> Нужны позиции, объёмы, цены; спорные строки помечаются отдельно.</li>
+<li><b>Каталог поставщика → Excel.</b> Поиск по словам, категория, отсев дублей и позиций без цены.</li>
+<li><b>Сверка КС-2 и КС-3.</b> На входе два файла, на выходе расхождения с подсветкой и колонкой «источник».</li>
+<li><b>Скан документа → таблица.</b> Распознавание текста, затем разбор по колонкам.</li>
+</ul>
+<p>Общее у всех задач одно: данные уже есть в файлах, а ручная работа состоит из однотипных повторов. Именно повторы и автоматизируются.</p>
+
+<h2 id="how">Как устроена выгрузка</h2>
+<ol class="steps">
+<li><b>Смотрим исходник.</b> Один пример файла от заказчика — чтобы понять структуру, а не гадать по описанию.</li>
+<li><b>Настраиваем разбор.</b> Определяем колонки, формат чисел, даты, правила отсева мусора.</li>
+<li><b>Проверяем на выборке.</b> Сравниваем результат с оригиналом, отмечаем спорные строки.</li>
+<li><b>Передаём таблицу.</b> Внутри — источник строки и пометки там, где решение за человеком.</li>
+</ol>
+<p>Посмотреть, как это выглядит в браузере, можно на странице <a href="/tools/">инструментов и демо</a>: пример разбора сметы и каталога работает на тестовых данных, строки можно править и выгружать в CSV.</p>
+
+<h2 id="check">Где нужна проверка</h2>
+<p>Автоматизация не отменяет взгляд человека. Нестандартные форматы, размытые сканы и строки без цены требуют решения. Поэтому в результате помечаются:</p>
+<ul>
+<li>строки, где распознавание сомневается;</li>
+<li>позиции без цены или с неоднозначной единицей измерения;</li>
+<li>дубли, которые лучше удалить вручную;</li>
+<li>источник каждой строки — из какого файла и фрагмента она пришла.</li>
+</ul>
+<div class="box"><h3>Как проверяется качество</h3><p>На тестовом наборе распознанные значения сверяются с исходником; результат считается готовым, когда расхождения объяснены, а не просто спрятаны.</p></div>
+
+<h2 id="limits">Границы</h2>
+<ul>
+<li>не работаем с закрытыми базами и чужими доступами — только с публичными данными или файлами заказчика;</li>
+<li>не трогаем персональные данные: ФИО, телефоны, паспортные;</li>
+<li>не обходим капчи и антибот-защиты;</li>
+<li>не обещаем «стопроцентное распознавание» любых сканов — сложные исходники обсуждаются отдельно.</li>
+</ul>
+<p>Если задача связана со стройкой, полезно знать: сметы, КС-2/КС-3 и ведомости — родная среда, не нужно переводить термины с нуля.</p>
+
+<h2 id="faq">Вопросы и ответы</h2>
+<details><summary>Какие документы можно перевести в таблицу?</summary><p>PDF, DOCX, XLSX и похожие форматы, где данные структурированы: таблицы, сметы, ведомости, каталоги, счета.</p></details>
+<details><summary>Нужно ли проверять результат вручную?</summary><p>Да. Автоматизация убирает рутинный ввод; спорные строки и нестандартные форматы просматриваются, а источник и сомнительные позиции помечаются.</p></details>
+<details><summary>Работает ли со сканами?</summary><p>С читаемыми сканами да. Размытые и кривые оригиналы требуют большего участия человека.</p></details>
+<details><summary>Что не входит в задачу?</summary><p>Закрытые базы и доступы, персональные данные, обход капч и антибот-защит. Работаем с публичными данными или файлами, которые прислал заказчик.</p></details>
+
+<div class="cta">
+<h2>Пришлите один пример файла</h2>
+<p>По одному файлу видно, как устроена выгрузка и что нужно от вас. Дальше — демо и сроки, без расплывчатых обещаний.</p>
+<div class="row"><a class="btn p" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="/tools/">Смотреть примеры</a></div>
+</div>
+</article>
+</div>
+<footer><div class="w"><div>Вячеслав Дерябин · Нижний Новгород · 2026</div><div><a href="/">Главная</a><a href="/blog/">Статьи</a><a href="/tools/">Демо</a></div></div></footer>
+</body>
+</html>
