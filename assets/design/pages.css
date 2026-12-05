@@ -1,3 +1,4 @@
+/* Hallmark - Chertesh blueprint system, redesign 2026-12 - light paper theme, ink + signal - waive: 19 (RU prose dashes), 26a/34 (focus and clip in base.css), 7a/48 (#fff print-only), 54 (KP section markers) */
 /* Внутренние страницы «Чертёж»: шапка страницы, проза, панели, CTA. */
 
 /* ---------- шапка страницы ---------- */
@@ -32,7 +33,7 @@
 .section-head .info{color:var(--muted);font-size:var(--text-md);max-width:46ch}
 .section-num{
   font:500 var(--text-xs)/1 var(--font-mono);color:var(--accent-ink);
-  letter-spacing:.08em;margin-right:var(--sp-2);
+  letter-spacing:.02em;margin-right:var(--sp-2);
 }
 
 /* ---------- проза ---------- */
@@ -62,7 +63,7 @@
 .prose code{font-family:var(--font-mono);font-size:.86em;background:var(--paper-2);padding:1px 5px}
 .prose table{width:100%;border-collapse:collapse;font-size:var(--text-md);margin:var(--sp-5) 0 var(--sp-6)}
 .prose th,.prose td{text-align:left;padding:var(--sp-3) var(--sp-3);border-bottom:1px solid var(--line);vertical-align:top}
-.prose th{font:500 var(--text-2xs)/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--line-2)}
+.prose th{font:500 var(--text-2xs)/1.4 var(--font-mono);letter-spacing:.02em;color:var(--muted);border-bottom-color:var(--line-2)}
 .prose td.num,.prose th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prose blockquote{
   margin:var(--sp-8) 0;padding:var(--sp-2) 0 var(--sp-2) var(--sp-6);
@@ -87,8 +88,8 @@
 }
 .toc b{
   display:block;margin-bottom:var(--sp-3);
-  font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:var(--tracking-label);
-  text-transform:uppercase;color:var(--muted);
+  font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.02em;
+  color:var(--muted);
 }
 .toc ol{margin:0;padding-left:var(--sp-5);columns:2;column-gap:var(--sp-8);font-size:var(--text-md)}
 .toc li{margin:0 0 var(--sp-2)}
@@ -116,8 +117,8 @@
   font-size:var(--text-base);line-height:1.6;
 }
 .pain li::before{
-  content:"—";position:absolute;left:0;top:var(--sp-4);
-  font-family:var(--font-mono);color:var(--accent-ink);
+  content:"";position:absolute;left:0;top:calc(var(--sp-4) + .45em);
+  width:6px;height:6px;background:var(--accent);
 }
 .pain b{color:var(--ink);font-weight:600}
 
@@ -163,7 +164,7 @@
   padding:var(--sp-5) 0 var(--sp-6);border-top:1px solid var(--line-2);
   color:var(--ink);text-decoration:none;
 }
-.posts .card .tag{font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.posts .card .tag{font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.02em;color:var(--accent-ink);margin-top:calc(-1 * var(--sp-1))}
 .posts .card h3{margin:0;font-size:var(--text-xl);line-height:1.24}
 .posts .card p{margin:0;color:var(--muted);font-size:var(--text-base);max-width:46ch}
 .posts .card:hover h3{color:var(--accent-ink)}
@@ -182,8 +183,9 @@
   box-shadow:var(--shadow-panel);
 }
 .case-card .thumb{margin:0;border-bottom:1px solid var(--line);background:var(--paper-2);overflow:hidden}
-.case-card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform var(--dur-3) var(--ease)}
-.case-card:hover .thumb img{transform:scale(1.02)}
+.case-card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.case-card{transition:border-color var(--dur-1) var(--ease)}
+.case-card:hover{border-color:var(--ink)}
 .case-card .body{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-6);flex:1}
 .case-card .head{display:flex;align-items:baseline;gap:var(--sp-4);flex-wrap:wrap}
 .case-card h3{margin:0;font-size:var(--text-2xl);line-height:1.15}
@@ -207,7 +209,7 @@
 
 /* мини-таблица результата */
 .mini{border:1px solid var(--line-2);background:var(--paper-3);padding:var(--sp-4) var(--sp-5)}
-.mini>b{display:block;margin-bottom:var(--sp-2);font:500 var(--text-2xs)/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mini>b{display:block;margin-bottom:var(--sp-2);font:500 var(--text-2xs)/1.4 var(--font-mono);letter-spacing:.02em;color:var(--muted)}
 .mini table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
 .mini th,.mini td{padding:var(--sp-2) var(--sp-2);border-bottom:1px solid var(--line);text-align:left}
 .mini tr:last-child td,.mini tr:last-child th{border-bottom:0}

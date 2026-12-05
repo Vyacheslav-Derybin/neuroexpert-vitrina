@@ -1,3 +1,4 @@
+/* Hallmark - Chertesh blueprint system, redesign 2026-12 - light paper theme, ink + signal - waive: 19 (RU prose dashes), 26a/34 (focus and clip in base.css), 7a/48 (#fff print-only), 54 (KP section markers) */
 /* Дизайн-система «Чертёж».
    Единственное место, где живут цвета, шрифты, размеры и отступы.
    Страницы используют только переменные отсюда. */
@@ -6,9 +7,9 @@
   color-scheme:light;
 
   /* поверхность и текст */
-  --paper:#f4f1e8;
-  --paper-2:#eae5d8;
-  --paper-3:#fbf9f3;
+  --paper:#f8f6ef;
+  --paper-2:#f0ede1;
+  --paper-3:#fdfcf7;
   --ink:#151510;
   --ink-2:#24241d;
   --muted:#6b665a;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Документы в Excel: выгрузка данных из PDF, DOCX и XLSX — Вячеслав Дерябин</title>
+<title>Документы в Excel: выгрузка данных из PDF, DOCX и XLSX | Вячеслав Дерябин</title>
 <meta name="description" content="Как автоматизировать перенос данных из PDF, DOCX и XLSX в таблицу: что работает, где нужна проверка человека и какие задачи подходят.">
 <link rel="canonical" href="https://ai-deryabin.ru/blog/excel-dokumenty/">
 <meta property="og:type" content="article">
@@ -15,7 +15,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="theme-color" content="#f4f1e8">
+<meta name="theme-color" content="#f8f6ef">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -35,7 +35,7 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">инженер и разработчик</span></a>
 <button class="theme-btn" type="button" aria-label="Переключить тему">
 <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -63,10 +63,10 @@
 
 <h2 id="tasks">Какие задачи подходят</h2>
 <ul>
-<li><b>Сметы и ведомости → таблица.</b> Нужны позиции, объёмы, цены; спорные строки помечаются отдельно.</li>
-<li><b>Каталог поставщика → Excel.</b> Поиск по словам, категория, отсев дублей и позиций без цены.</li>
+<li><b>Сметы и ведомости таблица.</b> Нужны позиции, объёмы, цены; спорные строки помечаются отдельно.</li>
+<li><b>Каталог поставщика Excel.</b> Поиск по словам, категория, отсев дублей и позиций без цены.</li>
 <li><b>Сверка КС-2 и КС-3.</b> На входе два файла, на выходе расхождения с подсветкой и колонкой «источник».</li>
-<li><b>Скан документа → таблица.</b> Распознавание текста, затем разбор по колонкам.</li>
+<li><b>Скан документа таблица.</b> Распознавание текста, затем разбор по колонкам.</li>
 </ul>
 <p>Общее у всех задач одно: данные уже есть в файлах, а ручная работа состоит из однотипных повторов. Именно повторы и автоматизируются.</p>
 
