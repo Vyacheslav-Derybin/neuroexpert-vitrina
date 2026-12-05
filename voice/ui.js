@@ -7,8 +7,14 @@ import { VoiceAgent } from "./agent.js?v=14";
 import { AGENT, RELAY_READY, RELAY_URL, LEAD_TOOL } from "./scenario.js?v=14";
 
 const BAR_COUNT = 9;
+const QUESTIONS = [
+  "Сколько стоит сайт с онлайн-записью?",
+  "Какие сроки запуска?",
+  "Что такое демо до оплаты?",
+  "Можно ли оставить заявку голосом?",
+];
 const STATE_TEXT = {
-  idle: "Нажмите «Говорить» — агент ответит голосом.",
+  idle: "Нажмите «Говорить» и спросите вслух — агент ответит. Примеры вопросов — ниже.",
   connecting: "Подключаю микрофон и открываю сессию…",
   live: "Слушаю вас. Говорите — можно перебивать.",
 };
@@ -34,6 +40,10 @@ function mount(root, agent) {
         <button class="va-btn primary" data-role="start" type="button">Говорить</button>
         <button class="va-btn ghost" data-role="mute" type="button" disabled>Заглушить меня</button>
         <button class="va-btn ghost" data-role="stop" type="button" disabled>Завершить</button>
+      </div>
+      <div class="va-questions" data-role="questions">
+        <span class="va-questions-label">Что спросить:</span>
+        ${QUESTIONS.map((q) => `<button type="button" class="va-q" data-role="q" data-q="${escapeAttr(q)}">${escapeHtml(q)}</button>`).join("")}
       </div>
       <label class="va-voice" data-role="voice">
         <span>Голос:</span>
@@ -287,12 +297,27 @@ export function initVoiceAgent(root) {
       .replace(/'/g, APOS);
   }
 
-  ui.start.addEventListener("click", () => {
+  function escapeAttr(s) {
+    return String(s)
+      .replace(/&/g, AMP)
+      .replace(/"/g, QUOT)
+      .replace(/</g, LT)
+      .replace(/>/g, GT);
+  }
+
+  const startTalk = () => {
     ui.error.hidden = true;
     agentTurns = []; agentStream = "";
     userStream = "";
     renderLines();
     agent.start();
+  };
+
+  ui.start.addEventListener("click", startTalk);
+
+  // Примеры вопросов: клик запускает разговор — дальше вопрос произносится вслух.
+  root.querySelectorAll('[data-role="q"]').forEach((btn) => {
+    btn.addEventListener("click", startTalk);
   });
 
   // Метки на странице ведут не просто к секции, а сразу запускают разговор:

@@ -312,6 +312,35 @@
 
 .va-controls { display: flex; flex-wrap: wrap; gap: var(--va-space-2); align-items: center; }
 
+/* примеры вопросов: чипы под управлением, видны в режиме ожидания */
+.va-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--va-space-2);
+  align-items: center;
+  margin: 0 0 10px;
+}
+.va-questions-label {
+  font-size: var(--va-font-size-sm);
+  color: var(--va-text-secondary);
+}
+.va-q {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--va-border);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--va-text-primary) 4%, transparent);
+  color: var(--va-text-primary);
+  font: var(--va-weight-bold) 12.5px/1 Manrope, Inter, sans-serif;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.va-q:hover { border-color: var(--va-accent); color: var(--va-accent); }
+.va[data-state="live"] .va-questions,
+.va[data-state="connecting"] .va-questions { display: none; }
+
 .va-btn {
   display: inline-flex;
   align-items: center;
