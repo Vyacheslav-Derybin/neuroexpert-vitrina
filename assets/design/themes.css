@@ -28,7 +28,10 @@ html[data-theme="glass"]{
 }
 
 html[data-theme="glass"] body{
-  background:radial-gradient(120% 80% at 50% 0%,#141720 0%,var(--paper) 60%) fixed;
+  background:
+    radial-gradient(55% 55% at 85% -5%, rgb(84 112 188 / .16), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgb(255 140 70 / .09), transparent 70%),
+    radial-gradient(120% 80% at 50% 0%, #141720 0%, var(--paper) 60%) fixed;
 }
 
 /* шапка стеклом */

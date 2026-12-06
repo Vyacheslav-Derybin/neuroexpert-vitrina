@@ -45,8 +45,9 @@ html:not([data-theme="glass"]) body{
   background-color:#f7f3ec;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
-    radial-gradient(900px 640px at 6% -8%, #ffe7d0 0%, rgb(255 231 208 / 0) 62%),
-    radial-gradient(760px 560px at 100% 0%, #fbf1df 0%, rgb(251 241 223 / 0) 62%),
+    radial-gradient(900px 640px at 6% -8%, #ffe3c4 0%, rgb(255 227 196 / 0) 62%),
+    radial-gradient(820px 600px at 100% 0%, #fbe9d4 0%, rgb(251 233 212 / 0) 62%),
+    radial-gradient(700px 520px at 12% 88%, #eef0de 0%, rgb(238 240 222 / 0) 60%),
     linear-gradient(180deg,#faf7f0 0%,#f7f3ec 46%,#f3eee4 100%);
   background-repeat:repeat,no-repeat,no-repeat,no-repeat;
   background-size:180px 180px,auto,auto,auto;
@@ -146,7 +147,7 @@ html:not([data-theme="glass"]) body.home .hero::before{
     radial-gradient(38% 48% at 4% 76%,rgb(44 106 77 / .06),transparent 72%);
 }
 html:not([data-theme="glass"]) body.home .hero .bp{
-  width:min(30vw,340px);right:0;top:8px;opacity:.3;
+  width:min(36vw,380px);right:0;top:24px;opacity:.35;
 }
 html:not([data-theme="glass"]) body.home .hero .bp .bt{fill:var(--muted-2)}
 @media(max-width:900px){
@@ -158,9 +159,9 @@ html:not([data-theme="glass"]) body.home .hero .wrap{
 }
 html:not([data-theme="glass"]) body.home .identity{gap:var(--sp-3)}
 html:not([data-theme="glass"]) body.home .portrait{
-  width:44px;height:44px;border-radius:50%;
+  width:72px;height:72px;border-radius:50%;
   border:2px solid #fff;filter:none;
-  box-shadow:0 4px 14px -6px rgb(48 34 20 / .35);
+  box-shadow:0 6px 18px -8px rgb(48 34 20 / .4);
 }
 html:not([data-theme="glass"]) body.home .identity span{
   font:500 var(--text-xs)/1.4 var(--font-mono);
@@ -260,7 +261,7 @@ html:not([data-theme="glass"]) #blog > .wrap > h2::before{
   font:600 var(--text-xs)/1 var(--font-mono);
   letter-spacing:.08em;color:var(--accent-ink);
 }
-html:not([data-theme="glass"]) #process > .wrap > h2::before{color:#ffa27c}
+html:not([data-theme="glass"]) #process > .wrap > h2::before{color:var(--accent-ink)}
 
 /* ---------- услуги ---------- */
 html:not([data-theme="glass"]) #services .g{
@@ -334,23 +335,23 @@ html:not([data-theme="glass"]) #process{background:transparent}
 html:not([data-theme="glass"]) #process .wrap{
   width:calc(100% - 2 * var(--gutter));
   padding:clamp(28px,4.6vw,64px);
-  border:1px solid rgb(255 255 255 / .07);border-radius:32px;
-  background:radial-gradient(120% 140% at 100% 0%,#2b2419 0%,#15110c 56%,#0e0c08 100%);
-  box-shadow:0 50px 90px -60px rgb(30 20 10 / .7);
+  border:1px solid var(--line);border-radius:32px;
+  background:linear-gradient(160deg,#fffdf9 0%,#faf3e9 100%);
+  box-shadow:var(--shadow-panel);
 }
-html:not([data-theme="glass"]) #process h2{color:#f7f2e8}
+html:not([data-theme="glass"]) #process h2{color:var(--ink)}
 html:not([data-theme="glass"]) #process ol{
-  margin-top:var(--sp-10);border-top:1px solid rgb(255 255 255 / .14);
+  margin-top:var(--sp-10);border-top:1px solid var(--line);
 }
 html:not([data-theme="glass"]) #process li{
-  padding-top:var(--sp-6);border-right-color:rgb(255 255 255 / .1);
-  color:rgb(247 242 232 / .66);font-size:var(--text-base);
+  padding-top:var(--sp-6);border-right-color:var(--line);
+  color:var(--ink-2);font-size:var(--text-base);
 }
 html:not([data-theme="glass"]) #process .d{
   margin-bottom:var(--sp-5);font-size:clamp(24px,2.4vw,30px);
-  color:#ff9a70;font-weight:600;
+  color:var(--accent-ink);font-weight:600;
 }
-html:not([data-theme="glass"]) #process strong{color:#f7f2e8;font-weight:600}
+html:not([data-theme="glass"]) #process strong{color:var(--ink);font-weight:600}
 
 /* ---------- отзывы ---------- */
 html:not([data-theme="glass"]) #reviews .g2{gap:var(--sp-5)}
