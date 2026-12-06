@@ -28,9 +28,10 @@
 /* ---------- секции ---------- */
 .section{padding:var(--section) 0 0}
 .section:last-child{padding-bottom:var(--section)}
+main .section:first-of-type{padding-top:clamp(32px,5vw,56px)}
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-3) var(--sp-6);margin-bottom:var(--sp-3)}
 .section-head h2{margin:0}
-.section-head .info{color:var(--muted);font-size:var(--text-md);max-width:46ch}
+.section-head .info{color:var(--muted);font-size:var(--text-md);max-width:46ch;margin-left:auto;text-align:left}
 .section-num{
   font:500 var(--text-xs)/1 var(--font-mono);color:var(--accent-ink);
   letter-spacing:.02em;margin-right:var(--sp-2);
@@ -166,7 +167,7 @@
 }
 .posts .card .tag{font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.02em;color:var(--accent-ink);margin-top:calc(-1 * var(--sp-1))}
 .posts .card h3{margin:0;font-size:var(--text-xl);line-height:1.24}
-.posts .card p{margin:0;color:var(--muted);font-size:var(--text-base);max-width:46ch}
+.posts .card p{margin:0;color:var(--muted);font-size:var(--text-base);max-width:46ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .posts .card:hover h3{color:var(--accent-ink)}
 @media(max-width:760px){.posts{grid-template-columns:1fr}.posts .card{padding:var(--sp-4) 0 var(--sp-5)}}
 
