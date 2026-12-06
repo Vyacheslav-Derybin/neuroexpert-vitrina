@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Смета таблица | инструмент</title>
+<title>Смета → таблица — инструмент</title>
 <meta name="description" content="Разбор сметы в таблицу: контроль объёмов, пометки, выгрузка CSV.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
@@ -18,12 +18,13 @@
 <link rel="stylesheet" href="/assets/design/base.css">
 <link rel="stylesheet" href="/assets/design/app.css">
 <script src="/assets/design/boot.js"></script>
+<link rel="stylesheet" href="/assets/design/light.css">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">инженер и разработчик</span></a>
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
 <button class="theme-btn" type="button" aria-label="Переключить тему">
 <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -37,7 +38,8 @@
 </header>
 <main id="main">
 <section class="app-head"><div class="wrap">
-<h1>Смета проверенная таблица</h1><p class="lead">Документ разобран по колонкам, объёмы можно править — строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+<p class="eyebrow">Демо · инструмент</p>
+<h1>Смета → проверенная таблица</h1><p class="lead">Документ разобран по колонкам, объёмы можно править — строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
 
 </div></section>
 
@@ -45,7 +47,7 @@
 <div class="dm" id="d-est">
 <div class="dm-head">
 <span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-<div><h3>Смета проверенная таблица</h3><p class="dm-sub">Разбор документа, контроль объёмов, CSV</p></div>
+<div><h3>Смета → проверенная таблица</h3><p class="dm-sub">Разбор документа, контроль объёмов, CSV</p></div>
 <span class="dm-tag">8 позиций</span>
 </div>
 <div class="dm-body">
@@ -111,7 +113,7 @@ function download(name, text){
   var ISSUE_TEXT = {
     dupe:"дубль: 186 и 184 м³",
     qty:"объём 418 против 392 в ведомости",
-    noprice:"нет расценки 0 ₽"
+    noprice:"нет расценки → 0 ₽"
   };
   function money2(v){ return v.toLocaleString("ru-RU") + " ₽"; }
   function estRender(){

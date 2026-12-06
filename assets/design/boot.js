@@ -10,7 +10,7 @@ document.documentElement.classList.add("js");
   function apply(t) {
     document.documentElement.setAttribute("data-theme", t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "glass" ? "#0e0f13" : "#f4f1e8");
+    if (meta) meta.setAttribute("content", t === "glass" ? "#0e0f13" : "#f7f3ec");
   }
   try {
     var saved = localStorage.getItem(KEY);

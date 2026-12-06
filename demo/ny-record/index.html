@@ -3,25 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Праздничная запись + подарочный сертификат | демо</title>
+<title>Праздничная запись + подарочный сертификат — демо</title>
 <meta name="description" content="Демо новогоднего пакета для салонов и студий: онлайн-запись на праздничные даты и подарочные сертификаты с кодами.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/design/tokens.css">
 <link rel="stylesheet" href="/assets/design/themes.css">
 <link rel="stylesheet" href="/assets/design/base.css">
 <style>
-/* Hallmark - Chertesh blueprint system, redesign 2026-12 - light paper theme, ink + signal - waive: 19 (RU prose dashes), 26a/34 (focus and clip in base.css), 7a/48 (#fff print-only), 54 (KP section markers) */
-/* Чертёж · redesign 2026-12 · waive: 54 (chip «демо» перед h1 — честная маркировка), 19 (тире в прозе) */
 :root{--ny:#1f4d3b;--ny-deep:#0f2b21;--ny-gold:#c9a227;--ny-gold-ink:#8a6d14;--ny-line:rgb(15 43 33/.16)}
 body{background:var(--paper)}
 .ny-hero{background:var(--ny-deep);color:var(--paper-3);padding:clamp(40px,6vw,80px) 0 clamp(32px,5vw,56px)}
 .ny-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center}
 .ny-hero h1{color:var(--paper-3);font-size:clamp(30px,4.6vw,56px);line-height:.98;letter-spacing:-.04em;max-width:18ch;margin:var(--sp-4) 0 0}
 .ny-hero .lead{color:var(--paper-on-dark);max-width:46ch;margin-top:var(--sp-5);font-size:var(--text-lg)}
-.ny-hero .chip{display:inline-flex;align-items:center;gap:var(--sp-2);font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.02em;color:var(--ny-gold)}
+.ny-hero .chip{display:inline-flex;align-items:center;gap:var(--sp-2);font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ny-gold)}
 .ny-hero .chip::before{content:"";width:7px;height:7px;background:var(--ny-gold)}
 .ny-card{background:var(--paper-3);border:1px solid var(--ny-line);box-shadow:var(--shadow-soft);padding:var(--sp-6)}
 .ny-card h2{margin:0 0 var(--sp-3);font-size:var(--text-md);font-family:var(--font-mono);font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ny-deep)}
@@ -30,12 +28,12 @@ body{background:var(--paper)}
 .svc:last-of-type{border-bottom:0}
 .svc b{font-size:var(--text-base);font-weight:600}
 .svc span{font:400 var(--text-xs)/1.4 var(--font-mono);color:var(--muted);white-space:nowrap}
-.svc .pick{width:18px;height:18px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:border-color var(--dur-1) var(--ease),background var(--dur-1) var(--ease)}
+.svc .pick{width:18px;height:18px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:all var(--dur-1) var(--ease)}
 .svc.on .pick{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
 .svc:hover{background:var(--paper-2)}
 .ny-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-4)}
-.slot{border:1px solid var(--line-2);padding:10px 8px;text-align:center;font:400 var(--text-sm)/1.2 var(--font-mono);cursor:pointer;transition:border-color var(--dur-1) var(--ease),background var(--dur-1) var(--ease)}
-.slot small{display:block;color:var(--muted);font-size:var(--text-2xs);margin-top:3px;letter-spacing:.02em}
+.slot{border:1px solid var(--line-2);padding:10px 8px;text-align:center;font:400 var(--text-sm)/1.2 var(--font-mono);cursor:pointer;transition:all var(--dur-1) var(--ease)}
+.slot small{display:block;color:var(--muted);font-size:var(--text-2xs);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
 .slot.on{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
 .slot.on small{color:var(--paper-on-dark)}
 .slot.taken{opacity:.4;cursor:not-allowed;text-decoration:line-through}
@@ -49,7 +47,7 @@ body{background:var(--paper)}
 .ny-facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
 .ny-facts li{display:flex;justify-content:space-between;gap:var(--sp-4);padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--text-md)}
 .ny-facts b{font-family:var(--font-mono);font-weight:500;color:var(--ny-deep)}
-.gift{background:var(--paper-3);border:1px solid var(--ny-line);padding:var(--sp-6)}
+.gift{background:linear-gradient(135deg,var(--paper-3),#f7f0d9);border:1px solid var(--ny-line);padding:var(--sp-6)}
 .gift .codeout{margin:var(--sp-4) 0;padding:var(--sp-4);border:2px dashed var(--ny-gold);text-align:center;font:600 clamp(26px,4vw,40px)/1 var(--font-mono);letter-spacing:.12em;color:var(--ny-deep)}
 .gift input{width:100%;min-height:44px;background:var(--paper);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-md) var(--font-mono)}
 .gift .row{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}
@@ -62,6 +60,7 @@ body{background:var(--paper)}
 @media(max-width:900px){.ny-hero .wrap{grid-template-columns:1fr}.ny-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.ny-slots{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/design/light.css">
 </head>
 <body>
 <button class="theme-btn" type="button" aria-label="Переключить тему" style="position:fixed;top:16px;right:16px;z-index:60;border-radius:50%">
@@ -74,7 +73,7 @@ body{background:var(--paper)}
 <section class="ny-hero">
 <div class="wrap">
 <div>
-<p class="chip">Новогодний пакет, демо</p>
+<p class="chip">Новогодний пакет · демо</p>
 <h1>Запись на праздник — без звонков</h1>
 <p class="lead">Клиент сам выбирает свободные даты и получает подтверждение. Вы — уведомление в Telegram. Подарочные сертификаты с кодами — в подарок к запуску.</p>
 </div>

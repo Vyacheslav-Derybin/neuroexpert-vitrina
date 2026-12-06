@@ -1,4 +1,3 @@
-/* Hallmark - Chertesh blueprint system, redesign 2026-12 - light paper theme, ink + signal - waive: 19 (RU prose dashes), 26a/34 (focus and clip in base.css), 7a/48 (#fff print-only), 54 (KP section markers) */
 /* Голосовой агент: карточка, аватар-сфера, субтитры, управление.
    Цвета берутся из переменных витрины (--bg, --t, --s, --a1, --a2, --line, --glow). */
 
@@ -234,7 +233,7 @@
   display: grid;
   place-items: center;
   font: var(--va-weight-black) var(--va-orb-mono)/1 Manrope, Inter, sans-serif;
-  letter-spacing: .02em;
+  letter-spacing: .04em;
   color: color-mix(in oklch, var(--va-text-primary) 55%, transparent);
   z-index: 0;
   transition: opacity .3s;
@@ -303,7 +302,7 @@
   flex: none;
   font: var(--va-weight-bold) var(--va-lines-label-size)/1.6 Manrope, Inter, sans-serif;
   letter-spacing: var(--va-lines-label-tracking);
-  
+  text-transform: uppercase;
   color: var(--va-text-secondary);
 }
 .va-line.user b { color: color-mix(in oklch, var(--va-accent-soft) 70%, var(--va-text-secondary)); }

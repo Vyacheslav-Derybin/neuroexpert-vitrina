@@ -1,0 +1,639 @@
+/* Светлая тема «Свет».
+   Отдельный слой поверх прод-системы. Действует только без data-theme="glass",
+   поэтому тёмная «Стекло» остаётся ровно такой, какой была. */
+
+html:not([data-theme="glass"]){
+  color-scheme:light;
+
+  --paper:#f7f3ec;
+  --paper-2:#efe9de;
+  --paper-3:#fffdf9;
+  --ink:#181510;
+  --ink-2:#2d2820;
+  --muted:#6f695e;
+  --muted-2:#918a7d;
+  --line:rgb(24 21 16 / .09);
+  --line-2:rgb(24 21 16 / .17);
+  --line-on-dark:rgb(255 250 242 / .18);
+  --paper-on-dark:rgb(255 250 242 / .76);
+
+  --accent:#d9481c;
+  --accent-ink:#9c3210;
+  --accent-soft:rgb(217 72 28 / .10);
+  --green:#2c6a4d;
+  --danger:#a12d1a;
+  --grid:rgb(24 21 16 / .04);
+  --paper-shine:rgb(255 255 255 / .5);
+
+  --shadow-soft:0 32px 64px -44px rgb(60 42 24 / .42);
+  --shadow-panel:0 24px 48px -32px rgb(60 42 24 / .26);
+  --shadow-card:0 1px 2px rgb(48 34 20 / .05),0 22px 44px -30px rgb(48 34 20 / .28);
+  --shadow-header:0 12px 30px -24px rgb(48 34 20 / .28);
+
+  --r-0:12px;
+  --r-1:14px;
+  --r-2:22px;
+
+  --font-display:"Onest","Segoe UI",sans-serif;
+  --tracking-tight:-.045em;
+  --section:clamp(56px,7.5vw,104px);
+  --gutter:clamp(20px,3.4vw,36px);
+}
+
+/* ---------- фон ---------- */
+html:not([data-theme="glass"]) body{
+  background-color:#f7f3ec;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(900px 640px at 6% -8%, #ffe7d0 0%, rgb(255 231 208 / 0) 62%),
+    radial-gradient(760px 560px at 100% 0%, #fbf1df 0%, rgb(251 241 223 / 0) 62%),
+    linear-gradient(180deg,#faf7f0 0%,#f7f3ec 46%,#f3eee4 100%);
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-size:180px 180px,auto,auto,auto;
+}
+@media(min-width:900px){
+  html:not([data-theme="glass"]) body{background-attachment:fixed,fixed,fixed,fixed}
+}
+
+/* ---------- шапка ---------- */
+html:not([data-theme="glass"]) .site-header{
+  background:rgb(250 247 241 / .84);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(1.15);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);
+}
+html:not([data-theme="glass"]) .site-header.is-scrolled{box-shadow:var(--shadow-header)}
+html:not([data-theme="glass"]) .site-header .wrap{min-height:76px;gap:var(--sp-4)}
+html:not([data-theme="glass"]) .site-header .brand{order:0}
+html:not([data-theme="glass"]) .site-header .site-nav{order:1}
+html:not([data-theme="glass"]) .site-header .menu-btn{order:2}
+html:not([data-theme="glass"]) .site-header .theme-btn{order:3}
+html:not([data-theme="glass"]) .site-header .header-cta{order:4}
+html:not([data-theme="glass"]) .brand{font-weight:650}
+html:not([data-theme="glass"]) .brand-mark{
+  width:10px;height:10px;border-radius:3px;
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
+html:not([data-theme="glass"]) .brand-role{border-left-color:var(--line);color:var(--muted)}
+html:not([data-theme="glass"]) .site-nav{
+  gap:2px;padding:4px;border-radius:var(--r-pill);
+  background:rgb(24 21 16 / .04);
+}
+html:not([data-theme="glass"]) .site-nav a{
+  min-height:36px;padding:0 var(--sp-4);border-radius:var(--r-pill);
+  color:var(--muted);font-size:var(--text-md);
+}
+html:not([data-theme="glass"]) .site-nav a:hover{background:rgb(255 255 255 / .72);color:var(--ink)}
+html:not([data-theme="glass"]) .site-nav a[aria-current]{
+  background:#fff;color:var(--ink);box-shadow:0 1px 2px rgb(48 34 20 / .08);
+}
+html:not([data-theme="glass"]) .header-cta{
+  min-height:42px;padding:0 var(--sp-5);border-radius:var(--r-pill);
+  background:var(--ink);color:#fff8ee;
+  box-shadow:0 10px 22px -14px rgb(24 21 16 / .55);
+}
+html:not([data-theme="glass"]) .header-cta:hover{background:var(--accent);color:#fff}
+html:not([data-theme="glass"]) .menu-btn,
+html:not([data-theme="glass"]) .theme-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line-2);background:rgb(255 255 255 / .55);color:var(--ink);
+}
+html:not([data-theme="glass"]) .menu-btn:hover,
+html:not([data-theme="glass"]) .theme-btn:hover{border-color:var(--ink);background:#fff}
+@media(max-width:980px){
+  html:not([data-theme="glass"]) .site-nav{
+    top:76px;padding:var(--sp-2) var(--gutter) var(--sp-5);
+    border-radius:0 0 var(--r-2) var(--r-2);
+    background:rgb(250 247 241 / .98);
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-header);
+  }
+  html:not([data-theme="glass"]) .site-nav a{border-radius:10px}
+}
+
+/* ---------- кнопки и метки ---------- */
+html:not([data-theme="glass"]) .btn,
+html:not([data-theme="glass"]) .b{
+  border-radius:var(--r-pill);
+  border-color:var(--line-2);
+  background:rgb(255 255 255 / .55);
+  box-shadow:0 1px 0 rgb(255 255 255 / .8) inset;
+}
+html:not([data-theme="glass"]) .btn:hover,
+html:not([data-theme="glass"]) .b:hover{
+  background:#fff;border-color:var(--ink);transform:translateY(-1px);
+  box-shadow:0 14px 28px -22px rgb(48 34 20 / .5);
+}
+html:not([data-theme="glass"]) .btn.p,
+html:not([data-theme="glass"]) .btn--primary,
+html:not([data-theme="glass"]) .b.p{
+  background:var(--ink);border-color:var(--ink);color:#fff8ee;
+  box-shadow:0 12px 26px -16px rgb(24 21 16 / .6);
+}
+html:not([data-theme="glass"]) .btn.p:hover,
+html:not([data-theme="glass"]) .btn--primary:hover,
+html:not([data-theme="glass"]) .b.p:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+html:not([data-theme="glass"]) .tag::before{border-radius:50%}
+
+/* ---------- герой ---------- */
+html:not([data-theme="glass"]) body.home .hero{
+  border-bottom:0;background:transparent;overflow:clip;
+}
+html:not([data-theme="glass"]) body.home .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(46% 58% at 78% 34%,rgb(217 72 28 / .10),transparent 70%),
+    radial-gradient(38% 48% at 4% 76%,rgb(44 106 77 / .06),transparent 72%);
+}
+html:not([data-theme="glass"]) body.home .hero .bp{display:none}
+html:not([data-theme="glass"]) body.home .hero .wrap{
+  padding-top:clamp(52px,7vw,92px);
+  padding-bottom:clamp(44px,6vw,76px);
+}
+html:not([data-theme="glass"]) body.home .identity{gap:var(--sp-3)}
+html:not([data-theme="glass"]) body.home .portrait{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid #fff;filter:none;
+  box-shadow:0 4px 14px -6px rgb(48 34 20 / .35);
+}
+html:not([data-theme="glass"]) body.home .identity span{
+  font:500 var(--text-xs)/1.4 var(--font-mono);
+  letter-spacing:.05em;color:var(--muted);
+}
+html:not([data-theme="glass"]) body.home .hero h1{
+  margin-top:var(--sp-5);max-width:21ch;
+  font-size:clamp(38px,5.2vw,68px);line-height:1.02;
+  letter-spacing:-.045em;font-weight:700;
+}
+html:not([data-theme="glass"]) body.home .hero h1 .gr{
+  margin-top:.06em;font-size:.8em;line-height:1.06;
+  letter-spacing:-.035em;color:var(--muted);font-weight:600;
+}
+html:not([data-theme="glass"]) body.home .hg{
+  grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);
+  gap:clamp(32px,5vw,72px);align-items:center;
+  margin-top:clamp(28px,4vw,44px);
+}
+html:not([data-theme="glass"]) body.home .hero .lead,
+html:not([data-theme="glass"]) body.home .hg .lead{
+  margin:0 0 var(--sp-6);max-width:46ch;
+  font-size:var(--text-xl);line-height:1.55;color:var(--muted);
+}
+html:not([data-theme="glass"]) body.home .hero .row{gap:var(--sp-3)}
+html:not([data-theme="glass"]) body.home .hero .row + .row{margin-top:var(--sp-4)}
+html:not([data-theme="glass"]) body.home .ch{
+  padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:rgb(255 255 255 / .5);
+  font:500 11.5px/1.2 var(--font-mono);letter-spacing:.01em;color:var(--muted);
+}
+html:not([data-theme="glass"]) body.home .ch::before{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);
+}
+html:not([data-theme="glass"]) body.home a.ch:hover{background:#fff;color:var(--ink);border-color:var(--line-2)}
+
+/* карточка записи */
+html:not([data-theme="glass"]) body.home .tbl{
+  border:1px solid var(--line);border-top:1px solid var(--line);
+  border-radius:var(--r-2);background:var(--paper-3);
+  box-shadow:0 1px 2px rgb(48 34 20 / .05),0 20px 44px -32px rgb(60 42 24 / .24);
+  overflow:hidden;
+}
+html:not([data-theme="glass"]) body.home .tbl .th,
+html:not([data-theme="glass"]) body.home .tbl > div{
+  grid-template-columns:1.25fr .85fr .7fr .95fr;
+  gap:var(--sp-2);padding:13px 20px;
+  border-bottom:1px solid var(--line);
+}
+html:not([data-theme="glass"]) body.home .tbl .th{
+  padding-top:11px;padding-bottom:11px;
+  background:#fbf7f0;border-bottom:1px solid var(--line);
+}
+html:not([data-theme="glass"]) body.home .tbl .th i{
+  font:500 var(--text-xs)/1 var(--font-mono);
+  letter-spacing:.04em;color:var(--muted);
+}
+html:not([data-theme="glass"]) body.home .tbl > div:hover{background:#fdfaf3}
+html:not([data-theme="glass"]) body.home .tbl .v{font-size:var(--text-md);line-height:1.3;color:var(--ink-2)}
+html:not([data-theme="glass"]) body.home .tbl .mut,
+html:not([data-theme="glass"]) body.home .tbl .warn{
+  justify-self:start;padding:4px 9px;border-radius:var(--r-pill);
+  font:500 11.5px/1 var(--font-mono);letter-spacing:0;
+}
+html:not([data-theme="glass"]) body.home .tbl .mut{color:var(--green);background:rgb(44 106 77 / .09)}
+html:not([data-theme="glass"]) body.home .tbl .warn{color:var(--accent-ink);background:var(--accent-soft)}
+html:not([data-theme="glass"]) body.home .tbl .tcap{
+  padding:12px 20px;background:#fbf7f0;border-top:1px solid var(--line);
+  font:400 var(--text-xs)/1.55 var(--font-mono);color:var(--muted);
+}
+
+/* ---------- общие секции ---------- */
+html:not([data-theme="glass"]) h2{font-weight:700;letter-spacing:-.04em}
+html:not([data-theme="glass"]) h3{letter-spacing:-.025em}
+html:not([data-theme="glass"]) section > .wrap > h2 + .lead{margin-top:var(--sp-4)}
+html:not([data-theme="glass"]) .lead{color:var(--muted)}
+html:not([data-theme="glass"]) #services,
+html:not([data-theme="glass"]) #cases,
+html:not([data-theme="glass"]) #process,
+html:not([data-theme="glass"]) #reviews,
+html:not([data-theme="glass"]) #limits,
+html:not([data-theme="glass"]) #about,
+html:not([data-theme="glass"]) #faq,
+html:not([data-theme="glass"]) #blog{counter-increment:sec}
+html:not([data-theme="glass"]) #services{counter-reset:sec}
+html:not([data-theme="glass"]) #services > .wrap > h2::before,
+html:not([data-theme="glass"]) #cases > .wrap > h2::before,
+html:not([data-theme="glass"]) #process > .wrap > h2::before,
+html:not([data-theme="glass"]) #reviews > .wrap > h2::before,
+html:not([data-theme="glass"]) #limits > .wrap > h2::before,
+html:not([data-theme="glass"]) #about > .wrap > h2::before,
+html:not([data-theme="glass"]) #faq > .wrap > h2::before,
+html:not([data-theme="glass"]) #blog > .wrap > h2::before{
+  content:counter(sec,decimal-leading-zero);
+  display:block;margin-bottom:var(--sp-3);
+  font:600 var(--text-xs)/1 var(--font-mono);
+  letter-spacing:.08em;color:var(--accent-ink);
+}
+html:not([data-theme="glass"]) #process > .wrap > h2::before{color:#ffa27c}
+
+/* ---------- услуги ---------- */
+html:not([data-theme="glass"]) #services .g{
+  grid-template-columns:1fr 1fr;gap:var(--sp-5);
+  border-top:0;margin-top:var(--sp-10);
+}
+html:not([data-theme="glass"]) #services .c,
+html:not([data-theme="glass"]) #services .c:nth-child(odd),
+html:not([data-theme="glass"]) #services .c:nth-child(even){
+  position:relative;padding:var(--sp-8);
+  border:1px solid var(--line);border-radius:var(--r-2);
+  background:rgb(255 253 249 / .78);
+  box-shadow:var(--shadow-card);
+  transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),background var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) #services .c:hover{
+  transform:translateY(-3px);background:var(--paper-3);
+  box-shadow:0 30px 60px -34px rgb(60 42 24 / .38);
+}
+html:not([data-theme="glass"]) #services .c::before{
+  top:var(--sp-6);right:var(--sp-6);
+  font-size:var(--text-xs);color:var(--muted-2);
+}
+html:not([data-theme="glass"]) #services .c:nth-child(even)::before{left:auto;right:var(--sp-6)}
+html:not([data-theme="glass"]) .ic{
+  width:24px;height:24px;padding:11px;box-sizing:content-box;
+  border-radius:14px;background:var(--accent-soft);
+  stroke:var(--accent-ink);stroke-width:1.6;
+  margin-bottom:var(--sp-5);
+}
+html:not([data-theme="glass"]) #services h3{font-size:var(--text-xl);margin-bottom:var(--sp-2)}
+html:not([data-theme="glass"]) #services p{font-size:var(--text-base);line-height:1.66;color:var(--ink-2)}
+html:not([data-theme="glass"]) #services .r{
+  margin-top:var(--sp-3);padding-top:var(--sp-3);
+  border-top:1px solid var(--line);color:var(--muted);font-size:var(--text-md);
+}
+html:not([data-theme="glass"]) #services .r b{color:var(--accent-ink)}
+
+/* ---------- кейсы ---------- */
+html:not([data-theme="glass"]) #cases{
+  background:linear-gradient(180deg,rgb(239 233 222 / .55) 0%,rgb(239 233 222 / .9) 100%);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+html:not([data-theme="glass"]) .csmini{gap:var(--sp-5);margin-top:var(--sp-10)}
+html:not([data-theme="glass"]) .csmini .c{
+  padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+  transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) .csmini .c:hover{
+  transform:translateY(-4px);
+  box-shadow:0 34px 64px -36px rgb(60 42 24 / .4);
+}
+html:not([data-theme="glass"]) .cm-shot{
+  margin:0 0 var(--sp-4);border:1px solid var(--line);
+  border-radius:calc(var(--r-2) - 8px);background:var(--paper-2);overflow:hidden;
+}
+html:not([data-theme="glass"]) .cm-shot img{transition:transform var(--dur-3) var(--ease)}
+html:not([data-theme="glass"]) .csmini .c:hover .cm-shot img{transform:scale(1.02)}
+html:not([data-theme="glass"]) .csmini h3{
+  margin:0 var(--sp-2) var(--sp-1);font-size:var(--text-2xl);font-weight:650;
+}
+html:not([data-theme="glass"]) .cm-sub{margin:0 var(--sp-2) var(--sp-3);color:var(--muted)}
+html:not([data-theme="glass"]) .csmini p{margin:0 var(--sp-2);font-size:var(--text-base);color:var(--ink-2)}
+html:not([data-theme="glass"]) .csmini .row{margin:var(--sp-5) var(--sp-2) var(--sp-2)}
+html:not([data-theme="glass"]) .cs-more{margin-top:var(--sp-8)}
+html:not([data-theme="glass"]) #cases > .wrap > .row:not(.cs-more){gap:var(--sp-2);margin-top:var(--sp-6)}
+
+/* ---------- процесс ---------- */
+html:not([data-theme="glass"]) #process{background:transparent}
+html:not([data-theme="glass"]) #process .wrap{
+  width:calc(100% - 2 * var(--gutter));
+  padding:clamp(28px,4.6vw,64px);
+  border:1px solid rgb(255 255 255 / .07);border-radius:32px;
+  background:radial-gradient(120% 140% at 100% 0%,#2b2419 0%,#15110c 56%,#0e0c08 100%);
+  box-shadow:0 50px 90px -60px rgb(30 20 10 / .7);
+}
+html:not([data-theme="glass"]) #process h2{color:#f7f2e8}
+html:not([data-theme="glass"]) #process ol{
+  margin-top:var(--sp-10);border-top:1px solid rgb(255 255 255 / .14);
+}
+html:not([data-theme="glass"]) #process li{
+  padding-top:var(--sp-6);border-right-color:rgb(255 255 255 / .1);
+  color:rgb(247 242 232 / .66);font-size:var(--text-base);
+}
+html:not([data-theme="glass"]) #process .d{
+  margin-bottom:var(--sp-5);font-size:clamp(24px,2.4vw,30px);
+  color:#ff9a70;font-weight:600;
+}
+html:not([data-theme="glass"]) #process strong{color:#f7f2e8;font-weight:600}
+
+/* ---------- отзывы ---------- */
+html:not([data-theme="glass"]) #reviews .g2{gap:var(--sp-5)}
+html:not([data-theme="glass"]) #reviews .c{
+  padding:clamp(22px,2.6vw,30px);
+  border:1px solid var(--line);border-top:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) #reviews h3{font-size:var(--text-xl);font-weight:650}
+html:not([data-theme="glass"]) #reviews .lead:last-of-type{
+  margin-top:var(--sp-8);font-size:var(--text-md);color:var(--muted);
+}
+
+/* ---------- границы и стоимость ---------- */
+html:not([data-theme="glass"]) #limits{
+  background:linear-gradient(180deg,rgb(239 233 222 / .5) 0%,rgb(239 233 222 / .85) 100%);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+html:not([data-theme="glass"]) #limits .g2{gap:var(--sp-5)}
+html:not([data-theme="glass"]) #limits .c{
+  padding:clamp(22px,2.8vw,32px);
+  border:1px solid var(--line);border-top:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) #limits h3{font-size:var(--text-xl);font-weight:650}
+html:not([data-theme="glass"]) .ln{
+  margin:var(--sp-5) 0 var(--sp-2);color:var(--accent-ink);font-weight:600;
+}
+html:not([data-theme="glass"]) .price-row{border-bottom:1px dashed var(--line-2);padding:9px 0}
+html:not([data-theme="glass"]) .price-row b{font-weight:500;color:var(--ink-2)}
+html:not([data-theme="glass"]) .price-row span{color:var(--ink);font-weight:600}
+
+/* ---------- обо мне ---------- */
+html:not([data-theme="glass"]) #about .ab{gap:clamp(32px,5vw,64px)}
+html:not([data-theme="glass"]) .ab-facts{
+  padding:var(--sp-6);
+  border:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) .ab-facts h3{margin-bottom:var(--sp-3)}
+html:not([data-theme="glass"]) .ab-list li{padding:var(--sp-3) 0;border-top:1px solid var(--line);color:var(--ink-2)}
+html:not([data-theme="glass"]) .ab-list b{color:var(--ink);font-weight:600}
+html:not([data-theme="glass"]) .ab-q{
+  margin-top:var(--sp-12);padding:clamp(22px,3vw,32px);
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:var(--r-2);
+  background:linear-gradient(135deg,#fffdf9 0%,#fdf2e9 100%);
+  font-size:clamp(22px,2.7vw,34px);line-height:1.18;color:var(--ink);
+  box-shadow:var(--shadow-card);
+}
+
+/* ---------- вопросы ---------- */
+html:not([data-theme="glass"]) #faq{border-top:0}
+html:not([data-theme="glass"]) .faq{gap:10px var(--sp-4);margin-top:var(--sp-8)}
+html:not([data-theme="glass"]) .faq details{
+  padding:var(--sp-4) var(--sp-5);
+  border:1px solid var(--line);border-radius:16px;
+  background:rgb(255 253 249 / .62);
+  transition:background var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) .faq details[open]{background:var(--paper-3);box-shadow:var(--shadow-card)}
+html:not([data-theme="glass"]) .faq summary{font-family:var(--font-body);font-weight:600;font-size:var(--text-lg)}
+html:not([data-theme="glass"]) .faq summary::after{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-ink);font-size:14px;
+}
+html:not([data-theme="glass"]) .faq p{color:var(--muted)}
+
+/* ---------- блог на главной ---------- */
+html:not([data-theme="glass"]) #blog{border-top:0}
+html:not([data-theme="glass"]) #blog .g2{gap:var(--sp-4);margin-top:var(--sp-8)}
+html:not([data-theme="glass"]) #blog .c{
+  padding:var(--sp-5);
+  border:1px solid var(--line);border-radius:16px;
+  background:rgb(255 253 249 / .62);
+  transition:transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) #blog .c:hover{
+  transform:translateY(-2px);background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) #blog h3{font-size:var(--text-lg);font-weight:600;line-height:1.3}
+html:not([data-theme="glass"]) #blog p{color:var(--muted)}
+
+/* ---------- контакты ---------- */
+html:not([data-theme="glass"]) #contacts .wrap{
+  position:relative;overflow:clip;
+  width:calc(100% - 2 * var(--gutter));
+  padding:clamp(28px,5vw,64px);
+  border:1px solid var(--line);border-radius:32px;
+  background:
+    radial-gradient(120% 160% at 100% 0%,#ffe8d2 0%,rgb(255 232 210 / 0) 55%),
+    linear-gradient(135deg,#fffdf9 0%,#f8f2e8 100%);
+  box-shadow:0 1px 0 rgb(255 255 255 / .9) inset,0 34px 70px -46px rgb(60 42 24 / .4);
+}
+html:not([data-theme="glass"]) #contacts h2{font-size:clamp(30px,4.4vw,50px);max-width:14ch}
+html:not([data-theme="glass"]) #contacts .ct{
+  margin-top:var(--sp-8);padding-top:var(--sp-5);
+  border-top:1px solid var(--line);color:var(--muted);
+}
+
+/* ---------- подвал ---------- */
+html:not([data-theme="glass"]) .site-footer{border-top:1px solid var(--line);color:var(--muted)}
+html:not([data-theme="glass"]) .site-footer a{color:var(--ink)}
+html:not([data-theme="glass"]) .site-footer a:hover{color:var(--accent-ink)}
+
+/* ---------- портфолио: своя оболочка ---------- */
+html:not([data-theme="glass"]) .top{
+  background:rgb(250 247 241 / .84);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(1.15);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);
+}
+html:not([data-theme="glass"]) .top .wrap{min-height:76px}
+html:not([data-theme="glass"]) .top .brand::before{
+  width:10px;height:10px;border-radius:3px;
+  box-shadow:0 0 0 4px rgb(217 72 28 / .10);
+}
+html:not([data-theme="glass"]) .top .cta{
+  min-height:42px;padding:0 20px;border-radius:999px;
+  box-shadow:0 10px 22px -14px rgb(24 21 16 / .55);
+}
+html:not([data-theme="glass"]) .top .menu{border-radius:50%}
+html:not([data-theme="glass"]) .wrap{padding:0 clamp(20px,3.4vw,36px)}
+html:not([data-theme="glass"]) .hero h1{
+  font-size:clamp(40px,5.4vw,64px);line-height:.98;letter-spacing:-.03em;
+}
+html:not([data-theme="glass"]) .hero-lead{font-size:18px;line-height:1.55}
+@media(min-width:901px){
+  html:not([data-theme="glass"]) .top nav{
+    gap:2px;padding:4px;border-radius:999px;background:rgb(24 21 16 / .04);
+  }
+  html:not([data-theme="glass"]) .top nav a{
+    min-height:36px;padding:0 16px;border-radius:999px;
+  }
+  html:not([data-theme="glass"]) .top nav a:hover{background:rgb(255 255 255 / .72)}
+  html:not([data-theme="glass"]) .top nav a[aria-current]{
+    background:#fff;box-shadow:0 1px 2px rgb(48 34 20 / .08);
+  }
+}
+html:not([data-theme="glass"]) .kicker,
+html:not([data-theme="glass"]) .register-head h2,
+html:not([data-theme="glass"]) .block .lbl{
+  text-transform:none;letter-spacing:.02em;font-size:12px;
+}
+html:not([data-theme="glass"]) .shot{
+  border-radius:18px;border-color:var(--line);box-shadow:var(--shadow);
+}
+html:not([data-theme="glass"]) .shot::after{border-radius:inherit}
+html:not([data-theme="glass"]) .end .btn{
+  background:var(--ink);border:1px solid var(--ink);color:#fff8ee;
+  border-radius:999px;box-shadow:0 12px 26px -16px rgb(24 21 16 / .6);
+}
+html:not([data-theme="glass"]) .end .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* =========================================================
+   внутренние страницы
+   ========================================================= */
+html:not([data-theme="glass"]) .page-head{
+  padding:clamp(44px,6.5vw,84px) 0 clamp(20px,3.5vw,36px);
+  border-bottom:1px solid var(--line);
+}
+html:not([data-theme="glass"]) .page-head h1{font-weight:700;letter-spacing:-.045em}
+html:not([data-theme="glass"]) .page-head .lead{color:var(--muted)}
+html:not([data-theme="glass"]) .crumb{color:var(--muted)}
+html:not([data-theme="glass"]) .crumb span[aria-current]{color:var(--ink)}
+html:not([data-theme="glass"]) .section-head h2{font-weight:700}
+html:not([data-theme="glass"]) .section-head .info{color:var(--muted)}
+
+html:not([data-theme="glass"]) .prose{color:var(--ink-2)}
+html:not([data-theme="glass"]) .prose p{max-width:56ch}
+html:not([data-theme="glass"]) .prose li{max-width:54ch}
+html:not([data-theme="glass"]) .prose h2{border-top-color:var(--line);font-weight:700;letter-spacing:-.035em}
+html:not([data-theme="glass"]) .prose h3{font-weight:650}
+html:not([data-theme="glass"]) .prose code{border-radius:5px;background:var(--paper-2);color:var(--accent-ink)}
+html:not([data-theme="glass"]) .prose blockquote{
+  padding:var(--sp-5) var(--sp-6);
+  border-left:3px solid var(--accent);border-radius:0 var(--r-1) var(--r-1) 0;
+  background:rgb(255 253 249 / .7);
+}
+html:not([data-theme="glass"]) .prose th{color:var(--muted)}
+html:not([data-theme="glass"]) .prose th,
+html:not([data-theme="glass"]) .prose td{border-bottom-color:var(--line)}
+
+html:not([data-theme="glass"]) .toc,
+html:not([data-theme="glass"]) .box{
+  border:1px solid var(--line);border-radius:18px;
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) .note{border-left-color:var(--accent);color:var(--muted)}
+html:not([data-theme="glass"]) .grid{
+  gap:var(--sp-4);border:0;background:transparent;
+}
+html:not([data-theme="glass"]) .grid .box{
+  border:1px solid var(--line);border-radius:16px;
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) .pain{border-top-color:var(--line-2)}
+html:not([data-theme="glass"]) .pain li{border-bottom-color:var(--line)}
+html:not([data-theme="glass"]) .steps li{border-top-color:var(--line)}
+html:not([data-theme="glass"]) .steps li:last-child{border-bottom-color:var(--line)}
+html:not([data-theme="glass"]) .steps li::before{color:var(--accent-ink)}
+html:not([data-theme="glass"]) .cta{
+  border-radius:24px;
+  background:radial-gradient(120% 150% at 100% 0%,#2b2419 0%,#15110c 60%);
+  box-shadow:0 40px 80px -60px rgb(30 20 10 / .65);
+}
+html:not([data-theme="glass"]) .posts{gap:var(--sp-4)}
+html:not([data-theme="glass"]) .posts .card{
+  padding:var(--sp-5);
+  border:1px solid var(--line);border-radius:18px;
+  background:var(--paper-3);
+  transition:transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) .posts .card:hover{
+  transform:translateY(-2px);background:var(--paper-3);box-shadow:var(--shadow-card);
+}
+html:not([data-theme="glass"]) .case-card{
+  border:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper-3);box-shadow:var(--shadow-card);
+  transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+html:not([data-theme="glass"]) .case-card:hover{
+  transform:translateY(-3px);box-shadow:0 30px 60px -34px rgb(60 42 24 / .38);
+}
+html:not([data-theme="glass"]) .case-card .thumb{border-bottom-color:var(--line);border-radius:calc(var(--r-2) - 1px) calc(var(--r-2) - 1px) 0 0}
+html:not([data-theme="glass"]) .case-card .foot{border-top-color:var(--line)}
+html:not([data-theme="glass"]) .mini{border:1px solid var(--line);border-radius:16px;background:var(--paper-3);box-shadow:var(--shadow-card)}
+html:not([data-theme="glass"]) .showcase{border:1px solid var(--line);border-radius:var(--r-2);background:var(--paper-3);box-shadow:var(--shadow-card)}
+html:not([data-theme="glass"]) .price-line{color:var(--accent-ink)}
+
+/* формы и таблицы приложений */
+html:not([data-theme="glass"]) input[type=text],
+html:not([data-theme="glass"]) input[type=search],
+html:not([data-theme="glass"]) input[type=email],
+html:not([data-theme="glass"]) input[type=tel],
+html:not([data-theme="glass"]) input[type=number],
+html:not([data-theme="glass"]) input[type=date],
+html:not([data-theme="glass"]) textarea,
+html:not([data-theme="glass"]) select{
+  border-radius:12px;border-color:var(--line-2);background:#fff;
+}
+html:not([data-theme="glass"]) input[type=text]:focus,
+html:not([data-theme="glass"]) input[type=search]:focus,
+html:not([data-theme="glass"]) input[type=email]:focus,
+html:not([data-theme="glass"]) input[type=tel]:focus,
+html:not([data-theme="glass"]) input[type=number]:focus,
+html:not([data-theme="glass"]) input[type=date]:focus,
+html:not([data-theme="glass"]) textarea:focus,
+html:not([data-theme="glass"]) select:focus{
+  outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);
+}
+html:not([data-theme="glass"]) .tablewrap,
+html:not([data-theme="glass"]) .dtablewrap{border-radius:16px;border-color:var(--line);background:var(--paper-3)}
+html:not([data-theme="glass"]) th{background:#fbf7f0}
+html:not([data-theme="glass"]) .dm{border-color:var(--line);border-radius:18px;background:var(--paper-3);box-shadow:var(--shadow-card)}
+html:not([data-theme="glass"]) .card{border-color:var(--line);border-radius:18px;background:var(--paper-3);box-shadow:var(--shadow-card)}
+html:not([data-theme="glass"]) .dchip{border-radius:var(--r-pill)}
+html:not([data-theme="glass"]) .btn,
+html:not([data-theme="glass"]) .card .btn,
+html:not([data-theme="glass"]) .dm .btn{border-radius:var(--r-pill)}
+
+/* ---------- мобильная доводка ---------- */
+@media(max-width:1100px){
+  html:not([data-theme="glass"]) body.home .hg{
+    grid-template-columns:minmax(0,1fr);gap:var(--sp-8);
+  }
+}
+@media(max-width:900px){
+  html:not([data-theme="glass"]) #services .g{grid-template-columns:minmax(0,1fr)}
+  html:not([data-theme="glass"]) .faq{grid-template-columns:1fr}
+  html:not([data-theme="glass"]) #process .wrap{border-radius:24px}
+  html:not([data-theme="glass"]) .ab-q{border-radius:18px}
+}
+@media(max-width:620px){
+  html:not([data-theme="glass"]) body.home .hero h1{font-size:clamp(32px,8.8vw,44px);max-width:100%}
+  html:not([data-theme="glass"]) body.home .hero .lead,
+  html:not([data-theme="glass"]) body.home .hg .lead{font-size:var(--text-lg)}
+  html:not([data-theme="glass"]) body.home .hg{gap:var(--sp-10)}
+  html:not([data-theme="glass"]) body.home .tbl .th,
+  html:not([data-theme="glass"]) body.home .tbl > div{
+    grid-template-columns:1.25fr .8fr 1fr;padding:11px 14px;
+  }
+  html:not([data-theme="glass"]) body.home .tbl .th i:nth-child(2),
+  html:not([data-theme="glass"]) body.home .tbl > div > span:nth-child(2){display:none}
+  html:not([data-theme="glass"]) #services .c,
+  html:not([data-theme="glass"]) #services .c:nth-child(odd),
+  html:not([data-theme="glass"]) #services .c:nth-child(even){padding:var(--sp-6)}
+  html:not([data-theme="glass"]) #process .wrap{padding:var(--sp-6);border-radius:22px}
+  html:not([data-theme="glass"]) #contacts .wrap{padding:var(--sp-6);border-radius:24px}
+  html:not([data-theme="glass"]) .ab-facts{padding:var(--sp-5)}
+  html:not([data-theme="glass"]) body.home .ch{font-size:var(--text-2xs)}
+}
