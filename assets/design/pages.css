@@ -2,7 +2,7 @@
 /* Внутренние страницы «Чертёж»: шапка страницы, проза, панели, CTA. */
 
 /* ---------- шапка страницы ---------- */
-.page-head{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,44px);border-bottom:1px solid var(--line-2)}
+.page-head{padding:clamp(40px,6vw,72px) 0 clamp(16px,2.6vw,28px);border-bottom:1px solid var(--line-2)}
 .page-head .eyebrow{margin-bottom:var(--sp-5)}
 .page-head h1{
   font-size:clamp(32px,5.4vw,64px);line-height:var(--leading-tight);
@@ -28,7 +28,7 @@
 /* ---------- секции ---------- */
 .section{padding:var(--section) 0 0}
 .section:last-child{padding-bottom:var(--section)}
-main .section:first-of-type{padding-top:clamp(32px,5vw,56px)}
+main .section:first-of-type{padding-top:clamp(24px,4vw,44px)}
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-3) var(--sp-6);margin-bottom:var(--sp-3)}
 .section-head h2{margin:0}
 .section-head .info{color:var(--muted);font-size:var(--text-md);max-width:46ch;margin-left:auto;text-align:left}

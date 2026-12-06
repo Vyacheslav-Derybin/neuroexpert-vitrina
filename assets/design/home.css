@@ -29,7 +29,7 @@ h3{font-size:var(--text-2xl);line-height:var(--leading-snug)}
 }
 .hero h1 span{display:block}
 .hero h1 .gr{margin-top:.08em}
-.hero .lead{position:relative;margin-top:var(--sp-6);max-width:48ch;font-size:var(--text-xl)}
+.hero .lead{position:relative;margin-top:var(--sp-5);max-width:48ch;font-size:var(--text-xl)}
 .hg{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:var(--sp-12);align-items:end;margin-top:var(--sp-8)}
 .hg .lead{margin-top:0}
 .b{
@@ -51,7 +51,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
 .tbl{border:1px solid var(--line-2);background:var(--paper-3);box-shadow:var(--shadow-soft)}
 .tbl .th,.tbl>div{display:grid;grid-template-columns:1.35fr .9fr .7fr .9fr;align-items:center;gap:var(--sp-2);padding:12px 18px;border-bottom:1px solid var(--line)}
 .tbl .th{padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
-.tbl .th i{font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.02em;color:var(--muted);font-style:normal}
+.tbl .th i{font:500 var(--text-xs)/1 var(--font-mono);letter-spacing:.02em;color:var(--ink-2);font-style:normal}
 .tbl .v{font-size:var(--text-md);line-height:1.3}
 .tbl .mut{color:var(--green)}
 .tbl .warn{color:var(--accent-ink)}
@@ -201,6 +201,7 @@ a.ch:hover{color:var(--ink);border-color:var(--accent)}
   .hero h1{font-size:clamp(30px,8.6vw,44px);max-width:100%}
   .hero .lead{font-size:var(--text-lg)}
   .hero .row{justify-content:center}
+  .hg{gap:var(--sp-12)}
   .bp{display:none}
   .tbl .th,.tbl>div{grid-template-columns:1.3fr .8fr 1fr;padding:11px 14px}
   .tbl .th i:nth-child(2),.tbl>div>span:nth-child(2){display:none}
