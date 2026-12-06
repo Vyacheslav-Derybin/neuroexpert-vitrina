@@ -145,7 +145,13 @@ html:not([data-theme="glass"]) body.home .hero::before{
     radial-gradient(46% 58% at 78% 34%,rgb(217 72 28 / .10),transparent 70%),
     radial-gradient(38% 48% at 4% 76%,rgb(44 106 77 / .06),transparent 72%);
 }
-html:not([data-theme="glass"]) body.home .hero .bp{display:none}
+html:not([data-theme="glass"]) body.home .hero .bp{
+  width:min(30vw,340px);right:0;top:8px;opacity:.3;
+}
+html:not([data-theme="glass"]) body.home .hero .bp .bt{fill:var(--muted-2)}
+@media(max-width:900px){
+  html:not([data-theme="glass"]) body.home .hero .bp{display:none}
+}
 html:not([data-theme="glass"]) body.home .hero .wrap{
   padding-top:clamp(52px,7vw,92px);
   padding-bottom:clamp(44px,6vw,76px);
