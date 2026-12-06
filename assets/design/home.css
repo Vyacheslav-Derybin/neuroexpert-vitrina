@@ -10,7 +10,7 @@ h3{font-size:var(--text-2xl);line-height:var(--leading-snug)}
 /* герой */
 .hero{position:relative;border-bottom:1px solid var(--line-2);overflow:clip;padding:0}
 .hero .wrap{position:relative;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(36px,5vw,60px)}
-.bp{position:absolute;right:-20px;top:24px;width:min(44vw,520px);height:auto;opacity:.5;pointer-events:none}
+.bp{position:absolute;right:0;top:8px;width:min(32vw,360px);height:auto;opacity:.5;pointer-events:none}
 .bi{fill:none;stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke}
 .bi.dr{stroke:var(--line-2)}
 .bi.dot{fill:var(--accent);stroke:none}
