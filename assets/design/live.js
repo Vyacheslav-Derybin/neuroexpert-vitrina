@@ -49,7 +49,7 @@
     drawing: {
       dark: false,
       dots: ['21,21,16', '21,21,16', '21,21,16', '217,72,28', '217,72,28', '31,77,59'],
-      alpha: 0.55, glow: 0
+      alpha: 0.72, glow: 0
     }
   };
 
@@ -93,9 +93,11 @@
     }
   }
 
-  /* Раскладка чертежа внутри героя: справа по центру, крупно. */
+  /* Раскладка чертежа внутри героя: справа по центру, крупно.
+     На узких экранах — шире (0.9), иначе чертёж теряется. */
   function targetRect() {
-    var w = Math.min(HOST.clientWidth * 0.78, 860);
+    var narrow = HOST.clientWidth < 640;
+    var w = Math.min(HOST.clientWidth * (narrow ? 0.9 : 0.78), 860);
     var h = w * 0.75; /* viewBox 400x300 */
     if (h > HOST.clientHeight * 0.92) { h = HOST.clientHeight * 0.92; w = h / 0.75; }
     return {
@@ -143,7 +145,10 @@
     var t = (now - t0) / 1000;
     var pal = P[theme()];
     var heroH = HOST.clientHeight || 1;
-    var prog = reduceMQ.matches ? 1 : Math.max(0, Math.min(1, scrollY / (heroH * 0.85)));
+    /* 0.45·heroH: сборка завершается, пока чертёж ещё в кадре
+       (замер критика: 0.85 уводил его за экран, «вау» терялось). */
+    var prog = reduceMQ.matches ? 1 : Math.max(0, Math.min(1, scrollY / (heroH * 0.45)));
+    HOST.style.setProperty('--asm', prog.toFixed(2));
 
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = pal.dark ? 'lighter' : 'source-over';
@@ -165,7 +170,7 @@
         x = p.sx * W + Math.sin(t * p.js * 0.5 + p.jx) * p.ja * 2;
         y = p.sy * H + Math.sin(t * 0.5 + p.sx * 9 + p.jy) * 6;
       }
-      var a = pal.alpha * (p.onShape ? (0.25 + 0.75 * Math.min(1, prog * 1.4)) : 0.5)
+      var a = pal.alpha * (p.onShape ? (0.25 + 0.75 * Math.min(1, prog * 1.4)) : 0.65)
             * (0.6 + 0.4 * Math.sin(t * p.js + p.jx));
       if (a <= 0.02) continue;
       ctx.fillStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
