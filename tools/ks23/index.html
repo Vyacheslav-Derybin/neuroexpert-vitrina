@@ -90,6 +90,24 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 .demo-line{font-size:13px;color:var(--text2)}
 .demo-line button{color:var(--cyan-l);border-bottom:1px dashed rgb(0 212 255/.4);transition:border-color .2s var(--ease)}
 .demo-line button:hover{border-color:var(--cyan)}
+.hint{max-width:620px;margin:26px auto 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.photo-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:600 13.5px/1 var(--body);transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+.photo-btn:hover{border-color:rgb(0 212 255/.5);color:var(--cyan-l);background:rgb(0 212 255/.06)}
+.photo-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* редактор распознанной таблицы */
+.ed{width:min(920px,100%)}
+.ed-body{overflow:auto;padding:16px 20px 20px}
+.ed table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.ed th{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 4px 7px}
+.ed td{padding:3px 4px;vertical-align:middle}
+.ed input{min-height:36px;font-size:13px;padding:0 8px;border-radius:8px}
+.ed .num{width:96px}
+.ed .del{width:30px;height:30px;border-radius:8px;color:var(--text2);font-size:16px}
+.ed .del:hover{color:var(--danger);background:rgb(255 107 143/.1)}
+.ed-foot{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line)}
+.ed-foot .btn-ghost{margin-right:auto}
+.ed-foot .btn-cyan{min-height:44px;padding:0 22px;font-size:13.5px}
+.ed-note{font-size:12px;color:var(--muted);margin:0 0 10px}
 
 /* что нужно загрузить */
 .need{list-style:none;padding:0;margin:44px auto 0;max-width:640px;display:grid;gap:10px;text-align:left}
@@ -158,8 +176,10 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 .msg .issues li{padding-left:14px;position:relative;font-size:12.5px;color:var(--text2)}
 .msg .issues li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--danger)}
 .msg .issues li.w::before{background:var(--cyan)}
-.msg .dl{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:0 18px;border-radius:11px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.12);color:var(--cyan-s);font:600 13px/1 var(--body)}
+.msg .dl{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:0 18px;border-radius:11px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.12);color:var(--cyan-s);font:600 13px/1 var(--body)}
 .msg .dl:hover{background:rgb(0 212 255/.2)}
+.msg .lnk{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border-bottom:1px dashed rgb(255 255 255/.25)}
+.msg .lnk:hover{color:var(--cyan-l);border-color:var(--cyan)}
 .chat-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .chat-in input{min-height:40px;border-radius:10px;font-size:13px}
 .chat-in button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgb(0 212 255/.4);background:rgb(0 212 255/.1);display:grid;place-items:center;color:var(--cyan-l)}
@@ -208,6 +228,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   .stage{padding-top:104px;padding-bottom:160px}
   .upload{width:100%;max-width:420px;justify-content:center;padding:0 20px}
   .agent{right:12px;left:12px;width:auto;bottom:92px}
+  body.agent-on .stage{padding-bottom:min(500px,56vh)}
   .fab{right:16px;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -230,23 +251,24 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <section class="step" id="step1">
     <p class="eyebrow">шаг 1 из 3</p>
     <h1>КС-2 и КС-3 <span class="accent">без ручной сборки</span></h1>
-    <p class="sub">Загрузите смету — агент проверит данные и соберёт комплект для печати. Файлы не уходят с вашего компьютера.</p>
+    <p class="sub">Смета файлом или фото акта — остальное соберу сам. Данные не уходят с вашего компьютера.</p>
 
     <div class="upload-wrap">
       <button class="upload" id="upBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5-5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        <span>Загрузить документы<small>CSV или TXT · смета и форма заказчика</small></span>
+        <span>Загрузить документы<small>Excel, CSV, TXT или фото · можно несколько</small></span>
+      </button>
+      <button class="photo-btn" id="photoBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.2-2h7.6L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+        Сфотографировать акт
       </button>
       <p class="demo-line">нет файлов? <button id="demoBtn" type="button">посмотреть на примере</button></p>
       <p class="demo-line" id="formNote" hidden></p>
-      <input type="file" id="fileIn" accept=".csv,.txt,text/plain,text/csv" multiple hidden>
+      <input type="file" id="fileIn" accept=".csv,.txt,.xlsx,.xls,image/*" multiple hidden>
+      <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
     </div>
 
-    <ul class="need">
-      <li><span class="n">1</span><div><b>Смета или ведомость объёмов</b> — CSV/TXT: наименование, ед. изм., кол-во, цена или сумма. Это обязательно.</div></li>
-      <li><span class="n">2</span><div><b>Форма заказчика</b> — если прислали шаблон: возьму его названия колонок для акта.</div><span class="opt">если есть</span></li>
-      <li><span class="n">3</span><div><b>Реквизиты</b> — подрядчик, заказчик, объект, договор, период. Спрошу на шаге 2</div><span class="opt">шаг 2</span></li>
-    </ul>
+    <p class="hint">Если смета в Excel — можно загрузить как есть. Если только бумажный акт — сфотографируйте, я распознаю таблицу и попрошу проверить.</p>
   </section>
 
   <!-- шаг 2 -->
@@ -314,6 +336,25 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   </div>
 </div>
 
+<!-- проверка таблицы -->
+<div class="modal-bg" id="edBg" hidden>
+  <div class="modal ed" role="dialog" aria-modal="true" aria-label="Проверка таблицы">
+    <div class="modal-head"><h3>Проверьте таблицу</h3><button id="edClose" aria-label="Закрыть">×</button></div>
+    <div class="ed-body">
+      <p class="ed-note">Поправьте, если распозналось неточно. Сумма пересчитается сама.</p>
+      <table>
+        <thead><tr><th>Наименование</th><th>Ед.</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
+        <tbody id="edRows"></tbody>
+      </table>
+    </div>
+    <div class="ed-foot">
+      <button class="btn-ghost" id="edAdd" type="button">+ строка</button>
+      <button class="btn-ghost" id="edCancel" type="button">Отмена</button>
+      <button class="btn-cyan" id="edSave" type="button">Готово</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="kb.js?v=20261207"></script>
@@ -326,15 +367,20 @@ var KB=window.KS23_KB||{templates:[],requirements:[],checks:[],units:[]};
 /* ============ утилиты ============ */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function splitLines(t){return t.replace(/\r/g,"").split("\n").filter(function(x){return x.trim()!==""})}
-function delim(line){
-  var has={"\t":false,";":false,",":false},qt=false;
-  for(var i=0;i<line.length;i++){var ch=line[i];if(ch==='"')qt=!qt;else if(!qt&&has.hasOwnProperty(ch))has[ch]=true}
-  return has["\t"]?"\t":has[";"]?";":",";
+function delim(s){
+  var best=",",max=0;
+  String(s).split("\n").slice(0,10).forEach(function(line){
+    ["\t",";",","].forEach(function(ch){
+      var c=line.split(ch).length-1;
+      if(c>max){max=c;best=ch}
+    });
+  });
+  return best;
 }
 function table(t){
-  var s=String(t).replace(/\r\n?/g,"\n");
+  var s=String(t).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
   if(!s.trim())return null;
-  var d=delim(s.split("\n")[0]);
+  var d=delim(s);
   var rows=[],row=[],cur="",qt=false;
   for(var i=0;i<s.length;i++){
     var ch=s[i];
@@ -367,11 +413,13 @@ function detectHeaders(headers){
 }
 function num(v){
   if(typeof v==="number")return isFinite(v)?v:0;
-  var s=String(v).replace(/[\s\u00a0]/g,"");
+  var s=String(v).replace(/[\s\u00a0₽]/g,"").replace(/[^\d.,-]/g,"");
   if(!s)return 0;
+  s=s.replace(/[.,]+$/,"");
   var c=s.lastIndexOf(","),p=s.lastIndexOf(".");
   if(c>=0&&p>=0){if(c>p)s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"")}
   else if(c>=0){if(s.split(",").length>2)s=s.replace(/,/g,"");else s=s.replace(",",".")}
+  else if(p>=0&&s.split(".").length>2){s=s.replace(/\./g,"")}
   var n=parseFloat(s);return isFinite(n)?n:0;
 }
 function money(v){return Math.round(v*100)/100}
@@ -403,10 +451,17 @@ function decodeBytes(bytes){
     try{return new TextDecoder("windows-1251").decode(bytes)}catch(e2){return new TextDecoder("utf-8").decode(bytes)}
   }
 }
-function readFile(file){return new Promise(function(res,rej){
-  if(file.size>2*1024*1024){rej(new Error("Файл больше 2 МБ — вставьте данные текстом."));return}
+function readFileText(file){return new Promise(function(res,rej){
+  if(file.size>8*1024*1024){rej(new Error("Файл больше 8 МБ — сохраните из Excel как CSV."));return}
   var r=new FileReader();
   r.onload=function(){res(decodeBytes(new Uint8Array(r.result)))};
+  r.onerror=function(){rej(new Error("Не удалось прочитать файл"))};
+  r.readAsArrayBuffer(file);
+})}
+function readFileBuf(file){return new Promise(function(res,rej){
+  if(file.size>25*1024*1024){rej(new Error("Файл больше 25 МБ"));return}
+  var r=new FileReader();
+  r.onload=function(){res(r.result)};
   r.onerror=function(){rej(new Error("Не удалось прочитать файл"))};
   r.readAsArrayBuffer(file);
 })}
@@ -421,19 +476,37 @@ function setStep(n){[["st1",1],["st2",2],["st3",3]].forEach(function(x){$(x[0]).
 /* ============ парсинг ============ */
 function parseData(t,forceMap){
   var rows=table(t);if(!rows||rows.length<2)return null;
-  var headers=rows[0];
+  var hIdx=0;
+  if(!forceMap){
+    var best=-1,bestScore=1;
+    for(var i=0;i<Math.min(rows.length,15);i++){
+      var sc=0;
+      rows[i].forEach(function(h){
+        ["code","name","unit","qty","price","sum"].forEach(function(k){if(findHeader(h,k))sc++});
+      });
+      if(sc>bestScore){bestScore=sc;best=i}
+    }
+    if(best>=0)hIdx=best;
+  }
+  var headers=rows[hIdx];
   var map=forceMap||detectHeaders(headers);
   var nameIdx=map.name>=0?map.name:0;
   var codeIdx=(map.code>=0&&map.code!==nameIdx)?map.code:-1;
   var extra=[];
   headers.forEach(function(h,i){if(["code","name","unit","qty","price","sum"].every(function(k){return map[k]!==i}))extra.push({header:h,index:i})});
-  var out=rows.slice(1).map(function(r){
+  var out=rows.slice(hIdx+1).map(function(r){
     var g=function(i){return i>=0&&i<r.length?r[i]:""};
     var qty=num(g(map.qty)),price=num(g(map.price)),sum=num(g(map.sum));
     if(!sum&&qty&&price)sum=money(qty*price);
     if(!price&&qty&&sum)price=money(sum/qty);
     return {code:g(codeIdx),name:g(nameIdx),unit:g(map.unit),qty:qty,price:price,sum:sum,raw:r};
-  }).filter(function(r){return r.name||r.code||r.unit||r.qty||r.price||r.sum});
+  }).filter(function(r){
+    if(!(r.name||r.code||r.unit||r.qty||r.price||r.sum))return false;
+    var nm=norm(r.name);
+    if(/^(итого|всего|итог|ндс|втомчисле|всесуммы|итоговсего)/.test(nm))return false;
+    if(!r.name&&!r.qty&&!r.price)return false;
+    return true;
+  });
   return {headers:headers,map:map,extra:extra,rows:out,text:t};
 }
 function toCSV(headers,rows){
@@ -445,7 +518,7 @@ function toCSV(headers,rows){
 function isUnit(u){
   var n=norm(u);
   if(!n)return true;
-  var ok=["м","м2","м3","шт","т","кг","компл","челч","машч","л","погм","услед"];
+  var ok=["м","м2","м3","шт","т","кг","компл","челч","машч","л","погм","мп","га","услед","100м2","упак","рул"];
   if(ok.indexOf(n)>=0)return true;
   return false;
 }
@@ -611,8 +684,8 @@ function download(){
 
 /* ============ агент ============ */
 var IB='<span class="spin" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#00d4ff"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><g transform="translate(30 32)"><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="#0e7490" opacity=".7" transform="translate(9 -6)"/><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="url(#steel)"/><path d="M-18,-22 H18 L27,-28 H-9 Z" fill="#a5f3fc" opacity=".55"/></g></svg></span>';
-function openAgent(){var a=$("agent");a.classList.add("open");$("fab").setAttribute("aria-expanded","true")}
-function closeAgent(){var a=$("agent");a.classList.remove("open");$("fab").setAttribute("aria-expanded","false")}
+function openAgent(){var a=$("agent");a.classList.add("open");document.body.classList.add("agent-on");$("fab").setAttribute("aria-expanded","true")}
+function closeAgent(){var a=$("agent");a.classList.remove("open");document.body.classList.remove("agent-on");$("fab").setAttribute("aria-expanded","false")}
 $("fab").addEventListener("click",function(){ $("agent").classList.contains("open")?closeAgent():openAgent(); if(!$("agent").classList.contains("open"))return; if(!$("chat").children.length){chatAdd("a","Здравствуйте! Я агент по комплекту КС-2/КС-3. Загрузите смету кнопкой на экране — проверю полноту данных, суммы и соберу документы для печати.")} });
 $("agentClose").addEventListener("click",closeAgent);
 function chatAdd(kind,html){
@@ -643,36 +716,33 @@ function greet(){
 }
 function completeness(){
   var d=state.data;
-  var missing=[];
-  if(!d||d.map.name<0)missing.push("name");
-  if(!d||d.map.qty<0)missing.push("qty");
-  if(!d||(d.map.sum<0&&d.map.price<0))missing.push("sum");
-  if(missing.length){askColumns(missing);return}
+  if(!d||!d.rows.length){
+    stopSpin();
+    chatAdd("a","Не увидел строк в документе. Загрузите смету ещё раз — файлом Excel/CSV или фото покрупнее, чтобы таблица была целиком.");
+    return;
+  }
+  var numeric=0;
+  d.rows.forEach(function(r){if(r.qty||r.price||r.sum)numeric++});
+  if(!numeric){
+    stopSpin();
+    chatAdd("a","Цифры не распознались. Сфотографируйте лист ближе и ровнее — или загрузите файл Excel/CSV. Можно также заполнить таблицу вручную.",fixBtnHtml());
+    bindFix();
+    return;
+  }
+  if(d.map.qty<0||(d.map.sum<0&&d.map.price<0)){
+    stopSpin();
+    chatAdd("a","Не увидел, где количество и цена. Проверьте таблицу — поправьте значения, и я продолжу.",fixBtnHtml());
+    bindFix();
+    return;
+  }
   var need=["contractor","client","object","dogovor","period"].filter(function(k){return !state.params[k]});
   if(need.length){askParams();return}
   finish();
 }
-function askColumns(missing){
-  stopSpin();
-  var labels={name:"Наименование работ",qty:"Кол-во / объём",sum:"Сумма или цена"};
-  var heads=state.data?state.data.headers:["—"];
-  var html='<div class="qform"><p style="margin:0;font-size:12.5px;color:var(--text2)">Не нашёл в смете нужные колонки. Укажите, какой столбец использовать:</p>';
-  missing.forEach(function(k){
-    html+='<label>'+labels[k]+'<select data-m="'+k+'">'+heads.map(function(h,i){return '<option value="'+i+'">'+esc(h)+'</option>'}).join("")+'</select></label>';
-  });
-  html+='<button class="btn-cyan" id="colOk" type="button">Продолжить проверку</button></div>';
-  var m=chatAdd("form",html);
-  m.querySelector("#colOk").addEventListener("click",function(){
-    var map=Object.assign({},state.data?state.data.map:detectHeaders(heads));
-    m.querySelectorAll("select[data-m]").forEach(function(s){map[s.dataset.m]=+s.value});
-    var d=parseData(state.data?state.data.text:"",map)||state.data;
-    state.data=d;
-    m.remove();
-    chatAdd("u","колонки выбраны");
-    spinnerMsg("Хорошо, пересобираю…");
-    setTimeout(completeness,900);
-  });
-}
+function fixBtnHtml(){return '<button class="dl" id="fixTbl" type="button">Поправить таблицу</button>'}
+function bindFix(){var b=$("fixTbl");if(b)b.addEventListener("click",openEditor)}
+function retryHtml(){return '<button class="dl" id="retryUp" type="button">Загрузить другой файл</button>'}
+function bindRetry(){var b=$("retryUp");if(b)b.addEventListener("click",function(){$("fileIn").click()})}
 function askParams(){
   stopSpin();
   var p=state.params;
@@ -732,12 +802,16 @@ function finish(){
     chatAdd("a","Проверка пройдена — данные полные, суммы сходятся."+(warns.length?" Есть предупреждения:"+issues:"")+'<button class="dl" id="dlChat" type="button">Скачать комплект (ZIP)</button>');
   }
   var b=$("dlChat");if(b)b.addEventListener("click",download);
+  chatAdd("a",'<button class="lnk" id="fixTbl3" type="button">Поправить таблицу</button>');
+  var f=$("fixTbl3");if(f)f.addEventListener("click",openEditor);
   $("dlBtn").disabled=false;
 }
 
 /* ============ загрузка ============ */
 $("upBtn").addEventListener("click",function(){$("fileIn").click()});
-$("fileIn").addEventListener("change",function(){handleFiles(Array.prototype.slice.call(this.files||[]))});
+$("photoBtn").addEventListener("click",function(){$("photoIn").click()});
+$("fileIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
+$("photoIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
 $("demoBtn").addEventListener("click",function(){
   var t=KB.templates.filter(function(x){return x.id==="gen-zhk"})[0]||KB.templates[0];
   handleTexts(toCSV(t.headers,t.rows),toCSV(t.headers,t.rows),{
@@ -745,21 +819,99 @@ $("demoBtn").addEventListener("click",function(){
     dogovor:"17/26-СМР",period:"Декабрь 2026",accum:1830000,dogSum:5000000,nds:true
   });
 });
+function isImage(file){return (file.type||"").indexOf("image/")===0||/\.(jpe?g|png|webp|bmp|heic|heif)$/i.test(file.name||"")}
+function isSheet(file){return /\.(xlsx|xlsm|xlsb|xls)$/i.test(file.name||"")||/spreadsheetml|ms-excel/i.test(file.type||"")}
+function scoreData(d){
+  if(!d)return -1;
+  var s=0;
+  if(d.map.qty>=0)s+=3;
+  if(d.map.sum>=0)s+=2;
+  if(d.map.price>=0)s+=2;
+  if(d.map.unit>=0)s+=1;
+  return s+Math.min(d.rows.length,30)/30;
+}
+function readBook(file){
+  return readFileBuf(file).then(function(buf){
+    var wb=XLSX.read(new Uint8Array(buf),{type:"array"});
+    var out=[];
+    wb.SheetNames.forEach(function(nm){
+      var sh=wb.Sheets[nm];if(!sh)return;
+      var rows=XLSX.utils.sheet_to_json(sh,{header:1,raw:true,defval:""});
+      rows=rows.filter(function(r){return r.some(function(c){return String(c==null?"":c).trim()!==""})});
+      if(rows.length<2)return;
+      var q=function(c){c=String(c==null?"":c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
+      out.push({name:nm,text:rows.map(function(r){return r.map(q).join(";")}).join("\n")});
+    });
+    return out;
+  });
+}
+function loadScript(src){
+  return new Promise(function(res,rej){
+    if(document.querySelector('script[data-src="'+src+'"]'))return res();
+    var s=document.createElement("script");
+    s.src=src;s.async=true;s.dataset.src=src;
+    s.onload=function(){res()};
+    s.onerror=function(){rej(new Error("Не загрузился модуль. Проверьте соединение и попробуйте ещё раз."))};
+    document.head.appendChild(s);
+  });
+}
 function handleFiles(files){
   if(!files.length)return;
-  Promise.all(files.map(readFile)).then(function(texts){
-    var parsed=texts.map(function(t){return {text:t,data:parseData(t)}});
-    var scoring=parsed.map(function(x){
-      var s=0;if(!x.data)return -1;
-      if(x.data.map.qty>=0)s+=2;
-      if(x.data.map.sum>=0||x.data.map.price>=0)s+=2;
-      return s;
+  var imgs=files.filter(isImage),rest=files.filter(function(f){return !isImage(f)});
+  var need=imgs.length?(!window.Tesseract?"vendor/tesseract.min.js":null):(rest.some(isSheet)&&!window.XLSX?"vendor/xlsx.full.min.js":null);
+  if(need){
+    openAgent();spinnerMsg("Загружаю модуль…");
+    loadScript(need).then(function(){handleFiles(files)}).catch(function(e){stopSpin();chatAdd("a",esc(e.message))});
+    return;
+  }
+  openAgent();$("chat").innerHTML="";$("chkList").innerHTML="";
+  $("step1").hidden=true;$("step2").hidden=false;$("step3").hidden=true;setStep(2);
+  renderChecklist([{key:"load",title:"Читаю файлы",sev:"ok",t:files.length===1?files[0].name:files.length+" файл(ов)"}]);
+  if(imgs.length){
+    chatAdd("a","Смотрю фото — распознаю таблицу. Это займёт несколько секунд.");
+    spinnerMsg("Готовлю распознавание…");
+    ocrImages(imgs).then(function(rows){
+      stopSpin();
+      if(!rows.length){
+        chatAdd("a","На фото не увидел таблицу. Сфотографируйте лист целиком, ровно и при хорошем свете — или загрузите Excel/CSV.",fixBtnHtml()+retryHtml());
+        bindFix();bindRetry();
+        return;
+      }
+      setDataFromRows(rows);
+      chatAdd("a","Распознал "+rows.length+" строк. Проверьте значения — и продолжим.",fixBtnHtml("Проверить таблицу"));
+      bindFix();
+      openEditor();
+    }).catch(function(e){
+      stopSpin();
+      chatAdd("a","Не получилось распознать фото: "+esc(e&&e.message?e.message:"ошибка")+". Попробуйте ещё раз или загрузите Excel/CSV.",retryHtml());
+      bindRetry();
     });
-    var iData=scoring.indexOf(Math.max.apply(null,scoring));
-    var dataText=texts[iData]||texts[0];
-    var formText=texts.length>1?texts[iData===0?1:0]:null;
-    handleTexts(dataText,formText);
-  }).catch(function(e){toast(e.message)});
+    return;
+  }
+  chatAdd("a","Читаю таблицу…");
+  spinnerMsg("Разбираю файл");
+  Promise.all(rest.map(function(f){
+    return isSheet(f)?readBook(f):readFileText(f).then(function(t){return [{name:f.name,text:t}]});
+  })).then(function(list){
+    var sources=[];list.forEach(function(x){sources=sources.concat(x)});
+    var parsed=sources.map(function(s){return {src:s,data:parseData(s.text)}});
+    parsed.sort(function(a,b){return scoreData(b.data)-scoreData(a.data)});
+    var best=parsed[0];
+    if(!best||!best.data||!best.data.rows.length){
+      stopSpin();
+      chatAdd("a","Не нашёл таблицу в файле. Нужны строки с наименованием, количеством и ценой — подойдёт смета из Excel или CSV.",retryHtml());
+      bindRetry();
+      $("step1").hidden=false;$("step2").hidden=true;setStep(1);
+      return;
+    }
+    var formText=null;
+    if(parsed[1]&&parsed[1].data&&parsed[1].data.rows.length&&parsed[1].src.name!==best.src.name)formText=parsed[1].src.text;
+    handleTexts(best.src.text,formText);
+  }).catch(function(e){
+    stopSpin();
+    chatAdd("a","Не удалось прочитать файл: "+esc(e&&e.message?e.message:"ошибка")+". Попробуйте Excel или CSV.");
+    $("step1").hidden=false;$("step2").hidden=true;setStep(1);
+  });
 }
 function handleTexts(dataText,formText,params){
   var d=parseData(dataText);
@@ -767,12 +919,267 @@ function handleTexts(dataText,formText,params){
   state.data=d;
   if(formText)state.form={text:formText,data:parseData(formText)};
   if(params)state.params=params;
-  $("step1").hidden=true;$("step2").hidden=false;setStep(2);
-  renderChecklist([{key:"load",title:"Данные загружены",sev:"ok",t:d.rows.length+" позиций, "+d.headers.length+" колонок"}]);
-  openAgent();
-  $("chat").innerHTML="";
-  if(state.user){greet()}else{chatAdd("a","Привет! Я агент-помощник по комплекту КС-2/КС-3. ");askName()}
+  continueData();
 }
+function continueData(){
+  state.docs=[];state.ready=false;
+  $("docs").innerHTML="";$("chkList").innerHTML="";
+  $("step1").hidden=true;$("step2").hidden=false;$("step3").hidden=true;setStep(2);
+  renderChecklist([{key:"load",title:"Данные загружены",sev:"ok",t:state.data.rows.length+" позиций, "+state.data.headers.length+" колонок"}]);
+  openAgent();$("chat").innerHTML="";
+  if(state.form&&state.form.name)chatAdd("a","Учёл форму заказчика: "+esc(state.form.name)+". Названия колонок в акте возьму оттуда.");
+  if(state.user){greet()}else{chatAdd("a","Привет! Я агент-помощник по комплекту КС-2/КС-3.");askName()}
+}
+
+/* ============ распознавание фото ============ */
+var ocrWorkerP=null;
+function getOcrWorker(){
+  if(ocrWorkerP)return ocrWorkerP;
+  ocrWorkerP=new Promise(function(res,rej){
+    if(!window.Tesseract){rej(new Error("модуль распознавания не загрузился"));return}
+    var base=location.href.split("?")[0].split("#")[0].replace(/[^\/]*$/,"");
+    Tesseract.createWorker("rus",1,{
+      workerPath:base+"vendor/worker.min.js",
+      corePath:base+"vendor/core/tesseract-core-lstm.wasm.js",
+      langPath:base+"vendor/lang",
+      logger:function(m){
+        var el=state.spin&&state.spin.querySelector(".spinbox span");
+        if(!el||!m)return;
+        if(m.status==="recognizing text")el.textContent="Читаю фото… "+Math.round((m.progress||0)*100)+"%";
+        else if(m.status==="loading tesseract core")el.textContent="Готовлю распознавание…";
+        else if(m.status==="loading language traineddata")el.textContent="Загружаю русский язык…";
+      }
+    }).then(res,rej);
+  });
+  return ocrWorkerP;
+}
+function prepImage(file){
+  return readFileBuf(file).then(function(buf){
+    var blob=new Blob([buf],{type:file.type||"image/jpeg"});
+    return new Promise(function(res){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var m=Math.max(img.width,img.height);
+          var sc=m<2400?Math.min(2.2,2400/m):Math.min(1,2800/m);
+          var c=document.createElement("canvas");
+          c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+          var ctx=c.getContext("2d");
+          ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+          ctx.drawImage(img,0,0,c.width,c.height);
+          try{cleanLines(ctx,c.width,c.height)}catch(e){}
+          c.toBlob(function(b){res(b||blob)},"image/jpeg",.95);
+        }catch(e){res(blob)}
+      };
+      img.onerror=function(){res(blob)};
+      img.src=URL.createObjectURL(blob);
+    });
+  });
+}
+function cleanLines(ctx,w,h){
+  var img=ctx.getImageData(0,0,w,h),d=img.data;
+  var lim=Math.max(70,Math.round(w*0.05));
+  var dark=function(i){return 0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]<205};
+  for(var y=0;y<h;y++){
+    var run=0;
+    for(var x=0;x<=w;x++){
+      var ok=x<w&&dark((y*w+x)*4);
+      if(ok)run++;
+      else{
+        if(run>=lim){for(var k=x-run;k<x;k++){var j=(y*w+k)*4;d[j]=255;d[j+1]=255;d[j+2]=255}}
+        run=0;
+      }
+    }
+  }
+  for(var x2=0;x2<w;x2++){
+    var run2=0;
+    for(var y2=0;y2<=h;y2++){
+      var ok2=y2<h&&dark((y2*w+x2)*4);
+      if(ok2)run2++;
+      else{
+        if(run2>=lim){for(var k2=y2-run2;k2<y2;k2++){var j2=(k2*w+x2)*4;d[j2]=255;d[j2+1]=255;d[j2+2]=255}}
+        run2=0;
+      }
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+function ocrFile(file){
+  return getOcrWorker().then(function(w){
+    return prepImage(file).then(function(img){
+      return w.setParameters({tessedit_pageseg_mode:"4"}).then(function(){
+        return w.recognize(img,{},{tsv:true});
+      }).then(function(r){
+        var rows=rowsFromTsv(r&&r.data?r.data.tsv:"");
+        if(rows.length>=2)return rows;
+        return w.setParameters({tessedit_pageseg_mode:"11"}).then(function(){
+          return w.recognize(img,{},{tsv:true});
+        }).then(function(r2){
+          var rows2=rowsFromTsv(r2&&r2.data?r2.data.tsv:"");
+          return rows2.length>rows.length?rows2:rows;
+        });
+      });
+    });
+  });
+}
+function ocrImages(files){
+  var all=[],i=0;
+  function next(){
+    if(i>=files.length)return Promise.resolve(all);
+    var n=i++;
+    return ocrFile(files[n]).then(function(rows){
+      all=all.concat(rows);
+      var lbl=state.spin&&state.spin.querySelector(".spinbox span");
+      if(lbl&&files.length>1)lbl.textContent="Страница "+(n+1)+" из "+files.length+"…";
+      return next();
+    });
+  }
+  return next();
+}
+function looksNum(s){return /^[-−–]?\d[\d\s\u00a0.,]*$/.test(String(s).trim())}
+function unitToken(tok){
+  var t=String(tok).toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/[.\s]/g,"");
+  var map={"м":"м","м2":"м2","м3":"м3","шт":"шт","т":"т","кг":"кг","компл":"компл","комплект":"компл","челч":"чел.-ч","машч":"маш.-ч","погм":"пог.м","мп":"пог.м","л":"л","га":"га","100м2":"100 м2","100м":"100 м","упак":"упак","рул":"рул"};
+  return map[t]||"";
+}
+function lineCells(words){
+  words.sort(function(a,b){return a.left-b.left});
+  var avg=0,maxH=0;
+  words.forEach(function(w){avg+=w.w/Math.max(1,w.t.length);if(w.h>maxH)maxH=w.h});
+  avg=avg/(words.length||1);
+  var thr=Math.max(12,Math.min(avg*1.7,maxH*0.85)),cells=[],cur=null;
+  words.forEach(function(w){
+    if(!cur||w.left-cur.right>thr){cur={text:w.t,right:w.left+w.w};cells.push(cur)}
+    else{cur.text+=" "+w.t;cur.right=w.left+w.w}
+  });
+  return cells.map(function(c){return c.text.trim()}).filter(Boolean);
+}
+function junkName(n){return /^(итого|всего|итог|ндс|в том числе|страхов|накладн|форма|акт|справка|смета|заказчик|подрядчик|подпис|должност|расчет|расчёт|приложение)/i.test(n)}
+function rowFromCells(cells){
+  var nums=[],k=cells.length-1;
+  while(k>=0&&nums.length<3&&looksNum(cells[k])){nums.unshift(cells[k]);k--}
+  if(!nums.length)return null;
+  var unit="";
+  if(k>=0){var u=unitToken(cells[k]);if(u){unit=u;k--}}
+  var nameCells=cells.slice(0,k+1);
+  var code="";
+  if(nameCells.length>1&&/^\d{1,4}[.)]?$/.test(nameCells[0].trim()))code=nameCells.shift().trim().replace(/[.)]$/,"");
+  var name=nameCells.join(" ").replace(/[|¦]/g," ").replace(/^[\s|.,;:()–—-]+|[\s|.,;:()–—-]+$/g,"").replace(/\s{2,}/g," ");
+  if(!code){
+    var cm=name.match(/^(\d{1,4})[.)]?\s+([А-Яа-яЁё].+)$/);
+    if(cm){code=cm[1];name=cm[2]}
+  }
+  if(name.length<3||junkName(name))return null;
+  var qty=0,price=0,sum=0;
+  if(nums.length===1){sum=num(nums[0])}
+  else if(nums.length===2){qty=num(nums[0]);sum=num(nums[1]);price=qty?money(sum/qty):0}
+  else{qty=num(nums[0]);price=num(nums[1]);sum=num(nums[2]);if(!sum&&qty&&price)sum=money(qty*price)}
+  if(!sum&&!(qty&&price))return null;
+  return {code:code,name:name,unit:unit,qty:qty,price:price,sum:sum};
+}
+function rowsFromTsv(tsv){
+  if(!tsv)return [];
+  var lines=String(tsv).split(/\r?\n/),words=[];
+  for(var i=1;i<lines.length;i++){
+    var c=lines[i].split("\t");
+    if(c.length<12||c[0]!=="5")continue;
+    var t=(c[11]||"").trim().replace(/^[|¦!\[\](){}_]+|[|¦!\[\](){}_]+$/g,"");
+    if(!t)continue;
+    var conf=parseFloat(c[10]);
+    if(isFinite(conf)&&conf<35)continue;
+    words.push({b:c[2],p:c[3],l:c[4],left:+c[6],top:+c[7],w:+c[8],h:+c[9],t:t});
+  }
+  if(!words.length)return [];
+  words.sort(function(a,b){return a.top-b.top||a.left-b.left});
+  var groups=[];
+  words.forEach(function(w){
+    var key=w.b+"|"+w.p+"|"+w.l,g=null;
+    for(var j=0;j<groups.length;j++){if(groups[j].key===key){g=groups[j];break}}
+    if(!g){g={key:key,top:w.top,words:[]};groups.push(g)}
+    g.words.push(w);g.top=Math.min(g.top,w.top);
+  });
+  groups.sort(function(a,b){return a.top-b.top});
+  var merged=[];
+  groups.forEach(function(g){
+    var h=0;g.words.forEach(function(w){if(w.h>h)h=w.h});
+    var last=merged[merged.length-1];
+    if(last&&Math.abs(g.top-last.top)<h*0.6){last.words=last.words.concat(g.words);last.top=Math.min(last.top,g.top)}
+    else merged.push({top:g.top,words:g.words.slice()});
+  });
+  var out=[];
+  merged.forEach(function(g){
+    var r=rowFromCells(lineCells(g.words));
+    if(r)out.push(r);
+  });
+  return out;
+}
+
+/* ============ редактор таблицы ============ */
+var ED_HEADERS=["Наименование","Ед.","Кол-во","Цена","Сумма","Код"];
+function setDataFromRows(rows){
+  state.data={
+    headers:ED_HEADERS,
+    map:{name:0,unit:1,qty:2,price:3,sum:4,code:5},
+    extra:[],text:"",
+    rows:rows.map(function(r){
+      return {code:r.code||"",name:r.name||"",unit:r.unit||"",qty:+r.qty||0,price:+r.price||0,sum:+r.sum||0,
+        raw:[r.name||"",r.unit||"",r.qty||"",r.price||"",r.sum||"",r.code||""]};
+    })
+  };
+}
+function numStr(v){return String(v==null?"":v).replace(/[.]/g,",")}
+function edRowHtml(r){
+  return '<tr><td><input type="hidden" data-f="code" name="code" value="'+esc(r.code||"")+'"><input data-f="name" name="name" value="'+esc(r.name||"")+'" placeholder="Наименование работ"></td>'+
+  '<td class="num"><input data-f="unit" name="unit" value="'+esc(r.unit||"")+'" placeholder="м2"></td>'+
+  '<td class="num"><input data-f="qty" name="qty" inputmode="decimal" value="'+(r.qty?numStr(r.qty):"")+'" placeholder="0"></td>'+
+  '<td class="num"><input data-f="price" name="price" inputmode="decimal" value="'+(r.price?numStr(r.price):"")+'" placeholder="0"></td>'+
+  '<td class="num"><input data-f="sum" name="sum" inputmode="decimal" value="'+(r.sum?numStr(r.sum):"")+'" placeholder="0"></td>'+
+  '<td class="num"><button class="del" data-del="1" type="button" aria-label="Удалить строку">×</button></td></tr>';
+}
+function openEditor(){
+  var src=(state.data&&state.data.rows.length)?state.data.rows:[{code:"",name:"",unit:"",qty:0,price:0,sum:0}];
+  $("edRows").innerHTML=src.map(edRowHtml).join("");
+  $("edBg").hidden=false;requestAnimationFrame(function(){$("edBg").classList.add("open")});
+}
+function closeEditor(){
+  $("edBg").classList.remove("open");
+  setTimeout(function(){$("edBg").hidden=true},250);
+}
+function saveEditor(){
+  var trs=$("edRows").querySelectorAll("tr"),out=[];
+  Array.prototype.forEach.call(trs,function(tr){
+    var v=function(f){var el=tr.querySelector('[data-f="'+f+'"]');return el?el.value.trim():""};
+    var name=v("name"),unit=v("unit"),qty=num(v("qty")),price=num(v("price")),sum=num(v("sum"));
+    if(!name&&!qty&&!price&&!sum)return;
+    if(!sum&&qty&&price)sum=money(qty*price);
+    if(!name)name="Работы по акту";
+    out.push({code:v("code"),name:name,unit:unit,qty:qty,price:price,sum:sum});
+  });
+  if(!out.length){toast("Добавьте хотя бы одну строку");return}
+  setDataFromRows(out);
+  closeEditor();
+  continueData();
+}
+$("edRows").addEventListener("input",function(e){
+  var t=e.target;if(!t.dataset||(t.dataset.f!=="qty"&&t.dataset.f!=="price"))return;
+  var tr=t.closest("tr");if(!tr)return;
+  var q=num(tr.querySelector('[data-f="qty"]').value),p=num(tr.querySelector('[data-f="price"]').value);
+  if(q&&p)tr.querySelector('[data-f="sum"]').value=numStr(money(q*p));
+});
+$("edRows").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-del]"):null;
+  if(b){var tr=b.closest("tr");if(tr)tr.remove()}
+});
+$("edAdd").addEventListener("click",function(){
+  $("edRows").insertAdjacentHTML("beforeend",edRowHtml({code:"",name:"",unit:"",qty:0,price:0,sum:0}));
+  var trs=$("edRows").querySelectorAll("tr"),last=trs[trs.length-1];
+  if(last)last.querySelector('[data-f="name"]').focus();
+});
+$("edSave").addEventListener("click",saveEditor);
+$("edCancel").addEventListener("click",closeEditor);
+$("edClose").addEventListener("click",closeEditor);
+$("edBg").addEventListener("click",function(e){if(e.target===$("edBg"))closeEditor()});
+
 
 /* ============ меню ============ */
 function openDrawer(){$("drawer").hidden=false;$("drawerBg").hidden=false;requestAnimationFrame(function(){$("drawer").classList.add("open");$("drawerBg").classList.add("open")});$("burger").setAttribute("aria-expanded","true")}
@@ -849,6 +1256,9 @@ $("printBtn").addEventListener("click",function(){
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeAgent();closeDrawer();closeKb()}
 });
+
+/* отладка: /tools/ks23/?debug */
+if(location.search.indexOf("debug")>=0)window.KS23_DEBUG={handleFiles:handleFiles,handleTexts:handleTexts,openEditor:openEditor,rowsFromTsv:rowsFromTsv,rowFromCells:rowFromCells,lineCells:lineCells,parseData:parseData,num:num,state:state};
 
 /* начальное состояние */
 setStep(1);
