@@ -1,0 +1,323 @@
+/* ─────────────────────────────────────────────────────────────
+   APPLE ENGINEERING LAYER — поверх «Чертёжа»
+   Направление: Apple-стиль (спокойствие, стекло, пружины,
+   типографика с оптическим выравниванием) × инженерная чистота.
+   Только компоненты; страницы не трогаются, кроме подключения.
+   ───────────────────────────────────────────────────────────── */
+
+/* ============ 1. ТИПОГРАФИКА ============ */
+:root{
+  --apple-ease:cubic-bezier(.22,.9,.24,1);
+  --apple-ease-out:cubic-bezier(.16,1,.3,1);
+  --apple-spring:cubic-bezier(.34,1.3,.5,1);
+  --dur-spring:340ms;
+  --blur-glass:20px;
+  --blur-card:14px;
+  --glass-bg:rgb(255 255 255/.06);
+  --glass-bg-strong:rgb(255 255 255/.1);
+  --glass-border:rgb(255 255 255/.14);
+  --glass-highlight:rgb(255 255 255/.35);
+}
+
+/* типографика: плотно, но без подрезания десцендеров */
+h1,h2,h3,h4{
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+h1{letter-spacing:-.05em;line-height:1.06}
+h2{letter-spacing:-.048em;line-height:1.1}
+.hero h1{line-height:1.06}
+.hero h1 span{display:block}
+
+/* плавающая метка-«айброу» — sentence case, mono */
+.eyebrow{
+  font:600 12px/1.4 var(--font-mono);
+  letter-spacing:.06em;
+  text-transform:none;
+}
+
+/* ============ 2. АУРОРА — фон героя и первых секций ============ */
+/* Тёмная тема: герой — панель с ауророй (как у wade), светл горит.
+   Светлая тема: герой остаётся «бумагой чертёжника» (light.css),
+   цветные блобы отключаются — только микро-сетка и блик. */
+
+.hero,.page-hero,main>section:first-of-type{position:relative;isolation:isolate}
+
+html[data-theme="glass"] .hero{
+  --paper:#1a2331;--paper-2:#1f2a3a;--paper-3:#f0f8ff;
+  --ink:#f0f8ff;--ink-2:#d5e0ec;--muted:#94a3b8;--muted-2:#64748b;
+  --line:rgb(255 255 255/.10);--line-2:rgb(255 255 255/.20);
+  --accent:#00d4ff;--accent-ink:#67e8f9;
+  background:
+    radial-gradient(50% 45% at 82% 0%, color-mix(in srgb,#00d4ff 14%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 6% 35%, color-mix(in srgb,#00d4ff 7%, transparent), transparent 65%),
+    radial-gradient(45% 40% at 10% 85%, color-mix(in srgb,#ff0080 8%, transparent), transparent 70%),
+    linear-gradient(180deg,#2e3f55 0%,#263447 30%,#1f2a3a 62%,#1a2331 100%);
+  border-bottom:1px solid rgb(255 255 255/.08);
+}
+html[data-theme="glass"] .hero .bp{opacity:.55}
+html[data-theme="glass"] .hero .identity span{color:var(--muted)}
+html[data-theme="glass"] .hero .lead{color:var(--muted)}
+html[data-theme="glass"] .hero .ch{color:var(--muted)}
+html[data-theme="glass"] .hero .ch::before{background:var(--accent)}
+html[data-theme="glass"] .hero a.ch:hover{color:var(--ink);border-color:var(--accent)}
+html[data-theme="glass"] .hero .b{color:var(--ink);border-color:var(--line-2)}
+html[data-theme="glass"] .hero .b:hover{border-color:var(--accent)}
+html[data-theme="glass"] .hero .b.p{background:var(--paper-3);border-color:var(--paper-3);color:#151510}
+html[data-theme="glass"] .hero .b.p:hover{background:var(--accent);border-color:var(--accent);color:#151510}
+html[data-theme="glass"] .hero .tbl{background:rgb(255 255 255/.05);border-color:rgb(255 255 255/.14)}
+html[data-theme="glass"] .hero .tbl .th{background:rgb(255 255 255/.06);border-color:var(--line-2)}
+html[data-theme="glass"] .hero .tbl .mut{color:#46d59a}
+html[data-theme="glass"] .hero .tbl .warn{color:var(--accent-ink)}
+html[data-theme="glass"] .hero .tbl .tcap{color:var(--muted)}
+
+/* светлая: микро-сетка поверх героя */
+html:not([data-theme="glass"]) body.home .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(70% 60% at 50% 0%,#000 0%,transparent 75%);
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000 0%,transparent 75%);
+}
+
+/* внутренние страницы: лёгкий блик акцента + сетка, без блоба */
+main>section:first-of-type::before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40% 32% at 85% 0%, color-mix(in srgb,var(--accent) 6%, transparent) 0%, transparent 70%),
+    radial-gradient(34% 28% at 8% 100%, color-mix(in srgb,var(--accent) 3.5%, transparent) 0%, transparent 70%);
+  opacity:.9;
+}
+
+/* плавающие световые сферы — реальные элементы, двигаются через apple.js */
+.au-orb{
+  position:absolute;left:50%;top:50%;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(60px);will-change:transform;opacity:.9;
+  transform:translate3d(-50%,-50%,0);
+}
+.au-orb.a{width:340px;height:340px;
+  background:color-mix(in srgb,#00d4ff 26%, transparent);animation:au-drift-a 26s ease-in-out infinite alternate}
+.au-orb.b{width:300px;height:300px;
+  background:color-mix(in srgb,#00d4ff 18%, transparent);animation:au-drift-b 32s ease-in-out infinite alternate}
+.au-orb.c{width:220px;height:220px;
+  background:color-mix(in srgb,#ff0080 12%, transparent);animation:au-drift-c 22s ease-in-out infinite alternate}
+html:not([data-theme="glass"]) .au-orb{display:none}
+
+@keyframes au-drift-a{to{margin-top:-40px;margin-left:40px;scale:1.12}}
+@keyframes au-drift-b{to{margin-top:30px;margin-left:-30px;scale:.9}}
+@keyframes au-drift-c{to{margin-top:-24px;margin-left:60px;scale:1.08}}
+
+/* ============ 3. ШАПКА — плавающее стекло ============ */
+.site-header,.top{
+  background:transparent;border-bottom:0;
+  padding:14px var(--gutter) 0;
+}
+.site-header .wrap,.top .w{
+  min-height:60px;
+  border-radius:18px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(var(--blur-glass)) saturate(180%);
+  -webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 8px 32px -18px rgb(0 0 0/.4);
+  transition:background var(--dur-2) var(--apple-ease),box-shadow var(--dur-2) var(--apple-ease);
+}
+.site-header .wrap::before,.top .w::before{ /* верхняя грань — свет ловит материал */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,var(--glass-highlight) 0%, transparent 34%);
+  opacity:.5;
+}
+.site-header.is-scrolled .wrap,.top.is-scrolled .w{
+  background:color-mix(in srgb,var(--paper) 72%, transparent);
+  box-shadow:0 14px 44px -20px rgb(0 0 0/.55);
+}
+.site-header .wrap,.top .w{position:relative}
+
+/* навигация */
+.site-nav a{
+  border-radius:11px;min-height:36px;padding:0 14px;
+  font-size:13px;font-weight:600;letter-spacing:.01em;
+}
+.site-nav a:hover{background:var(--glass-bg);color:var(--ink)}
+.site-nav a[aria-current]{
+  color:var(--ink);background:var(--glass-bg-strong);
+  box-shadow:none;position:relative;
+}
+.site-nav a[aria-current]::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;
+  border-radius:2px;background:var(--accent);
+}
+
+/* кнопки в шапке */
+.header-cta{
+  min-height:38px;border-radius:999px;
+  background:var(--ink);color:var(--paper-3);
+  font-weight:600;font-size:13px;
+  box-shadow:0 6px 20px -10px color-mix(in srgb,var(--ink) 60%, transparent);
+  transition:transform var(--dur-spring) var(--apple-spring),background var(--dur-1) var(--apple-ease),box-shadow var(--dur-1) var(--apple-ease);
+}
+.header-cta:hover{background:var(--accent)}
+.header-cta:active{transform:scale(.96)}
+
+.theme-btn,.menu-btn{border-radius:12px;background:var(--glass-bg);border-color:var(--glass-border)}
+.theme-btn:hover,.menu-btn:hover{background:var(--glass-bg-strong);border-color:var(--glass-highlight)}
+.theme-btn,.menu-btn{min-width:44px;min-height:44px}
+
+@media(max-width:980px){
+  .site-nav{
+    top:64px;margin:0 8px 10px;width:calc(100% - 16px);
+    border-radius:16px;border:1px solid var(--glass-border);
+    background:color-mix(in srgb,var(--paper) 88%, transparent);
+    backdrop-filter:blur(var(--blur-glass)) saturate(180%);
+    -webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);
+    padding:8px var(--sp-4) var(--sp-4);
+    box-shadow:0 18px 48px -20px rgb(0 0 0/.5);
+  }
+  .site-nav a{min-height:44px;border-radius:12px}
+  .site-nav a:hover{background:var(--glass-bg)}
+}
+
+/* ============ 4. КНОПКИ — пружина, свечение, чистота ============ */
+.btn,.b{
+  border-radius:14px;font-weight:650;
+  transition:transform var(--dur-spring) var(--apple-spring),
+    background var(--dur-2) var(--apple-ease),
+    border-color var(--dur-2) var(--apple-ease),
+    color var(--dur-2) var(--apple-ease),
+    box-shadow var(--dur-2) var(--apple-ease);
+}
+.btn:hover,.b:hover{transform:translateY(-2px)}
+.btn:active,.b:active{transform:scale(.97)}
+
+.btn.p,.btn--primary,.b.p{
+  background:linear-gradient(180deg,var(--ink), color-mix(in srgb,var(--ink) 88%, #000));
+  border-color:transparent;color:var(--paper-3);
+  box-shadow:0 10px 28px -14px color-mix(in srgb,var(--ink) 70%, transparent),inset 0 1px 0 rgb(255 255 255/.14);
+}
+.btn.p:hover,.btn--primary:hover,.b.p:hover{
+  background:var(--accent);border-color:var(--accent);
+  box-shadow:0 14px 36px -14px color-mix(in srgb,var(--accent) 65%, transparent),inset 0 1px 0 rgb(255 255 255/.25);
+}
+/* светлая тема: hover глубоким терракота-чернилом (контраст 8.7:1) */
+html:not([data-theme="glass"]) .btn.p:hover,
+html:not([data-theme="glass"]) .btn--primary:hover,
+html:not([data-theme="glass"]) .b.p:hover{
+  background:var(--accent-ink);border-color:var(--accent-ink);color:var(--paper-3);
+}
+html:not([data-theme="glass"]) .header-cta:hover{background:var(--accent-ink);color:var(--paper-3)}
+
+.btn.sm,.btn--small,.b.sm{border-radius:11px}
+
+/* ссылки-стрелки */
+.arrow-link{font-weight:600;border-bottom:1.5px solid var(--ink)}
+
+/* ============ 5. КАРТОЧКИ И ПАНЕЛИ ============ */
+.c,.card,.box,.doc,.dm,.mini,.showcase,.case-card{
+  border-radius:18px;
+  transition:transform var(--dur-2) var(--apple-ease-out),
+    box-shadow var(--dur-2) var(--apple-ease-out),
+    border-color var(--dur-2) var(--apple-ease),
+    background var(--dur-2) var(--apple-ease);
+}
+.c:hover,.card:hover,.box:hover,.dm:hover,.mini:hover,.showcase:hover,.case-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--glass-highlight);
+  box-shadow:0 24px 48px -24px rgb(0 0 0/.45),inset 0 1px 0 var(--glass-highlight);
+}
+
+/* «окно» браузера для примера записи */
+.tbl{
+  border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 60px -28px rgb(0 0 0/.5),inset 0 1px 0 var(--glass-highlight);
+  border:1px solid var(--glass-border);
+  background:var(--glass-bg);
+}
+.tbl::before{
+  content:"";flex:none;height:34px;
+  background:
+    radial-gradient(circle 5px at 16px 50%, rgb(255 95 86/.9) 98%, transparent) ,
+    radial-gradient(circle 5px at 34px 50%, rgb(255 189 46/.9) 98%, transparent),
+    radial-gradient(circle 5px at 52px 50%, rgb(39 201 117/.9) 98%, transparent),
+    var(--glass-bg);
+  border-bottom:1px solid var(--line);
+}
+.tbl .th i{letter-spacing:.16em}
+
+/* ============ 6. СЕКЦИИ ============ */
+#process{
+  border-radius:24px;margin:0 var(--gutter) var(--section);
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%, var(--ink)) 0%, var(--ink) 40%);
+}
+#process ol{border-top-color:var(--line-on-dark)}
+#process li{border-right-color:var(--line-on-dark)}
+
+#cases,#limits{background:transparent}
+#cases .wrap,#limits .wrap{
+  border-radius:24px;padding-top:var(--sp-12);padding-bottom:var(--sp-12);
+  background:var(--glass-bg);border:1px solid var(--line);
+}
+
+/* ============ 7. ПОЯВЛЕНИЕ — каскад ============ */
+.rv,.reveal{transition-delay:calc(var(--i,0)*70ms)}
+#services .c:nth-child(1){--i:0}#services .c:nth-child(2){--i:1}
+#services .c:nth-child(3){--i:2}#services .c:nth-child(4){--i:3}
+.csmini .c:nth-child(1){--i:0}.csmini .c:nth-child(2){--i:1}
+.csmini .c:nth-child(3){--i:2}.csmini .c:nth-child(4){--i:3}
+#process li:nth-child(1){--i:0}#process li:nth-child(2){--i:1}
+#process li:nth-child(3){--i:2}#process li:nth-child(4){--i:3}
+
+/* ============ 8. ФОКУС ============ */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+/* ============ 9. КОНТРАСТ И ТЁМНАЯ ТЕМА ============ */
+html[data-theme="glass"] main>section:first-of-type::before{
+  opacity:1;
+}
+html[data-theme="glass"] .c:hover,.c:hover{
+  border-color:var(--glass-highlight);
+}
+html[data-theme="glass"] .tbl{
+  background:rgb(255 255 255/.05);
+}
+html[data-theme="glass"] .tbl .th{background:rgb(255 255 255/.04)}
+
+/* светлая тема: стекло чуть плотнее, тени мягче */
+html:not([data-theme="glass"]) .site-header .wrap,
+html:not([data-theme="glass"]) .top .w{
+  background:color-mix(in srgb,var(--paper-3) 55%, transparent);
+  border-color:rgb(255 255 255/.4);
+  box-shadow:0 10px 30px -18px rgb(21 21 16/.25);
+}
+html:not([data-theme="glass"]) .tbl{
+  background:color-mix(in srgb,var(--paper-3) 82%, transparent);
+}
+
+/* карточки в светлой: монохром, акцент только на hover */
+html:not([data-theme="glass"]) .c,
+html:not([data-theme="glass"]) .card,
+html:not([data-theme="glass"]) .box,
+html:not([data-theme="glass"]) .dm,
+html:not([data-theme="glass"]) .mini,
+html:not([data-theme="glass"]) .showcase{
+  background:transparent;
+}
+html:not([data-theme="glass"]) .c:hover,
+html:not([data-theme="glass"]) .card:hover,
+html:not([data-theme="glass"]) .box:hover,
+html:not([data-theme="glass"]) .dm:hover,
+html:not([data-theme="glass"]) .mini:hover,
+html:not([data-theme="glass"]) .showcase:hover{
+  border-color:var(--accent);
+}
+
+/* ============ 10. REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  .au-orb{display:none}
+  .hero::before,main>section:first-of-type::before{animation:none}
+  .btn,.b,.header-cta{transition:background var(--dur-1) var(--apple-ease),border-color var(--dur-1) var(--apple-ease),color var(--dur-1) var(--apple-ease)}
+  .c,.card,.box,.dm,.mini,.showcase,.case-card{transition:border-color var(--dur-1) var(--apple-ease)}
+  .c:hover,.card:hover,.box:hover,.dm:hover,.mini:hover,.showcase:hover,.case-card:hover{transform:none}
+  .btn:hover,.b:hover{transform:none}
+}
