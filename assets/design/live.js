@@ -1,15 +1,13 @@
-/* Живой фон героя (live.js) — механизм wade.is, версия 4: ВИДЕО-КАДРЫ.
-   Источник: видео оператора «Blueprint-of-light» (1344×768, 24 fps, 6.6 с):
-   дрейф → сборка чертежа → шиммер. Нарезка (Temp\opencode\build_anim_sets.py):
-   сегмент idx 0..45 на 72 кадра (сборка 26..40 приоритетна), WebP q82 m4.
-   Наборы: assets/anim/{dark,light}/{d,m}/ — d = полный кадр 1600×900,
-   m = ambient-фон (cover+blur) + чёткая полоса кадра в верхней трети.
-   Светлая тема — чернила/терракота на бумаге (t от яркости, тёплые искры
-   -> терракота). Привязка к скроллу: frame = scrollY/(0.45·heroH)·(N−1);
-   вниз — собирается, вверх — разбирается (обратный скраб).
-   Загрузка: 12 кадров сразу, остальные цепочкой (onload → следующий);
-   если кадры не грузятся — запасной режим: canvas-движок (v3).
-   prefers-reduced-motion — последний кадр (собранный чертёж), без движения. */
+/* Живой фон героя (live.js) — версия 4.1: кадры видео №1 сняты
+   (assets/anim удалены — оператору нужно качественное новое видео,
+   промты «Мост, начерченный светом» в TZ_VIDEO.md v2). Основной режим
+   сейчас — canvas-движок: тысячи частиц собираются в чертёж фундамента
+   по скроллу (frame/sets/N/FV и buildFrames на месте — после нарезки
+   нового видео достаточно FRAMES = true, имена файлов те же:
+   assets/anim/{dark,light}/{d,m}/f00..f71.webp, привязка
+   frame = scrollY/(0.45·heroH)·(N−1), вниз — сборка, вверх — разбор).
+   Загрузка кадров: 12 сразу, остальные цепочкой; ошибки → canvas.
+   prefers-reduced-motion — собранный статичный кадр, без движения. */
 (function () {
   'use strict';
 
@@ -18,7 +16,8 @@
 
   var N = 72;
   var SETS = { glass: '/assets/anim/dark/', drawing: '/assets/anim/light/' };
-  var FV = '?v=20261219'; /* кеш-ключ нарезки видео оператора 07.12 */
+  var FV = '?v=20261219'; /* кеш-ключ нарезки — обновить под новое видео */
+  var FRAMES = false;     /* видео №1 снято: ждём новое; нарезали -> true */
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function theme() {
@@ -291,11 +290,15 @@
   }
 
   /* ============ общий запуск ============ */
-  box = document.createElement('div');
-  box.className = 'live-frames';
-  box.setAttribute('aria-hidden', 'true');
-  HOST.insertBefore(box, HOST.firstChild);
-  buildFrames();
+  if (FRAMES) {
+    box = document.createElement('div');
+    box.className = 'live-frames';
+    box.setAttribute('aria-hidden', 'true');
+    HOST.insertBefore(box, HOST.firstChild);
+    buildFrames();
+  } else {
+    bootCanvas();
+  }
 
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -310,7 +313,7 @@
 
   /* смена темы — пересобрать кадры под новую палитру */
   new MutationObserver(function () {
-    if (!fallback) { buildFrames(); }
+    if (FRAMES && !fallback) { buildFrames(); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* смена размера через брейкпоинт d<->m — пересобрать набор */
@@ -319,11 +322,11 @@
     clearTimeout(rzT);
     rzT = setTimeout(function () {
       var isN = narrow();
-      if (isN !== wasNarrow && !fallback) { wasNarrow = isN; buildFrames(); }
+      if (isN !== wasNarrow && FRAMES && !fallback) { wasNarrow = isN; buildFrames(); }
     }, 250);
   }, { passive: true });
 
   reduceMQ.addEventListener
-    ? reduceMQ.addEventListener('change', function () { paint(); if (fallback) kick(); })
-    : reduceMQ.addListener(function () { paint(); if (fallback) kick(); });
+    ? reduceMQ.addEventListener('change', function () { paint(); if (!FRAMES || fallback) kick(); })
+    : reduceMQ.addListener(function () { paint(); if (!FRAMES || fallback) kick(); });
 })();
