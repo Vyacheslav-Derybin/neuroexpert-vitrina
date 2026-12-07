@@ -43,6 +43,14 @@ h2{letter-spacing:-.048em;line-height:1.1}
 
 .hero,.page-hero,main>section:first-of-type{position:relative;isolation:isolate}
 
+/* ============ 2a. Живой фон — канвас героя (live.js) ============ */
+/* Слой под контентом и над фоном героя; рисуется в 4 раза мельче
+   экрана и растягивается — мягкость без filter:blur. */
+.live-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:-2;pointer-events:none;
+}
+
 html[data-theme="glass"] .hero{
   --paper:#1a2331;--paper-2:#1f2a3a;--paper-3:#f0f8ff;
   --ink:#f0f8ff;--ink-2:#d5e0ec;--muted:#94a3b8;--muted-2:#64748b;

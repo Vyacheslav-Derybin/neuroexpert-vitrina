@@ -1,7 +1,18 @@
 /* Apple Engineering Layer — микродвижения.
    Инжектит световые сферы в герой/первую секцию и добавляет
    лёгкий параллакс за курсором. Только transform, rAF,
-   отключается при prefers-reduced-motion или на тач-устройствах. */
+   отключается при prefers-reduced-motion или на тач-устройствах.
+   Живой фон героя (canvas) — отдельный live.js, грузится только
+   там, где есть герой; CSP script-src 'self' его не мешает. */
+(function () {
+  'use strict';
+  if (document.querySelector('.hero, .page-hero, main > section:first-of-type')) {
+    var ls = document.createElement('script');
+    ls.src = '/assets/design/live.js?v=20261207';
+    ls.defer = true;
+    document.head.appendChild(ls);
+  }
+}());
 (function () {
   'use strict';
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
