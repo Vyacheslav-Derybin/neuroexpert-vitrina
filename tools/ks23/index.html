@@ -380,8 +380,8 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
       </div>
       <p class="demo-line" id="restoreLine" hidden>Осталась несохранённая работа (<span id="restoreCount"></span> строк). <button id="restoreBtn" type="button">продолжить</button> · <button id="restoreDrop" type="button">удалить</button></p>
       <p class="demo-line" id="formNote" hidden></p>
-      <input type="file" id="fileIn" accept=".csv,.txt,.xlsx,.xls,image/*" multiple hidden>
-      <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fileIn" autocomplete="off" accept=".csv,.txt,.xlsx,.xls,image/*" multiple hidden>
+      <input type="file" id="photoIn" autocomplete="off" accept="image/*" capture="environment" hidden>
     </div>
 
     <p class="hint">Если смета в Excel, можно загрузить как есть. Если только бумажный акт, сфотографируйте: я распознаю таблицу и попрошу проверить. На компьютере работает перетаскивание файлов и вставка из буфера.</p>
@@ -1239,7 +1239,7 @@ function prepImage(file){
           var sc=m<2400?Math.min(2.2,2400/m):Math.min(1,2800/m);
           var c=document.createElement("canvas");
           c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
-          var ctx=c.getContext("2d");
+          var ctx=c.getContext("2d",{willReadFrequently:true});
           ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
           ctx.drawImage(img,0,0,c.width,c.height);
           try{grayStretch(ctx,c.width,c.height)}catch(e){}
