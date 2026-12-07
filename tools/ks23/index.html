@@ -347,6 +347,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
 <header class="bar">
   <a class="brand" href="/"><i aria-hidden="true"></i>КС-2/КС-3 <span>комплект</span></a>
@@ -542,6 +543,9 @@ function num(v){
   var n=parseFloat(s);return isFinite(n)?n:0;
 }
 function money(v){return Math.round(v*100)/100}
+var MONTHS=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+function curPeriod(){var d=new Date();return MONTHS[d.getMonth()]+" "+d.getFullYear()}
+function curYear(){return new Date().getFullYear()}
 function fmt(v){return v.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}
 var HUND=["","сто","двести","триста","четыреста","пятьсот","шестьсот","семьсот","восемьсот","девятьсот"];
 var TENS=["","десять","двадцать","тридцать","сорок","пятьдесят","шестьдесят","семьдесят","восемьдесят","девяносто"];
@@ -598,7 +602,7 @@ function setStep(n){
   var ws=$("slog").querySelectorAll(".slog-w");
   if(n===3){if(slogT)clearTimeout(slogT);slogT=null;
     Array.prototype.forEach.call(ws,function(w,i){w.classList.toggle("on",i===ws.length-1)});
-  }else if(!slogT&&!slogDead){slogT=setTimeout(slogCycle,1600)}
+  }else if(!slogT){slogT=setTimeout(slogCycle,1600)}
 }
 
 /* ============ парсинг ============ */
@@ -707,7 +711,7 @@ function ks3(d,sum,accum,nds){
 function letter(p,sum,nds){
   var vat=money(sum/6);
   return '<div class="summ">'+
-    '<p>Исх. № ______ от «___» _________ 2026 г.</p><p>Генподрядчику: <b>'+esc(p.client)+'</b></p>'+
+    '<p>Исх. № ______ от «___» _________ '+curYear()+' г.</p><p>Генподрядчику: <b>'+esc(p.client)+'</b></p>'+
     '<p>Направляем Вам комплект документов по договору № <b>'+esc(p.dogovor)+'</b>, объект «<b>'+esc(p.object)+'</b>» за отчётный период: <b>'+esc(p.period)+'</b>.</p>'+
     '<p>Стоимость выполненных работ за отчётный период — <b>'+fmt(sum)+'</b> ₽ ('+propis(sum)+')'+(nds?", в т.ч. НДС 20% — <b>"+fmt(vat)+"</b> ₽":"")+'.</p>'+
     '<p>Приложения:</p><ol><li>Акт о приёмке выполненных работ по форме КС-2 — на '+p.rows+' л.</li><li>Справка о стоимости выполненных работ по форме КС-3 — на 1 л.</li><li>Реестр документов — на 1 л.</li></ol>'+
@@ -910,7 +914,7 @@ function bindRetry(){var b=$("retryUp");if(b)b.addEventListener("click",function
 function askParams(){
   stopSpin();
   var p=state.params;
-  var cur=p.period||"Декабрь 2026";
+  var cur=p.period||curPeriod();
   var m=chatAdd("form",
     '<div class="qform"><p style="margin:0 0 2px;font-size:12.5px;color:var(--text2)">Заполните реквизиты — без них акт недействителен (402-ФЗ ст. 9).</p>'+
     '<label>Подрядчик<input autocomplete="off" id="q1" value="'+esc(p.contractor||"")+'" placeholder="ООО «СтройУслуга»"></label>'+
@@ -977,7 +981,7 @@ function finish(){
 
 /* ============ слоган и подсказки ============ */
 var TIPS=["Загрузи документы","Затем агент проверит","Получи полный комплект для печати"];
-var tipI=0,tipT=null,slogT=null,slogI=0,slogDead=false;
+var tipI=0,tipT=null,slogT=null,slogI=0;
 function slogCycle(){
   var ws=$("slog").querySelectorAll(".slog-w");
   if(!ws.length)return;
