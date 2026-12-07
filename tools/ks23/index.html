@@ -3,179 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Комплект КС-2 / КС-3: форма заказчика + проверки — демо</title>
-<meta name="description" content="Демо автоматизации сдачи документов: загрузите форму заказчика, вставьте данные сметы — комплект КС-2/КС-3 с контурами проверок.">
+<title>КС-2 и КС-3 за 5 минут: проверка сметы и готовый комплект</title>
+<meta name="description" content="Загрузите смету — приложение проверит полноту данных, пересчитает суммы и соберёт КС-2, КС-3, письмо и реестр для печати. Всё в браузере, файлы не отправляются.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f1e8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10182a">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/tokens.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/themes.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/base.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/app.css?v=20261208">
 <style>
-.app-body{max-width:1080px}
-.file-in{display:block;min-height:44px;border:1px dashed var(--line-2);background:var(--paper);padding:var(--sp-3);font:400 var(--text-sm)/1.4 var(--font-mono);color:var(--muted);width:100%;margin-bottom:var(--sp-3);cursor:pointer}
-.mapbox{display:grid;gap:var(--sp-2);margin-top:var(--sp-4)}
-.mapline{display:grid;grid-template-columns:180px 1fr;gap:var(--sp-3);align-items:center;font-size:var(--text-sm)}
-.mapline span{font-family:var(--font-mono);color:var(--muted)}
-.mapline select{min-height:38px;background:var(--paper-3);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-sm) var(--font-mono)}
-@media(max-width:560px){.mapline{grid-template-columns:1fr;gap:var(--sp-1)}.mapline select{width:100%}}
-.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
-.params label{display:grid;gap:4px;font-size:var(--text-xs);color:var(--muted);font-family:var(--font-mono)}
-.params input,.params select{min-height:40px;background:var(--paper-3);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-md) var(--font-body)}
-.docs{display:grid;gap:var(--sp-6);margin-top:var(--sp-8)}
-.docs>*{min-width:0}
-.doc{border:1px solid var(--line-2);background:var(--paper-3);box-shadow:var(--shadow-panel)}
-.doc-head{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line-2)}
-.doc-head h3{margin:0;font-size:var(--text-md);font-family:var(--font-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.doc-head .hint{margin-left:auto;font:400 var(--text-2xs)/1.4 var(--font-mono);color:var(--muted)}
-.doc-body{padding:var(--sp-5);overflow-x:auto;font-family:var(--font-mono);font-size:var(--text-xs)}
-.doc-body table{width:100%;border-collapse:collapse;min-width:760px}
-.doc-body th,.doc-body td{border:1px solid var(--line-2);padding:6px 8px;text-align:left;vertical-align:top}
-.doc-body th{background:var(--paper-2);font-weight:500}
-.doc-body .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.doc-body .b td{background:var(--paper-2);font-weight:600}
-.doc-body td.warn{background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.doc-body td.err{background:color-mix(in srgb,var(--danger) 16%,transparent)}
-.summ{font-size:var(--text-sm)}
-.checklist{display:grid;gap:var(--sp-2)}
-.cl{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-2);font-size:var(--text-sm)}
-.cl .dot{flex:none;width:10px;height:10px;margin-top:5px;background:var(--green)}
-.cl.err .dot{background:var(--danger)}
-.cl.warn .dot{background:var(--accent)}
-.cl b{font-weight:600;color:var(--ink)}
-.cl.err b{color:var(--danger)}
-.cl.warn b{color:var(--accent-ink)}
-.cl span{color:var(--muted)}
-.cl[hidden]{display:none}
-.print-btn{margin-top:var(--sp-6)}
-@media print{
-.no-print,.site-header,.site-footer,.skip{display:none!important}
-html,body{background:#fff!important;color:#111!important}
-.app-body{max-width:none;padding:0}
-.app-head .crumb,.app-head .eyebrow,.app-head .lead,.app-head .meta{display:none}
-.doc{box-shadow:none!important;border:1px solid #999!important;background:#fff!important;color:#111!important;page-break-after:always}
-.doc:last-child{page-break-after:auto}
-.doc-head{border-bottom:1px solid #999}
-.doc-head h3,.doc-head .hint{color:#111!important}
-.doc-body{padding:0;overflow:visible;color:#111!important}
-.doc-body table{min-width:0}
-.doc-body th,.doc-body td{border:1px solid #888!important;background:#fff!important;color:#111!important}
-.doc-body th{background:#eee!important}
-.doc-body td.warn,.doc-body td.err{background:#fff!important}
-.doc-body .summ,.doc-body p,.doc-body li,.doc-body b{color:#111!important}
-.doc-body a{color:#111!important;text-decoration:none}
+:root{
+  --deep:#10182a;--dark:#1a2331;--mid:#263447;--light:#2e3f55;--surface:#374d67;
+  --cyan:#00d4ff;--cyan-l:#67e8f9;--cyan-s:#a5f3fc;--cyan-d:#00b8d4;--magenta:#ff0080;
+  --text:#f0f8ff;--text2:#94a3b8;--muted:#64748b;--green:#46d59a;--danger:#ff6b8f;
+  --card:rgb(255 255 255/.05);--card2:rgb(255 255 255/.08);--line:rgb(255 255 255/.10);--line2:rgb(255 255 255/.2);
+  --disp:"Unbounded","Arial Black",sans-serif;--body:"Onest","Segoe UI",sans-serif;--mono:"IBM Plex Mono","Consolas",monospace;
+  --r:16px;--r2:20px;--pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--text);font:16px/1.6 var(--body);
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(55% 40% at 50% 0%, rgb(0 212 255/.17) 0%, rgb(0 184 212/.06) 45%, transparent 70%),
+    radial-gradient(45% 55% at 92% 18%, rgb(255 0 128/.10) 0%, rgb(219 39 119/.04) 50%, transparent 70%),
+    radial-gradient(85% 65% at 40% 14%, rgb(0 212 255/.09) 0%, transparent 60%),
+    radial-gradient(40% 45% at 4% 78%, rgb(255 0 128/.07) 0%, transparent 55%),
+    radial-gradient(35% 40% at 96% 86%, rgb(0 212 255/.07) 0%, transparent 50%),
+    linear-gradient(170deg,var(--surface) 0%,var(--light) 12%,var(--mid) 32%,var(--dark) 58%,var(--deep) 88%);
+  background-attachment:fixed;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+/* точечная матрица — сигнатура эталона */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgb(103 232 249/.10) 1px,transparent 1.5px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 8%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(90% 70% at 50% 8%,#000 0%,transparent 78%);
+}
+::selection{background:var(--cyan);color:#0b1220}
+a{color:var(--cyan-l);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+input,select{font:inherit;color:var(--text);background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16);border-radius:10px;min-height:42px;padding:0 12px;width:100%}
+input::placeholder{color:var(--muted)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,var(--text2) 50%),linear-gradient(-45deg,transparent 49%,var(--text2) 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+[hidden]{display:none!important}
+
+/* ---------- верхняя панель ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:16px;padding:16px 22px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--body);letter-spacing:-.01em;color:var(--text)}
+.brand i{width:9px;height:9px;background:var(--cyan);border-radius:2px;box-shadow:0 0 14px var(--cyan)}
+.brand span{color:var(--text2);font-weight:400}
+.steps{margin:0 auto;display:flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgb(15 23 42/.45);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--pill);padding:9px 16px}
+.steps b{font-weight:500;color:var(--muted);transition:color .2s var(--ease)}
+.steps b.on{color:var(--cyan-l)}
+.steps em{font-style:normal;opacity:.4}
+.burger{width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 212 255/.2);background:rgb(15 23 42/.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;transition:border-color .2s var(--ease),background .2s var(--ease);margin-left:auto}
+.burger:hover{border-color:rgb(0 212 255/.55);background:rgb(15 23 42/.7)}
+.burger i{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+
+/* ---------- сцена ---------- */
+.stage{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 22px 80px}
+.step{width:100%;max-width:780px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-l)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font:600 clamp(30px,4.6vw,52px)/1.08 var(--disp);letter-spacing:-.035em;margin:22px 0 0;text-wrap:balance}
+h1 .accent{color:var(--cyan-l)}
+.sub{font-size:clamp(15px,1.6vw,18px);color:var(--text2);max-width:56ch;margin:18px auto 0;text-wrap:pretty}
+h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:18px 0 0}
+
+/* кнопка загрузки */
+.upload-wrap{margin:44px auto 0;display:grid;justify-items:center;gap:14px}
+.upload{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 34px 0 26px;border-radius:18px;border:1px solid rgb(0 212 255/.5);background:rgb(0 212 255/.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cyan-s);font:600 17px/1 var(--body);box-shadow:0 0 34px rgb(0 212 255/.14),inset 0 1px 0 rgb(255 255 255/.12);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
+.upload::before{content:"";position:absolute;inset:-9px;border-radius:24px;border:1px solid rgb(0 212 255/.18);animation:pulse 2.8s var(--ease) infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+.upload:hover{transform:translateY(-2px);background:rgb(0 212 255/.14);border-color:rgb(0 212 255/.8);box-shadow:0 0 48px rgb(0 212 255/.22),inset 0 1px 0 rgb(255 255 255/.16)}
+.upload:active{transform:scale(.98)}
+.upload svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.upload small{display:block;font:400 11px/1 var(--mono);letter-spacing:.06em;color:var(--text2);margin-top:6px}
+.demo-line{font-size:13px;color:var(--text2)}
+.demo-line button{color:var(--cyan-l);border-bottom:1px dashed rgb(0 212 255/.4);transition:border-color .2s var(--ease)}
+.demo-line button:hover{border-color:var(--cyan)}
+
+/* что нужно загрузить */
+.need{list-style:none;padding:0;margin:44px auto 0;max-width:640px;display:grid;gap:10px;text-align:left}
+.need li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;font-size:13.5px;line-height:1.5;color:var(--text2)}
+.need li b{color:var(--text);font-weight:600}
+.need .n{flex:none;width:20px;height:20px;border-radius:6px;background:rgb(0 212 255/.14);color:var(--cyan-l);font:500 11px/20px var(--mono);text-align:center;margin-top:1px}
+.need .opt{font:400 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:3px 8px;margin-left:auto;flex:none}
+
+/* ---------- шаг 2: проверки ---------- */
+.chk{max-width:560px;margin:34px auto 0;display:grid;gap:8px;text-align:left}
+.chk .row{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px;line-height:1.45;color:var(--text2)}
+.chk .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--muted)}
+.chk .row.ok .dot{background:var(--green);box-shadow:0 0 10px rgb(70 213 154/.5)}
+.chk .row.warn .dot{background:var(--cyan)}
+.chk .row.err .dot{background:var(--danger);box-shadow:0 0 10px rgb(255 107 143/.5)}
+.chk b{color:var(--text);font-weight:600;display:block}
+.chk .row.warn b{color:var(--cyan-l)}
+.chk .row.err b{color:var(--danger)}
+
+/* ---------- шаг 3: комплект ---------- */
+.done-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.btn-cyan{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:14px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.1);color:var(--cyan-s);font:600 15px/1 var(--body);box-shadow:0 0 30px rgb(0 212 255/.15),inset 0 1px 0 rgb(255 255 255/.12);transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn-cyan:hover{transform:translateY(-2px);background:rgb(0 212 255/.16);border-color:rgb(0 212 255/.85);box-shadow:0 0 44px rgb(0 212 255/.24)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:600 13.5px/1 var(--body);transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:rgb(0 212 255/.5);color:var(--cyan-l)}
+.docs{margin:44px auto 0;max-width:960px;display:grid;gap:14px;text-align:left}
+.doc{border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.doc summary{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;list-style:none;font:600 13px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--text2)}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"+";margin-left:auto;color:var(--cyan-l);font-size:16px}
+.doc[open] summary::after{content:"−"}
+.doc summary b{color:var(--text);font-weight:500;font-size:11px;border:1px solid rgb(0 212 255/.3);border-radius:99px;padding:4px 9px;color:var(--cyan-l);letter-spacing:.08em}
+.doc .paper{background:#fff;color:#111;padding:26px;font:12px/1.5 var(--mono);overflow-x:auto}
+.doc .paper table{width:100%;border-collapse:collapse;min-width:640px}
+.doc .paper th,.doc .paper td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
+.doc .paper th{background:#eee;font-weight:600}
+.doc .paper .r{text-align:right;white-space:nowrap}
+.doc .paper .w{background:#fff3cd}
+.doc .paper .e{background:#fde2e8}
+.summ p{margin:0 0 8px}
+
+/* ---------- агент ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid rgb(0 212 255/.55);background:rgb(15 23 42/.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;box-shadow:0 0 26px rgb(0 212 255/.25),inset 0 1px 0 rgb(255 255 255/.15);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.fab:hover{transform:translateY(-2px);box-shadow:0 0 38px rgb(0 212 255/.4)}
+.fab svg{width:24px;height:24px;fill:none;stroke:var(--cyan-s);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fab .dot{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.agent{position:fixed;right:22px;bottom:94px;z-index:59;width:min(390px,calc(100vw - 44px));max-height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;border-radius:20px;border:1px solid rgb(0 212 255/.22);background:rgb(13 20 33/.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgb(0 0 0/.7),inset 0 1px 0 rgb(255 255 255/.08);overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.agent.open{opacity:1;transform:none;pointer-events:auto}
+.agent-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.agent-head i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.agent-head button{margin-left:auto;color:var(--text2);font-size:18px;line-height:1;padding:4px 6px}
+.agent-head button:hover{color:var(--text)}
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgb(0 212 255/.4) transparent}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.5}
+.msg.a{align-self:flex-start;background:rgb(255 255 255/.06);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.u{align-self:flex-end;background:rgb(0 212 255/.12);border:1px solid rgb(0 212 255/.3);border-bottom-right-radius:4px;color:var(--cyan-s)}
+.msg.form{align-self:stretch;max-width:100%;background:rgb(255 255 255/.04);border:1px dashed rgb(0 212 255/.3);border-radius:12px}
+.qform{display:grid;gap:9px}
+.qform label{display:grid;gap:5px;font:500 11px/1.3 var(--mono);letter-spacing:.05em;color:var(--text2);text-transform:uppercase}
+.qform .btn-cyan{min-height:44px;justify-content:center;font-size:13.5px;width:100%}
+.spinbox{display:flex;align-items:center;gap:12px;margin-top:10px;color:var(--text2);font-size:12.5px}
+.spin{width:34px;height:34px;flex:none;perspective:220px}
+.spin svg{width:34px;height:34px;display:block;animation:tumble 2.6s linear infinite;transform-style:preserve-3d}
+@keyframes tumble{0%{transform:rotate(-8deg) rotateY(0deg)}100%{transform:rotate(-8deg) rotateY(360deg)}}
+.msg .issues{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.msg .issues li{padding-left:14px;position:relative;font-size:12.5px;color:var(--text2)}
+.msg .issues li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--danger)}
+.msg .issues li.w::before{background:var(--cyan)}
+.msg .dl{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:0 18px;border-radius:11px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.12);color:var(--cyan-s);font:600 13px/1 var(--body)}
+.msg .dl:hover{background:rgb(0 212 255/.2)}
+.chat-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.chat-in input{min-height:40px;border-radius:10px;font-size:13px}
+.chat-in button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgb(0 212 255/.4);background:rgb(0 212 255/.1);display:grid;place-items:center;color:var(--cyan-l)}
+.chat-in button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- ящик меню ---------- */
+.drawer-bg{position:fixed;inset:0;z-index:70;background:rgb(5 8 14/.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(340px,86vw);background:rgb(13 20 33/.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid rgb(0 212 255/.18);padding:22px;display:flex;flex-direction:column;gap:4px;transform:translateX(102%);transition:transform .3s var(--ease)}
+.drawer.open{transform:none}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.drawer .dh button{font-size:20px;color:var(--text2)}
+.drawer a,.drawer button.mi{display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:10px;font-size:14px;color:var(--text);text-align:left;transition:background .15s}
+.drawer a:hover,.drawer button.mi:hover{background:rgb(0 212 255/.08)}
+.drawer .ico{width:30px;height:30px;flex:none;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:var(--cyan-l)}
+.drawer .note{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font:400 10.5px/1.5 var(--mono);color:var(--muted)}
+
+/* ---------- модалка базы знаний ---------- */
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgb(5 8 14/.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.modal-bg.open{opacity:1;pointer-events:auto}
+.modal{width:min(860px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgb(0 212 255/.2);background:rgb(13 20 33/.96);box-shadow:0 40px 100px -30px rgb(0 0 0/.8);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.modal-head h3{font:600 15px/1 var(--body);letter-spacing:-.01em}
+.modal-head button{margin-left:auto;font-size:20px;color:var(--text2);padding:4px 8px}
+.modal-head button:hover{color:var(--text)}
+.tabs{display:flex;gap:4px;padding:12px 22px 0;border-bottom:1px solid var(--line)}
+.tabs button{min-height:38px;padding:0 14px;border-radius:10px 10px 0 0;font:500 12.5px/1 var(--body);color:var(--text2);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--cyan-l);border-color:var(--cyan);background:rgb(0 212 255/.06)}
+.modal-body{overflow-y:auto;padding:18px 22px 24px;scrollbar-width:thin;scrollbar-color:rgb(0 212 255/.4) transparent}
+.kb-item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin-bottom:10px}
+.kb-item h4{font:600 14px/1.35 var(--body);margin:0 0 4px}
+.kb-item .meta{font:400 10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em;margin-bottom:8px}
+.kb-item p{font-size:12.5px;color:var(--text2);margin:0 0 10px;line-height:1.55}
+.kb-item ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kb-item li{font-size:12.5px;color:var(--text2);line-height:1.5}
+.kb-item .heads{font:400 11px/1.5 var(--mono);color:var(--muted);margin-bottom:8px;word-break:break-word}
+.kb-item .apply{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid rgb(0 212 255/.4);color:var(--cyan-l);font:600 12px/1 var(--body);background:rgb(0 212 255/.08)}
+.kb-item .apply:hover{background:rgb(0 212 255/.15)}
+
+/* ---------- тосты ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:90;padding:11px 18px;border-radius:11px;border:1px solid rgb(0 212 255/.35);background:rgb(13 20 33/.92);font-size:13px;color:var(--cyan-s);opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:720px){
+  .steps{display:none}
+  .stage{padding-top:104px;padding-bottom:160px}
+  .upload{width:100%;max-width:420px;justify-content:center;padding:0 20px}
+  .agent{right:12px;left:12px;width:auto;bottom:92px}
+  .fab{right:16px;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
 }
 </style>
-<link rel="stylesheet" href="/assets/design/light.css?v=20261208">
-<script src="/assets/design/boot.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
 
-<header class="site-header">
-<div class="wrap">
-<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин<span class="brand-role">— инженер и разработчик</span></a>
-<button class="theme-btn" type="button" aria-label="Переключить тему">
-<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
-<nav class="site-nav" id="site-nav" aria-label="Разделы"><a href="/">Главная</a>
-<a href="/portfolio/">Портфолио</a><a href="/stroyka/">Стройка</a><a href="/tools/" aria-current="page">Инструменты</a><a href="/blog/">Блог</a>
-</nav>
-<a class="header-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
-</div>
+<header class="bar">
+  <a class="brand" href="/"><i aria-hidden="true"></i>КС-2 · КС-3 <span>комплект</span></a>
+  <div class="steps" aria-hidden="true">
+    <b id="st1" class="on">1 загрузка</b><em>·</em><b id="st2">2 проверка</b><em>·</em><b id="st3">3 комплект</b>
+  </div>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i aria-hidden="true"></i></button>
 </header>
 
-<main id="main">
-<section class="app-head"><div class="wrap">
-<p class="crumb"><a href="/">Главная</a><span>/</span><a href="/tools/">Инструменты</a><span>/</span><span aria-current="page">Комплект КС-2 / КС-3</span></p>
-<p class="eyebrow mt-4">Демо · стройка</p>
-<h1>Комплект КС-2 / КС-3: форма заказчика + проверки</h1>
-<p class="lead">Загрузите форму заказчика (шаблон), вставьте данные из сметы — документы соберутся по вашей форме, а контуры проверок поймают ошибки до отправки.</p>
-<p class="meta">Работает в браузере, ничего не отправляется на сервер. Первая строка шаблона и данных — заголовки. Разделитель — табуляция, точка с запятой или запятая.</p>
-</div></section>
+<main class="stage">
+  <!-- шаг 1 -->
+  <section class="step" id="step1">
+    <p class="eyebrow">шаг 1 из 3</p>
+    <h1>КС-2 и КС-3 <span class="accent">без ручной сборки</span></h1>
+    <p class="sub">Загрузите смету — агент проверит данные и соберёт комплект для печати. Файлы не уходят с вашего компьютера.</p>
 
-<div class="wrap app-body">
+    <div class="upload-wrap">
+      <button class="upload" id="upBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5-5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span>Загрузить документы<small>CSV или TXT · смета и форма заказчика</small></span>
+      </button>
+      <p class="demo-line">нет файлов? <button id="demoBtn" type="button">посмотреть на примере</button></p>
+      <p class="demo-line" id="formNote" hidden></p>
+      <input type="file" id="fileIn" accept=".csv,.txt,text/plain,text/csv" multiple hidden>
+    </div>
 
-<div class="card no-print">
-<h2>Форма заказчика</h2>
-<p class="dm-sub" style="color:var(--muted);font-size:var(--text-sm);max-width:70ch;margin-bottom:var(--sp-3)">Заказчик прислал свой шаблон? Загрузите его — система сопоставит колонки и будет строить комплект по этой форме. Шаблон: текст с заголовками в первой строке.</p>
-<input type="file" id="formFile" class="file-in" accept=".csv,.txt,text/plain,text/csv" aria-label="Загрузить шаблон формы">
-<textarea id="formSrc" rows="4" spellcheck="false" aria-label="Шаблон формы заказчика"></textarea>
-<div class="controls">
-<button class="btn" id="formEx" type="button">Пример формы</button>
-<button class="btn" id="mapBtn" type="button">Сопоставить колонки</button>
-<button class="btn p" id="formUse" type="button">Применить форму</button>
-</div>
-<div class="mapbox" id="mapBox"></div>
-</div>
+    <ul class="need">
+      <li><span class="n">1</span><div><b>Смета или ведомость объёмов</b> — CSV/TXT: наименование, ед. изм., кол-во, цена или сумма. Это обязательно.</div></li>
+      <li><span class="n">2</span><div><b>Форма заказчика</b> — если прислали шаблон: возьму его названия колонок для акта.</div><span class="opt">если есть</span></li>
+      <li><span class="n">3</span><div><b>Реквизиты</b> — подрядчик, заказчик, объект, договор, период. Спрошу на шаге 2</div><span class="opt">шаг 2</span></li>
+    </ul>
+  </section>
 
-<div class="card no-print">
-<h2>Исходные данные</h2>
-<div class="params">
-<label>Подрядчик<input id="pContractor" value="ООО «СтройУслуга»"></label>
-<label>Заказчик / генподрядчик<input id="pClient" value="ООО «ГенСтройИнвест»"></label>
-<label>Объект<input id="pObject" value="Жилой дом № 4, корпус 2"></label>
-<label>Договор №<input id="pDogovor" value="17/26-СМР"></label>
-<label>Сумма договора, ₽<input id="pDogSum" type="number" value="5000000"></label>
-<label>Отчётный период<input id="pPeriod" value="Декабрь 2026"></label>
-<label>Накопление с начала работ, ₽<input id="pAccum" type="number" value="1830000"></label>
-<label>НДС<select id="pNds"><option value="20">20%</option><option value="0">без НДС</option></select></label>
-</div>
-<textarea id="src" rows="8" spellcheck="false" aria-label="Таблица сметы">Код;Наименование;Ед.;Кол-во;Цена;Сумма
-1;Разработка грунта экскаватором;м³;1240;180;223200
-2;Устройство песчаной подсыпки;м³;186;520;96720
-3;Бетонирование фундамента В15;м³;64;3900;249600
-4;Кладка наружных стен, газоблок;м²;312;1450;452400
-5;Монтаж перекрытий, плиты ПК;шт;96;3400;326400
-6;Кровельные работы, металлочерепица;м²;418;1260;526680
-7;Устройство полов, стяжка 70 мм;м²;240;790;189600</textarea>
-<div class="controls">
-<button class="btn p" id="gen" type="button">Сформировать комплект и проверить</button>
-<button class="btn" id="ex" type="button">Пример</button>
-<button class="btn" id="clear" type="button">Очистить</button>
-</div>
-</div>
+  <!-- шаг 2 -->
+  <section class="step" id="step2" hidden>
+    <p class="eyebrow">шаг 2 из 3</p>
+    <h2>Проверяю полноту данных</h2>
+    <p class="sub">Агент сверяет смету с требованиями к КС-2 и КС-3. Если чего-то не хватает — уточнит в диалоге.</p>
+    <div class="chk" id="chkList" aria-live="polite"></div>
+  </section>
 
-<div class="card no-print" id="checkCard" hidden>
-<h2>Контуры проверок</h2>
-<div class="checklist" id="checklist"></div>
-</div>
-
-<div class="docs" id="docs"></div>
-
-<div class="row print-btn no-print"><button class="btn p" id="print" type="button">Печать / сохранить PDF</button><a class="btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Нужен на ваших данных → Telegram</a></div>
-
-<p class="note no-print">Это демо форматов и проверок. Под ваши формы, шапки и требования генподрядчика собираю комплект за 1–2 дня. Один комплект документов — 500 ₽, без ежемесячной платы.</p>
-
-</div>
+  <!-- шаг 3 -->
+  <section class="step" id="step3" hidden>
+    <p class="eyebrow">шаг 3 из 3</p>
+    <h2 id="doneTitle">Комплект готов</h2>
+    <p class="sub" id="doneSub">Письмо, акт КС-2, справка КС-3 и реестр — в одном ZIP для печати.</p>
+    <div class="done-actions">
+      <button class="btn-cyan" id="dlBtn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Скачать комплект (ZIP)
+      </button>
+      <button class="btn-ghost" id="printBtn" type="button">Открыть для печати</button>
+    </div>
+    <div class="docs" id="docs"></div>
+  </section>
 </main>
 
-<footer class="site-footer"><div class="wrap">
-<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
-<span class="footer-links"><a href="/">Главная</a><a href="/stroyka/">Стройка</a><a href="/tools/">Инструменты</a></span>
-</div></footer>
+<!-- агент -->
+<button class="fab" id="fab" aria-label="Агент-помощник" aria-expanded="false">
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg>
+</button>
 
+<aside class="agent" id="agent" aria-label="Агент-помощник">
+  <div class="agent-head"><i aria-hidden="true"></i>Агент · КС-2/КС-3<button id="agentClose" aria-label="Закрыть">×</button></div>
+  <div class="chat" id="chat"></div>
+  <div class="chat-in" id="chatIn" hidden>
+    <input id="chatText" placeholder="Сообщение…" autocomplete="off" aria-label="Сообщение агенту">
+    <button id="chatSend" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2.5-6.5L4 12z"/></svg></button>
+  </div>
+</aside>
+
+<!-- меню -->
+<div class="drawer-bg" id="drawerBg" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Меню" hidden>
+  <div class="dh">Меню<button id="drawerClose" aria-label="Закрыть">×</button></div>
+  <button class="mi" data-kb="templates"><span class="ico">⌂</span>Шаблоны заказчиков</button>
+  <button class="mi" data-kb="req"><span class="ico">§</span>Требования к документам</button>
+  <button class="mi" data-kb="checks"><span class="ico">✓</span>Контур проверки</button>
+  <a href="/tools/"><span class="ico">←</span>Все инструменты</a>
+  <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><span class="ico">→</span>Написать мне</a>
+  <button class="mi" id="resetBtn"><span class="ico">↺</span>Сбросить данные</button>
+  <div class="note">Демо · файлы обрабатываются в браузере и никуда не отправляются. Комплект документов — 500 ₽ без подписки.</div>
+</nav>
+
+<!-- база знаний -->
+<div class="modal-bg" id="kbBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="База знаний">
+    <div class="modal-head"><h3>База знаний КС-2/КС-3</h3><button id="kbClose" aria-label="Закрыть">×</button></div>
+    <div class="tabs" id="kbTabs">
+      <button data-tab="templates" class="on">Шаблоны заказчиков</button>
+      <button data-tab="req">Требования</button>
+      <button data-tab="checks">Проверки</button>
+    </div>
+    <div class="modal-body" id="kbBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="kb.js?v=20261207"></script>
 <script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var SAMPLE="Код;Наименование;Ед.;Кол-во;Цена;Сумма\n1;Разработка грунта экскаватором;м³;1240;180;223200\n2;Устройство песчаной подсыпки;м³;186;520;96720\n3;Бетонирование фундамента В15;м³;64;3900;249600\n4;Кладка наружных стен, газоблок;м²;312;1450;452400\n5;Монтаж перекрытий, плиты ПК;шт;96;3400;326400\n6;Кровельные работы, металлочерепица;м²;418;1260;526680\n7;Устройство полов, стяжка 70 мм;м²;240;790;189600";
-var FORM_SAMPLE="№ п/п;Наименование работ;Обоснование;Ед. изм.;Объём;Стоимость, руб.\n1;Разработка грунта;ТЕР 01-01-030;м³;1240;223200\n2;Подсыпка песчаная;ТЕР 01-02-001;м³;186;96720\n3;Бетонирование фундамента;ТЕР 06-01-001;м³;64;249600\n4;Кладка газоблок;ТЕР 08-02-001;м²;312;452400\n5;Монтаж плит перекрытий;ТЕР 07-05-011;шт;96;326400\n6;Кровля из металлочерепицы;ТЕР 12-01-007;м²;418;526680\n7;Стяжка полов 70 мм;ТЕР 11-01-009;м²;240;189600";
+var KB=window.KS23_KB||{templates:[],requirements:[],checks:[],units:[]};
 
-/* --- утилиты --- */
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* ============ утилиты ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function splitLines(t){return t.replace(/\r/g,"").split("\n").filter(function(x){return x.trim()!==""})}
 function delim(line){
   var has={"\t":false,";":false,",":false},qt=false;
-  for(var i=0;i<line.length;i++){
-    var ch=line[i];
-    if(ch==='"')qt=!qt;
-    else if(!qt&&has.hasOwnProperty(ch))has[ch]=true;
-  }
+  for(var i=0;i<line.length;i++){var ch=line[i];if(ch==='"')qt=!qt;else if(!qt&&has.hasOwnProperty(ch))has[ch]=true}
   return has["\t"]?"\t":has[";"]?";":",";
 }
 function table(t){
@@ -185,10 +338,8 @@ function table(t){
   var rows=[],row=[],cur="",qt=false;
   for(var i=0;i<s.length;i++){
     var ch=s[i];
-    if(qt){
-      if(ch==='"'){if(s[i+1]==='"'){cur+='"';i++}else qt=false}
-      else cur+=ch;
-    }else{
+    if(qt){if(ch==='"'){if(s[i+1]==='"'){cur+='"';i++}else qt=false}else cur+=ch}
+    else{
       if(ch==='"')qt=true;
       else if(ch===d){row.push(cur.trim());cur=""}
       else if(ch==="\n"){row.push(cur.trim());if(row.join("")!=="")rows.push(row);row=[];cur=""}
@@ -199,45 +350,29 @@ function table(t){
   return rows.length?rows:null;
 }
 function norm(s){return String(s).toLowerCase().replace(/[ё]/g,"е").replace(/[^a-zа-я0-9]/g,"")}
-var SYN={
-  code:["код","номер","шифр","позиция","кодпозиции","пп","nпп"],
-  name:["наименование","работы","наименованиеработ","составработ","видработ"],
-  unit:["ед","еденизмерения","единица","ед.изм","измерение","едизм","едизмерения"],
-  qty:["колво","количество","обьем","объем","кол"],
-  price:["цена","расценка","ценазаед"],
-  sum:["сумма","стоимость","стоимостьработ","итого","всего"]
-};
+var SYN={code:["код","номер","шифр","позиция","кодпозиции","пп","nпп"],name:["наименование","работы","наименованиеработ","составработ","видработ"],unit:["ед","еденизмерения","единица","едизмерение","измерение","едизм"],qty:["колво","количество","обьем","объем","кол"],price:["цена","расценка","ценазаед"],sum:["сумма","стоимость","стоимостьработ","итого","всего"]};
 function findHeader(h,key){
-  var hn=norm(h);
-  var syn=SYN[key];
+  var hn=norm(h),syn=SYN[key];
   for(var i=0;i<syn.length;i++){if(hn===norm(syn[i]))return true}
   if(key==="code"&&(hn==="n"||hn==="nпп"||hn==="пп"))return true;
   if(key==="qty"&&hn.indexOf("кол")>=0)return true;
+  if(key==="price"&&hn.indexOf("цена")>=0)return true;
   if(key==="sum"&&(hn.indexOf("стоимость")>=0||hn.indexOf("сумма")>=0))return true;
   return false;
 }
 function detectHeaders(headers){
   var map={code:-1,name:-1,unit:-1,qty:-1,price:-1,sum:-1};
-  headers.forEach(function(h,i){
-    for(var k in map){if(map[k]<0&&findHeader(h,k))map[k]=i}
-  });
+  headers.forEach(function(h,i){for(var k in map){if(map[k]<0&&findHeader(h,k))map[k]=i}});
   return map;
 }
-/* число из русской записи: «1 240,50», «1.240,50», «1,240» */
 function num(v){
   if(typeof v==="number")return isFinite(v)?v:0;
   var s=String(v).replace(/[\s\u00a0]/g,"");
   if(!s)return 0;
   var c=s.lastIndexOf(","),p=s.lastIndexOf(".");
-  if(c>=0&&p>=0){
-    if(c>p)s=s.replace(/\./g,"").replace(",",".");
-    else s=s.replace(/,/g,"");
-  }else if(c>=0){
-    if(s.split(",").length>2)s=s.replace(/,/g,"");
-    else s=s.replace(",",".");
-  }
-  var n=parseFloat(s);
-  return isFinite(n)?n:0;
+  if(c>=0&&p>=0){if(c>p)s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"")}
+  else if(c>=0){if(s.split(",").length>2)s=s.replace(/,/g,"");else s=s.replace(",",".")}
+  var n=parseFloat(s);return isFinite(n)?n:0;
 }
 function money(v){return Math.round(v*100)/100}
 function fmt(v){return v.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -245,29 +380,12 @@ var HUND=["","сто","двести","триста","четыреста","пят
 var TENS=["","десять","двадцать","тридцать","сорок","пятьдесят","шестьдесят","семьдесят","восемьдесят","девяносто"];
 var ONES=["","один","два","три","четыре","пять","шесть","семь","восемь","девять","десять","одиннадцать","двенадцать","тринадцать","четырнадцать","пятнадцать","шестнадцать","семнадцать","восемнадцать","девятнадцать"];
 var ONES_F=["","одна","две"];
-function trio(n,sex){
-  var s="";
-  var h=Math.floor(n/100),r=n%100;
-  if(h)s+=HUND[h]+" ";
-  if(r<20&&r>0)s+=(sex&&r<3?ONES_F[r]:ONES[r])+" ";
-  else if(r){
-    s+=TENS[Math.floor(r/10)]+" ";
-    var u=r%10;
-    if(u)s+=(sex&&u<3?ONES_F[u]:ONES[u])+" ";
-  }
-  return s.trim();
-}
+function trio(n,sex){var s="",h=Math.floor(n/100),r=n%100;if(h)s+=HUND[h]+" ";if(r<20&&r>0)s+=(sex&&r<3?ONES_F[r]:ONES[r])+" ";else if(r){s+=TENS[Math.floor(r/10)]+" ";var u=r%10;if(u)s+=(sex&&u<3?ONES_F[u]:ONES[u])+" "}return s.trim()}
 function wordNum(n){
-  if(n===0)return "ноль";
-  var s="";
-  var m=Math.floor(n/1000000),t=Math.floor((n%1000000)/1000),r=n%1000;
-  if(m){
-    s+=trio(m,false)+" миллион"+(m%10===1&&m%100!==11?"":m%10>=2&&m%10<=4&&(m%100<12||m%100>14)?"а":"ов")+" ";
-  }
-  if(t){
-    var u=t%10,t1=t%100;
-    s+=trio(t,true)+" тысяч"+(u===1&&t1!==11?"а":u>=2&&u<=4&&(t1<12||t1>14)?"и":"")+" ";
-  }
+  if(n===0)return"ноль";
+  var s="",m=Math.floor(n/1000000),t=Math.floor((n%1000000)/1000),r=n%1000;
+  if(m)s+=trio(m,false)+" миллион"+(m%10===1&&m%100!==11?"":m%10>=2&&m%10<=4&&(m%100<12||m%100>14)?"а":"ов")+" ";
+  if(t){var u=t%10,t1=t%100;s+=trio(t,true)+" тысяч"+(u===1&&t1!==11?"а":u>=2&&u<=4&&(t1<12||t1>14)?"и":"")+" "}
   if(r)s+=trio(r,false)+" ";
   return s.trim();
 }
@@ -279,202 +397,462 @@ function propis(v){
   if(kop)s+=" "+kop+" коп"+(kop%10===1&&kop%100!==11?"ейка":kop%10>=2&&kop%10<=4&&(kop%100<12||kop%100>14)?"ейки":"еек");
   return s;
 }
-function cell(v,sev){return sev?(sev==="err"?"err":"warn"):""}
-function saveForm(){try{localStorage.setItem("ks23-form",$("formSrc").value)}catch(e){}}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2600)}
+function decodeBytes(bytes){
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(bytes)}catch(e){
+    try{return new TextDecoder("windows-1251").decode(bytes)}catch(e2){return new TextDecoder("utf-8").decode(bytes)}
+  }
+}
+function readFile(file){return new Promise(function(res,rej){
+  if(file.size>2*1024*1024){rej(new Error("Файл больше 2 МБ — вставьте данные текстом."));return}
+  var r=new FileReader();
+  r.onload=function(){res(decodeBytes(new Uint8Array(r.result)))};
+  r.onerror=function(){rej(new Error("Не удалось прочитать файл"))};
+  r.readAsArrayBuffer(file);
+})}
 
-/* --- состояние формы --- */
-var form={headers:[],map:detectHeaders(["Код","Наименование","Ед.","Кол-во","Цена","Сумма"])};
-function sameHeaders(a,b){return a.length===b.length&&a.every(function(h,i){return h===b[i]})}
-function useForm(){
-  var rows=table($("formSrc").value);
-  if(!rows||!rows.length){alert("Вставьте шаблон формы (первая строка — заголовки).");return}
-  if(!sameHeaders(form.headers,rows[0]))form.map=detectHeaders(rows[0]);
-  form.headers=rows[0];
-  var map=form.map,missing=[];
-  if(map.name<0)missing.push("наименование");
-  if(map.qty<0)missing.push("кол-во/объём");
-  if(map.sum<0&&map.price<0)missing.push("сумма/цена");
-  if(missing.length){alert("В форме не найдены колонки: "+missing.join(", ")+". Заполните сопоставление вручную и нажмите «Сопоставить колонки».")}
-  renderMap();
-}
-function renderMap(){
-  var box=$("mapBox");
-  if(!form.headers.length){box.innerHTML="";return}
-  var labels={code:"Код позиции",name:"Наименование",unit:"Ед. изм.",qty:"Кол-во / объём",price:"Цена",sum:"Сумма / стоимость"};
-  var lines=Object.keys(labels).map(function(k){
-    var sel=form.headers.map(function(h,i){
-      var sel2=i===form.map[k]?" selected":"";
-      return '<option value="'+i+'"'+sel2+'>'+esc(h)+'</option>';
-    }).join("");
-    return '<div class="mapline"><span>'+labels[k]+'</span><select data-key="'+k+'">'+sel+'</select></div>';
-  }).join("");
-  box.innerHTML="<div class='mapline' style='grid-template-columns:180px 1fr'><span style='font-weight:600'>Колонка формы</span><span style='color:var(--muted)'>поле документа</span></div>"+lines;
-  box.querySelectorAll("select").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      form.map[sel.dataset.key]=+sel.value;
-    });
-  });
-}
-function applyForm(){
-  var rows=table($("formSrc").value);
-  if(!rows||!rows.length){alert("Сначала загрузите или вставьте форму.");return}
-  if(!sameHeaders(form.headers,rows[0]))form.map=detectHeaders(rows[0]);
-  form.headers=rows[0];
-  renderMap();
-  saveForm();
-  $("formUse").textContent="✓ Применена";
-  setTimeout(function(){$("formUse").textContent="Применить форму"},1600);
-}
-/* --- парсинг данных по текущей форме --- */
-function parseData(t){
-  var rows=table(t);if(!rows)return null;
+/* ============ состояние ============ */
+var state={user:"",data:null,form:null,params:{},docs:[],ready:false,busy:false};
+try{state.user=localStorage.getItem("ks23-user")||""}catch(e){}
+try{var savedP=JSON.parse(localStorage.getItem("ks23-params")||"null");if(savedP&&typeof savedP==="object")state.params=savedP}catch(e){}
+
+function setStep(n){[["st1",1],["st2",2],["st3",3]].forEach(function(x){$(x[0]).classList.toggle("on",x[1]===n)})}
+
+/* ============ парсинг ============ */
+function parseData(t,forceMap){
+  var rows=table(t);if(!rows||rows.length<2)return null;
   var headers=rows[0];
-  var map=detectHeaders(headers);
-  if(map.name<0)return null;
+  var map=forceMap||detectHeaders(headers);
+  var nameIdx=map.name>=0?map.name:0;
+  var codeIdx=(map.code>=0&&map.code!==nameIdx)?map.code:-1;
   var extra=[];
   headers.forEach(function(h,i){if(["code","name","unit","qty","price","sum"].every(function(k){return map[k]!==i}))extra.push({header:h,index:i})});
   var out=rows.slice(1).map(function(r){
     var g=function(i){return i>=0&&i<r.length?r[i]:""};
-    var qty=num(g(map.qty));
-    var price=num(g(map.price));
-    var sum=num(g(map.sum));
+    var qty=num(g(map.qty)),price=num(g(map.price)),sum=num(g(map.sum));
     if(!sum&&qty&&price)sum=money(qty*price);
-    var row={code:g(map.code),name:g(map.name),unit:g(map.unit),qty:qty,price:price,sum:sum,raw:r};
-    if(map.code<0)row.code="";
-    return row;
-  }).filter(function(r){return r.name});
-  return {headers:headers,map:map,extra:extra,rows:out};
+    if(!price&&qty&&sum)price=money(sum/qty);
+    return {code:g(codeIdx),name:g(nameIdx),unit:g(map.unit),qty:qty,price:price,sum:sum,raw:r};
+  }).filter(function(r){return r.name||r.code||r.unit||r.qty||r.price||r.sum});
+  return {headers:headers,map:map,extra:extra,rows:out,text:t};
 }
-/* --- проверки --- */
-function runChecks(data,params,sum){
-  var checks=[];
-  // контур 1: структура
-  checks.push({sev:"ok",b:"Форма данных",t:"заголовки распознаны: "+data.headers.length+" колонок"});
-  if(data.map.qty<0)checks.push({sev:"warn",b:"Форма данных",t:"не найдена колонка «кол-во» — суммы принимаются как есть"});
-  // контур 2: арифметика
+function toCSV(headers,rows){
+  var q=function(c){c=String(c==null?"":c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
+  return [headers].concat(rows||[]).map(function(r){return r.map(q).join(";")}).join("\n");
+}
+
+/* ============ проверки ============ */
+function isUnit(u){
+  var n=norm(u);
+  if(!n)return true;
+  var ok=["м","м2","м3","шт","т","кг","компл","челч","машч","л","погм","услед"];
+  if(ok.indexOf(n)>=0)return true;
+  return false;
+}
+function runChecks(d,p){
+  var sum=d.rows.reduce(function(a,r){return a+r.sum},0),res=[];
+  var miss=["contractor","client","object","dogovor","period"].filter(function(k){return !p[k]});
+  res.push({key:"req",title:"Реквизиты и подписи",sev:miss.length?"err":"ok",t:miss.length?"не заполнено: "+miss.join(", "):"подрядчик, заказчик, объект, договор, период — заполнены"});
+  res.push({key:"cols",title:"Колонки сметы",sev:(d.map.qty<0||(d.map.sum<0&&d.map.price<0))?"err":"ok",t:"распознано "+d.headers.length+" колонок, "+d.rows.length+" позиций"});
+  var bad=d.rows.filter(function(r){return !isUnit(r.unit)}).length;
+  res.push({key:"units",title:"Единицы измерения (ОКЕИ)",sev:bad?"warn":"ok",t:bad?bad+" строк с нестандартной единицей — проверьте в акте":"единицы корректны"});
   var arErr=0,arWarn=0;
-  data.rows.forEach(function(r){
-    if(r.qty&&r.price){
-      var calc=money(r.qty*r.price);
-      if(Math.abs(calc-r.sum)>Math.max(1,calc*0.005)){arWarn++;r._sev="warn"}
-    }
-    if(!isFinite(r.sum)||r.sum<0){arErr++}
-    if(r.qty<0||r.price<0){arErr++}
+  d.rows.forEach(function(r){
+    if(r.qty&&r.price){var calc=money(r.qty*r.price);if(Math.abs(calc-r.sum)>Math.max(1,calc*0.005)){arWarn++;r._sev="warn"}}
+    if(!isFinite(r.sum)||r.sum<0||r.qty<0||r.price<0){arErr++;r._sev="err"}
   });
-  if(arErr)checks.push({sev:"err",b:"Арифметика",t:"найдено ошибок: "+arErr+" (отрицательные/некорректные значения)"});
-  else checks.push({sev:"ok",b:"Арифметика",t:"значения корректны"});
-  if(arWarn)checks.push({sev:"warn",b:"Арифметика",t:"расхождений «кол-во × цена ≠ сумма»: "+arWarn+" — помечены в акте"});
-  // контур 3: итоги
-  var calcSum=data.rows.reduce(function(a,r){return a+r.sum},0);
-  if(Math.abs(money(calcSum)-sum)>1)checks.push({sev:"err",b:"Итоги",t:"сумма позиций ("+fmt(calcSum)+") ≠ итогу акта ("+fmt(sum)+")"});
-  else checks.push({sev:"ok",b:"Итоги",t:"сумма позиций равна итогу: "+fmt(sum)});
-  // контур 4: договорные лимиты
-  if(params.dogSum>0){
-    var all=params.accum+sum;
-    if(all>params.dogSum*1.02)checks.push({sev:"err",b:"Лимиты договора",t:"накопление с начала работ ("+fmt(all)+") превышает сумму договора ("+fmt(params.dogSum)+")"});
-    else if(all>params.dogSum)checks.push({sev:"warn",b:"Лимиты договора",t:"накопление ("+fmt(all)+") близко к сумме договора ("+fmt(params.dogSum)+")"});
-    else checks.push({sev:"ok",b:"Лимиты договора",t:"накопление "+fmt(all)+" ≤ договора "+fmt(params.dogSum)});
+  res.push({key:"math",title:"Арифметика позиций",sev:arErr?"err":arWarn?"warn":"ok",t:arErr?"ошибок в значениях: "+arErr:arWarn?"расхождений «кол-во × цена ≠ сумма»: "+arWarn+" — помечены в акте":"кол-во × цена = сумма по всем позициям"});
+  var calcSum=d.rows.reduce(function(a,r){return a+r.sum},0);
+  res.push({key:"totals",title:"Итоги",sev:Math.abs(money(calcSum)-sum)>1?"err":"ok",t:"итог: "+fmt(sum)+" ₽"});
+  if(p.dogSum>0){
+    var all=(p.accum||0)+sum;
+    res.push({key:"limits",title:"Лимиты договора",sev:all>p.dogSum*1.02?"err":all>p.dogSum?"warn":"ok",t:"накопление "+fmt(all)+" из "+fmt(p.dogSum)+" ₽"});
   }
-  // контур 5: дубли
   var seen={},dups=0;
-  data.rows.forEach(function(r){if(r.code){if(seen[r.code])dups++;else seen[r.code]=true}});
-  if(dups)checks.push({sev:"warn",b:"Дубликаты",t:"повторяющиеся коды позиций: "+dups});
-  else checks.push({sev:"ok",b:"Дубликаты",t:"дубликатов нет"});
-  // контур 6: НДС (суммы включают НДС; выделяем расчётно)
-  if(!params.nds)checks.push({sev:"ok",b:"НДС",t:"без НДС"});
-  else checks.push({sev:"ok",b:"НДС",t:"20% включён в стоимость; НДС расчётно: "+fmt(money(sum/6))+" ₽"});
-  return checks;
+  d.rows.forEach(function(r){if(r.code){if(seen[r.code])dups++;else seen[r.code]=true}});
+  res.push({key:"dups",title:"Дубликаты позиций",sev:dups?"warn":"ok",t:dups?"повторяющихся кодов: "+dups:"дубликатов нет"});
+  res.push({key:"nds",title:"НДС",sev:"ok",t:p.nds?"20% в составе стоимости; НДС расчётно "+fmt(money(sum/6))+" ₽":"без НДС"});
+  return {list:res,sum:sum,errs:res.filter(function(x){return x.sev==="err"}).length};
 }
-function renderChecks(checks){
-  var card=$("checkCard"),list=$("checklist");
-  card.hidden=false;
-  list.innerHTML=checks.map(function(c){
-    var cls=c.sev==="err"?"err":c.sev==="warn"?"warn":"ok";
-    return '<div class="cl '+cls+'"><i class="dot"></i><div><b>'+c.b+'</b> · <span>'+c.t+'</span></div></div>';
-  }).join("");
+
+/* ============ документы ============ */
+function docTable(html){return '<table>'+html+'</table>'}
+function colLabel(key,fallback){
+  var f=state.form&&state.form.data;
+  if(f&&f.map&&f.map[key]>=0&&f.headers[f.map[key]])return f.headers[f.map[key]];
+  return fallback;
 }
-/* --- генерация --- */
-function ks2(data,sum){
-  var cols=["№","Наименование работ и затрат","№ позиции по смете","Ед.","Кол-во","Цена, ₽","Стоимость, ₽"];
-  var extra=data.extra.map(function(e){return e.header});
+function ks2(d,sum){
+  var cols=["№",colLabel("name","Наименование работ и затрат"),"№ позиции по смете",colLabel("unit","Ед."),colLabel("qty","Кол-во"),colLabel("price","Цена, ₽"),colLabel("sum","Стоимость, ₽")];
+  var extra=d.extra.map(function(e){return e.header});
   var head="<tr><th>"+cols.join("</th><th>")+"</th>"+extra.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr>";
-  var body=data.rows.map(function(r,i){
-    var cls=cell(0,r._sev);
+  var body=d.rows.map(function(r,i){
+    var cls=r._sev==="err"?"e":r._sev==="warn"?"w":"";
     var tds="<td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.code)+"</td><td>"+esc(r.unit)+"</td><td class=\"r "+cls+"\">"+fmt(r.qty)+"</td><td class=\"r "+cls+"\">"+fmt(r.price)+"</td><td class=\"r "+cls+"\">"+fmt(r.sum)+"</td>";
-    tds+=extra.map(function(h,j){return "<td>"+esc(r.raw[data.extra[j].index]||"")+"</td>"}).join("");
+    tds+=extra.map(function(h,j){return "<td>"+esc(r.raw[d.extra[j].index]||"")+"</td>"}).join("");
     return "<tr>"+tds+"</tr>";
   }).join("");
-  var total='<tr class="b"><td colspan="6">Итого по акту</td><td class="r">'+fmt(sum)+'</td>'+extra.map(function(){return "<td></td>"}).join("")+"</tr>";
-  return head+body+total;
+  var total='<tr><td colspan="6"><b>Итого по акту</b></td><td class="r"><b>'+fmt(sum)+'</b></td>'+extra.map(function(){return "<td></td>"}).join("")+"</tr>";
+  return docTable(head+body+total);
 }
-function ks3(data,sum,accum,nds){
+function ks3(d,sum,accum,nds){
   var all=accum+sum,run=accum;
   var head="<tr><th>№</th><th>Наименование видов работ</th><th class=\"r\">Стоимость с начала работ, ₽</th><th class=\"r\">В т.ч. за отчётный период, ₽</th></tr>";
-  var body=data.rows.map(function(r,i){
-    run+=r.sum;
-    return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td class=\"r\">"+fmt(run)+"</td><td class=\"r\">"+fmt(r.sum)+"</td></tr>";
-  }).join("");
-  var total='<tr class="b"><td colspan="2">Итого по справке</td><td class="r">'+fmt(all)+'</td><td class="r">'+fmt(sum)+'</td></tr>';
+  var body=d.rows.map(function(r,i){run+=r.sum;return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td class=\"r\">"+fmt(run)+"</td><td class=\"r\">"+fmt(r.sum)+"</td></tr>"}).join("");
+  var total='<tr><td colspan="2"><b>Итого по справке</b></td><td class="r"><b>'+fmt(all)+'</b></td><td class="r"><b>'+fmt(sum)+'</b></td></tr>';
   var ndsLine=nds?'<tr><td colspan="2">в т.ч. НДС 20%</td><td class="r">'+fmt(money(all/6))+'</td><td class="r">'+fmt(money(sum/6))+'</td></tr>':"";
-  return head+body+total+ndsLine;
+  return docTable(head+body+total+ndsLine);
 }
 function letter(p,sum,nds){
   var vat=money(sum/6);
-  return '<div class="summ"><p>Исх. № ______ от «___» _________ 2026 г.</p><p>Генподрядчику: <b>'+esc(p.client)+'</b></p>'+
+  return '<div class="summ">'+
+    '<p>Исх. № ______ от «___» _________ 2026 г.</p><p>Генподрядчику: <b>'+esc(p.client)+'</b></p>'+
     '<p>Направляем Вам комплект документов по договору № <b>'+esc(p.dogovor)+'</b>, объект «<b>'+esc(p.object)+'</b>» за отчётный период: <b>'+esc(p.period)+'</b>.</p>'+
     '<p>Стоимость выполненных работ за отчётный период — <b>'+fmt(sum)+'</b> ₽ ('+propis(sum)+')'+(nds?", в т.ч. НДС 20% — <b>"+fmt(vat)+"</b> ₽":"")+'.</p>'+
-    '<p>Приложения:</p>'+
-    '<ol><li>Акт о приёмке выполненных работ по форме КС-2 — на '+p.rows+' л.</li><li>Справка о стоимости выполненных работ по форме КС-3 — на 1 л.</li><li>Реестр документов — на 1 л.</li></ol>'+
+    '<p>Приложения:</p><ol><li>Акт о приёмке выполненных работ по форме КС-2 — на '+p.rows+' л.</li><li>Справка о стоимости выполненных работ по форме КС-3 — на 1 л.</li><li>Реестр документов — на 1 л.</li></ol>'+
     '<p>Подрядчик: ____________________ / '+esc(p.contractor)+' /</p></div>';
 }
-function render(){
-  var data=parseData($("src").value);
-  var out=$("docs");
-  if(!data||!data.rows.length){out.innerHTML='<div class="empty">Вставьте таблицу сметы или загрузите данные в форме заказчика.</div>';$("checkCard").hidden=true;return}
-  var p={contractor:$("pContractor").value.trim(),client:$("pClient").value.trim(),object:$("pObject").value.trim(),dogovor:$("pDogovor").value.trim(),period:$("pPeriod").value.trim(),rows:data.rows.length};
-  var sum=data.rows.reduce(function(a,r){return a+r.sum},0);
-  var nds=$("pNds").value==="20";
-  var accum=num($("pAccum").value);
-  var dogSum=num($("pDogSum").value);
-  var checks=runChecks(data,{nds:nds,accum:accum,dogSum:dogSum},sum);
-  renderChecks(checks);
-  out.innerHTML=
-    '<div class="doc"><div class="doc-head"><h3>Сопроводительное письмо</h3><span class="hint">форма: '+form.headers.length+' колонок</span></div><div class="doc-body">'+letter(p,sum,nds)+'</div></div>'+
-    '<div class="doc"><div class="doc-head"><h3>Акт КС-2 · по форме заказчика</h3><span class="hint">'+esc(p.period)+'</span></div><div class="doc-body"><table>'+ks2(data,sum)+'</table><p class="summ mt-4">Итого по акту: <b>'+fmt(sum)+'</b> ₽ ('+propis(sum)+').</p></div></div>'+
-    '<div class="doc"><div class="doc-head"><h3>Справка КС-3 · форма</h3><span class="hint">'+esc(p.period)+' · накопление '+fmt(accum)+' ₽</span></div><div class="doc-body"><table>'+ks3(data,sum,accum,nds)+'</table></div></div>'+
-    '<div class="doc"><div class="doc-head"><h3>Реестр документов</h3></div><div class="doc-body"><table><tr><th>№</th><th>Наименование</th><th>Форма</th><th>Листов</th></tr><tr><td>1</td><td>Акт о приёмке выполненных работ</td><td>КС-2</td><td>'+p.rows+'</td></tr><tr><td>2</td><td>Справка о стоимости выполненных работ</td><td>КС-3</td><td>1</td></tr><tr><td>3</td><td>Сопроводительное письмо</td><td>—</td><td>1</td></tr></table></div></div>';
+function reestr(d){
+  return docTable('<tr><th>№</th><th>Наименование</th><th>Форма</th><th>Листов</th></tr><tr><td>1</td><td>Акт о приёмке выполненных работ</td><td>КС-2</td><td>'+d.rows.length+'</td></tr><tr><td>2</td><td>Справка о стоимости выполненных работ</td><td>КС-3</td><td>1</td></tr><tr><td>3</td><td>Сопроводительное письмо</td><td>—</td><td>1</td></tr>');
 }
-/* --- события --- */
-$("gen").addEventListener("click",render);
-$("ex").addEventListener("click",function(){$("src").value=SAMPLE;render()});
-$("clear").addEventListener("click",function(){$("src").value="";$("docs").innerHTML="";$("checkCard").hidden=true});
-$("print").addEventListener("click",function(){window.print()});
-$("formEx").addEventListener("click",function(){$("formSrc").value=FORM_SAMPLE;applyForm()});
-$("mapBtn").addEventListener("click",renderMap);
-$("formUse").addEventListener("click",applyForm);
-$("formFile").addEventListener("change",function(){
-  var f=this.files[0];if(!f)return;
-  if(f.size>2*1024*1024){alert("Файл больше 2 МБ — вставьте данные текстом.");this.value="";return}
-  var reader=new FileReader();
-  reader.onload=function(){
-    var bytes=new Uint8Array(reader.result),text;
-    try{text=new TextDecoder("utf-8",{fatal:true}).decode(bytes)}catch(e){
-      try{text=new TextDecoder("windows-1251").decode(bytes)}catch(e2){text=new TextDecoder("utf-8").decode(bytes)}
-    }
-    $("formSrc").value=text.replace(/^\uFEFF/,"");
-    applyForm();
+function buildDocs(){
+  var d=state.data;if(!d)return [];
+  var p=state.params,sum=d.rows.reduce(function(a,r){return a+r.sum},0);
+  p.rows=d.rows.length;
+  return [
+    {key:"letter",name:"01_письмо.html",title:"Сопроводительное письмо",hint:"1 лист",html:letter(p,sum,p.nds)},
+    {key:"ks2",name:"02_КС-2.html",title:"Акт КС-2",hint:d.rows.length+" позиций",html:ks2(d,sum)},
+    {key:"ks3",name:"03_КС-3.html",title:"Справка КС-3",hint:"период: "+(p.period||"—"),html:ks3(d,sum,p.accum||0,p.nds)},
+    {key:"reestr",name:"04_реестр.html",title:"Реестр документов",hint:"1 лист",html:reestr(d)}
+  ];
+}
+
+/* ============ превью ============ */
+function renderPreview(){
+  var docs=state.docs;
+  $("docs").innerHTML=docs.map(function(dx){
+    return '<details class="doc"><summary><b>'+esc(dx.name.slice(0,2))+'</b>'+esc(dx.title)+' · '+esc(dx.hint)+'</summary><div class="paper">'+dx.html+'</div></details>';
+  }).join("");
+}
+function renderChecklist(res){
+  var list=Array.isArray(res)?res:res.list;
+  $("chkList").innerHTML=list.map(function(c){
+    return '<div class="row '+c.sev+'"><i class="dot"></i><div><b>'+esc(c.title)+'</b>'+esc(c.t)+'</div></div>';
+  }).join("");
+}
+
+/* ============ ZIP (без библиотек, store) ============ */
+var CRC_TABLE=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  var enc=new TextEncoder(),parts=[],cd=[],offset=0;
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=typeof f.data==="string"?enc.encode(f.data):f.data,crc=crc32(data);
+    var lh=new Uint8Array(30+name.length),lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+    lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);
+    lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);lh.set(name,30);
+    parts.push(lh,data);
+    var ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+    cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);ch.set(name,46);
+    cd.push(ch);offset+=lh.length+data.length;
+  });
+  var cdSize=cd.reduce(function(a,b){return a+b.length},0);
+  var end=new Uint8Array(22),ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);
+  return new Blob(parts.concat(cd,[end]),{type:"application/zip"});
+}
+function docPage(title,body){
+  return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+
+    'body{font:12px/1.5 "IBM Plex Mono",Consolas,monospace;color:#111;background:#fff;margin:24px}'+
+    'table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}'+
+    '.r{text-align:right;white-space:nowrap}.w{background:#fff3cd}.e{background:#fde2e8}'+
+    'h1{font:600 16px/1.3 Arial,sans-serif;margin:0 0 14px}'+
+    '.summ p{margin:0 0 8px}@media print{body{margin:0}}'+
+    '</style></head><body>'+body+'</body></html>';
+}
+function buildZip(){
+  var d=state.data;
+  var files=state.docs.map(function(dx){return {name:dx.name,data:docPage(dx.title,dx.html)}});
+  var rows=[d.headers].concat(d.rows.map(function(r){return r.raw}));
+  files.push({name:"данные.csv",data:"\uFEFF"+toCSV(rows[0],rows.slice(1))});
+  files.push({name:"README.txt",data:
+    "Комплект КС-2 / КС-3\r\n"+
+    "================================\r\n"+
+    "Объект: "+(state.params.object||"—")+"\r\n"+
+    "Договор: "+(state.params.dogovor||"—")+"\r\n"+
+    "Период: "+(state.params.period||"—")+"\r\n\r\n"+
+    "В комплекте:\r\n"+
+    "1. Сопроводительное письмо (01_письмо.html)\r\n"+
+    "2. Акт КС-2 (02_КС-2.html)\r\n"+
+    "3. Справка КС-3 (03_КС-3.html)\r\n"+
+    "4. Реестр документов (04_реестр.html)\r\n"+
+    "5. Данные сметы (данные.csv)\r\n\r\n"+
+    "Как печатать: откройте файл в браузере (Chrome/Edge), нажмите Ctrl+P, выберите А4 и «Сохранить как PDF».\r\n"+
+    "Строки с жёлтой заливкой — расхождения «кол-во × цена ≠ сумма», с розовой — ошибки значений.\r\n\r\n"+
+    "Требования: 402-ФЗ ст. 9; Постановление Госкомстата РФ № 71а; для капремонта — ЖК РФ ст. 166, 615-ПП.\r\n"+
+    "Файлы собраны в браузере, на сервер ничего не передавалось.\r\n"
+  });
+  return zipStore(files);
+}
+function download(){
+  if(!state.docs.length){toast("Сначала загрузите данные");return}
+  var blob=buildZip();
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="КС-2_КС-3_комплект_"+String(state.params.period||"").replace(/[^\wа-яА-Я0-9]+/g,"_")+".zip";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("Комплект скачивается — ZIP с 6 файлами");
+}
+
+/* ============ агент ============ */
+var IB='<span class="spin" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#00d4ff"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><g transform="translate(30 32)"><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="#0e7490" opacity=".7" transform="translate(9 -6)"/><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="url(#steel)"/><path d="M-18,-22 H18 L27,-28 H-9 Z" fill="#a5f3fc" opacity=".55"/></g></svg></span>';
+function openAgent(){var a=$("agent");a.classList.add("open");$("fab").setAttribute("aria-expanded","true")}
+function closeAgent(){var a=$("agent");a.classList.remove("open");$("fab").setAttribute("aria-expanded","false")}
+$("fab").addEventListener("click",function(){ $("agent").classList.contains("open")?closeAgent():openAgent(); if(!$("agent").classList.contains("open"))return; if(!$("chat").children.length){chatAdd("a","Здравствуйте! Я агент по комплекту КС-2/КС-3. Загрузите смету кнопкой на экране — проверю полноту данных, суммы и соберу документы для печати.")} });
+$("agentClose").addEventListener("click",closeAgent);
+function chatAdd(kind,html){
+  var m=document.createElement("div");m.className="msg "+kind;m.innerHTML=html;
+  $("chat").appendChild(m);$("chat").scrollTop=$("chat").scrollHeight;return m;
+}
+function spinnerMsg(text){state.spin=chatAdd("a",text+'<div class="spinbox">'+IB+'<span>проверяю…</span></div>');return state.spin}
+function stopSpin(){if(state.spin){state.spin.remove();state.spin=null}}
+
+function askName(){
+  var m=chatAdd("form",'<div class="qform"><label>Как вас зовут?<input id="nmIn" placeholder="Имя" autocomplete="given-name"></label><button class="btn-cyan" id="nmOk" type="button">Продолжить</button></div>');
+  var inp=m.querySelector("#nmIn");
+  inp.focus();
+  var go=function(){
+    var v=(inp.value||"").trim().slice(0,40)||"друг";
+    state.user=v;try{localStorage.setItem("ks23-user",v)}catch(e){}
+    chatAdd("u",esc(v));
+    m.remove();
+    greet();
   };
-  reader.readAsArrayBuffer(f);
+  m.querySelector("#nmOk").addEventListener("click",go);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+}
+function greet(){
+  chatAdd("a","Привет, "+esc(state.user)+", я проверяю документы.");
+  spinnerMsg("Сверяю полноту данных");
+  setTimeout(completeness,1300);
+}
+function completeness(){
+  var d=state.data;
+  var missing=[];
+  if(!d||d.map.name<0)missing.push("name");
+  if(!d||d.map.qty<0)missing.push("qty");
+  if(!d||(d.map.sum<0&&d.map.price<0))missing.push("sum");
+  if(missing.length){askColumns(missing);return}
+  var need=["contractor","client","object","dogovor","period"].filter(function(k){return !state.params[k]});
+  if(need.length){askParams();return}
+  finish();
+}
+function askColumns(missing){
+  stopSpin();
+  var labels={name:"Наименование работ",qty:"Кол-во / объём",sum:"Сумма или цена"};
+  var heads=state.data?state.data.headers:["—"];
+  var html='<div class="qform"><p style="margin:0;font-size:12.5px;color:var(--text2)">Не нашёл в смете нужные колонки. Укажите, какой столбец использовать:</p>';
+  missing.forEach(function(k){
+    html+='<label>'+labels[k]+'<select data-m="'+k+'">'+heads.map(function(h,i){return '<option value="'+i+'">'+esc(h)+'</option>'}).join("")+'</select></label>';
+  });
+  html+='<button class="btn-cyan" id="colOk" type="button">Продолжить проверку</button></div>';
+  var m=chatAdd("form",html);
+  m.querySelector("#colOk").addEventListener("click",function(){
+    var map=Object.assign({},state.data?state.data.map:detectHeaders(heads));
+    m.querySelectorAll("select[data-m]").forEach(function(s){map[s.dataset.m]=+s.value});
+    var d=parseData(state.data?state.data.text:"",map)||state.data;
+    state.data=d;
+    m.remove();
+    chatAdd("u","колонки выбраны");
+    spinnerMsg("Хорошо, пересобираю…");
+    setTimeout(completeness,900);
+  });
+}
+function askParams(){
+  stopSpin();
+  var p=state.params;
+  var cur=p.period||"Декабрь 2026";
+  var m=chatAdd("form",
+    '<div class="qform"><p style="margin:0 0 2px;font-size:12.5px;color:var(--text2)">Заполните реквизиты — без них акт недействителен (402-ФЗ ст. 9).</p>'+
+    '<label>Подрядчик<input id="q1" value="'+esc(p.contractor||"")+'" placeholder="ООО «СтройУслуга»"></label>'+
+    '<label>Заказчик / генподрядчик<input id="q2" value="'+esc(p.client||"")+'" placeholder="ООО «ГенСтройИнвест»"></label>'+
+    '<label>Объект<input id="q3" value="'+esc(p.object||"")+'" placeholder="Жилой дом № 4, корпус 2"></label>'+
+    '<label>Договор №<input id="q4" value="'+esc(p.dogovor||"")+'" placeholder="17/26-СМР"></label>'+
+    '<label>Отчётный период<input id="q5" value="'+esc(cur)+'"></label>'+
+    '<label>Накопление с начала работ, ₽<input id="q6" type="number" value="'+(p.accum||0)+'"></label>'+
+    '<label>Сумма договора, ₽ <span style="opacity:.5">(если есть)</span><input id="q7" type="number" value="'+(p.dogSum||"")+'"></label>'+
+    '<label>НДС<select id="q8"><option value="1"'+(p.nds!==false?" selected":"")+'>20%</option><option value="0"'+(p.nds===false?" selected":"")+'>без НДС</option></select></label>'+
+    '<button class="btn-cyan" id="qOk" type="button">Запустить проверку</button></div>');
+  m.querySelector("#qOk").addEventListener("click",function(){
+    state.params={
+      contractor:m.querySelector("#q1").value.trim(),
+      client:m.querySelector("#q2").value.trim(),
+      object:m.querySelector("#q3").value.trim(),
+      dogovor:m.querySelector("#q4").value.trim(),
+      period:m.querySelector("#q5").value.trim(),
+      accum:num(m.querySelector("#q6").value),
+      dogSum:num(m.querySelector("#q7").value),
+      nds:m.querySelector("#q8").value==="1"
+    };
+    try{localStorage.setItem("ks23-params",JSON.stringify(state.params))}catch(e){}
+    if(!state.params.contractor||!state.params.client||!state.params.object||!state.params.dogovor){
+      chatAdd("a","Без подрядчика, заказчика, объекта и договора акт не пройдёт. Заполните все четыре поля.");
+      return;
+    }
+    m.remove();
+    chatAdd("u","реквизиты заполнены");
+    spinnerMsg("Сверяю смету с требованиями к КС-2/КС-3…");
+    setTimeout(finish,1000);
+  });
+}
+function finish(){
+  stopSpin();
+  var res=runChecks(state.data,state.params);
+  renderChecklist(res);
+  state.docs=buildDocs();
+  state.ready=true;
+  $("step2").hidden=true;$("step3").hidden=false;setStep(3);
+  $("doneTitle").textContent=res.errs?"Комплект собран, есть что уточнить":"Комплект готов";
+  $("doneSub").textContent=res.errs?"Исправьте замечания и скачайте заново — либо скачайте с пометками.":"Письмо, акт КС-2, справка КС-3 и реестр — в одном ZIP для печати.";
+  renderPreview();
+  var errs=res.list.filter(function(c){return c.sev==="err"});
+  var warns=res.list.filter(function(c){return c.sev==="warn"});
+  var issues="";
+  if(errs.length||warns.length){
+    issues='<ul class="issues">'+errs.concat(warns).map(function(c){return '<li class="'+(c.sev==="warn"?"w":"")+'"><b>'+esc(c.title)+':</b> '+esc(c.t)+'</li>'}).join("")+'</ul>';
+  }
+  if(res.errs){
+    chatAdd("a","Проверка закончена, есть замечания:"+issues+'<button class="dl" id="dlChat" type="button">Скачать с пометками</button>');
+  }else{
+    chatAdd("a","Проверка пройдена — данные полные, суммы сходятся."+(warns.length?" Есть предупреждения:"+issues:"")+'<button class="dl" id="dlChat" type="button">Скачать комплект (ZIP)</button>');
+  }
+  var b=$("dlChat");if(b)b.addEventListener("click",download);
+  $("dlBtn").disabled=false;
+}
+
+/* ============ загрузка ============ */
+$("upBtn").addEventListener("click",function(){$("fileIn").click()});
+$("fileIn").addEventListener("change",function(){handleFiles(Array.prototype.slice.call(this.files||[]))});
+$("demoBtn").addEventListener("click",function(){
+  var t=KB.templates.filter(function(x){return x.id==="gen-zhk"})[0]||KB.templates[0];
+  handleTexts(toCSV(t.headers,t.rows),toCSV(t.headers,t.rows),{
+    contractor:"ООО «СтройУслуга»",client:"ООО «ГенСтройИнвест»",object:"Жилой дом № 4, корпус 2",
+    dogovor:"17/26-СМР",period:"Декабрь 2026",accum:1830000,dogSum:5000000,nds:true
+  });
 });
-var firstForm=null;
-try{firstForm=localStorage.getItem("ks23-form")}catch(e){}
-if(firstForm){$("formSrc").value=firstForm}
-else{$("formSrc").value=FORM_SAMPLE}
-applyForm();
-$("src").value=SAMPLE;
-render();
+function handleFiles(files){
+  if(!files.length)return;
+  Promise.all(files.map(readFile)).then(function(texts){
+    var parsed=texts.map(function(t){return {text:t,data:parseData(t)}});
+    var scoring=parsed.map(function(x){
+      var s=0;if(!x.data)return -1;
+      if(x.data.map.qty>=0)s+=2;
+      if(x.data.map.sum>=0||x.data.map.price>=0)s+=2;
+      return s;
+    });
+    var iData=scoring.indexOf(Math.max.apply(null,scoring));
+    var dataText=texts[iData]||texts[0];
+    var formText=texts.length>1?texts[iData===0?1:0]:null;
+    handleTexts(dataText,formText);
+  }).catch(function(e){toast(e.message)});
+}
+function handleTexts(dataText,formText,params){
+  var d=parseData(dataText);
+  if(!d||!d.rows.length){toast("Не нашёл строк в файле. Нужны заголовки и хотя бы одна позиция.");return}
+  state.data=d;
+  if(formText)state.form={text:formText,data:parseData(formText)};
+  if(params)state.params=params;
+  $("step1").hidden=true;$("step2").hidden=false;setStep(2);
+  renderChecklist([{key:"load",title:"Данные загружены",sev:"ok",t:d.rows.length+" позиций, "+d.headers.length+" колонок"}]);
+  openAgent();
+  $("chat").innerHTML="";
+  if(state.user){greet()}else{chatAdd("a","Привет! Я агент-помощник по комплекту КС-2/КС-3. ");askName()}
+}
+
+/* ============ меню ============ */
+function openDrawer(){$("drawer").hidden=false;$("drawerBg").hidden=false;requestAnimationFrame(function(){$("drawer").classList.add("open");$("drawerBg").classList.add("open")});$("burger").setAttribute("aria-expanded","true")}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawerBg").classList.remove("open");$("burger").setAttribute("aria-expanded","false");setTimeout(function(){$("drawer").hidden=true;$("drawerBg").hidden=true},300)}
+$("burger").addEventListener("click",function(){ $("drawer").classList.contains("open")?closeDrawer():openDrawer() });
+$("drawerBg").addEventListener("click",closeDrawer);
+$("drawerClose").addEventListener("click",closeDrawer);
+$("resetBtn").addEventListener("click",function(){
+  try{localStorage.removeItem("ks23-params")}catch(e){}
+  state.data=null;state.form=null;state.docs=[];state.params={};
+  $("docs").innerHTML="";$("chkList").innerHTML="";$("chat").innerHTML="";
+  $("formNote").hidden=true;
+  $("step2").hidden=true;$("step3").hidden=true;$("step1").hidden=false;setStep(1);
+  closeDrawer();closeAgent();
+});
+
+/* ============ база знаний ============ */
+var kbTab="templates";
+function openKb(tab){
+  kbTab=tab||"templates";
+  $("kbBg").hidden=false;requestAnimationFrame(function(){$("kbBg").classList.add("open")});
+  Array.prototype.forEach.call($("kbTabs").children,function(b){b.classList.toggle("on",b.dataset.tab===kbTab)});
+  renderKb();
+}
+function closeKb(){$("kbBg").classList.remove("open");setTimeout(function(){$("kbBg").hidden=true},250)}
+$("kbClose").addEventListener("click",closeKb);
+$("kbBg").addEventListener("click",function(e){if(e.target===$("kbBg"))closeKb()});
+Array.prototype.forEach.call($("kbTabs").children,function(b){b.addEventListener("click",function(){kbTab=b.dataset.tab;openKb(kbTab)})});
+function renderKb(){
+  var body=$("kbBody");
+  if(kbTab==="templates"){
+    body.innerHTML=KB.templates.map(function(t,i){
+      return '<div class="kb-item"><h4>'+esc(t.name)+'</h4><div class="meta">'+esc(t.practice)+'</div>'+
+        '<div class="heads">'+t.headers.map(esc).join(" · ")+'</div><p>'+esc(t.notes)+'</p>'+
+        '<button class="apply" data-tpl="'+i+'" type="button">Взять как форму</button></div>';
+    }).join("");
+    Array.prototype.forEach.call(body.querySelectorAll("[data-tpl]"),function(b){
+      b.addEventListener("click",function(){
+        var t=KB.templates[+b.dataset.tpl];
+        var formTxt=toCSV(t.headers,t.rows);
+        state.form={name:t.name,text:formTxt,data:parseData(formTxt)};
+        $("formNote").hidden=false;
+        $("formNote").innerHTML="Форма заказчика: <b>"+esc(t.name)+"</b>. Загрузите смету — колонки подстрою под неё.";
+        toast("Форма сохранена: "+t.name);
+        closeKb();
+      });
+    });
+  }else if(kbTab==="req"){
+    body.innerHTML=KB.requirements.map(function(r){
+      return '<div class="kb-item"><h4>'+esc(r.title)+'</h4><div class="meta">'+esc(r.source)+'</div><ul>'+r.items.map(function(i){return "<li>"+esc(i)+"</li>"}).join("")+'</ul></div>';
+    }).join("");
+  }else{
+    body.innerHTML=KB.checks.map(function(c){
+      return '<div class="kb-item"><h4>'+esc(c.title)+'</h4><div class="meta">основание: '+esc(c.base)+'</div><p>'+esc(c.what)+'</p></div>';
+    }).join("");
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-kb]"),function(b){
+  b.addEventListener("click",function(){closeDrawer();setTimeout(function(){openKb(b.dataset.kb)},200)});
+});
+
+/* ============ шаг 3 ============ */
+$("dlBtn").addEventListener("click",download);
+$("printBtn").addEventListener("click",function(){
+  if(!state.docs.length){toast("Сначала соберите комплект");return}
+  var html=state.docs.map(function(dx){return '<div class="pg">'+dx.html+'</div>'}).join('<div style="page-break-after:always"></div>');
+  var w=window.open("","_blank");
+  if(!w){toast("Разрешите всплывающие окна для печати");return}
+  w.document.write(docPage("Комплект КС-2/КС-3",html));
+  w.document.close();
+});
+
+/* ============ клавиши ============ */
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeAgent();closeDrawer();closeKb()}
+});
+
+/* начальное состояние */
+setStep(1);
 })();
 </script>
-<script src="/assets/design/site.js" defer></script>
 </body>
 </html>
