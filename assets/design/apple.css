@@ -51,6 +51,21 @@ h2{letter-spacing:-.048em;line-height:1.1}
   z-index:-1;pointer-events:none;
 }
 
+/* Кадры видео-анимации (live.js v4): стопка img, видим только текущий.
+   Дрейф — тихая жизнь между кадрами, только transform. */
+.live-frames{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+}
+.live-frames .live-frame{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:none;
+}
+.live-frames .live-frame.on{display:block}
+@media (prefers-reduced-motion: no-preference){
+  .live-frames{animation:live-drift 16s ease-in-out infinite alternate}
+}
+@keyframes live-drift{to{transform:translate3d(6px,-4px,0) scale(1.012)}}
+
 html[data-theme="glass"] .hero{
   --paper:#1a2331;--paper-2:#1f2a3a;--paper-3:#f0f8ff;
   --ink:#f0f8ff;--ink-2:#d5e0ec;--muted:#94a3b8;--muted-2:#64748b;
