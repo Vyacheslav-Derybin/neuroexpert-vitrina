@@ -25,28 +25,84 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<style>
+<style>/* Hallmark · shape: app screen · genre: technical · theme: custom (dark technical, wade system kept)
+ * surface: absolute · nav: fixed bar, wordmark, animated slogan, burger · footer: drawer (меню, база знаний, контакты)
+ * signature: подсказка, собирающаяся из букв, и вращающийся двутавр-индикатор в чате
+ * states: idle, loading, form, success, warning, error, offline (service worker)
+ * axes: #10182a paper / Unbounded display / #00d4ff accent · posture: drenched · contrast: pass · v2.0.0 */
+/* Hallmark · waived 29 · стеклянные панели и мягкое свечение · глубокий фон с blur — часть того же голоса, свернуто намеренно */
+
 :root{
   --deep:#10182a;--dark:#1a2331;--mid:#263447;--light:#2e3f55;--surface:#374d67;
   --cyan:#00d4ff;--cyan-l:#67e8f9;--cyan-s:#a5f3fc;--cyan-d:#00b8d4;--magenta:#ff0080;
   --text:#f0f8ff;--text2:#94a3b8;--muted:#64748b;--green:#46d59a;--danger:#ff6b8f;
-  --card:rgb(255 255 255/.05);--card2:rgb(255 255 255/.08);--line:rgb(255 255 255/.10);--line2:rgb(255 255 255/.2);
+  --card:var(--w-a5);--card2:var(--w-a8);--line:var(--w-a10);--line2:var(--w-a20);
   --disp:"Unbounded","Arial Black",sans-serif;--body:"Onest","Segoe UI",sans-serif;--mono:"IBM Plex Mono","Consolas",monospace;
   --r:16px;--r2:20px;--pill:999px;
   --ease:cubic-bezier(.2,.7,.2,1);
+
+  --cy-a40:rgb(0 212 255/.4);
+  --cy-a55:rgb(0 212 255/.55);
+  --cy-a80:rgb(0 212 255/.08);
+  --cy-a30:rgb(0 212 255/.3);
+  --cy-a20:rgb(0 212 255/.2);
+  --cy-a50:rgb(0 212 255/.5);
+  --cy-a18:rgb(0 212 255/.18);
+  --cy-a14:rgb(0 212 255/.14);
+  --w-a6:rgb(255 255 255/.06);
+  --cy-a7:rgb(0 212 255/.07);
+  --w-a20:rgb(255 255 255/.2);
+  --cy-a10:rgb(0 212 255/.1);
+  --w-a16:rgb(255 255 255/.16);
+  --cy-a22:rgb(0 212 255/.22);
+  --cy-a12:rgb(0 212 255/.12);
+  --w-a12:rgb(255 255 255/.12);
+  --cy-a15:rgb(0 212 255/.15);
+  --w-a8:rgb(255 255 255/.08);
+  --w-a4:rgb(255 255 255/.04);
+  --cy-a9:rgb(0 212 255/.09);
+  --w-a15:rgb(255 255 255/.15);
+  --w-a25:rgb(255 255 255/.25);
+  --w-a10:rgb(255 255 255/.10);
+  --cy-a25:rgb(0 212 255/.25);
+  --cy-a17:rgb(0 212 255/.17);
+  --mg-a10:rgb(255 0 128/.10);
+  --cy-a16:rgb(0 212 255/.16);
+  --bk-a60:rgb(5 8 14/.6);
+  --dg-a10:rgb(255 107 143/.1);
+  --bk-a70:rgb(5 8 14/.7);
+  --cy-a6:rgb(0 212 255/.6);
+  --gr-a50:rgb(70 213 154/.5);
+  --cyd-a6:rgb(0 184 212/.06);
+  --dg-a50:rgb(255 107 143/.5);
+  --bk-a50:rgb(5 8 14/.5);
+  --w-a5:rgb(255 255 255/.05);
+  --nv-a72:rgb(15 23 42/.72);
+  --cl-a10:rgb(103 232 249/.10);
+  --cl-a30:rgb(103 232 249/.3);
+  --mg-a7:rgb(255 0 128/.07);
+  --cy-a35:rgb(0 212 255/.35);
+  --mgd-a4:rgb(219 39 119/.04);
+  --nv-a50:rgb(15 23 42/.5);
+  --cy-a85:rgb(0 212 255/.85);
+  --cy-a24:rgb(0 212 255/.24);
+  --nv-a70:rgb(15 23 42/.7);
+  --paper:#fdfdfb;--doc-ink:#111;--doc-line:#999;--doc-th:#eee;--doc-warn:#fff3cd;--doc-err:#fde2e8;--panel:#0d1421;--panel-a88:rgb(13 20 33/.88);--panel-a94:rgb(13 20 33/.94);--panel-a96:rgb(13 20 33/.96);--panel-a92:rgb(13 20 33/.92);--sh-a70:rgb(0 0 0/.7);--sh-a80:rgb(0 0 0/.8);
+  --ink:#000;
+  --sel:#0b1220;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
-  min-height:100vh;color:var(--text);font:16px/1.6 var(--body);
+  min-height:100vh;color:var(--text);font:16px/1.6 var(--body);overflow-x:clip;
   background-color:var(--deep);
   background-image:
-    radial-gradient(55% 40% at 50% 0%, rgb(0 212 255/.17) 0%, rgb(0 184 212/.06) 45%, transparent 70%),
-    radial-gradient(45% 55% at 92% 18%, rgb(255 0 128/.10) 0%, rgb(219 39 119/.04) 50%, transparent 70%),
-    radial-gradient(85% 65% at 40% 14%, rgb(0 212 255/.09) 0%, transparent 60%),
-    radial-gradient(40% 45% at 4% 78%, rgb(255 0 128/.07) 0%, transparent 55%),
-    radial-gradient(35% 40% at 96% 86%, rgb(0 212 255/.07) 0%, transparent 50%),
+    radial-gradient(55% 40% at 50% 0%, var(--cy-a17) 0%, var(--cyd-a6) 45%, transparent 70%),
+    radial-gradient(45% 55% at 92% 18%, var(--mg-a10) 0%, var(--mgd-a4) 50%, transparent 70%),
+    radial-gradient(85% 65% at 40% 14%, var(--cy-a9) 0%, transparent 60%),
+    radial-gradient(40% 45% at 4% 78%, var(--mg-a7) 0%, transparent 55%),
+    radial-gradient(35% 40% at 96% 86%, var(--cy-a7) 0%, transparent 50%),
     linear-gradient(170deg,var(--surface) 0%,var(--light) 12%,var(--mid) 32%,var(--dark) 58%,var(--deep) 88%);
   background-attachment:fixed;
   overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
@@ -54,32 +110,40 @@ body{
 /* точечная матрица — сигнатура эталона */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgb(103 232 249/.10) 1px,transparent 1.5px);
+  background-image:radial-gradient(var(--cl-a10) 1px,transparent 1.5px);
   background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(90% 70% at 50% 8%,#000 0%,transparent 78%);
-  mask-image:radial-gradient(90% 70% at 50% 8%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 8%,var(--ink) 0%,transparent 78%);
+  mask-image:radial-gradient(90% 70% at 50% 8%,var(--ink) 0%,transparent 78%);
 }
-::selection{background:var(--cyan);color:#0b1220}
+::selection{background:var(--cyan);color:var(--sel)}
 a{color:var(--cyan-l);text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
-input,select{font:inherit;color:var(--text);background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16);border-radius:10px;min-height:42px;padding:0 12px;width:100%}
+input,select{font:inherit;color:var(--text);background:var(--w-a6);border:1px solid var(--w-a16);border-radius:10px;min-height:42px;padding:0 12px;width:100%}
 input::placeholder{color:var(--muted)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,var(--text2) 50%),linear-gradient(-45deg,transparent 49%,var(--text2) 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 [hidden]{display:none!important}
 
 /* ---------- верхняя панель ---------- */
-.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:16px;padding:16px 22px;pointer-events:none}
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 22px;pointer-events:none}
 .bar>*{pointer-events:auto}
-.brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--body);letter-spacing:-.01em;color:var(--text)}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--body);letter-spacing:-.01em;color:var(--text);justify-self:start}
 .brand i{width:9px;height:9px;background:var(--cyan);border-radius:2px;box-shadow:0 0 14px var(--cyan)}
 .brand span{color:var(--text2);font-weight:400}
-.steps{margin:0 auto;display:flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgb(15 23 42/.45);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--pill);padding:9px 16px}
-.steps b{font-weight:500;color:var(--muted);transition:color .2s var(--ease)}
-.steps b.on{color:var(--cyan-l)}
-.steps em{font-style:normal;opacity:.4}
-.burger{width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 212 255/.2);background:rgb(15 23 42/.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;transition:border-color .2s var(--ease),background .2s var(--ease);margin-left:auto}
-.burger:hover{border-color:rgb(0 212 255/.55);background:rgb(15 23 42/.7)}
+/* слоган: собирается из букв, потом пробегает блик, слово подсвечивается по очереди */
+.slog-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.slog{position:relative;display:flex;align-items:center;gap:9px;font:600 clamp(13px,1.5vw,18px)/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.slog em{font-style:normal;display:inline-block;width:1px;height:1.05em;background:var(--w-a25);opacity:.8}
+.slog-w{display:inline-flex;color:var(--text2);transition:color .6s var(--ease),text-shadow .6s var(--ease)}
+.slog-w.on{color:var(--text);text-shadow:0 0 20px var(--cy-a50)}
+.slog-w i{display:inline-block;font-style:normal}
+.slog-w.assemble i{opacity:0;transform:translateY(9px) scale(.6);filter:blur(6px);animation:chIn .55s var(--ease) forwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
+.slog::after{content:"";position:absolute;inset:-8px -14px;border-radius:14px;background:linear-gradient(100deg,transparent 34%,var(--cl-a30) 49%,transparent 64%);transform:translateX(-130%);animation:sweep 8s var(--ease) 3s infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-130%)}20%,100%{transform:translateX(130%)}}
+.prog{font:400 12px/1 var(--body);color:var(--muted);white-space:nowrap}
+.burger{width:46px;height:46px;border-radius:14px;border:1px solid var(--cy-a20);background:var(--nv-a50);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;transition:border-color .2s var(--ease),background .2s var(--ease);justify-self:end}
+.burger:hover{border-color:var(--cy-a55);background:var(--nv-a70)}
 .burger i{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px}
 .burger i::before{top:-6px}.burger i::after{top:6px}
@@ -87,7 +151,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,va
 /* ---------- сцена ---------- */
 .stage{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 22px 80px}
 .step{width:100%;max-width:780px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-l)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--body);color:var(--cyan-l)}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
 h1{font:600 clamp(30px,4.6vw,52px)/1.08 var(--disp);letter-spacing:-.035em;margin:22px 0 0;text-wrap:balance}
 h1 .accent{color:var(--cyan-l)}
@@ -96,30 +160,47 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 
 /* кнопка загрузки */
 .upload-wrap{margin:44px auto 0;display:grid;justify-items:center;gap:14px}
-.upload{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 34px 0 26px;border-radius:18px;border:1px solid rgb(0 212 255/.5);background:rgb(0 212 255/.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cyan-s);font:600 17px/1 var(--body);box-shadow:0 0 34px rgb(0 212 255/.14),inset 0 1px 0 rgb(255 255 255/.12);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
-.upload::before{content:"";position:absolute;inset:-9px;border-radius:24px;border:1px solid rgb(0 212 255/.18);animation:pulse 2.8s var(--ease) infinite;pointer-events:none}
+.upload{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 34px 0 26px;border-radius:18px;border:1px solid var(--cy-a50);background:var(--cy-a80);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cyan-s);font:600 17px/1 var(--body);box-shadow:0 0 34px var(--cy-a14),inset 0 1px 0 var(--w-a12);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
+.upload::before{content:"";position:absolute;inset:-9px;border-radius:24px;border:1px solid var(--cy-a18);animation:pulse 2.8s var(--ease) infinite;pointer-events:none}
 @keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
-.upload:hover{transform:translateY(-2px);background:rgb(0 212 255/.14);border-color:rgb(0 212 255/.8);box-shadow:0 0 48px rgb(0 212 255/.22),inset 0 1px 0 rgb(255 255 255/.16)}
+.upload:hover{transform:translateY(-2px);background:var(--cy-a14);border-color:var(--cy-a80);box-shadow:0 0 48px var(--cy-a22),inset 0 1px 0 var(--w-a16)}
 .upload:active{transform:scale(.98)}
 .upload svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.upload small{display:block;font:400 11px/1 var(--mono);letter-spacing:.06em;color:var(--text2);margin-top:6px}
+.upload small{display:block;font:400 12px/1.3 var(--body);color:var(--text2);margin-top:6px}
 .demo-line{font-size:13px;color:var(--text2)}
-.demo-line button{color:var(--cyan-l);border-bottom:1px dashed rgb(0 212 255/.4);transition:border-color .2s var(--ease)}
+.demo-line button{color:var(--cyan-l);border-bottom:1px dashed var(--cy-a40);transition:border-color .2s var(--ease)}
 .demo-line button:hover{border-color:var(--cyan)}
 .hint{max-width:620px;margin:26px auto 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
-.photo-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:600 13.5px/1 var(--body);transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
-.photo-btn:hover{border-color:rgb(0 212 255/.5);color:var(--cyan-l);background:rgb(0 212 255/.06)}
-.photo-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- подсказки: собираются из кусочков и растворяются ---------- */
+.tips{margin:26px auto 0;min-height:40px;display:flex;justify-content:center;align-items:center;font:600 clamp(17px,2.4vw,27px)/1.2 var(--disp);letter-spacing:-.02em;color:var(--text);text-wrap:balance}
+.tips i{display:inline-block;font-style:normal}
+.tips i.sp{width:.3em}
+.tips.tip-in i{animation:tipIn .5s var(--ease) both;animation-delay:calc(var(--i)*24ms)}
+.tips.tip-out i{animation:tipOut .34s var(--ease) both;animation-delay:calc(var(--i)*8ms)}
+@keyframes tipIn{from{opacity:0;transform:translateY(16px) scale(.5) rotate(6deg);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes tipOut{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-12px) scale(.55) rotate(-5deg);filter:blur(8px)}}
+/* ---------- быстрые старты ---------- */
+.qs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.qs button{min-height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text2);font:500 13px/1 var(--body);transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+.qs button:hover{border-color:var(--cy-a55);color:var(--cyan-l);background:var(--cy-a7)}
+/* ---------- бросок файла ---------- */
+.drop{position:fixed;inset:14px;z-index:65;border:2px dashed var(--cy-a6);border-radius:22px;background:var(--bk-a70);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.drop.on{opacity:1}
+.drop span{font:600 16px/1 var(--body);color:var(--cyan-l);text-align:center;padding:0 20px}
+/* ---------- быстрые ответы в чате ---------- */
+.qr{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.qr button{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--cy-a40);background:var(--cy-a9);color:var(--cyan-s);font:500 13px/1 var(--body);transition:background .2s var(--ease)}
+.qr button:hover{background:var(--cy-a18)}
 /* редактор распознанной таблицы */
 .ed{width:min(920px,100%)}
 .ed-body{overflow:auto;padding:16px 20px 20px}
 .ed table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
-.ed th{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 4px 7px}
+.ed th{font:500 12px/1.2 var(--body);color:var(--muted);text-align:left;padding:0 4px 7px}
 .ed td{padding:3px 4px;vertical-align:middle}
 .ed input{min-height:36px;font-size:13px;padding:0 8px;border-radius:8px}
 .ed .num{width:96px}
 .ed .del{width:30px;height:30px;border-radius:8px;color:var(--text2);font-size:16px}
-.ed .del:hover{color:var(--danger);background:rgb(255 107 143/.1)}
+.ed .del:hover{color:var(--danger);background:var(--dg-a10)}
 .ed-foot{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line)}
 .ed-foot .btn-ghost{margin-right:auto}
 .ed-foot .btn-cyan{min-height:44px;padding:0 22px;font-size:13.5px}
@@ -129,60 +210,61 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 .need{list-style:none;padding:0;margin:44px auto 0;max-width:640px;display:grid;gap:10px;text-align:left}
 .need li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;font-size:13.5px;line-height:1.5;color:var(--text2)}
 .need li b{color:var(--text);font-weight:600}
-.need .n{flex:none;width:20px;height:20px;border-radius:6px;background:rgb(0 212 255/.14);color:var(--cyan-l);font:500 11px/20px var(--mono);text-align:center;margin-top:1px}
-.need .opt{font:400 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:3px 8px;margin-left:auto;flex:none}
+.need .n{flex:none;width:20px;height:20px;border-radius:6px;background:var(--cy-a14);color:var(--cyan-l);font:500 11px/20px var(--mono);text-align:center;margin-top:1px}
+.need .opt{font:400 11px/1 var(--body);color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:3px 8px;margin-left:auto;flex:none}
 
 /* ---------- шаг 2: проверки ---------- */
 .chk{max-width:560px;margin:34px auto 0;display:grid;gap:8px;text-align:left}
 .chk .row{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px;line-height:1.45;color:var(--text2)}
 .chk .dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--muted)}
-.chk .row.ok .dot{background:var(--green);box-shadow:0 0 10px rgb(70 213 154/.5)}
+.chk .row.ok .dot{background:var(--green);box-shadow:0 0 10px var(--gr-a50)}
 .chk .row.warn .dot{background:var(--cyan)}
-.chk .row.err .dot{background:var(--danger);box-shadow:0 0 10px rgb(255 107 143/.5)}
+.chk .row.err .dot{background:var(--danger);box-shadow:0 0 10px var(--dg-a50)}
 .chk b{color:var(--text);font-weight:600;display:block}
 .chk .row.warn b{color:var(--cyan-l)}
 .chk .row.err b{color:var(--danger)}
 
 /* ---------- шаг 3: комплект ---------- */
 .done-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
-.btn-cyan{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:14px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.1);color:var(--cyan-s);font:600 15px/1 var(--body);box-shadow:0 0 30px rgb(0 212 255/.15),inset 0 1px 0 rgb(255 255 255/.12);transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.btn-cyan:hover{transform:translateY(-2px);background:rgb(0 212 255/.16);border-color:rgb(0 212 255/.85);box-shadow:0 0 44px rgb(0 212 255/.24)}
+.btn-cyan{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:14px;border:1px solid var(--cy-a55);background:var(--cy-a10);color:var(--cyan-s);font:600 15px/1 var(--body);box-shadow:0 0 30px var(--cy-a15),inset 0 1px 0 var(--w-a12);transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn-cyan:hover{transform:translateY(-2px);background:var(--cy-a16);border-color:var(--cy-a85);box-shadow:0 0 44px var(--cy-a24)}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:600 13.5px/1 var(--body);transition:border-color .2s,color .2s}
-.btn-ghost:hover{border-color:rgb(0 212 255/.5);color:var(--cyan-l)}
+.btn-ghost:hover{border-color:var(--cy-a50);color:var(--cyan-l)}
 .docs{margin:44px auto 0;max-width:960px;display:grid;gap:14px;text-align:left}
-.doc{border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
-.doc summary{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;list-style:none;font:600 13px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--text2)}
+.doc{border:1px solid var(--line);border-radius:14px;background:var(--w-a4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.doc summary{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;list-style:none;font:600 13px/1.3 var(--body);color:var(--text2)}
 .doc summary::-webkit-details-marker{display:none}
 .doc summary::after{content:"+";margin-left:auto;color:var(--cyan-l);font-size:16px}
 .doc[open] summary::after{content:"−"}
-.doc summary b{color:var(--text);font-weight:500;font-size:11px;border:1px solid rgb(0 212 255/.3);border-radius:99px;padding:4px 9px;color:var(--cyan-l);letter-spacing:.08em}
-.doc .paper{background:#fff;color:#111;padding:26px;font:12px/1.5 var(--mono);overflow-x:auto}
+.doc summary b{font-weight:600;font-size:11.5px;border:1px solid var(--cy-a30);border-radius:99px;padding:4px 9px;color:var(--cyan-l)}
+.doc .paper{background:var(--paper);color:var(--doc-ink);padding:26px;font:12px/1.5 var(--mono);overflow-x:auto}
 .doc .paper table{width:100%;border-collapse:collapse;min-width:640px}
-.doc .paper th,.doc .paper td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
-.doc .paper th{background:#eee;font-weight:600}
+.doc .paper th,.doc .paper td{border:1px solid var(--doc-line);padding:6px 8px;text-align:left;vertical-align:top}
+.doc .paper th{background:var(--doc-th);font-weight:600}
 .doc .paper .r{text-align:right;white-space:nowrap}
-.doc .paper .w{background:#fff3cd}
-.doc .paper .e{background:#fde2e8}
+.doc .paper .w{background:var(--doc-warn)}
+.doc .paper .e{background:var(--doc-err)}
 .summ p{margin:0 0 8px}
 
 /* ---------- агент ---------- */
-.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid rgb(0 212 255/.55);background:rgb(15 23 42/.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;box-shadow:0 0 26px rgb(0 212 255/.25),inset 0 1px 0 rgb(255 255 255/.15);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.fab:hover{transform:translateY(-2px);box-shadow:0 0 38px rgb(0 212 255/.4)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid var(--cy-a55);background:var(--nv-a72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;box-shadow:0 0 26px var(--cy-a25),inset 0 1px 0 var(--w-a15);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.fab:hover{transform:translateY(-2px);box-shadow:0 0 38px var(--cy-a40)}
 .fab svg{width:24px;height:24px;fill:none;stroke:var(--cyan-s);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fab .dot{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.agent{position:fixed;right:22px;bottom:94px;z-index:59;width:min(370px,calc(100vw - 44px));max-height:min(500px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:20px;border:1px solid rgb(0 212 255/.22);background:rgb(13 20 33/.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgb(0 0 0/.7),inset 0 1px 0 rgb(255 255 255/.08);overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.agent{position:fixed;right:22px;bottom:94px;z-index:59;width:370px;max-width:calc(100% - 44px);max-height:min(500px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--cy-a22);background:var(--panel-a88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px var(--sh-a70),inset 0 1px 0 var(--w-a8);overflow:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.js .agent{opacity:0;transform:translateY(14px) scale(.98);pointer-events:none}
 .agent.open{opacity:1;transform:none;pointer-events:auto}
-.agent-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.agent-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:600 13px/1 var(--body);color:var(--text2)}
 .agent-head i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .agent-head button{margin-left:auto;color:var(--text2);font-size:18px;line-height:1;padding:4px 6px}
 .agent-head button:hover{color:var(--text)}
-.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgb(0 212 255/.4) transparent}
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--cy-a40) transparent}
 .msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.5}
-.msg.a{align-self:flex-start;background:rgb(255 255 255/.06);border:1px solid var(--line);border-bottom-left-radius:4px}
-.msg.u{align-self:flex-end;background:rgb(0 212 255/.12);border:1px solid rgb(0 212 255/.3);border-bottom-right-radius:4px;color:var(--cyan-s)}
-.msg.form{align-self:stretch;max-width:100%;background:rgb(255 255 255/.04);border:1px dashed rgb(0 212 255/.3);border-radius:12px}
+.msg.a{align-self:flex-start;background:var(--w-a6);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.u{align-self:flex-end;background:var(--cy-a12);border:1px solid var(--cy-a30);border-bottom-right-radius:4px;color:var(--cyan-s)}
+.msg.form{align-self:stretch;max-width:100%;background:var(--w-a4);border:1px dashed var(--cy-a30);border-radius:12px}
 .qform{display:grid;gap:9px}
-.qform label{display:grid;gap:5px;font:500 11px/1.3 var(--mono);letter-spacing:.05em;color:var(--text2);text-transform:uppercase}
+.qform label{display:grid;gap:5px;font:500 12.5px/1.3 var(--body);color:var(--text2)}
 .qform .btn-cyan{min-height:44px;justify-content:center;font-size:13.5px;width:100%}
 .spinbox{display:flex;align-items:center;gap:12px;margin-top:10px;color:var(--text2);font-size:12.5px}
 .spin{width:34px;height:34px;flex:none;perspective:220px}
@@ -192,39 +274,39 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 .msg .issues li{padding-left:14px;position:relative;font-size:12.5px;color:var(--text2)}
 .msg .issues li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--danger)}
 .msg .issues li.w::before{background:var(--cyan)}
-.msg .dl{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:0 18px;border-radius:11px;border:1px solid rgb(0 212 255/.55);background:rgb(0 212 255/.12);color:var(--cyan-s);font:600 13px/1 var(--body)}
-.msg .dl:hover{background:rgb(0 212 255/.2)}
-.msg .lnk{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border-bottom:1px dashed rgb(255 255 255/.25)}
+.msg .dl{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:0 18px;border-radius:11px;border:1px solid var(--cy-a55);background:var(--cy-a12);color:var(--cyan-s);font:600 13px/1 var(--body)}
+.msg .dl:hover{background:var(--cy-a20)}
+.msg .lnk{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border-bottom:1px dashed var(--w-a25)}
 .msg .lnk:hover{color:var(--cyan-l);border-color:var(--cyan)}
 .chat-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .chat-in input{min-height:40px;border-radius:10px;font-size:13px}
-.chat-in button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgb(0 212 255/.4);background:rgb(0 212 255/.1);display:grid;place-items:center;color:var(--cyan-l)}
+.chat-in button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--cy-a40);background:var(--cy-a10);display:grid;place-items:center;color:var(--cyan-l)}
 .chat-in button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- ящик меню ---------- */
-.drawer-bg{position:fixed;inset:0;z-index:70;background:rgb(5 8 14/.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.drawer-bg{position:fixed;inset:0;z-index:70;background:var(--bk-a50);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .drawer-bg.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(340px,86vw);background:rgb(13 20 33/.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid rgb(0 212 255/.18);padding:22px;display:flex;flex-direction:column;gap:4px;transform:translateX(102%);transition:transform .3s var(--ease)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(340px,86vw);background:var(--panel-a94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--cy-a18);padding:22px;display:flex;flex-direction:column;gap:4px;transform:translateX(102%);transition:transform .3s var(--ease)}
 .drawer.open{transform:none}
-.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line);font:600 13px/1 var(--body);color:var(--text2)}
 .drawer .dh button{font-size:20px;color:var(--text2)}
 .drawer a,.drawer button.mi{display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:10px;font-size:14px;color:var(--text);text-align:left;transition:background .15s}
-.drawer a:hover,.drawer button.mi:hover{background:rgb(0 212 255/.08)}
+.drawer a:hover,.drawer button.mi:hover{background:var(--cy-a80)}
 .drawer .ico{width:30px;height:30px;flex:none;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:var(--cyan-l)}
 .drawer .note{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font:400 10.5px/1.5 var(--mono);color:var(--muted)}
 
 /* ---------- модалка базы знаний ---------- */
-.modal-bg{position:fixed;inset:0;z-index:80;background:rgb(5 8 14/.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.modal-bg{position:fixed;inset:0;z-index:80;background:var(--bk-a60);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .modal-bg.open{opacity:1;pointer-events:auto}
-.modal{width:min(860px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgb(0 212 255/.2);background:rgb(13 20 33/.96);box-shadow:0 40px 100px -30px rgb(0 0 0/.8);overflow:hidden}
+.modal{width:min(860px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--cy-a20);background:var(--panel-a96);box-shadow:0 40px 100px -30px var(--sh-a80);overflow:hidden}
 .modal-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .modal-head h3{font:600 15px/1 var(--body);letter-spacing:-.01em}
 .modal-head button{margin-left:auto;font-size:20px;color:var(--text2);padding:4px 8px}
 .modal-head button:hover{color:var(--text)}
 .tabs{display:flex;gap:4px;padding:12px 22px 0;border-bottom:1px solid var(--line)}
 .tabs button{min-height:38px;padding:0 14px;border-radius:10px 10px 0 0;font:500 12.5px/1 var(--body);color:var(--text2);border-bottom:2px solid transparent}
-.tabs button.on{color:var(--cyan-l);border-color:var(--cyan);background:rgb(0 212 255/.06)}
-.modal-body{overflow-y:auto;padding:18px 22px 24px;scrollbar-width:thin;scrollbar-color:rgb(0 212 255/.4) transparent}
+.tabs button.on{color:var(--cyan-l);border-color:var(--cyan);background:var(--cy-a6)}
+.modal-body{overflow-y:auto;padding:18px 22px 24px;scrollbar-width:thin;scrollbar-color:var(--cy-a40) transparent}
 .kb-item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin-bottom:10px}
 .kb-item h4{font:600 14px/1.35 var(--body);margin:0 0 4px}
 .kb-item .meta{font:400 10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em;margin-bottom:8px}
@@ -232,19 +314,31 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 .kb-item ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .kb-item li{font-size:12.5px;color:var(--text2);line-height:1.5}
 .kb-item .heads{font:400 11px/1.5 var(--mono);color:var(--muted);margin-bottom:8px;word-break:break-word}
-.kb-item .apply{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid rgb(0 212 255/.4);color:var(--cyan-l);font:600 12px/1 var(--body);background:rgb(0 212 255/.08)}
-.kb-item .apply:hover{background:rgb(0 212 255/.15)}
+.kb-item .apply{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--cy-a40);color:var(--cyan-l);font:600 12px/1 var(--body);background:var(--cy-a80)}
+.kb-item .apply:hover{background:var(--cy-a15)}
 
 /* ---------- тосты ---------- */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:90;padding:11px 18px;border-radius:11px;border:1px solid rgb(0 212 255/.35);background:rgb(13 20 33/.92);font-size:13px;color:var(--cyan-s);opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:90;padding:11px 18px;border-radius:11px;border:1px solid var(--cy-a35);background:var(--panel-a92);font-size:13px;color:var(--cyan-s);opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:720px){
-  .steps{display:none}
+  .prog{display:none}
   .stage{padding-top:104px;padding-bottom:160px}
   .upload{width:100%;max-width:420px;justify-content:center;padding:0 20px}
-  .agent{right:12px;left:12px;width:auto;bottom:92px}
-  body.agent-on .stage{padding-bottom:min(500px,56vh)}
+  .qs{margin-top:16px}
+  .qs button{flex:1 1 auto;min-width:0}
+  .tips{min-height:36px}
+  /* чат на телефоне — нижний лист с ручкой и клавиатурой */
+  .agent{right:0;left:0;width:auto;bottom:var(--vk,0px);max-height:min(86dvh,720px);border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);transform:translateY(24px)}
+  .agent::before{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--w-a20)}
+  .agent-head{padding-top:22px}
+  .chat{padding:12px 14px 14px}
+  .msg{font-size:14px}
+  .chat-in{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .chat-in input{min-height:46px;font-size:15px}
+  .chat-in button{width:46px;height:46px}
+  body.agent-on .stage{padding-bottom:min(88dvh,760px)}
+  body.agent-on .fab{opacity:0;pointer-events:none}
   .fab{right:16px;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -255,9 +349,12 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 <body>
 
 <header class="bar">
-  <a class="brand" href="/"><i aria-hidden="true"></i>КС-2 · КС-3 <span>комплект</span></a>
-  <div class="steps" aria-hidden="true">
-    <b id="st1" class="on">1 загрузка</b><em>·</em><b id="st2">2 проверка</b><em>·</em><b id="st3">3 комплект</b>
+  <a class="brand" href="/"><i aria-hidden="true"></i>КС-2/КС-3 <span>комплект</span></a>
+  <div class="slog-wrap">
+    <div class="slog" id="slog" aria-label="КС-2, КС-3, комплект">
+      <span class="slog-w">КС-2</span><em></em><span class="slog-w">КС-3</span><em></em><span class="slog-w">комплект</span>
+    </div>
+    <div class="prog" id="prog">шаг 1 · загрузка</div>
   </div>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i aria-hidden="true"></i></button>
 </header>
@@ -267,32 +364,33 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <section class="step" id="step1">
     <p class="eyebrow">шаг 1 из 3</p>
     <h1>КС-2 и КС-3 <span class="accent">без ручной сборки</span></h1>
-    <p class="sub">Смета файлом или фото акта — остальное соберу сам. Данные не уходят с вашего компьютера.</p>
+    <div class="tips" id="tips" aria-live="polite"></div>
+    <p class="sub">Смета файлом или фото акта, остальное соберу сам. Данные не уходят с вашего компьютера.</p>
 
     <div class="upload-wrap">
       <button class="upload" id="upBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5-5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <span>Загрузить документы<small>Excel, CSV, TXT или фото · можно несколько</small></span>
       </button>
-      <button class="photo-btn" id="photoBtn" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.2-2h7.6L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
-        Сфотографировать акт
-      </button>
-      <p class="demo-line">нет файлов? <button id="demoBtn" type="button">посмотреть на примере</button></p>
+      <div class="qs">
+        <button data-qs="file" type="button">Смета в Excel</button>
+        <button data-qs="photo" type="button">Фото акта</button>
+        <button data-qs="demo" type="button">Посмотреть пример</button>
+      </div>
       <p class="demo-line" id="restoreLine" hidden>Осталась несохранённая работа (<span id="restoreCount"></span> строк). <button id="restoreBtn" type="button">продолжить</button> · <button id="restoreDrop" type="button">удалить</button></p>
       <p class="demo-line" id="formNote" hidden></p>
       <input type="file" id="fileIn" accept=".csv,.txt,.xlsx,.xls,image/*" multiple hidden>
       <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
     </div>
 
-    <p class="hint">Если смета в Excel — можно загрузить как есть. Если только бумажный акт — сфотографируйте, я распознаю таблицу и попрошу проверить.</p>
+    <p class="hint">Если смета в Excel, можно загрузить как есть. Если только бумажный акт, сфотографируйте: я распознаю таблицу и попрошу проверить. На компьютере работает перетаскивание файлов и вставка из буфера.</p>
   </section>
 
   <!-- шаг 2 -->
   <section class="step" id="step2" hidden>
     <p class="eyebrow">шаг 2 из 3</p>
     <h2>Проверяю полноту данных</h2>
-    <p class="sub">Агент сверяет смету с требованиями к КС-2 и КС-3. Если чего-то не хватает — уточнит в диалоге.</p>
+    <p class="sub">Агент сверяет смету с требованиями к КС-2 и КС-3. Если чего-то не хватает, уточнит в диалоге.</p>
     <div class="chk" id="chkList" aria-live="polite"></div>
   </section>
 
@@ -300,13 +398,14 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <section class="step" id="step3" hidden>
     <p class="eyebrow">шаг 3 из 3</p>
     <h2 id="doneTitle">Комплект готов</h2>
-    <p class="sub" id="doneSub">Письмо, акт КС-2, справка КС-3 и реестр — в одном ZIP для печати.</p>
+    <p class="sub" id="doneSub">Письмо, акт КС-2, справка КС-3 и реестр в одном ZIP для печати.</p>
     <div class="done-actions">
       <button class="btn-cyan" id="dlBtn" type="button">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         Скачать комплект (ZIP)
       </button>
       <button class="btn-ghost" id="printBtn" type="button">Открыть для печати</button>
+      <button class="btn-ghost" id="shareBtn" type="button">Отправить ссылку</button>
     </div>
     <div class="docs" id="docs"></div>
   </section>
@@ -321,7 +420,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 <aside class="agent" id="agent" aria-label="Агент-помощник">
   <div class="agent-head"><i aria-hidden="true"></i>Агент · КС-2/КС-3<button id="agentClose" aria-label="Закрыть">×</button></div>
   <div class="chat" id="chat"></div>
-  <div class="chat-in" id="chatIn" hidden>
+  <div class="chat-in" id="chatIn">
     <input id="chatText" placeholder="Сообщение…" autocomplete="off" aria-label="Сообщение агенту">
     <button id="chatSend" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2.5-6.5L4 12z"/></svg></button>
   </div>
@@ -337,7 +436,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <a href="/tools/"><span class="ico">←</span>Все инструменты</a>
   <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><span class="ico">→</span>Написать мне</a>
   <button class="mi" id="resetBtn"><span class="ico">↺</span>Сбросить данные</button>
-  <div class="note">Демо · файлы обрабатываются в браузере и никуда не отправляются. Комплект документов — 500 ₽ без подписки.</div>
+  <div class="note">Демо. Файлы обрабатываются в браузере и никуда не отправляются. Комплект документов, 500 ₽ без подписки.</div>
 </nav>
 
 <!-- база знаний -->
@@ -373,6 +472,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="drop" id="drop" aria-hidden="true"><span>Отпустите файл, я его разберу</span></div>
 
 <script src="kb.js?v=20261207"></script>
 <script>
@@ -491,7 +591,15 @@ try{state.user=localStorage.getItem("ks23-user")||""}catch(e){}
 try{var savedP=JSON.parse(localStorage.getItem("ks23-params")||"null");if(savedP&&typeof savedP==="object")state.params=savedP}catch(e){}
 try{var savedRows=JSON.parse(localStorage.getItem("ks23.data")||"null");if(Array.isArray(savedRows)&&savedRows.length){$("restoreLine").hidden=false;$("restoreCount").textContent=savedRows.length}}catch(e){$("restoreLine").hidden=true}
 
-function setStep(n){[["st1",1],["st2",2],["st3",3]].forEach(function(x){$(x[0]).classList.toggle("on",x[1]===n)})}
+function setStep(n){
+  var lbl=["Шаг 1 из 3, загрузка","Шаг 2 из 3, проверка","Шаг 3 из 3, комплект"][n-1]||"";
+  $("prog").textContent=lbl;
+  if(n!==1&&tipT){clearTimeout(tipT);tipT=null}
+  var ws=$("slog").querySelectorAll(".slog-w");
+  if(n===3){if(slogT)clearTimeout(slogT);slogT=null;
+    Array.prototype.forEach.call(ws,function(w,i){w.classList.toggle("on",i===ws.length-1)});
+  }else if(!slogT&&!slogDead){slogT=setTimeout(slogCycle,1600)}
+}
 
 /* ============ парсинг ============ */
 function parseData(t,forceMap){
@@ -658,11 +766,12 @@ function zipStore(files){
   ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);
   return new Blob(parts.concat(cd,[end]),{type:"application/zip"});
 }
+var DOC={ink:"#111",line:"#888",th:"#eee",warn:"#fff3cd",err:"#fde2e8",paper:"#fdfdfb"};
 function docPage(title,body){
   return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+
-    'body{font:12px/1.5 "IBM Plex Mono",Consolas,monospace;color:#111;background:#fff;margin:24px}'+
-    'table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eee}'+
-    '.r{text-align:right;white-space:nowrap}.w{background:#fff3cd}.e{background:#fde2e8}'+
+    'body{font:12px/1.5 "IBM Plex Mono",Consolas,monospace;color:'+DOC.ink+';background:'+DOC.paper+';margin:24px}'+
+    'table{width:100%;border-collapse:collapse}th,td{border:1px solid '+DOC.line+';padding:6px 8px;text-align:left;vertical-align:top}th{background:'+DOC.th+'}'+
+    '.r{text-align:right;white-space:nowrap}.w{background:'+DOC.warn+'}.e{background:'+DOC.err+'}'+
     'h1{font:600 16px/1.3 Arial,sans-serif;margin:0 0 14px}'+
     '.summ p{margin:0 0 8px}@media print{body{margin:0}}'+
     '</style></head><body>'+body+'</body></html>';
@@ -706,14 +815,49 @@ function download(){
 var IB='<span class="spin" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#00d4ff"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><g transform="translate(30 32)"><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="#0e7490" opacity=".7" transform="translate(9 -6)"/><path d="M-18,-22 H18 V-15 H6 V15 H18 V22 H-18 V15 H-6 V-15 H-18 Z" fill="url(#steel)"/><path d="M-18,-22 H18 L27,-28 H-9 Z" fill="#a5f3fc" opacity=".55"/></g></svg></span>';
 function openAgent(){var a=$("agent");a.classList.add("open");document.body.classList.add("agent-on");$("fab").setAttribute("aria-expanded","true")}
 function closeAgent(){var a=$("agent");a.classList.remove("open");document.body.classList.remove("agent-on");$("fab").setAttribute("aria-expanded","false")}
-$("fab").addEventListener("click",function(){ $("agent").classList.contains("open")?closeAgent():openAgent(); if(!$("agent").classList.contains("open"))return; if(!$("chat").children.length){chatAdd("a","Здравствуйте! Я агент по комплекту КС-2/КС-3. Загрузите смету кнопкой на экране — проверю полноту данных, суммы и соберу документы для печати.")} });
+$("fab").addEventListener("click",function(){$("agent").classList.contains("open")?closeAgent():openAgent(); if(!$("agent").classList.contains("open"))return; if(!$("chat").children.length){chatAdd("a","Здравствуйте! Я агент по комплекту КС-2/КС-3. Загрузите смету кнопкой на экране — проверю полноту данных, суммы и соберу документы для печати.");quickReplies([["Смета в Excel",function(){openPicker("file")}],["Фото акта",function(){openPicker("photo")}],["Посмотреть пример",runDemo]])} });
 $("agentClose").addEventListener("click",closeAgent);
+/* свободный вопрос агенту: короткие ответы по ключевым словам */
+function agentReply(t){
+  var s=(t||"").toLowerCase();
+  if(/^(привет|здравств|добр)/.test(s))return "Здравствуйте. Загрузите смету файлом или сфотографируйте акт, остальное соберу сам.";
+  if(/(цен|стоимост|стоит|500|руб|деньг|плат|прайс)/.test(s))return "Комплект документов стоит 500 ₽, без подписки: письмо, КС-2, КС-3 и реестр в ZIP. Оплата разовая.";
+  if(/(печата|принт|pdf|а4|бумаг)/.test(s))return "Скачайте ZIP, откройте файл в браузере и нажмите Ctrl+P: формат А4, «Сохранить как PDF». Жёлтые строки, это расхождения, розовые, ошибки значений.";
+  if(/(что это|зачем|кс-2|кс-3|форм[аы])/i.test(s))return "КС-2, это акт о приёмке работ, КС-3, справка о стоимости. Из вашей сметы я собираю оба документа, письмо генподрядчику и реестр.";
+  if(/(фото|скан|распозна|ocr|камер|снимок)/.test(s))return "Сфотографируйте акт при хорошем свете, таблицей целиком. Я распознаю строки и покажу таблицу на проверку, лишнее поправите вручную.";
+  if(/(excel|ксм|смет|файл|xlsx|csv)/.test(s))return "Excel подходит как есть: шапку и колонки найду сам, лишние листы и строки «ИТОГО» отсею. CSV и текст тоже работают.";
+  if(/(договор|реквизит|объект|подряд|заказчик|период)/.test(s))return "Реквизиты спрашиваю один раз: подрядчик, заказчик, объект, номер договора и период. Дальше они помнятся, акт будет по 402-ФЗ.";
+  if(/(уходит|сервер|приват|безопасн|данные)/.test(s))return "Файлы не уходят на сервер: всё считается в вашем браузере. На сервере лежит только сам инструмент.";
+  if(/(спасибо|благодар|ок|понял|хорошо)/.test(s))return "Рад помочь. Если появятся вопросы, я здесь, кнопка внизу справа.";
+  if(/(ошиб|не то|не совпал|поправ|исправ)/.test(s))return "Откройте таблицу кнопкой «Поправить таблицу», поправьте значения, сумма пересчитается сама, и я соберу комплект заново.";
+  return "Пока не уверен. Загрузите смету или фото акта, а я спрошу то, чего не хватает. Или напишите «пример», чтобы посмотреть на готовом комплекте.";
+}
+function sendChat(){
+  var inp=$("chatText"),v=(inp.value||"").trim();
+  if(!v)return;
+  inp.value="";
+  chatAdd("u",esc(v));
+  setTimeout(function(){chatAdd("a",agentReply(v))},240);
+}
+$("chatSend").addEventListener("click",sendChat);
+$("chatText").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();sendChat()}});
 function chatAdd(kind,html){
   var m=document.createElement("div");m.className="msg "+kind;m.innerHTML=html;
   $("chat").appendChild(m);$("chat").scrollTop=$("chat").scrollHeight;return m;
 }
 function spinnerMsg(text){state.spin=chatAdd("a",text+'<div class="spinbox">'+IB+'<span>проверяю…</span></div>');return state.spin}
 function stopSpin(){if(state.spin){state.spin.remove();state.spin=null}}
+/* быстрые ответы под сообщениями агента */
+function quickReplies(list){
+  var row=document.createElement("div");row.className="qr";
+  list.forEach(function(q){
+    var b=document.createElement("button");b.type="button";b.textContent=q[0];
+    b.addEventListener("click",function(){row.remove();q[1]()});
+    row.appendChild(b);
+  });
+  $("chat").appendChild(row);$("chat").scrollTop=$("chat").scrollHeight;
+}
+function openPicker(which){which==="photo"?$("photoIn").click():$("fileIn").click()}
 
 function askName(){
   var m=chatAdd("form",'<div class="qform"><label>Как вас зовут?<input id="nmIn" placeholder="Имя" autocomplete="given-name"></label><button class="btn-cyan" id="nmOk" type="button">Продолжить</button></div>');
@@ -824,12 +968,65 @@ function finish(){
   var b=$("dlChat");if(b)b.addEventListener("click",download);
   chatAdd("a",'<button class="lnk" id="fixTbl3" type="button">Поправить таблицу</button>');
   var f=$("fixTbl3");if(f)f.addEventListener("click",openEditor);
+  quickReplies([
+    ["Собрать другой комплект",function(){resetAll()}],
+    ["Как печатать",function(){chatAdd("a","Откройте «Открыть для печати» — в браузере Ctrl+P, формат А4, «Сохранить как PDF». Жёлтые строки — расхождения, розовые — ошибки значений.")}]
+  ]);
   $("dlBtn").disabled=false;
+}
+
+/* ============ слоган и подсказки ============ */
+var TIPS=["Загрузи документы","Затем агент проверит","Получи полный комплект для печати"];
+var tipI=0,tipT=null,slogT=null,slogI=0,slogDead=false;
+function slogCycle(){
+  var ws=$("slog").querySelectorAll(".slog-w");
+  if(!ws.length)return;
+  ws[slogI].classList.remove("on");
+  slogI=(slogI+1)%ws.length;
+  ws[slogI].classList.add("on");
+  slogT=setTimeout(slogCycle,2600);
+}
+function buildSlog(){
+  Array.prototype.forEach.call($("slog").querySelectorAll(".slog-w"),function(w){
+    var txt=w.textContent;w.textContent="";
+    txt.split("").forEach(function(ch,i){
+      var s=document.createElement("i");s.textContent=ch;s.style.setProperty("--i",i);w.appendChild(s);
+    });
+    w.classList.add("assemble");
+  });
+}
+function renderTip(txt,cls){
+  var box=$("tips");box.innerHTML="";box.className="tips "+cls;
+  txt.split("").forEach(function(ch,i){
+    var s=document.createElement("i");
+    if(ch===" "){s.className="sp";s.innerHTML="&nbsp;"}else s.textContent=ch;
+    s.style.setProperty("--i",i);box.appendChild(s);
+  });
+}
+function cycleTip(){
+  renderTip(TIPS[tipI],"tip-in");
+  tipT=setTimeout(function(){
+    renderTip(TIPS[tipI],"tip-out");
+    setTimeout(function(){tipI=(tipI+1)%TIPS.length;cycleTip()},380);
+  },2600);
 }
 
 /* ============ загрузка ============ */
 $("upBtn").addEventListener("click",function(){$("fileIn").click()});
-$("photoBtn").addEventListener("click",function(){$("photoIn").click()});
+var runDemo=function(){
+  var t=KB.templates.filter(function(x){return x.id==="gen-zhk"})[0]||KB.templates[0];
+  handleTexts(toCSV(t.headers,t.rows),toCSV(t.headers,t.rows),{
+    contractor:"ООО «СтройУслуга»",client:"ООО «ГенСтройИнвест»",object:"Жилой дом № 4, корпус 2",
+    dogovor:"17/26-СМР",period:"Декабрь 2026",accum:1830000,dogSum:5000000,nds:true
+  });
+};
+Array.prototype.forEach.call(document.querySelectorAll("[data-qs]"),function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.qs==="photo")$("photoIn").click();
+    else if(b.dataset.qs==="file")$("fileIn").click();
+    else runDemo();
+  });
+});
 $("restoreBtn").addEventListener("click",function(){
   try{
     var rows=JSON.parse(localStorage.getItem("ks23.data")||"[]");
@@ -846,12 +1043,29 @@ $("restoreDrop").addEventListener("click",function(){
 });
 $("fileIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
 $("photoIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
-$("demoBtn").addEventListener("click",function(){
-  var t=KB.templates.filter(function(x){return x.id==="gen-zhk"})[0]||KB.templates[0];
-  handleTexts(toCSV(t.headers,t.rows),toCSV(t.headers,t.rows),{
-    contractor:"ООО «СтройУслуга»",client:"ООО «ГенСтройИнвест»",object:"Жилой дом № 4, корпус 2",
-    dogovor:"17/26-СМР",period:"Декабрь 2026",accum:1830000,dogSum:5000000,nds:true
+/* перетаскивание файлов и вставка из буфера (скриншот акта, таблица из Excel) */
+var dragOff=0;
+window.addEventListener("dragenter",function(e){
+  if(!e.dataTransfer)return;
+  dragOff++;$("drop").classList.add("on");
+});
+window.addEventListener("dragover",function(e){e.preventDefault()});
+window.addEventListener("dragleave",function(){if(--dragOff<=0){dragOff=0;$("drop").classList.remove("on")}});
+window.addEventListener("drop",function(e){
+  e.preventDefault();dragOff=0;$("drop").classList.remove("on");
+  var f=Array.prototype.slice.call((e.dataTransfer&&e.dataTransfer.files)||[]);
+  if(f.length)handleFiles(f);
+});
+document.addEventListener("paste",function(e){
+  var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
+  var dt=e.clipboardData;if(!dt)return;
+  var files=[];
+  Array.prototype.forEach.call(dt.items||[],function(it){
+    if(it.kind==="file"){var f=it.getAsFile();if(f)files.push(f)}
   });
+  if(files.length){e.preventDefault();handleFiles(files);return}
+  var txt=dt.getData("text/plain")||"";
+  if(txt&&txt.split(/\r?\n/).length>1&&/[\t;]/.test(txt)){e.preventDefault();handleTexts(txt,null)}
 });
 function isImage(file){return (file.type||"").indexOf("image/")===0||/\.(jpe?g|png|webp|bmp|heic|heif)$/i.test(file.name||"")}
 function isSheet(file){return /\.(xlsx|xlsm|xlsb|xls)$/i.test(file.name||"")||/spreadsheetml|ms-excel/i.test(file.type||"")}
@@ -1256,7 +1470,7 @@ function closeDrawer(){$("drawer").classList.remove("open");$("drawerBg").classL
 $("burger").addEventListener("click",function(){ $("drawer").classList.contains("open")?closeDrawer():openDrawer() });
 $("drawerBg").addEventListener("click",closeDrawer);
 $("drawerClose").addEventListener("click",closeDrawer);
-$("resetBtn").addEventListener("click",function(){
+function resetAll(keepDrawer){
   try{localStorage.removeItem("ks23-params")}catch(e){}
   try{localStorage.removeItem("ks23.data")}catch(e){}
   state.data=null;state.form=null;state.docs=[];state.params={};
@@ -1264,8 +1478,9 @@ $("resetBtn").addEventListener("click",function(){
   $("docs").innerHTML="";$("chkList").innerHTML="";$("chat").innerHTML="";
   $("formNote").hidden=true;
   $("step2").hidden=true;$("step3").hidden=true;$("step1").hidden=false;setStep(1);
-  closeDrawer();closeAgent();
-});
+  if(!keepDrawer){closeDrawer();closeAgent()}
+}
+$("resetBtn").addEventListener("click",function(){resetAll(false)});
 
 /* ============ база знаний ============ */
 var kbTab="templates";
@@ -1332,7 +1547,24 @@ document.addEventListener("keydown",function(e){
 if(location.search.indexOf("debug")>=0)window.KS23_DEBUG={handleFiles:handleFiles,handleTexts:handleTexts,openEditor:openEditor,rowsFromTsv:rowsFromTsv,rowFromCells:rowFromCells,lineCells:lineCells,parseData:parseData,num:num,state:state};
 
 /* начальное состояние */
+buildSlog();
 setStep(1);
+setTimeout(slogCycle,1500);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)cycleTip();
+else renderTip(TIPS[0],"");
+/* клавиатура на телефоне: чат поднимается над клавиатурой */
+if(window.visualViewport){
+  var vk=function(){document.documentElement.style.setProperty("--vk",Math.max(0,Math.round(window.innerHeight-window.visualViewport.height))+"px")};
+  window.visualViewport.addEventListener("resize",vk);
+  window.visualViewport.addEventListener("scroll",vk);
+}
+/* отправить ссылку */
+$("shareBtn").addEventListener("click",function(){
+  var url="https://ai-deryabin.ru/tools/ks23/";
+  if(navigator.share){navigator.share({title:"КС-2 и КС-3 за 5 минут",text:"Смета файлом или фото — готовый комплект",url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("Ссылка скопирована")},function(){toast(url)})}
+  else toast(url);
+});
 })();
 </script>
 </body>
