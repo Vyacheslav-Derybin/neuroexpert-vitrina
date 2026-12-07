@@ -1079,6 +1079,16 @@ function rowFromCells(cells){
   if(!sum&&!(qty&&price))return null;
   return {code:code,name:name,unit:unit,qty:qty,price:price,sum:sum};
 }
+function fixOcrRow(r){
+  if(!r.qty||!r.price||!r.sum)return r;
+  var calc=money(r.qty*r.price);
+  if(Math.abs(calc-r.sum)<=Math.max(1,r.sum*0.005))return r;
+  var q=money(r.sum/r.price);
+  if(q<=0||Math.abs(q*r.price-r.sum)>Math.max(1,r.sum*0.005))return r;
+  var ratio=r.qty/q;
+  if(Math.abs(ratio-10)<1e-6||Math.abs(ratio-100)<1e-6||Math.abs(ratio-1000)<1e-6)r.qty=q;
+  return r;
+}
 function rowsFromTsv(tsv){
   if(!tsv)return [];
   var lines=String(tsv).split(/\r?\n/),words=[];
@@ -1111,7 +1121,7 @@ function rowsFromTsv(tsv){
   var out=[];
   merged.forEach(function(g){
     var r=rowFromCells(lineCells(g.words));
-    if(r)out.push(r);
+    if(r)out.push(fixOcrRow(r));
   });
   return out;
 }
