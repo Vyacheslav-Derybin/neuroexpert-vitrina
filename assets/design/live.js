@@ -1,10 +1,12 @@
 /* Живой фон героя (live.js) — механизм wade.is, версия 4: ВИДЕО-КАДРЫ.
-   Методика: анимация отрендерена заранее (render_frames.py), нарезана на
-   72 кадра WebP с альфой (assets/anim/{dark,light}/{d,m}/), привязана к
-   скроллу: frame = scrollY / (0.45·высота героя) · (N−1). Скролл вниз —
-   частицы собираются в чертёж, вверх — разбираются (обратный скраб).
-   Наборы: тёмная/светлая тема × десктоп (1600×900) / мобильный (900×1350),
-   выбор по data-theme и ширине окна.
+   Источник: видео оператора «Blueprint-of-light» (1344×768, 24 fps, 6.6 с):
+   дрейф → сборка чертежа → шиммер. Нарезка (Temp\opencode\build_anim_sets.py):
+   сегмент idx 0..45 на 72 кадра (сборка 26..40 приоритетна), WebP q82 m4.
+   Наборы: assets/anim/{dark,light}/{d,m}/ — d = полный кадр 1600×900,
+   m = ambient-фон (cover+blur) + чёткая полоса кадра в верхней трети.
+   Светлая тема — чернила/терракота на бумаге (t от яркости, тёплые искры
+   -> терракота). Привязка к скроллу: frame = scrollY/(0.45·heroH)·(N−1);
+   вниз — собирается, вверх — разбирается (обратный скраб).
    Загрузка: 12 кадров сразу, остальные цепочкой (onload → следующий);
    если кадры не грузятся — запасной режим: canvas-движок (v3).
    prefers-reduced-motion — последний кадр (собранный чертёж), без движения. */
@@ -16,6 +18,7 @@
 
   var N = 72;
   var SETS = { glass: '/assets/anim/dark/', drawing: '/assets/anim/light/' };
+  var FV = '?v=20261219'; /* кеш-ключ нарезки видео оператора 07.12 */
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function theme() {
@@ -23,7 +26,7 @@
   }
   function narrow() { return window.innerWidth < 700; }
   function setBase() { return SETS[theme()] + (narrow() ? 'm' : 'd') + '/'; }
-  function frameSrc(i) { return setBase() + 'f' + (i < 10 ? '0' : '') + i + '.webp'; }
+  function frameSrc(i) { return setBase() + 'f' + (i < 10 ? '0' : '') + i + '.webp' + FV; }
 
   var scrollY = window.pageYOffset || 0;
   var inView = true, pageVisible = !document.hidden;

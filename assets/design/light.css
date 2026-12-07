@@ -147,7 +147,7 @@ html:not([data-theme="glass"]) body.home .hero::before{
     radial-gradient(38% 48% at 4% 76%,rgb(44 106 77 / .06),transparent 72%);
 }
 html:not([data-theme="glass"]) body.home .hero .bp{
-  width:min(36vw,380px);right:0;top:24px;opacity:.35;
+  width:min(36vw,380px);right:0;top:24px;opacity:calc(.35 * (1 - var(--asm,0)));
 }
 html:not([data-theme="glass"]) body.home .hero .bp .bt{fill:var(--muted-2)}
 @media(max-width:900px){
