@@ -1,0 +1,15 @@
+{
+  "name": "КС-2 и КС-3 — комплект за 5 минут",
+  "short_name": "КС-2/КС-3",
+  "description": "Смета файлом или фото акта — готовый комплект документов для печати. Всё в браузере.",
+  "lang": "ru",
+  "start_url": "/tools/ks23/",
+  "scope": "/tools/",
+  "display": "standalone",
+  "background_color": "#10182a",
+  "theme_color": "#10182a",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

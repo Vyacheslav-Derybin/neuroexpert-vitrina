@@ -8,6 +8,22 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#10182a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="КС-2 и КС-3 за 5 минут — смета файлом или фото">
+<meta property="og:description" content="Загрузите смету в Excel или сфотографируйте акт — приложение соберёт КС-2, КС-3, письмо и реестр. Всё в браузере, файлы никуда не уходят.">
+<meta property="og:url" content="https://ai-deryabin.ru/tools/ks23/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/case-ks23.webp">
+<meta property="og:image:alt" content="Комплект КС-2 и КС-3: приложение в браузере">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Витрина проектов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="КС-2 и КС-3 за 5 минут">
+<meta name="twitter:description" content="Смета файлом или фото акта — готовый комплект для печати.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/case-ks23.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
 <style>
 :root{
@@ -1320,4 +1336,9 @@ setStep(1);
 })();
 </script>
 </body>
+<script>
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+</script>
 </html>
