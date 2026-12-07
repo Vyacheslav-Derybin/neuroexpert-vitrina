@@ -263,6 +263,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
         Сфотографировать акт
       </button>
       <p class="demo-line">нет файлов? <button id="demoBtn" type="button">посмотреть на примере</button></p>
+      <p class="demo-line" id="restoreLine" hidden>Осталась несохранённая работа (<span id="restoreCount"></span> строк). <button id="restoreBtn" type="button">продолжить</button> · <button id="restoreDrop" type="button">удалить</button></p>
       <p class="demo-line" id="formNote" hidden></p>
       <input type="file" id="fileIn" accept=".csv,.txt,.xlsx,.xls,image/*" multiple hidden>
       <input type="file" id="photoIn" accept="image/*" capture="environment" hidden>
@@ -472,6 +473,7 @@ function readFileBuf(file){return new Promise(function(res,rej){
 var state={user:"",data:null,form:null,params:{},docs:[],ready:false,busy:false};
 try{state.user=localStorage.getItem("ks23-user")||""}catch(e){}
 try{var savedP=JSON.parse(localStorage.getItem("ks23-params")||"null");if(savedP&&typeof savedP==="object")state.params=savedP}catch(e){}
+try{var savedRows=JSON.parse(localStorage.getItem("ks23.data")||"null");if(Array.isArray(savedRows)&&savedRows.length){$("restoreLine").hidden=false;$("restoreCount").textContent=savedRows.length}}catch(e){$("restoreLine").hidden=true}
 
 function setStep(n){[["st1",1],["st2",2],["st3",3]].forEach(function(x){$(x[0]).classList.toggle("on",x[1]===n)})}
 
@@ -751,14 +753,14 @@ function askParams(){
   var cur=p.period||"Декабрь 2026";
   var m=chatAdd("form",
     '<div class="qform"><p style="margin:0 0 2px;font-size:12.5px;color:var(--text2)">Заполните реквизиты — без них акт недействителен (402-ФЗ ст. 9).</p>'+
-    '<label>Подрядчик<input id="q1" value="'+esc(p.contractor||"")+'" placeholder="ООО «СтройУслуга»"></label>'+
-    '<label>Заказчик / генподрядчик<input id="q2" value="'+esc(p.client||"")+'" placeholder="ООО «ГенСтройИнвест»"></label>'+
-    '<label>Объект<input id="q3" value="'+esc(p.object||"")+'" placeholder="Жилой дом № 4, корпус 2"></label>'+
-    '<label>Договор №<input id="q4" value="'+esc(p.dogovor||"")+'" placeholder="17/26-СМР"></label>'+
-    '<label>Отчётный период<input id="q5" value="'+esc(cur)+'"></label>'+
-    '<label>Накопление с начала работ, ₽<input id="q6" type="number" value="'+(p.accum||0)+'"></label>'+
-    '<label>Сумма договора, ₽ <span style="opacity:.5">(если есть)</span><input id="q7" type="number" value="'+(p.dogSum||"")+'"></label>'+
-    '<label>НДС<select id="q8"><option value="1"'+(p.nds!==false?" selected":"")+'>20%</option><option value="0"'+(p.nds===false?" selected":"")+'>без НДС</option></select></label>'+
+    '<label>Подрядчик<input autocomplete="off" id="q1" value="'+esc(p.contractor||"")+'" placeholder="ООО «СтройУслуга»"></label>'+
+    '<label>Заказчик / генподрядчик<input autocomplete="off" id="q2" value="'+esc(p.client||"")+'" placeholder="ООО «ГенСтройИнвест»"></label>'+
+    '<label>Объект<input autocomplete="off" id="q3" value="'+esc(p.object||"")+'" placeholder="Жилой дом № 4, корпус 2"></label>'+
+    '<label>Договор №<input autocomplete="off" id="q4" value="'+esc(p.dogovor||"")+'" placeholder="17/26-СМР"></label>'+
+    '<label>Отчётный период<input autocomplete="off" id="q5" value="'+esc(cur)+'"></label>'+
+    '<label>Накопление с начала работ, ₽<input autocomplete="off" id="q6" type="number" value="'+(p.accum||0)+'"></label>'+
+    '<label>Сумма договора, ₽ <span style="opacity:.5">(если есть)</span><input autocomplete="off" id="q7" type="number" value="'+(p.dogSum||"")+'"></label>'+
+    '<label>НДС<select autocomplete="off" id="q8"><option value="1"'+(p.nds!==false?" selected":"")+'>20%</option><option value="0"'+(p.nds===false?" selected":"")+'>без НДС</option></select></label>'+
     '<button class="btn-cyan" id="qOk" type="button">Запустить проверку</button></div>');
   m.querySelector("#qOk").addEventListener("click",function(){
     state.params={
@@ -812,6 +814,20 @@ function finish(){
 /* ============ загрузка ============ */
 $("upBtn").addEventListener("click",function(){$("fileIn").click()});
 $("photoBtn").addEventListener("click",function(){$("photoIn").click()});
+$("restoreBtn").addEventListener("click",function(){
+  try{
+    var rows=JSON.parse(localStorage.getItem("ks23.data")||"[]");
+    if(!Array.isArray(rows)||!rows.length){toast("Сохранённой работы не нашлось");return}
+    setDataFromRows(rows);
+    $("restoreLine").hidden=true;
+    openEditor();
+    toast("Таблица восстановлена — проверьте и нажмите «Готово»");
+  }catch(e){toast("Не удалось восстановить таблицу")}
+});
+$("restoreDrop").addEventListener("click",function(){
+  try{localStorage.removeItem("ks23.data")}catch(e){}
+  $("restoreLine").hidden=true;
+});
 $("fileIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
 $("photoIn").addEventListener("change",function(){var f=Array.prototype.slice.call(this.files||[]);this.value="";handleFiles(f)});
 $("demoBtn").addEventListener("click",function(){
@@ -859,6 +875,14 @@ function loadScript(src){
 }
 function handleFiles(files){
   if(!files.length)return;
+  var heic=files.filter(function(f){return /image\/(heic|heif)/i.test(f.type)||/\.(heic|heif)$/i.test(f.name)});
+  if(heic.length){
+    openAgent();
+    chatAdd("a","Файл «"+esc(heic[0].name)+"» в формате HEIC. Браузер его не открывает.<br>На iPhone: Настройки → Камера → Форматы → «Наиболее совместимый», затем сфотографируйте снова. Либо отправьте фото как JPG."+retryHtml());
+    bindRetry();
+    files=files.filter(function(f){return heic.indexOf(f)<0});
+    if(!files.length)return;
+  }
   var imgs=files.filter(isImage),rest=files.filter(function(f){return !isImage(f)});
   var need=imgs.length?(!window.Tesseract?"vendor/tesseract.min.js":null):(rest.some(isSheet)&&!window.XLSX?"vendor/xlsx.full.min.js":null);
   if(need){
@@ -955,6 +979,21 @@ function getOcrWorker(){
   });
   return ocrWorkerP;
 }
+function grayStretch(ctx,w,h){
+  var img=ctx.getImageData(0,0,w,h),d=img.data,hist=new Uint32Array(256),i;
+  for(i=0;i<d.length;i+=4)hist[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]++;
+  var total=d.length/4,t=total*0.02,lo=0,hi=255,acc=0;
+  for(i=0;i<256;i++){acc+=hist[i];if(acc>=t){lo=i;break}}
+  acc=0;for(i=255;i>=0;i--){acc+=hist[i];if(acc>=t){hi=i;break}}
+  if(hi<=lo)return;
+  var sc=255/(hi-lo);
+  for(i=0;i<d.length;i+=4){
+    var l=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8,v=(l-lo)*sc;
+    if(v<0)v=0;else if(v>255)v=255;
+    d[i]=d[i+1]=d[i+2]=v;
+  }
+  ctx.putImageData(img,0,0);
+}
 function prepImage(file){
   return readFileBuf(file).then(function(buf){
     var blob=new Blob([buf],{type:file.type||"image/jpeg"});
@@ -969,6 +1008,7 @@ function prepImage(file){
           var ctx=c.getContext("2d");
           ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
           ctx.drawImage(img,0,0,c.width,c.height);
+          try{grayStretch(ctx,c.width,c.height)}catch(e){}
           try{cleanLines(ctx,c.width,c.height)}catch(e){}
           c.toBlob(function(b){res(b||blob)},"image/jpeg",.95);
         }catch(e){res(blob)}
@@ -1129,6 +1169,7 @@ function rowsFromTsv(tsv){
 /* ============ редактор таблицы ============ */
 var ED_HEADERS=["Наименование","Ед.","Кол-во","Цена","Сумма","Код"];
 function setDataFromRows(rows){
+  try{localStorage.setItem("ks23.data",JSON.stringify(rows.map(function(r){return {code:r.code,name:r.name,unit:r.unit,qty:r.qty,price:r.price,sum:r.sum}})))}catch(e){}
   state.data={
     headers:ED_HEADERS,
     map:{name:0,unit:1,qty:2,price:3,sum:4,code:5},
@@ -1201,7 +1242,9 @@ $("drawerBg").addEventListener("click",closeDrawer);
 $("drawerClose").addEventListener("click",closeDrawer);
 $("resetBtn").addEventListener("click",function(){
   try{localStorage.removeItem("ks23-params")}catch(e){}
+  try{localStorage.removeItem("ks23.data")}catch(e){}
   state.data=null;state.form=null;state.docs=[];state.params={};
+  $("restoreLine").hidden=true;
   $("docs").innerHTML="";$("chkList").innerHTML="";$("chat").innerHTML="";
   $("formNote").hidden=true;
   $("step2").hidden=true;$("step3").hidden=true;$("step1").hidden=false;setStep(1);
