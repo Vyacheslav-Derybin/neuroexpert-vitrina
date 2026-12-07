@@ -44,11 +44,11 @@ h2{letter-spacing:-.048em;line-height:1.1}
 .hero,.page-hero,main>section:first-of-type{position:relative;isolation:isolate}
 
 /* ============ 2a. Живой фон — канвас героя (live.js) ============ */
-/* Слой под контентом и над фоном героя; рисуется в 4 раза мельче
-   экрана и растягивается — мягкость без filter:blur. */
+/* Слой под контентом, над ауророй героя и сферами .au-orb (z −2).
+   Точки-частицы рисуются в CSS-пикселях с DPR-масштабом — резкие. */
 .live-bg{
   position:absolute;inset:0;width:100%;height:100%;
-  z-index:-2;pointer-events:none;
+  z-index:-1;pointer-events:none;
 }
 
 html[data-theme="glass"] .hero{
@@ -99,7 +99,7 @@ main>section:first-of-type::before{
 
 /* плавающие световые сферы — реальные элементы, двигаются через apple.js */
 .au-orb{
-  position:absolute;left:50%;top:50%;z-index:-1;pointer-events:none;border-radius:50%;
+  position:absolute;left:50%;top:50%;z-index:-2;pointer-events:none;border-radius:50%;
   filter:blur(60px);will-change:transform;opacity:.9;
   transform:translate3d(-50%,-50%,0);
 }

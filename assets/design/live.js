@@ -1,11 +1,15 @@
-/* Живой фон героя (live.js) — эталон wade.is.
-   Канвас-слой под контентом героя:
-   - тёмная тема «Стекло»: аурора — ленты света и медленно восходящие искры;
-   - светлая тема «Чертёж»: дышащие тёплые пятна на бумаге (terracotta/olive).
-   Рисуем в SCALE раза мельче экрана и растягиваем — мягкость и экономия
-   бесплатно. Кадр ≤30 fps, пауза когда герой вне экрана или вкладка скрыта,
-   prefers-reduced-motion — один статичный кадр.
-   Цвета дублируют палитру ауроры из apple.css (там же их источник). */
+/* Живой фон героя (live.js) — механизм wade.is: тысячи мелких кусочков,
+   которые появляются при скролле и собираются в изображение.
+   Инженерная версия: точки-частицы собираются В ЧЕРТЁЖ — геометрия целей
+   берётся из SVG-чертежа фундамента (.bp) на главной; на внутренних
+   страницах чертежа нет — там живой дрейфующий поле-пыль с бегущей волной.
+   - тёмная тема «Стекло»: холодные точки (cyan/white, редкие magenta),
+     composite 'lighter', свечение;
+   - светлая тема «Чертёж»: чернильные точки + терракотовые акценты на бумаге.
+   Скролл-привязка: progress = scrollY / (0.85 * высота героя), у каждой
+   частицы свой сдвиг (stagger) — сборка выглядит живой, не машинной.
+   ≤30 fps, пауза вне экрана/на скрытой вкладке,
+   prefers-reduced-motion — собранный статичный кадр. */
 (function () {
   'use strict';
 
@@ -19,121 +23,158 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  var SCALE = 0.25;
-  var FRAME_MS = 33; /* ~30 fps: движение медленное, больше не нужно */
+  var FRAME_MS = 33; /* ~30 fps */
+  var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   var W = 0, H = 0, raf = 0, last = 0;
   var t0 = performance.now();
   var inView = true, pageVisible = !document.hidden;
+  var scrollY = window.pageYOffset || 0;
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var parts = [];
+  var targets = [];
+  var glowSprite = null;
 
   function theme() {
     return document.documentElement.getAttribute('data-theme') === 'glass' ? 'glass' : 'drawing';
   }
 
-  /* Палитры: glass — cyan/magenta как аурора героя в apple.css;
-     drawing — терракота и зелёный из tokens.css, альфы на порядок ниже. */
+  /* Палитры. Источник истины для glass — аурора героя в apple.css
+     (cyan #00d4ff, magenta #ff0080); для drawing — токены tokens.css. */
   var P = {
     glass: {
       dark: true,
-      ribbons: [
-        { c: '0,212,255',   base: 0.30, amp: 0.10, freq: 2.1, speed: 0.045, phase: 0.0, w: 0.17, a: 0.10 },
-        { c: '255,0,128',   base: 0.56, amp: 0.12, freq: 1.6, speed: 0.032, phase: 2.1, w: 0.13, a: 0.07 },
-        { c: '122,92,255',  base: 0.76, amp: 0.08, freq: 2.6, speed: 0.055, phase: 4.2, w: 0.10, a: 0.06 }
-      ],
-      blobs: [
-        [0, 212, 255, 0.13],
-        [255, 0, 128, 0.07]
-      ],
-      spark: '223,244,255',
-      sparks: 44
+      dots: ['224,244,255', '224,244,255', '224,244,255', '0,212,255', '0,212,255', '255,0,128', '122,92,255'],
+      alpha: 0.85, glow: 0.5
     },
     drawing: {
       dark: false,
-      ribbons: [],
-      blobs: [
-        [217, 72, 28, 0.045],
-        [31, 77, 59, 0.035],
-        [217, 72, 28, 0.028]
-      ],
-      spark: null,
-      sparks: 0
+      dots: ['21,21,16', '21,21,16', '21,21,16', '217,72,28', '217,72,28', '31,77,59'],
+      alpha: 0.55, glow: 0
     }
   };
 
-  /* Искры: позиции нормализованы 0..1, разрешение на них не влияет. */
-  var sparkList = [];
-  for (var s = 0; s < 60; s++) {
-    sparkList.push({
-      x: Math.random(), y: Math.random(),
-      r: 0.6 + Math.random() * 1.4,
-      sp: 0.004 + Math.random() * 0.010,
-      tw: 0.4 + Math.random() * 0.9,
-      ph: Math.random() * Math.PI * 2
-    });
+  /* Спрет свечения: радиальный градиент в маленьком канвасе,
+     drawImage вместо shadowBlur — дёшево. */
+  function makeGlow(color) {
+    var s = document.createElement('canvas');
+    s.width = s.height = 24;
+    var g = s.getContext('2d');
+    var gr = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+    gr.addColorStop(0, 'rgba(' + color + ',.5)');
+    gr.addColorStop(1, 'rgba(' + color + ',0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 24, 24);
+    return s;
   }
 
-  function blobPos(i, t) {
-    var per = 16 + i * 7; /* период 16–30 с — медленное дыхание */
-    var a = (t / per) * Math.PI * 2;
+  /* Цели-точки: сэмплируем пути SVG-чертежа (.bp) с нормализацией 0..1.
+     Шаг подобран под desired — итоговое число частиц ≈ desired. */
+  function sampleTargets(desired) {
+    var svg = HOST.querySelector('svg.bp');
+    targets = [];
+    if (!svg || !svg.querySelector) return;
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width) return;
+    var paths = svg.querySelectorAll('path, circle');
+    var lens = [], total = 0, i, l;
+    for (i = 0; i < paths.length; i++) {
+      try { l = paths[i].getTotalLength(); } catch (e) { l = 0; }
+      lens.push(l); total += l;
+    }
+    if (total <= 0) return;
+    for (i = 0; i < paths.length; i++) {
+      var n = Math.max(4, Math.round(desired * lens[i] / total));
+      var step = lens[i] / n;
+      for (var k = 0; k <= n; k += step) {
+        var pt;
+        try { pt = paths[i].getPointAtLength(Math.min(k, lens[i])); } catch (e) { continue; }
+        targets.push({ x: pt.x / vb.width, y: pt.y / vb.height });
+      }
+    }
+  }
+
+  /* Раскладка чертежа внутри героя: справа по центру, крупно. */
+  function targetRect() {
+    var w = Math.min(HOST.clientWidth * 0.78, 860);
+    var h = w * 0.75; /* viewBox 400x300 */
+    if (h > HOST.clientHeight * 0.92) { h = HOST.clientHeight * 0.92; w = h / 0.75; }
     return {
-      x: W * (0.5 + 0.42 * Math.sin(a + i * 2.4)),
-      y: H * (0.45 + 0.40 * Math.cos(a * 0.8 + i * 1.7)),
-      r: Math.max(W, H) * (0.30 + 0.08 * i)
+      x: HOST.clientWidth - w - Math.min(HOST.clientWidth * 0.04, 40),
+      y: (HOST.clientHeight - h) / 2,
+      w: w, h: h
     };
   }
 
-  function drawRibbon(rb, t) {
-    var steps = 26;
-    ctx.beginPath();
-    for (var k = 0; k <= steps; k++) {
-      var u = k / steps;
-      var x = u * W;
-      var y = H * (rb.base
-        + rb.amp * Math.sin(u * Math.PI * 2 * rb.freq + t * rb.speed * Math.PI * 2 + rb.phase)
-        + rb.amp * 0.5 * Math.sin(u * Math.PI * 2 * rb.freq * 2.3 - t * rb.speed * 1.7 * Math.PI * 2));
-      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  function build() {
+    var area = HOST.clientWidth * HOST.clientHeight;
+    var desired = Math.round(Math.max(500, Math.min(2200, area / 520)));
+    sampleTargets(targets.length ? targets.length : desired);
+    var rect = targets.length ? targetRect() : null;
+
+    parts = [];
+    for (var i = 0; i < desired; i++) {
+      var onShape = targets.length > 0;
+      var tg = onShape ? targets[i % targets.length] : null;
+      parts.push({
+        /* разброс: по всей ширине героя, чуть выше центра */
+        sx: Math.random(),
+        sy: 0.15 + Math.random() * 0.8,
+        /* цель (0..1 в rect) */
+        tx: tg ? rect.x + tg.x * rect.w : 0,
+        ty: tg ? rect.y + tg.y * rect.h : 0,
+        onShape: onShape,
+        /* stagger: чем дальше точка от центра будущего чертежа, тем позже летит */
+        delay: Math.random() * 0.55,
+        jx: Math.random() * Math.PI * 2, /* фазы дрожания */
+        jy: Math.random() * Math.PI * 2,
+        ja: 0.6 + Math.random() * 1.6,   /* амплитуда дрожания, px */
+        js: 0.4 + Math.random() * 1.2,   /* скорость дрожания */
+        sz: 1 + Math.random() * 1.6,
+        c: P[theme()].dots[(Math.random() * P[theme()].dots.length) | 0],
+        glow: Math.random() < 0.09
+      });
     }
-    var g = ctx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, 'rgba(' + rb.c + ',0)');
-    g.addColorStop(0.5, 'rgba(' + rb.c + ',' + rb.a + ')');
-    g.addColorStop(1, 'rgba(' + rb.c + ',0)');
-    ctx.strokeStyle = g;
-    ctx.lineWidth = Math.max(2, H * rb.w);
-    ctx.lineCap = 'round';
-    ctx.stroke();
+    if (!glowSprite) glowSprite = makeGlow('160,225,255');
   }
+
+  function ease(x) { return x * x * (3 - 2 * x); } /* smoothstep */
 
   function draw(now) {
     var t = (now - t0) / 1000;
     var pal = P[theme()];
+    var heroH = HOST.clientHeight || 1;
+    var prog = reduceMQ.matches ? 1 : Math.max(0, Math.min(1, scrollY / (heroH * 0.85)));
+
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = pal.dark ? 'lighter' : 'source-over';
 
-    var i, b, bl, g, pos;
-    for (i = 0; i < pal.ribbons.length; i++) drawRibbon(pal.ribbons[i], t);
-
-    for (b = 0; b < pal.blobs.length; b++) {
-      bl = pal.blobs[b];
-      pos = blobPos(b, t);
-      g = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, pos.r);
-      g.addColorStop(0, 'rgba(' + bl[0] + ',' + bl[1] + ',' + bl[2] + ',' + bl[3] + ')');
-      g.addColorStop(1, 'rgba(' + bl[0] + ',' + bl[1] + ',' + bl[2] + ',0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-    }
-
-    if (pal.sparks) {
-      var n = Math.min(pal.sparks, sparkList.length);
-      var scale = W / 320;
-      for (i = 0; i < n; i++) {
-        var sp = sparkList[i];
-        var yy = (sp.y - t * sp.sp) % 1;
-        if (yy < 0) yy += 1;
-        var alpha = 0.18 + 0.5 * (0.5 + 0.5 * Math.sin(t * sp.tw + sp.ph));
-        ctx.fillStyle = 'rgba(' + pal.spark + ',' + alpha.toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(sp.x * W, yy * H, Math.max(0.5, sp.r * scale), 0, Math.PI * 2);
-        ctx.fill();
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      var x, y;
+      if (p.onShape) {
+        var lp = ease(Math.max(0, Math.min(1, (prog - p.delay) / (1 - p.delay))));
+        var bx = p.sx * W, by = p.sy * H;
+        x = bx + (p.tx - bx) * lp;
+        y = by + (p.ty - by) * lp;
+        /* дрожание: сильное в разлёте, тихое в сборке */
+        var amp = p.ja * (1.6 - lp);
+        x += Math.sin(t * p.js + p.jx) * amp;
+        y += Math.cos(t * p.js * 0.9 + p.jy) * amp;
+      } else {
+        /* нет чертежа: поле-пыль с бегущей волной */
+        x = p.sx * W + Math.sin(t * p.js * 0.5 + p.jx) * p.ja * 2;
+        y = p.sy * H + Math.sin(t * 0.5 + p.sx * 9 + p.jy) * 6;
+      }
+      var a = pal.alpha * (p.onShape ? (0.25 + 0.75 * Math.min(1, prog * 1.4)) : 0.5)
+            * (0.6 + 0.4 * Math.sin(t * p.js + p.jx));
+      if (a <= 0.02) continue;
+      ctx.fillStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
+      var s = p.sz * (p.onShape ? 1 : 0.8);
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      if (p.glow && pal.glow && glowSprite) {
+        ctx.globalAlpha = pal.glow * 0.5;
+        ctx.drawImage(glowSprite, x - 12, y - 12, 24, 24);
+        ctx.globalAlpha = 1;
       }
     }
     ctx.globalCompositeOperation = 'source-over';
@@ -147,19 +188,28 @@
 
   function kick() {
     if (!raf && inView && pageVisible && !reduceMQ.matches) raf = requestAnimationFrame(loop);
-    else if (reduceMQ.matches) draw(t0 + 9000); /* статичный кадр: удачная фаза волн */
+    else if (reduceMQ.matches) draw(t0 + 9000);
   }
 
   function resize() {
     var r = HOST.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return;
-    W = Math.max(2, Math.round(r.width * SCALE));
-    H = Math.max(2, Math.round(r.height * SCALE));
+    W = Math.round(r.width * DPR);
+    H = Math.round(r.height * DPR);
     canvas.width = W;
     canvas.height = H;
+    canvas.style.width = r.width + 'px';
+    canvas.style.height = r.height + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    W = r.width; H = r.height; /* логика в CSS-пикселях */
+    build();
     draw(performance.now());
     kick();
   }
+
+  window.addEventListener('scroll', function () {
+    scrollY = window.pageYOffset || 0;
+  }, { passive: true });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -173,15 +223,20 @@
     if (pageVisible) kick();
   });
 
-  document.addEventListener('DOMContentLoaded', resize);
   if (document.readyState !== 'loading') resize();
+  else document.addEventListener('DOMContentLoaded', resize);
   window.addEventListener('resize', resize, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(HOST);
 
-  /* Смена темы: перерисовать под новую палитру (в т.ч. статичный кадр). */
-  new MutationObserver(kick).observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-theme']
-  });
+  new MutationObserver(function () {
+    /* смена темы: перекрасить частицы под новую палитру */
+    var pal = P[theme()];
+    for (var i = 0; i < parts.length; i++) {
+      parts[i].c = pal.dots[(Math.random() * pal.dots.length) | 0];
+    }
+    kick();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   reduceMQ.addEventListener
     ? reduceMQ.addEventListener('change', kick)
     : reduceMQ.addListener(kick);
