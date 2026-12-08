@@ -14,10 +14,22 @@
   const burger = document.querySelector(".fin-burger");
   const mnav = document.getElementById("fin-mnav");
   if (burger && mnav) {
+    let menuTimer = 0;
     const setMenu = (open) => {
+      clearTimeout(menuTimer);
       burger.setAttribute("aria-expanded", String(open));
-      mnav.hidden = !open;
-      mnav.classList.toggle("is-open", open);
+      if (open) {
+        mnav.hidden = false;
+        mnav.classList.remove("is-closing");
+        mnav.classList.add("is-open");
+      } else {
+        mnav.classList.remove("is-open");
+        mnav.classList.add("is-closing");
+        menuTimer = setTimeout(() => {
+          mnav.hidden = true;
+          mnav.classList.remove("is-closing");
+        }, 160);
+      }
     };
     burger.addEventListener("click", () => setMenu(mnav.hidden));
     mnav.addEventListener("click", (e) => {
@@ -78,7 +90,7 @@
           const x = rel * step + extra;
           const rotY = -rel * (rotBase / 6) * (1 - z / -330);
           const scale = 1 - abs * 0.075;
-          const opacity = abs === 0 ? 1 : abs === 1 ? 0.9 : abs === 2 ? 0.4 : 0;
+          const opacity = abs === 0 ? 1 : 0.92;
           slide.style.transform =
             "translate(-50%,-50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + rotY + "deg) scale(" + scale * scaleFactor + ")";
           slide.style.opacity = String(opacity);
