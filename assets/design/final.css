@@ -90,6 +90,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html { background: var(--paper); }
+
 body {
   margin: 0;
   overflow-x: clip;
@@ -97,7 +99,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--paper);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -310,6 +312,21 @@ b, strong { font-weight: 600; }
 
 /* ── Hero ──────────────────────────────────────────── */
 
+/* Бесшовный лист: fixed-канвас на весь экран, контент едет поверх. */
+.fin-gl {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fin-gl-on .fin-hero { background: none; }
+.fin-gl-on .fin-gear,
+.fin-gl-on .fin-sheen,
+.fin-gl-on .fin-mote { display: none; }
+
 .fin-hero {
   position: relative;
   padding-top: calc(var(--head) + clamp(12px, 2.4vh, 30px));
@@ -341,9 +358,9 @@ b, strong { font-weight: 600; }
   width: clamp(260px, 30vw, 560px);
   height: auto;
   color: var(--steel);
-  opacity: 0.32;
+  opacity: 0.42;
   transform-origin: 50% 50%;
-  animation: fin-spin 160s linear infinite;
+  animation: fin-spin 60s linear infinite;
   will-change: transform;
 }
 .fin-gear.g1 { left: -10%; bottom: -10%; }
@@ -351,16 +368,16 @@ b, strong { font-weight: 600; }
   right: -9%;
   top: 34%;
   width: clamp(200px, 24vw, 430px);
-  opacity: 0.24;
-  animation-duration: 110s;
+  opacity: 0.3;
+  animation-duration: 45s;
   animation-direction: reverse;
 }
 .fin-gear.g3 {
   left: 12%;
   top: -12%;
   width: clamp(140px, 14vw, 260px);
-  opacity: 0.16;
-  animation-duration: 84s;
+  opacity: 0.2;
+  animation-duration: 38s;
 }
 
 .fin-sheen {
@@ -369,9 +386,9 @@ b, strong { font-weight: 600; }
   left: 0;
   width: 46%;
   height: 140%;
-  background: linear-gradient(100deg, transparent 0%, var(--sheen-28) 45%, var(--sheen-30) 55%, transparent 100%);
+  background: linear-gradient(100deg, transparent 0%, var(--sheen-30) 42%, var(--sheen-65) 52%, var(--sheen-28) 62%, transparent 100%);
   transform: rotate(8deg) translateX(-90%);
-  animation: fin-sheen 26s ease-in-out infinite;
+  animation: fin-sheen 13s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -385,6 +402,7 @@ b, strong { font-weight: 600; }
   background: var(--steel-2);
   opacity: 0.5;
   animation: fin-drift var(--mdur) ease-in-out var(--mdelay) infinite alternate;
+  transform: translateZ(0);
   will-change: transform;
 }
 
@@ -409,6 +427,17 @@ b, strong { font-weight: 600; }
   height: 100%;
   color: var(--blue-2);
   opacity: 0.32;
+}
+.fin-guides path {
+  stroke-dasharray: 2 10;
+  animation: fin-march 5s linear infinite;
+}
+.fin-guides path:nth-of-type(2) { animation-duration: 7.3s; }
+.fin-guides path:nth-of-type(3) { animation-duration: 6.1s; }
+.fin-guides path:nth-of-type(5) { animation-duration: 8.4s; }
+
+@keyframes fin-march {
+  to { stroke-dashoffset: -12; }
 }
 
 .fin-dim {
