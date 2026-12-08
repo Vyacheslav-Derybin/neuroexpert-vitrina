@@ -2,49 +2,6 @@
 (() => {
   "use strict";
 
-  /* ── Фон-видео ─────────────────────────────────────── */
-
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const heroVideo = document.querySelector(".fin-hero-video");
-
-  if (heroVideo) {
-    // Финальный кадр: заголовок уже собран.
-    const showFinal = () => {
-      const seek = () => {
-        try {
-          heroVideo.removeAttribute("poster");
-          heroVideo.currentTime = Math.max(0, heroVideo.duration - 0.05);
-          heroVideo.pause();
-        } catch (_) {}
-      };
-      if (heroVideo.readyState >= 1) seek();
-      else heroVideo.addEventListener("loadedmetadata", seek, { once: true });
-    };
-
-    heroVideo.addEventListener("playing", () => heroVideo.removeAttribute("poster"), { once: true });
-
-    if (reduce) {
-      heroVideo.removeAttribute("autoplay");
-      showFinal();
-    } else {
-      const started = heroVideo.play();
-      if (started && started.catch) started.catch(showFinal);
-    }
-
-    // Не гонять декодер, когда hero вне экрана.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) {
-            heroVideo.pause();
-          } else if (!reduce && !heroVideo.ended && heroVideo.paused) {
-            heroVideo.play().catch(() => {});
-          }
-        });
-      }, { threshold: 0 }).observe(heroVideo);
-    }
-  }
-
   /* ── Шапка ─────────────────────────────────────────── */
 
   const head = document.querySelector(".fin-head");

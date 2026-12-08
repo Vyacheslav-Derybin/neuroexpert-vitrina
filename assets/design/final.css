@@ -331,13 +331,10 @@ b, strong { font-weight: 600; }
   pointer-events: none;
   color: var(--line-3);
 }
-.fin-hero-video {
+.fin-motion {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  overflow: clip;
 }
 .fin-gear {
   position: absolute;
@@ -345,10 +342,65 @@ b, strong { font-weight: 600; }
   height: auto;
   color: var(--steel);
   opacity: 0.32;
+  transform-origin: 50% 50%;
+  animation: fin-spin 160s linear infinite;
+  will-change: transform;
 }
 .fin-gear.g1 { left: -10%; bottom: -10%; }
-.fin-gear.g2 { right: -9%; top: 34%; width: clamp(200px, 24vw, 430px); opacity: 0.24; }
-.fin-gear.g3 { display: none; }
+.fin-gear.g2 {
+  right: -9%;
+  top: 34%;
+  width: clamp(200px, 24vw, 430px);
+  opacity: 0.24;
+  animation-duration: 110s;
+  animation-direction: reverse;
+}
+.fin-gear.g3 {
+  left: 12%;
+  top: -12%;
+  width: clamp(140px, 14vw, 260px);
+  opacity: 0.16;
+  animation-duration: 84s;
+}
+
+.fin-sheen {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 46%;
+  height: 140%;
+  background: linear-gradient(100deg, transparent 0%, var(--sheen-28) 45%, var(--sheen-30) 55%, transparent 100%);
+  transform: rotate(8deg) translateX(-90%);
+  animation: fin-sheen 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fin-mote {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--steel-2);
+  opacity: 0.5;
+  animation: fin-drift var(--mdur) ease-in-out var(--mdelay) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes fin-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fin-sheen {
+  0% { transform: rotate(8deg) translateX(-90%); opacity: 0; }
+  18% { opacity: 0.55; }
+  50% { transform: rotate(8deg) translateX(80%); opacity: 0.5; }
+  82% { opacity: 0.2; }
+  100% { transform: rotate(8deg) translateX(240%); opacity: 0; }
+}
+@keyframes fin-drift {
+  to { transform: translate(var(--mdx), var(--mdy)); }
+}
 
 .fin-guides {
   position: absolute;
@@ -373,11 +425,29 @@ b, strong { font-weight: 600; }
 
 .fin-hero-in { position: relative; }
 
-/* Место под фон-надпись: её нарисует оператор, здесь только броня. */
-.fin-hero-plate {
-  min-height: clamp(180px, max(20.7vw, 30dvh) - 48px, 520px);
-  margin-bottom: clamp(6px, 1.4dvh, 14px);
+.fin-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02em;
+  margin: 0;
+  font-size: clamp(38px, min(8vw, 15vh), 138px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink-2);
+  text-shadow:
+    0 -1px 0 var(--sheen-65),
+    0 1px 0 var(--sheen-30),
+    0 2px 0 var(--metal-e1),
+    0 3px 0 var(--metal-e3),
+    0 4px 1px var(--metal-e5),
+    0 18px 30px var(--metal-shadow);
 }
+.fin-title span { display: block; white-space: nowrap; }
 
 .fin-sub {
   display: flex;
@@ -1399,14 +1469,6 @@ b, strong { font-weight: 600; }
 }
 
 @media (max-width: 700px) {
-  .fin-hero-video {
-    top: var(--head);
-    height: 41vw;
-    object-position: top center;
-    -webkit-mask-image: linear-gradient(to bottom, var(--pure) calc(100% - 22px), transparent);
-    mask-image: linear-gradient(to bottom, var(--pure) calc(100% - 22px), transparent);
-  }
-  .fin-hero-plate { min-height: calc(20.7vw + 6px); margin-bottom: 0; }
   .fin-gear.g2 { display: none; }
   .fin-sub { flex-direction: column; gap: 3px; font-size: 14px; }
   .fin-sub i { display: none; }

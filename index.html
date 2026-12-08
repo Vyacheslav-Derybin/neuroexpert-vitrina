@@ -44,7 +44,7 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261208n">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261208o">
 </head>
 <body>
 
@@ -126,7 +126,18 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 <section class="fin-hero" aria-labelledby="fin-title">
   <div class="fin-hero-bg" aria-hidden="true">
-    <video class="fin-hero-video" src="/assets/media/hero-bg.mp4" poster="/assets/media/hero-poster.webp" autoplay muted playsinline preload="auto" tabindex="-1" disablepictureinpicture></video>
+    <div class="fin-motion">
+      <svg class="fin-gear g1" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
+      <svg class="fin-gear g2" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
+      <svg class="fin-gear g3" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
+      <span class="fin-sheen"></span>
+      <span class="fin-mote" style="--mx:18%;--my:64%;--mdx:26px;--mdy:-16px;--mdur:23s;--mdelay:-4s"></span>
+      <span class="fin-mote" style="--mx:72%;--my:22%;--mdx:-22px;--mdy:20px;--mdur:31s;--mdelay:-11s"></span>
+      <span class="fin-mote" style="--mx:84%;--my:71%;--mdx:-30px;--mdy:-24px;--mdur:27s;--mdelay:-2s"></span>
+      <span class="fin-mote" style="--mx:34%;--my:30%;--mdx:18px;--mdy:26px;--mdur:35s;--mdelay:-17s"></span>
+      <span class="fin-mote" style="--mx:56%;--my:82%;--mdx:-16px;--mdy:-20px;--mdur:29s;--mdelay:-8s"></span>
+      <span class="fin-mote" style="--mx:9%;--my:26%;--mdx:24px;--mdy:14px;--mdur:33s;--mdelay:-13s"></span>
+    </div>
     <svg class="fin-guides" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
       <path d="M-30 720 640 -40" vector-effect="non-scaling-stroke"/>
       <path d="M1470 680 880 -40" vector-effect="non-scaling-stroke"/>
@@ -140,8 +151,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </div>
 
   <div class="fin-wrap fin-hero-in">
-    <h1 class="sr-only" id="fin-title">Автоматизация процессов</h1>
-    <div class="fin-hero-plate" aria-hidden="true"></div>
+    <h1 class="fin-title" id="fin-title"><span>Автоматизация</span><span>процессов</span></h1>
 
     <p class="fin-sub">
       <span>Запуск за 3-5 дней</span><i>//</i>
@@ -701,6 +711,6 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </style>
 </noscript>
 
-<script src="/assets/design/final.js?v=20261208n" defer></script>
+<script src="/assets/design/final.js?v=20261208o" defer></script>
 </body>
 </html>
