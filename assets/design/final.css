@@ -365,74 +365,17 @@ b, strong { font-weight: 600; }
 
 .fin-hero-in { position: relative; }
 
-.fin-kicker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 2vw, 26px);
-  font-family: var(--fm);
-  font-size: clamp(9.5px, 0.78vw, 11.5px);
-  color: var(--ink-3);
-  text-align: center;
+/* Место под фон-надпись: её нарисует оператор, здесь только броня. */
+.fin-hero-plate {
+  min-height: clamp(150px, 30dvh, 268px);
+  margin-bottom: clamp(6px, 1.4dvh, 14px);
 }
-.fin-kicker::before,
-.fin-kicker::after {
-  content: "";
-  width: clamp(28px, 7vw, 110px);
-  height: 1px;
-  background: var(--line-2);
-}
-
-.fin-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin-top: clamp(10px, 2vh, 24px);
-  padding-block: 4px;
-}
-.fin-stage canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transition: opacity 0.45s var(--ease);
-}
-
-.fin-metal {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.02em;
-  font-size: clamp(58px, min(6.9vw, 14.5vh), 132px);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-align: center;
-  color: var(--metal);
-  text-shadow:
-    1px 1px 0 var(--metal-e1),
-    2px 2px 0 var(--metal-e2),
-    3px 3px 0 var(--metal-e3),
-    4px 4px 0 var(--metal-e4),
-    5px 5px 0 var(--metal-e5),
-    6px 6px 0 var(--metal-e6),
-    7px 7px 0 var(--metal-e7),
-    8px 8px 0 var(--metal-e8),
-    9px 9px 0 var(--metal-e9),
-    13px 15px 22px var(--metal-shadow);
-  transition: opacity 0.6s var(--ease);
-}
-.fin-metal span { display: block; white-space: nowrap; }
-.fin-js .fin-metal { opacity: 0; }
-.fin-js .fin-metal.is-ready { opacity: 1; }
 
 .fin-sub {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 6px clamp(10px, 1.6vw, 22px);
   margin-top: clamp(12px, 2.2vh, 24px);
   font-size: clamp(14px, 1.25vw, 18px);
@@ -1448,11 +1391,9 @@ b, strong { font-weight: 600; }
 }
 
 @media (max-width: 700px) {
-  .fin-metal { font-size: 8.9vw; letter-spacing: -0.035em; }
   .fin-gear.g2 { display: none; }
   .fin-sub { flex-direction: column; gap: 3px; font-size: 14px; }
   .fin-sub i { display: none; }
-  .fin-kicker { gap: 8px; }
   .fin-viewport { height: clamp(300px, 62vw, 400px); }
   .fin-slide { width: min(74vw, 320px); }
   .fin-ctrl { flex-direction: column-reverse; gap: 12px; }
@@ -1491,9 +1432,6 @@ b, strong { font-weight: 600; }
   }
   .fin-burger i { display: none; }
   .fin-hero { padding-top: calc(var(--head) + 8px); }
-  .fin-kicker { font-size: 8.5px; }
-  .fin-kicker::before,
-  .fin-kicker::after { display: none; }
   .fin-viewport { height: clamp(290px, 92vw, 380px); }
   .fin-slide { width: min(80vw, 320px); }
   .fin-arrow { width: 44px; height: 44px; }
@@ -1509,8 +1447,6 @@ b, strong { font-weight: 600; }
 
 @media (max-height: 760px) and (min-width: 900px) {
   .fin-hero { padding-top: calc(var(--head) + 6px); }
-  .fin-kicker { font-size: 9px; }
-  .fin-metal { font-size: clamp(58px, 12.6vh, 104px); }
   .fin-sub { margin-top: 10px; font-size: 14.5px; }
   .fin-carousel { margin-top: 10px; }
   .fin-viewport { height: clamp(230px, 36vh, 300px); }
@@ -1526,6 +1462,4 @@ b, strong { font-weight: 600; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .fin-js .fin-metal,
-  .fin-js .fin-metal span { opacity: 1; }
 }

@@ -44,14 +44,7 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261208i">
-<script>
-document.documentElement.classList.add("fin-js");
-setTimeout(function () {
-  var t = document.querySelector(".fin-metal");
-  if (t && !t.classList.contains("is-ready")) t.classList.add("is-ready");
-}, 4200);
-</script>
+<link rel="stylesheet" href="/assets/design/final.css?v=20261208j">
 </head>
 <body>
 
@@ -148,10 +141,8 @@ setTimeout(function () {
   </div>
 
   <div class="fin-wrap fin-hero-in">
-    <div class="fin-stage" data-stage>
-      <h1 class="fin-metal" id="fin-title"><span>Автоматизация</span><span>процессов</span></h1>
-      <canvas aria-hidden="true"></canvas>
-    </div>
+    <h1 class="sr-only">Автоматизация процессов</h1>
+    <div class="fin-hero-plate" aria-hidden="true"></div>
 
     <p class="fin-sub">
       <span>Запуск за 3-5 дней</span><i>//</i>
@@ -703,7 +694,6 @@ setTimeout(function () {
 
 <noscript>
   <style>
-   .fin-metal span{opacity:1!important}
    .fin-viewport{height:auto!important;perspective:none!important}
    .fin-track{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:16px!important}
    .fin-slide{position:static!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important}
