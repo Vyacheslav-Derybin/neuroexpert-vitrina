@@ -1270,23 +1270,6 @@ b, strong { font-weight: 600; }
 
 /* блог */
 
-.fin-posts { border-top: 1px solid var(--line-2); }
-.fin-post {
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) minmax(0, 0.8fr) 28px;
-  gap: 16px;
-  align-items: center;
-  min-height: 74px;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--line);
-  transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
-}
-.fin-post:hover { padding-inline: 12px; background: color-mix(in srgb, var(--panel) 65%, transparent); }
-.fin-post-num { font-family: var(--fm); font-size: 10px; color: var(--ink-3); }
-.fin-post h3 { font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; letter-spacing: -0.015em; }
-.fin-post p { font-size: 12.5px; color: var(--ink-3); }
-.fin-post svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-2); stroke-width: 1.5; transition: transform 0.25s var(--ease); }
-.fin-post:hover svg { transform: translateX(3px); }
 
 /* контакты */
 
@@ -1440,8 +1423,6 @@ b, strong { font-weight: 600; }
   .fin-process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .fin-about { grid-template-columns: 1fr; }
   .fin-portrait { max-width: 380px; }
-  .fin-post { grid-template-columns: 40px minmax(0, 1fr) 24px; }
-  .fin-post p { display: none; }
   .fin-verify-grid { grid-template-columns: 1fr; }
   .fin-sheetline span:nth-child(2) { display: none; }
 }
@@ -1494,7 +1475,6 @@ b, strong { font-weight: 600; }
   .fin-cta { height: 50px; font-size: 14px; }
   .fin-figures { gap: 22px; }
   .fin-sec h2 { font-size: clamp(28px, 9vw, 40px); }
-  .fin-post { grid-template-columns: 28px minmax(0, 1fr) 20px; gap: 10px; }
 }
 
 @media (max-width: 360px) {
