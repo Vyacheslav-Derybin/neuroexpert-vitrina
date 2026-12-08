@@ -1,6 +1,6 @@
 /* Hallmark · checked: 2026-12-08 · genre: technical · theme: custom
  * surface: absolute (paper #eff1f4, panels near-white)
- * posture: restrained · hero: metal type assembled from particles
+ * posture: restrained · hero: operator background film
  * nav: floating pill · footer: technical sheet strip
  * floor: 0 FAIL · fixed: 9 (19, 20, 26a, 34, 48, 54, 63, 67, 2b)
  * built: the project · redesign: full */
@@ -331,6 +331,14 @@ b, strong { font-weight: 600; }
   pointer-events: none;
   color: var(--line-3);
 }
+.fin-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
 .fin-gear {
   position: absolute;
   width: clamp(260px, 30vw, 560px);
@@ -367,7 +375,7 @@ b, strong { font-weight: 600; }
 
 /* Место под фон-надпись: её нарисует оператор, здесь только броня. */
 .fin-hero-plate {
-  min-height: clamp(150px, 30dvh, 268px);
+  min-height: clamp(180px, max(20.7vw, 30dvh) - 48px, 520px);
   margin-bottom: clamp(6px, 1.4dvh, 14px);
 }
 
@@ -1391,6 +1399,14 @@ b, strong { font-weight: 600; }
 }
 
 @media (max-width: 700px) {
+  .fin-hero-video {
+    top: var(--head);
+    height: 41vw;
+    object-position: top center;
+    -webkit-mask-image: linear-gradient(to bottom, var(--pure) calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to bottom, var(--pure) calc(100% - 22px), transparent);
+  }
+  .fin-hero-plate { min-height: calc(20.7vw + 6px); margin-bottom: 0; }
   .fin-gear.g2 { display: none; }
   .fin-sub { flex-direction: column; gap: 3px; font-size: 14px; }
   .fin-sub i { display: none; }

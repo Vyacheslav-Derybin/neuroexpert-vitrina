@@ -44,7 +44,7 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261208j">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261208m">
 </head>
 <body>
 
@@ -126,6 +126,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 <section class="fin-hero" aria-labelledby="fin-title">
   <div class="fin-hero-bg" aria-hidden="true">
+    <video class="fin-hero-video" src="/assets/media/hero-bg.mp4" poster="/assets/media/hero-poster.webp" autoplay muted playsinline preload="auto" tabindex="-1" disablepictureinpicture></video>
     <svg class="fin-guides" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
       <path d="M-30 720 640 -40" vector-effect="non-scaling-stroke"/>
       <path d="M1470 680 880 -40" vector-effect="non-scaling-stroke"/>
@@ -135,13 +136,11 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
       <path d="M140 800 H430" vector-effect="non-scaling-stroke"/>
       <circle cx="430" cy="800" r="3.5" vector-effect="non-scaling-stroke"/>
     </svg>
-    <svg class="fin-gear g1" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
-    <svg class="fin-gear g2" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
     <span class="fin-dim d3">М 1:10</span>
   </div>
 
   <div class="fin-wrap fin-hero-in">
-    <h1 class="sr-only">Автоматизация процессов</h1>
+    <h1 class="sr-only" id="fin-title">Автоматизация процессов</h1>
     <div class="fin-hero-plate" aria-hidden="true"></div>
 
     <p class="fin-sub">
@@ -702,6 +701,6 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </style>
 </noscript>
 
-<script src="/assets/design/final.js?v=20261208i" defer></script>
+<script src="/assets/design/final.js?v=20261208m" defer></script>
 </body>
 </html>

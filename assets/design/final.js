@@ -2,6 +2,49 @@
 (() => {
   "use strict";
 
+  /* ── Фон-видео ─────────────────────────────────────── */
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroVideo = document.querySelector(".fin-hero-video");
+
+  if (heroVideo) {
+    // Финальный кадр: заголовок уже собран.
+    const showFinal = () => {
+      const seek = () => {
+        try {
+          heroVideo.removeAttribute("poster");
+          heroVideo.currentTime = Math.max(0, heroVideo.duration - 0.05);
+          heroVideo.pause();
+        } catch (_) {}
+      };
+      if (heroVideo.readyState >= 1) seek();
+      else heroVideo.addEventListener("loadedmetadata", seek, { once: true });
+    };
+
+    heroVideo.addEventListener("playing", () => heroVideo.removeAttribute("poster"), { once: true });
+
+    if (reduce) {
+      heroVideo.removeAttribute("autoplay");
+      showFinal();
+    } else {
+      const started = heroVideo.play();
+      if (started && started.catch) started.catch(showFinal);
+    }
+
+    // Не гонять декодер, когда hero вне экрана.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) {
+            heroVideo.pause();
+          } else if (!reduce && !heroVideo.ended && heroVideo.paused) {
+            heroVideo.play().catch(() => {});
+          }
+        });
+      }, { threshold: 0 }).observe(heroVideo);
+    }
+  }
+
   /* ── Шапка ─────────────────────────────────────────── */
 
   const head = document.querySelector(".fin-head");
@@ -64,7 +107,8 @@
         const rect = viewport.getBoundingClientRect();
         const w = rect.width || 1;
         const narrow = w < 620;
-        const step = w * (narrow ? 0.82 : 0.94);
+        const cardW = (slides[0] && slides[0].offsetWidth) || 300;
+        const step = cardW * (narrow ? 0.78 : 0.86);
         const rotBase = narrow ? 10 : 15;
         const scaleFactor = narrow ? 0.9 : 1;
 
@@ -137,8 +181,8 @@
         if (!dragging) return;
         dragging = false;
         viewport.classList.remove("is-drag");
-        const w = viewport.getBoundingClientRect().width || 1;
-        const threshold = w * (w < 620 ? 0.82 : 0.94) * 0.32;
+        const cardW = (slides[0] && slides[0].offsetWidth) || 300;
+        const threshold = cardW * 0.22;
 
         if (dragDelta < -threshold) go(1);
         else if (dragDelta > threshold) go(-1);
@@ -156,7 +200,7 @@
       let first = true;
       const layout = () => {
         requestAnimationFrame(() => {
-          render(first);
+          render(0, !first);
           if (first) {
             first = false;
             viewport.classList.add("is-in");
