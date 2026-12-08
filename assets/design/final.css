@@ -1291,27 +1291,27 @@ html { interpolate-size: allow-keywords; }
   position: relative;
   overflow: hidden;
   padding: clamp(32px, 5.4vw, 80px) clamp(22px, 5vw, 72px);
-  color: var(--paper-2);
-  background: var(--dark);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
   border-radius: 20px;
-  box-shadow: var(--shadow-l);
+  box-shadow: var(--shadow-s);
 }
 .fin-contact::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(70% 120% at 85% 10%, var(--contact-glow), transparent 60%),
-    linear-gradient(var(--sheen-04) 1px, transparent 1px),
-    linear-gradient(90deg, var(--sheen-04) 1px, transparent 1px);
-  background-size: auto, 44px 44px, 44px 44px;
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
   pointer-events: none;
 }
 .fin-contact > * { position: relative; }
 .fin-contact-kicker {
   font-family: var(--fm);
   font-size: 10px;
-  color: var(--on-dark-50);
+  color: var(--ink-3);
 }
 .fin-contact h2 {
   max-width: 15ch;
@@ -1324,7 +1324,7 @@ html { interpolate-size: allow-keywords; }
   max-width: 52ch;
   margin-top: 16px;
   font-size: clamp(14.5px, 1.15vw, 16.5px);
-  color: var(--on-dark-66);
+  color: var(--ink-2);
 }
 .fin-contact-actions {
   display: flex;
@@ -1341,12 +1341,12 @@ html { interpolate-size: allow-keywords; }
   padding: 0 28px;
   font-size: 15.5px;
   font-weight: 500;
-  color: var(--dark);
-  background: var(--paper-2);
+  color: var(--paper-2);
+  background: var(--dark);
   border-radius: 999px;
   transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
 }
-.fin-contact-btn:hover { transform: translateY(-2px); background: var(--white); }
+.fin-contact-btn:hover { transform: translateY(-2px); background: var(--dark-2); }
 .fin-contact-btn svg { width: 17px; height: 17px; fill: currentColor; }
 .fin-contact-ghost {
   display: inline-flex;
@@ -1354,30 +1354,30 @@ html { interpolate-size: allow-keywords; }
   height: 56px;
   padding: 0 24px;
   font-size: 14.5px;
-  color: var(--paper-2);
-  border: 1px solid var(--sheen-28);
+  color: var(--ink);
+  border: 1px solid var(--line-3);
   border-radius: 999px;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.fin-contact-ghost:hover { border-color: var(--sheen-65); background: var(--sheen-05); }
+.fin-contact-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 .fin-contact-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 34px;
   padding-top: 20px;
-  border-top: 1px solid var(--sheen-14);
+  border-top: 1px solid var(--line);
   font-family: var(--fm);
   font-size: 11px;
-  color: var(--on-dark-55);
+  color: var(--ink-3);
 }
-.fin-contact-links a { color: var(--on-dark-82); }
-.fin-contact-links a:hover { color: var(--white); }
+.fin-contact-links a { color: var(--ink-2); transition: color 0.2s var(--ease); }
+.fin-contact-links a:hover { color: var(--blue); }
 .fin-legal {
   margin-top: 16px;
   font-size: 11.5px;
   line-height: 1.5;
-  color: var(--on-dark-42);
+  color: var(--ink-3);
 }
 
 /* подвал */
