@@ -484,7 +484,7 @@ b, strong { font-weight: 600; }
   z-index: 2;
   pointer-events: none;
 }
-.fin-js .fin-title { opacity: 0; }
+.fin-js .fin-title { opacity: 0; pointer-events: none; }
 .fin-js .fin-title.is-ready { opacity: 1; transition: opacity 0.5s var(--ease); }
 
 .fin-sub {

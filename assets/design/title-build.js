@@ -160,7 +160,7 @@
           const sy0 = y + Math.sin(ang) * dist * 0.8;
           list.push({
             x, y, sx: sx0, sy: sy0,
-            size: 0.66 + 0.62 * h,
+            size: 0.42 + 1.32 * h,
             delay: 0.04 + 0.32 * h + 0.5 * (bi / Math.max(1, boxes.length)),
             dur: 0.72 + 0.3 * (1 - h),
             letter: bi
@@ -225,7 +225,7 @@
       const x = p.sx + (p.x - p.sx) * e;
       const y = p.sy + (p.y - p.sy) * e;
       const scale = 0.5 + 0.5 * e;
-      const r = 3.4 * p.size * scale;
+      const r = 3.9 * p.size * scale;
       if (r < 0.15) continue;
       ctx.globalAlpha = 0.3 + 0.7 * e;
       ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
@@ -250,23 +250,26 @@
         }
       }
 
-      // мягкое свечение под документом
-      ctx.save();
-      ctx.globalAlpha = 0.32;
-      const gl = ctx.createRadialGradient(x, y, 0, x, y, 18);
-      gl.addColorStop(0, "rgba(58,87,205,.55)");
-      gl.addColorStop(1, "rgba(58,87,205,0)");
-      ctx.fillStyle = gl;
-      ctx.beginPath();
-      ctx.arc(x, y, 18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      // документ долетел до последней буквы и уходит
+      if (rt < (letters.length - 1) * HOP) {
+        // мягкое свечение под документом
+        ctx.save();
+        ctx.globalAlpha = 0.32;
+        const gl = ctx.createRadialGradient(x, y, 0, x, y, 18);
+        gl.addColorStop(0, "rgba(58,87,205,.55)");
+        gl.addColorStop(1, "rgba(58,87,205,0)");
+        ctx.fillStyle = gl;
+        ctx.beginPath();
+        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
 
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(Math.sin(rt * 6) * 0.06);
-      ctx.drawImage(docSprite, -17, -21);
-      ctx.restore();
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(rt * 6) * 0.06);
+        ctx.drawImage(docSprite, -17, -21);
+        ctx.restore();
+      }
 
       // буква вспыхивает, когда документ её достиг
       letters.forEach((L, i) => {
@@ -308,23 +311,16 @@
     }
     ctx.globalAlpha = 1;
 
-    // финал: кусочки растворились, заголовок проявился
-    const end = RELAY + letters.length * HOP;
-    if (t > end - 0.1) show();
-    if (t > end + 0.25) {
-      canvas.style.opacity = String(clamp01(1 - (t - end - 0.25) / 0.4));
-    }
   };
 
-  const END = () => RELAY + letters.length * HOP + 0.8;
+  // Шарики остаются заголовком: canvas не убирается, финальный кадр держится.
+  const END = () => RELAY + letters.length * HOP + 0.35;
 
   const loop = (now) => {
     const t = (now - startAt) / 1000;
     drawFrame(t);
     if (t >= END()) {
       finished = true;
-      canvas.remove();
-      show();
       return;
     }
     raf = requestAnimationFrame(loop);
@@ -361,7 +357,6 @@
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
-    if (finished) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       cancelAnimationFrame(raf);
