@@ -28,8 +28,8 @@
 
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   const PAD_TOP = 56;
-  const HOP = 0.095;
-  const RELAY = 1.55;
+  const HOP = 0.15;
+  const RELAY = 2.05;
 
   let W = 0;
   let H = 0;
@@ -143,24 +143,73 @@
       return img[((py | 0) * off.width + (px | 0)) * 4 + 3];
     };
 
+    // маска букв и карта расстояний до края: шарик всегда вписан в глиф
+    const mw = Math.max(1, Math.round(W));
+    const mh = Math.max(1, Math.round(H));
+    const dt = new Float32Array(mw * mh);
+    for (let y = 0; y < mh; y++) {
+      for (let x = 0; x < mw; x++) {
+        dt[y * mw + x] = alphaAt(x, y) > 140 ? 1e6 : 0;
+      }
+    }
+    const D1 = 1;
+    const D2 = 1.4142;
+    for (let y = 0; y < mh; y++) {
+      for (let x = 0; x < mw; x++) {
+        const i = y * mw + x;
+        if (dt[i] === 0) continue;
+        let v = dt[i];
+        if (x > 0) v = Math.min(v, dt[i - 1] + D1);
+        if (y > 0) v = Math.min(v, dt[i - mw] + D1);
+        if (x > 0 && y > 0) v = Math.min(v, dt[i - mw - 1] + D2);
+        if (x < mw - 1 && y > 0) v = Math.min(v, dt[i - mw + 1] + D2);
+        dt[i] = v;
+      }
+    }
+    for (let y = mh - 1; y >= 0; y--) {
+      for (let x = mw - 1; x >= 0; x--) {
+        const i = y * mw + x;
+        if (dt[i] === 0) continue;
+        let v = dt[i];
+        if (x < mw - 1) v = Math.min(v, dt[i + 1] + D1);
+        if (y < mh - 1) v = Math.min(v, dt[i + mw] + D1);
+        if (x < mw - 1 && y < mh - 1) v = Math.min(v, dt[i + mw + 1] + D2);
+        if (x > 0 && y < mh - 1) v = Math.min(v, dt[i + mw - 1] + D2);
+        dt[i] = v;
+      }
+    }
+
+    // один шаг сетки на весь заголовок: плотность ровная
+    const fontSize = parseFloat(getComputedStyle(h1).fontSize) || 100;
+    const step = Math.max(4.4, Math.min(6.2, fontSize * 0.048));
     const list = [];
+    const used = new Set();
     let id = 0;
     boxes.forEach((box, bi) => {
-      const step = Math.max(4.4, Math.min(9, (box.r - box.l) * 0.5 || 6));
-      for (let y = 0; y < H; y += step * 0.866) {
-        for (let x = Math.max(0, box.l - step); x < Math.min(W, box.r + step); x += step) {
-          if (x < box.l || x > box.r) continue;
+      let row = 0;
+      for (let y = step * 0.5; y < H; y += step * 0.866, row++) {
+        const shift = row % 2 ? step / 2 : 0;
+        for (let x = Math.ceil((box.l - shift) / step) * step + shift; x <= box.r; x += step) {
+          if (x < box.l) continue;
+          const xi = Math.round(x);
+          const yi = Math.round(y);
+          if (xi < 0 || yi < 0 || xi >= mw || yi >= mh) continue;
           if (alphaAt(x, y) <= 140) continue;
+          const key = yi * mw + xi;
+          if (used.has(key)) continue;
+          used.add(key);
+
           const i = id++;
           const h = hash(i);
           const h2 = hash2(i);
+          const dd = dt[key];
           const ang = Math.atan2(y - H / 2, x - W / 2) + (h2 - 0.5) * 0.9;
-          const dist = 380 + h * 420;
-          const sx0 = x + Math.cos(ang) * dist;
-          const sy0 = y + Math.sin(ang) * dist * 0.8;
+          const travel = 380 + h * 420;
           list.push({
-            x, y, sx: sx0, sy: sy0,
-            size: 0.42 + 1.32 * h,
+            x, y,
+            sx: x + Math.cos(ang) * travel,
+            sy: y + Math.sin(ang) * travel * 0.8,
+            r: Math.max(0.95, Math.min(2.75, dd * 0.7)) * (0.9 + 0.2 * h),
             delay: 0.04 + 0.32 * h + 0.5 * (bi / Math.max(1, boxes.length)),
             dur: 0.72 + 0.3 * (1 - h),
             letter: bi
@@ -225,7 +274,7 @@
       const x = p.sx + (p.x - p.sx) * e;
       const y = p.sy + (p.y - p.sy) * e;
       const scale = 0.5 + 0.5 * e;
-      const r = 3.9 * p.size * scale;
+      const r = p.r * scale;
       if (r < 0.15) continue;
       ctx.globalAlpha = 0.3 + 0.7 * e;
       ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
@@ -239,7 +288,7 @@
       const f = clamp01((rt - k * HOP) / HOP);
       const from = letters[k];
       const to = letters[k + 1];
-      const e = easeInOut(f);
+      const e = easeInOut(clamp01((f - 0.18) / 0.64));
       const x = (from.l + from.r) / 2 + ((to.l + to.r) / 2 - (from.l + from.r) / 2) * e;
       const y = from.cy + (to.cy - from.cy) * e - 20 - Math.sin(f * Math.PI) * 10;
 
@@ -255,12 +304,12 @@
         // мягкое свечение под документом
         ctx.save();
         ctx.globalAlpha = 0.32;
-        const gl = ctx.createRadialGradient(x, y, 0, x, y, 18);
-        gl.addColorStop(0, "rgba(58,87,205,.55)");
+        const gl = ctx.createRadialGradient(x, y, 0, x, y, 24);
+        gl.addColorStop(0, "rgba(58,87,205,.7)");
         gl.addColorStop(1, "rgba(58,87,205,0)");
         ctx.fillStyle = gl;
         ctx.beginPath();
-        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
@@ -275,7 +324,7 @@
       letters.forEach((L, i) => {
         const age = rt - i * HOP;
         if (age < 0 || age > 0.5) return;
-        const a = (1 - age / 0.5) * 0.5;
+        const a = (1 - age / 0.5) * 0.45;
         const cx = (L.l + L.r) / 2;
         const cy = L.cy;
         const rx = Math.max(8, (L.r - L.l) * 0.75);
@@ -314,7 +363,7 @@
   };
 
   // Шарики остаются заголовком: canvas не убирается, финальный кадр держится.
-  const END = () => RELAY + letters.length * HOP + 0.35;
+  const END = () => RELAY + letters.length * HOP + 0.55;
 
   const loop = (now) => {
     const t = (now - startAt) / 1000;
