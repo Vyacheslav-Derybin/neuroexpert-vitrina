@@ -478,6 +478,15 @@ b, strong { font-weight: 600; }
 }
 .fin-title span { display: block; white-space: nowrap; }
 
+/* Сборка заголовка: canvas поверх, текст появляется в конце. */
+.fin-build {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.fin-js .fin-title { opacity: 0; }
+.fin-js .fin-title.is-ready { opacity: 1; transition: opacity 0.5s var(--ease); }
+
 .fin-sub {
   display: flex;
   align-items: center;

@@ -38,7 +38,6 @@ uniform vec2 u_res;
 uniform float u_time;
 uniform float u_period;
 uniform float u_scroll;
-uniform float u_hero;
 
 const float PI = 3.14159265359;
 
@@ -57,16 +56,28 @@ float gear(vec2 p, float R, float teeth, float toothH, float rot, float px) {
   float d = length(p);
   float a = atan(p.y, p.x) + rot;
   float k = cos(a * teeth);
-  float prof = R + toothH * smoothstep(-0.25, 0.75, k);
-  float rI = R * 0.70;
+  float prof = R + toothH * smoothstep(-0.5, 0.6, k);
+  float rI = R * 0.68;
 
+  // контур зуба двойной линией, как на чертеже
   float g = ringLine(d, prof, px);
-  g += 0.8 * ringLine(d, rI, px);
-  g += 0.9 * ringLine(d, R * 0.28, px);
+  g += 0.55 * ringLine(d, prof - 3.4 * px, px * 0.7);
+  g += 0.7 * ringLine(d, rI, px);
+  g += 0.7 * ringLine(d, R * 0.28, px);
+  g += 0.5 * ringLine(d, R * 0.12, px);
 
+  // спицы
   float sa = abs(sin(mod(a, PI / 3.0)));
-  float spoke = smoothstep(1.8 * px, 0.6 * px, sa * d) * step(R * 0.28, d) * step(d, rI);
-  g += 0.7 * spoke;
+  float spoke = smoothstep(1.7 * px, 0.55 * px, sa * d) * step(R * 0.28, d) * step(d, rI);
+  g += 0.55 * spoke;
+
+  // осевые метки
+  float cross = step(R * 0.06, d) * step(d, R * 0.16) * smoothstep(1.5 * px, 0.3 * px, min(abs(p.x), abs(p.y)));
+  g += 0.4 * cross;
+
+  // лёгкая заливка кольца
+  float fill = smoothstep(prof, prof - 1.2, d) * smoothstep(rI, rI + 1.2, d);
+  g += 0.05 * fill;
 
   return clamp(g, 0.0, 1.0);
 }
@@ -94,24 +105,30 @@ void main() {
   vec3 lineInk = vec3(0.25, 0.33, 0.48);
   paper = mix(paper, lineInk, minor * 0.045 + major * 0.075);
 
-  // шестерни живут в области hero и уезжают вверх вместе с листом
+  // шестерни по всему листу: решётка в координатах документа
   float turn = 2.0 * PI * phase;
   float px = 1.5 / mn;
   vec3 steel = vec3(0.42, 0.45, 0.50);
-  float gy = max(u_hero, res.y);
 
-  vec2 c1 = vec2(res.x * 0.03, gy * 0.94);
-  vec2 c2 = vec2(res.x * 0.97, gy * 0.52);
-  vec2 c3 = vec2(res.x * 0.13, gy * 0.08);
-  float g1 = gear((doc - c1) / mn, 0.38, 18.0, 0.05, turn, px);
-  float g2 = gear((doc - c2) / mn, 0.26, 14.0, 0.036, -turn + 0.4, px);
-  float g3 = gear((doc - c3) / mn, 0.15, 11.0, 0.024, turn + 1.1, px);
-  paper = mix(paper, steel, clamp(g1 + g2 + g3, 0.0, 1.0) * 0.6);
+  float cellH = 760.0;
+  float row = floor(doc.y / cellH);
+  float gears = 0.0;
+  for (int j = 0; j <= 1; j++) {
+    float ci = row + float(j);
+    float h = hash21(vec2(ci, 7.31));
+    float h2 = hash21(vec2(ci, 3.7));
+    vec2 center = vec2(res.x * (0.06 + 0.88 * h2), (ci + 0.5) * cellH + (hash21(vec2(ci, 9.1)) - 0.5) * 260.0);
+    float R = 0.15 + 0.17 * h;
+    float teeth = 10.0 + floor(h * 10.0);
+    float dir = h2 > 0.5 ? 1.0 : -1.0;
+    gears += gear((doc - center) / mn, R, teeth, R * 0.12, turn * dir + h * 6.28, px);
+  }
+  paper = mix(paper, steel, clamp(gears, 0.0, 1.0) * 0.42);
 
   // пылинки в координатах документа: уезжают вместе с листом
   for (int i = 0; i < 10; i++) {
     float fi = float(i);
-    vec2 base = vec2(hash21(vec2(fi, 1.7)) * res.x, hash21(vec2(fi, 9.2)) * gy);
+    vec2 base = vec2(hash21(vec2(fi, 1.7)) * res.x, hash21(vec2(fi, 9.2)) * res.y * 1.4);
     float ph = hash21(vec2(fi, 4.1)) * 2.0 * PI;
     vec2 pos = base + 14.0 * vec2(sin(2.0 * PI * phase + ph), cos(2.0 * PI * phase + ph * 1.7));
     float dotA = smoothstep(1.7, 0.0, length((doc - pos)));
@@ -161,7 +178,6 @@ void main() {
   const uTime = gl.getUniformLocation(prog, "u_time");
   const uPeriod = gl.getUniformLocation(prog, "u_period");
   const uScroll = gl.getUniformLocation(prog, "u_scroll");
-  const uHero = gl.getUniformLocation(prog, "u_hero");
 
   const PERIOD = 60;
   const DPR_CAP = 1.5;
@@ -188,7 +204,6 @@ void main() {
     gl.uniform1f(uTime, ((now - t0) / 1000) % PERIOD);
     gl.uniform1f(uPeriod, PERIOD);
     gl.uniform1f(uScroll, scrollY * Math.min(window.devicePixelRatio || 1, DPR_CAP));
-    gl.uniform1f(uHero, hero ? hero.getBoundingClientRect().height * Math.min(window.devicePixelRatio || 1, DPR_CAP) : canvas.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 

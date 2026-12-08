@@ -44,7 +44,14 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261208w">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261208x">
+<script>
+document.documentElement.classList.add("fin-js");
+setTimeout(function () {
+  var t = document.querySelector(".fin-title");
+  if (t && !t.classList.contains("is-ready")) t.classList.add("is-ready");
+}, 8000);
+</script>
 </head>
 <body>
 
@@ -624,7 +631,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </style>
 </noscript>
 
-<script src="/assets/design/sheet-gl.js?v=20261208w" defer></script>
-<script src="/assets/design/final.js?v=20261208w" defer></script>
+<script src="/assets/design/title-build.js?v=20261208x" defer></script>
+<script src="/assets/design/sheet-gl.js?v=20261208x" defer></script>
+<script src="/assets/design/final.js?v=20261208x" defer></script>
 </body>
 </html>
