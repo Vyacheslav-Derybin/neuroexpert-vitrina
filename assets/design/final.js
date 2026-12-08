@@ -38,17 +38,17 @@
     });
   }
 
-  /* ── Заголовок из частиц ───────────────────────────── */
+  /* ── Заголовок: сборка из кусочков металла ─────────── */
 
   const stage = document.querySelector("[data-stage]");
   const h1 = stage && stage.querySelector(".fin-metal");
   const canvas = stage && stage.querySelector("canvas");
 
   if (stage && h1 && canvas) {
-    const spans = Array.from(h1.querySelectorAll("span"));
     const ctx = canvas.getContext("2d", { alpha: true });
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     const LOW_POWER = (navigator.hardwareConcurrency || 8) <= 4;
+    const MAX_PARTS = LOW_POWER ? 2200 : 3800;
 
     let W = 0;
     let H = 0;
@@ -57,13 +57,15 @@
     let maxX = 0;
     let startAt = 0;
     let raf = 0;
+    let safety = 0;
     let finished = false;
+    let ready = false;
 
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-    // Детерминированный хеш: анимация одинаковая при каждой загрузке.
+    // Детерминированный хеш: сборка одинаковая при каждой загрузке.
     const hash = (i) => {
       let x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
       x -= Math.floor(x);
@@ -75,7 +77,7 @@
       return x;
     };
 
-    // Крупный хром-шар: тёмный контур, резкий верхний блик, отражённый свет снизу.
+    // Кусочек металла: сфера с резким бликом и тёмной кромкой.
     const makeSphere = (size) => {
       const c = document.createElement("canvas");
       c.width = c.height = size;
@@ -83,51 +85,85 @@
       const r = size / 2;
 
       g.save();
-      g.globalAlpha = 0.34;
-      g.filter = "blur(2.5px)";
+      g.globalAlpha = 0.3;
+      g.filter = "blur(2px)";
       g.fillStyle = "#262b35";
       g.beginPath();
-      g.ellipse(r + size * 0.06, r + size * 0.16, r * 0.8, r * 0.66, 0, 0, Math.PI * 2);
+      g.ellipse(r + size * 0.05, r + size * 0.15, r * 0.78, r * 0.62, 0, 0, Math.PI * 2);
       g.fill();
       g.restore();
 
-      const body = g.createRadialGradient(r * 0.58, r * 0.42, r * 0.04, r, r, r * 0.96);
+      const body = g.createRadialGradient(r * 0.58, r * 0.42, r * 0.05, r, r, r * 0.94);
       body.addColorStop(0, "#ffffff");
-      body.addColorStop(0.18, "#f2f4f7");
-      body.addColorStop(0.46, "#c2c8d1");
-      body.addColorStop(0.72, "#8b929e");
-      body.addColorStop(0.9, "#5d6470");
-      body.addColorStop(1, "#3f4653");
+      body.addColorStop(0.22, "#eef1f5");
+      body.addColorStop(0.52, "#b9c0ca");
+      body.addColorStop(0.78, "#7e8692");
+      body.addColorStop(1, "#4e5561");
       g.fillStyle = body;
       g.beginPath();
       g.arc(r, r, r * 0.9, 0, Math.PI * 2);
       g.fill();
 
-      // Отражённый свет из нижней полусферы.
-      const bounce = g.createRadialGradient(r * 0.72, r * 1.18, r * 0.05, r * 0.78, r * 1.12, r * 0.72);
-      bounce.addColorStop(0, "rgba(255,255,255,.5)");
-      bounce.addColorStop(1, "rgba(255,255,255,0)");
-      g.fillStyle = bounce;
-      g.beginPath();
-      g.arc(r, r, r * 0.9, 0, Math.PI * 2);
-      g.fill();
-
       g.strokeStyle = "rgba(255,255,255,.5)";
-      g.lineWidth = Math.max(1, size * 0.018);
+      g.lineWidth = Math.max(1, size * 0.03);
       g.beginPath();
-      g.arc(r, r, r * 0.82, Math.PI * 1.02, Math.PI * 1.6);
+      g.arc(r, r, r * 0.8, Math.PI * 1.0, Math.PI * 1.6);
       g.stroke();
       return c;
     };
 
-    const sphere = makeSphere(64);
+    // Грань: маленький обломок с фасетками, ловит свет при вращении.
+    const makeFacet = (size) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const g = c.getContext("2d");
+      const r = size / 2;
+      const d = r * 0.8;
+      const pts = [
+        [r, r - d],
+        [r + d, r],
+        [r, r + d],
+        [r - d, r],
+      ];
+      const faces = [
+        ["#f7f8fa", "#c6cbd3"],
+        ["#c6cbd3", "#858c98"],
+        ["#858c98", "#dfe2e7"],
+        ["#dfe2e7", "#f7f8fa"],
+      ];
+      for (let i = 0; i < 4; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % 4];
+        const lin = g.createLinearGradient(a[0], a[1], b[0], b[1]);
+        lin.addColorStop(0, faces[i][0]);
+        lin.addColorStop(1, faces[i][1]);
+        g.fillStyle = lin;
+        g.beginPath();
+        g.moveTo(r, r);
+        g.lineTo(a[0], a[1]);
+        g.lineTo(b[0], b[1]);
+        g.closePath();
+        g.fill();
+      }
+      g.strokeStyle = "rgba(62,70,82,.4)";
+      g.lineWidth = Math.max(1, size * 0.025);
+      g.beginPath();
+      g.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < 4; i++) g.lineTo(pts[i][0], pts[i][1]);
+      g.closePath();
+      g.stroke();
+      return c;
+    };
+
+    const sphere = makeSphere(48);
+    const facet = makeFacet(40);
     const glow = (() => {
       const c = document.createElement("canvas");
       c.width = c.height = 64;
       const g = c.getContext("2d");
       const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, "rgba(255,255,255,.9)");
-      grad.addColorStop(0.32, "rgba(255,255,255,.42)");
+      grad.addColorStop(0.35, "rgba(255,255,255,.4)");
       grad.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = grad;
       g.fillRect(0, 0, 64, 64);
@@ -159,6 +195,7 @@
       g.textAlign = "center";
       g.textBaseline = "middle";
 
+      const spans = Array.from(h1.querySelectorAll("span"));
       const lines = spans.map((span) => {
         const { cs, fontSize, rect } = measureLine(span);
         const cx = rect.left - stageRect.left + rect.width / 2;
@@ -173,8 +210,6 @@
         g.fillText(span.textContent, 0, 0);
         g.restore();
         return {
-          cx,
-          cy,
           fontSize,
           left: rect.left - stageRect.left,
           right: rect.right - stageRect.left,
@@ -197,14 +232,13 @@
       let id = 0;
 
       lines.forEach((line, li) => {
-        // Крупные шары: примерно один шар на 9–14 px по сетке.
-        let step = line.fontSize * (li === 0 ? 0.105 : 0.095);
+        // Кусочки металла: одна деталь на клетку сетки, крупная и читаемая.
+        let step = Math.min(9, Math.max(4.6, line.fontSize * (li === 0 ? 0.09 : 0.085)));
         if (LOW_POWER) step *= 1.16;
-        if (W < 700) step *= 0.92;
 
         let pass = 0;
         let targets = [];
-        while (pass < 3) {
+        while (pass < 5) {
           targets = [];
           let row = 0;
           for (let y = line.top + step * 0.5; y < line.bottom + step; y += step * 0.866) {
@@ -214,46 +248,38 @@
             }
             row++;
           }
-          if (targets.length < 1400) break;
-          step *= 1.16;
+          if (targets.length < MAX_PARTS) break;
+          step *= 1.12;
           pass++;
         }
+        list.step = Math.max(list.step || 0, step);
 
         const lw = Math.max(1, line.right - line.left);
         targets.forEach((t) => {
           const i = id++;
           const h = hash(i);
           const h2 = hash2(i);
-          const side = h2 < 0.5 ? -1 : 1;
-          const angle = 0.9 * (h2 * 2 - 1);
-          const dist = (0.7 + 0.55 * h) * Math.max(W, 760) * 0.72;
-          const sx = t.x + side * dist * Math.cos(angle);
-          const sy = t.y + dist * Math.sin(angle) * 0.9;
-          const ex = t.x;
-          const ey = t.y;
-          const mx = (sx + ex) / 2;
-          const my = (sy + ey) / 2;
-          const dx = ex - sx;
-          const dy = ey - sy;
-          const len = Math.hypot(dx, dy) || 1;
-          const bend = (h - 0.5) * 0.55 * len;
-          const cx = mx + (-dy / len) * bend;
-          const cy = my + (dx / len) * bend;
           const px = clamp01((t.x - line.left) / lw);
+          const ang = Math.atan2(t.y - H / 2, t.x - W / 2) + (h2 - 0.5) * 0.9;
+          const dist = 420 + h * 480;
+          const sx = t.x + Math.cos(ang) * dist;
+          const sy = t.y + Math.sin(ang) * dist * 0.8;
+          const dx = t.x - sx;
+          const dy = t.y - sy;
+          const len = Math.hypot(dx, dy) || 1;
 
           list.push({
             x: t.x,
             y: t.y,
             sx,
             sy,
-            cx,
-            cy,
-            line: t.line,
-            size: 0.8 + 0.45 * h,
-            depth: h2,
             px,
-            delay: 0.06 + 0.55 * h + 0.3 * px,
-            dur: 0.9 + 0.4 * (1 - h),
+            kind: h < 0.68 ? 0 : 1,
+            size: 0.66 + 0.62 * h,
+            delay: 0.05 + 0.5 * h + 0.32 * px,
+            dur: 0.82 + 0.32 * (1 - h),
+            rot: (h2 - 0.5) * 3.4,
+            spin: (h - 0.5) * 5.5,
             dirX: dx / len,
             dirY: dy / len,
           });
@@ -265,119 +291,118 @@
       particles = list;
       minX = minXl;
       maxX = maxXl;
-      particles.step = Math.max(4, (H > 0 ? H : 200) * 0.042);
+      particles.step = list.step || 6;
     };
 
-    const shade = (t, p) => {
-      const local = (t - p.delay) / p.dur;
-      const e = easeOutCubic(clamp01(local));
-      const done = local >= 1;
-      let x;
-      let y;
-      let scale;
-      if (done) {
-        const tau = t - (p.delay + p.dur);
-        const wob = 2.4 * Math.exp(-16 * tau) * Math.sin(34 * tau);
-        x = p.x + p.dirX * wob;
-        y = p.y + p.dirY * wob;
-        scale = 1;
-      } else {
-        const u = 1 - e;
-        x = u * u * p.sx + 2 * u * e * p.cx + e * e * p.x;
-        y = u * u * p.sy + 2 * u * e * p.cy + e * e * p.y;
-        scale = 1 + 1.15 * (1 - e);
-      }
-      return { x, y, scale, e, done, local };
+    const showTitle = () => {
+      if (ready) return;
+      ready = true;
+      h1.classList.add("is-ready");
     };
 
-    const drawFrame = (t, final) => {
+    const drawFrame = (t) => {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      const base = Math.max(2.7, particles.step * 0.31);
-      const shineC = final
-        ? null
-        : minX + (maxX - minX) * easeInOutCubic(clamp01((t - 1.62) / 0.72));
+      const base = Math.max(2.4, particles.step * 0.52);
+      const shineC = minX + (maxX - minX) * easeInOutCubic(clamp01((t - 1.55) / 0.75));
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        if (!final && t < p.delay - 0.06) continue;
-        if (final) continue;
+        if (t < p.delay - 0.06) continue;
 
-        const s = shade(t, p);
-        if (s.x < -140 || s.x > W + 140 || s.y < -140 || s.y > H + 140) continue;
+        const local = (t - p.delay) / p.dur;
+        const e = easeOutCubic(clamp01(local));
+        const u = 1 - e;
+        const x = u * u * p.sx + 2 * u * e * ((p.sx + p.x) / 2) + e * e * p.x;
+        const y = u * u * p.sy + 2 * u * e * ((p.sy + p.y) / 2) + e * e * p.y;
 
-        // Растворение после прохода блика.
-        const fadeStart = Math.max(p.delay + p.dur + 0.08, 1.82 + 0.55 * p.px);
-        const dissolve = clamp01((t - fadeStart) / 0.38);
-        if (dissolve >= 1) continue;
+        if (e < 0.02 && (x < -140 || x > W + 140 || y < -140 || y > H + 140)) continue;
 
-        const alpha = 1 - easeInOutCubic(dissolve);
-        const r = base * p.size * s.scale * (1 - 0.55 * dissolve);
-        if (r < 0.2) continue;
+        const settled = local >= 1;
+        const tau = settled ? t - (p.delay + p.dur) : 0;
+        const wob = settled ? 1.6 * Math.exp(-14 * tau) * Math.sin(30 * tau) : 0;
+        const px2 = x + p.dirX * wob;
+        const py2 = y + p.dirY * wob;
+        const scale = 0.55 + 0.45 * e + (settled ? 0 : 0.5 * u);
+        const r = base * p.size * scale;
+        if (r < 0.15) continue;
 
-        ctx.globalAlpha = alpha * 0.92;
-        ctx.drawImage(sphere, s.x - r, s.y - r, r * 2, r * 2);
+        let alpha = settled ? 0.9 + 0.1 * Math.sin(t * 3.2 + i) : 0.35 + 0.65 * e;
 
-        if (shineC !== null) {
-          const u = s.x + 0.35 * s.y;
-          const d = (u - shineC) / 120;
+        if (p.kind === 0) {
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(sphere, px2 - r, py2 - r, r * 2, r * 2);
+        } else {
+          const rot = p.rot + p.spin * (t - p.delay);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(px2, py2);
+          ctx.rotate(rot);
+          ctx.drawImage(facet, -r, -r, r * 2, r * 2);
+          ctx.restore();
+        }
+
+        if (settled) {
+          const d = (px2 + 0.35 * py2 - shineC) / 110;
           const a = Math.exp(-0.5 * d * d);
-          if (a > 0.03) {
-            ctx.globalAlpha = alpha * a * 0.8;
-            const gr = r * 2.3;
-            ctx.drawImage(glow, s.x - gr, s.y - gr, gr * 2, gr * 2);
+          if (a > 0.04) {
+            ctx.globalAlpha = a * 0.75;
+            const gr = r * 2.6;
+            ctx.drawImage(glow, px2 - gr, py2 - gr, gr * 2, gr * 2);
           }
         }
         ctx.globalAlpha = 1;
       }
 
-      spans.forEach((span) => {
-        span.style.opacity = "1";
-      });
+      // Кусочки собрались: под ними проявляется металлическая надпись.
+      if (t >= 2.25) showTitle();
+      const fade = clamp01((t - 2.3) / 0.45);
+      canvas.style.opacity = String(1 - fade);
     };
 
-    const END = 2.72;
+    const END = 2.86;
 
-    let safety = 0;
-
-    const finish = () => {
+    const takeFinal = () => {
       cancelAnimationFrame(raf);
-      raf = 0;
-      drawFrame(END, true);
-      finished = true;
       clearTimeout(safety);
+      raf = 0;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      canvas.style.opacity = "0";
+      showTitle();
+      finished = true;
     };
 
     const loop = (now) => {
       const t = (now - startAt) / 1000;
       if (t >= END) {
-        finish();
+        takeFinal();
         return;
       }
-      drawFrame(t, false);
+      drawFrame(t);
       raf = requestAnimationFrame(loop);
     };
 
     const start = () => {
       buildTargets();
       if (!particles.length) {
-        h1.style.opacity = "1";
-        spans.forEach((span) => (span.style.opacity = "1"));
+        takeFinal();
         return;
       }
-      if (reduceMotion) {
-        finish();
+      if (reduceMotion || ready) {
+        takeFinal();
         return;
       }
       cancelAnimationFrame(raf);
       clearTimeout(safety);
       finished = false;
+      canvas.style.opacity = "1";
       startAt = performance.now();
       raf = requestAnimationFrame(loop);
       // Если кадры замерли (фоновая вкладка, экономия энергии) — показать финал.
       safety = setTimeout(() => {
-        if (!finished) finish();
+        if (!finished) takeFinal();
       }, (END + 1.2) * 1000);
     };
 
@@ -385,12 +410,15 @@
     const boot = () => {
       if (booted) return;
       booted = true;
-      h1.style.opacity = "1";
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
       start();
     };
 
-    setTimeout(boot, 1200);
+    // Страховка: шрифт может не загрузиться, но надпись обязана появиться.
+    setTimeout(boot, 250);
+    setTimeout(() => {
+      if (!finished) takeFinal();
+    }, 4200);
 
     if (document.fonts && document.fonts.load) {
       Promise.all([
@@ -409,7 +437,14 @@
       resizeTimer = setTimeout(() => {
         if (raf) cancelAnimationFrame(raf);
         raf = 0;
-        start();
+        if (ready) {
+          buildTargets();
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          canvas.style.opacity = "0";
+        } else {
+          start();
+        }
       }, 220);
     };
     if ("ResizeObserver" in window) {
