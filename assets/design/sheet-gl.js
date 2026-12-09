@@ -110,7 +110,7 @@ void main() {
   float px = 1.5 / mn;
   vec3 steel = vec3(0.42, 0.45, 0.50);
 
-  float cellH = 760.0;
+  float cellH = 700.0;
   float row = floor(doc.y / cellH);
   float gears = 0.0;
   for (int j = 0; j <= 1; j++) {

@@ -15,6 +15,12 @@
     return;
   }
 
+  // Мелкий кегль: шарики сливаются в пыль, оставляем живой текст.
+  if (window.innerWidth < 600) {
+    show();
+    return;
+  }
+
   const canvas = document.createElement("canvas");
   canvas.className = "fin-build";
   canvas.setAttribute("aria-hidden", "true");
@@ -28,8 +34,8 @@
 
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   const PAD_TOP = 56;
-  const HOP = 0.15;
-  const RELAY = 2.05;
+  const HOP = 0.22;
+  const RELAY = 3.2;
 
   let W = 0;
   let H = 0;
@@ -108,7 +114,7 @@
     const lines = Array.from(h1.querySelectorAll("span")).filter((s) => s.textContent.trim());
     const boxes = [];
     const originX = left;
-    const originY = top + PAD_TOP;
+    const originY = top;
 
     lines.forEach((span, li) => {
       const cs = getComputedStyle(span);
@@ -209,7 +215,7 @@
             x, y,
             sx: x + Math.cos(ang) * travel,
             sy: y + Math.sin(ang) * travel * 0.8,
-            r: Math.max(0.95, Math.min(2.75, dd * 0.7)) * (0.9 + 0.2 * h),
+            r: Math.max(0.95, Math.min(2.75, dd * 0.7, step * 0.48)) * (0.9 + 0.2 * h),
             delay: 0.04 + 0.32 * h + 0.5 * (bi / Math.max(1, boxes.length)),
             dur: 0.72 + 0.3 * (1 - h),
             letter: bi
@@ -294,8 +300,8 @@
 
       if (k !== lastHop) {
         lastHop = k;
-        for (let s = 0; s < 3; s++) {
-          sparks.push({ x, y, vx: (hash(s + k * 7) - 0.5) * 60, vy: -40 - hash(s + k * 3) * 60, life: 0.7, t: 0 });
+        for (let s = 0; s < 2; s++) {
+          sparks.push({ x, y, vx: (hash(s + k * 7) - 0.5) * 44, vy: -26 - hash(s + k * 3) * 40, life: 0.7, t: 0 });
         }
       }
 
@@ -303,13 +309,13 @@
       if (rt < (letters.length - 1) * HOP) {
         // мягкое свечение под документом
         ctx.save();
-        ctx.globalAlpha = 0.32;
-        const gl = ctx.createRadialGradient(x, y, 0, x, y, 24);
+        ctx.globalAlpha = 0.18;
+        const gl = ctx.createRadialGradient(x, y, 0, x, y, 20);
         gl.addColorStop(0, "rgba(58,87,205,.7)");
         gl.addColorStop(1, "rgba(58,87,205,0)");
         ctx.fillStyle = gl;
         ctx.beginPath();
-        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
@@ -324,11 +330,11 @@
       letters.forEach((L, i) => {
         const age = rt - i * HOP;
         if (age < 0 || age > 0.5) return;
-        const a = (1 - age / 0.5) * 0.45;
+        const a = (1 - age / 0.5) * 0.24;
         const cx = (L.l + L.r) / 2;
         const cy = L.cy;
         const rx = Math.max(8, (L.r - L.l) * 0.75);
-        const ry = 26;
+        const ry = 20;
         const fl = ctx.createRadialGradient(cx, cy, 0, cx, cy, 1);
         fl.addColorStop(0, "rgba(58,87,205," + a + ")");
         fl.addColorStop(1, "rgba(58,87,205,0)");
@@ -354,15 +360,16 @@
       const k = s.t / s.life;
       const x = s.x + s.vx * s.t;
       const y = s.y + s.vy * s.t + 90 * s.t * s.t;
-      ctx.globalAlpha = (1 - k) * 0.8;
+      ctx.globalAlpha = (1 - k) * 0.45;
       ctx.fillStyle = "#5d6673";
-      ctx.fillRect(x - 1, y - 1, 2, 2);
+      ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
     }
     ctx.globalAlpha = 1;
 
   };
 
-  // Шарики остаются заголовком: canvas не убирается, финальный кадр держится.
+  // Шарики остаются заголовком: после сборки и передачи документа
+  // canvas держит финальный кадр, живой текст под ним скрыт.
   const END = () => RELAY + letters.length * HOP + 0.55;
 
   const loop = (now) => {

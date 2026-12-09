@@ -6,9 +6,9 @@
    там, где есть герой; CSP script-src 'self' его не мешает. */
 (function () {
   'use strict';
-  if (document.querySelector('.hero, .page-hero, main > section:first-of-type')) {
+  if (document.querySelector('.hero, .page-hero, main > section:first-of-type:not(.hv)')) {
     var ls = document.createElement('script');
-    ls.src = '/assets/design/live.js?v=20261219c';
+    ls.src = '/assets/design/live.js?v=20261221';
     ls.defer = true;
     document.head.appendChild(ls);
   }
@@ -18,7 +18,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(pointer: fine)').matches) return;
 
-  var HERO = document.querySelector('.hero, .page-hero, main > section:first-of-type');
+  var HERO = document.querySelector('.hero, .page-hero, main > section:first-of-type:not(.hv)');
   if (!HERO) return;
 
   var orbs = [];

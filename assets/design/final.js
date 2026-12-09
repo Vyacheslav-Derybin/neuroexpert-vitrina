@@ -57,11 +57,14 @@
     const count = carousel.querySelector("[data-count]");
     const prev = carousel.querySelector("[data-prev]");
     const next = carousel.querySelector("[data-next]");
+    const ticks = carousel.querySelector("[data-ticks]");
+    const tickBtns = [];
     const n = slides.length;
     let index = 0;
     let dragStart = 0;
     let dragDelta = 0;
     let dragging = false;
+    let suppressClick = false;
 
     if (n) {
       const pad = (v) => String(v).padStart(2, "0");
@@ -72,12 +75,44 @@
         return r;
       };
 
+      // Реальный путь каждой карточки — прямо из её ссылки.
+      slides.forEach((slide) => {
+        const card = slide.querySelector(".fin-card");
+        const body = card && card.querySelector(".fin-body");
+        if (!card || !body || body.querySelector(".fin-path")) return;
+        const u = new URL(card.getAttribute("href"), location.href);
+        let label = u.origin === location.origin ? u.pathname + u.hash : u.host + u.pathname;
+        label = label.replace(/\/$/, "") || "/";
+        const path = document.createElement("span");
+        path.className = "fin-path";
+        path.textContent = label;
+        body.appendChild(path);
+        card.querySelectorAll("img").forEach((img) => {
+          img.draggable = false;
+        });
+      });
+
+      if (ticks) {
+        slides.forEach((slide, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "fin-tick";
+          b.setAttribute("aria-label", slide.getAttribute("aria-label") || "Слайд " + (i + 1));
+          b.addEventListener("click", () => {
+            index = i;
+            render();
+          });
+          ticks.appendChild(b);
+          tickBtns.push(b);
+        });
+      }
+
       const render = (extra = 0, animate = true) => {
         const rect = viewport.getBoundingClientRect();
         const w = rect.width || 1;
         const narrow = w < 620;
         const cardW = (slides[0] && slides[0].offsetWidth) || 300;
-        const step = cardW * (narrow ? 0.78 : 0.86);
+        const step = cardW * (narrow ? 0.86 : 0.95);
         const rotBase = narrow ? 10 : 15;
         const scaleFactor = narrow ? 0.9 : 1;
 
@@ -90,14 +125,20 @@
           const x = rel * step + extra;
           const rotY = -rel * (rotBase / 6) * (1 - z / -330);
           const scale = 1 - abs * 0.075;
-          const opacity = abs === 0 ? 1 : 0.92;
+          const opacity = abs === 0 ? 1 : Math.max(0.5, 0.86 - (abs - 1) * 0.12);
           slide.style.transform =
             "translate(-50%,-50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + rotY + "deg) scale(" + scale * scaleFactor + ")";
           slide.style.opacity = String(opacity);
           slide.style.zIndex = String(100 - Math.round(abs * 10));
           const hidden = abs > 2.2;
           slide.inert = hidden;
+          slide.classList.toggle("is-active", rel === 0);
           slide.setAttribute("aria-hidden", hidden ? "true" : "false");
+        });
+
+        tickBtns.forEach((b, i) => {
+          if (i === index) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
         });
 
         if (count) count.textContent = `${pad(index + 1)} / ${pad(n)}`;
@@ -131,9 +172,42 @@
         }
       });
 
+      /* Колесо: только горизонтальный жест (тачпад, Shift+колесо) —
+         вертикальный скролл страницы карусель не перехватывает. */
+      let wheelAcc = 0;
+      let wheelLast = 0;
+      let wheelLock = 0;
+      viewport.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        const d = e.deltaX;
+        if (!d) return;
+        if ((index === 0 && d < 0) || (index === n - 1 && d > 0)) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelLock) return;
+        if (now - wheelLast > 200) wheelAcc = 0;
+        wheelLast = now;
+        wheelAcc += d;
+        if (Math.abs(wheelAcc) >= 42) {
+          go(wheelAcc > 0 ? 1 : -1);
+          wheelAcc = 0;
+          wheelLock = now + 240;
+        }
+      }, { passive: false });
+
+      /* После протяжки ссылка не должна срабатывать. */
+      viewport.addEventListener("click", (e) => {
+        if (!suppressClick) return;
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }, true);
+
       viewport.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch" && e.isPrimary === false) return;
         dragging = true;
+        suppressClick = false;
         dragStart = e.clientX;
         dragDelta = 0;
         viewport.classList.add("is-drag");
@@ -143,6 +217,7 @@
       viewport.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         dragDelta = e.clientX - dragStart;
+        if (Math.abs(dragDelta) > 6) suppressClick = true;
         render(dragDelta, false);
       });
 

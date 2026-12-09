@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var HOST = document.querySelector('.hero, .page-hero, main > section:first-of-type');
+  var HOST = document.querySelector('.hero, .page-hero, main > section:first-of-type:not(.hv)');
   if (!HOST || HOST.querySelector('canvas.live-bg, .live-frames')) return;
 
   var N = 72;
