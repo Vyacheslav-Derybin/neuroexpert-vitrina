@@ -528,6 +528,8 @@ b, strong { font-weight: 600; }
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
 }
 .fin-slide {
   position: absolute;
@@ -536,10 +538,10 @@ b, strong { font-weight: 600; }
   width: clamp(216px, 21vw, 318px);
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.6s var(--ease), opacity 0.45s var(--ease);
-  will-change: transform;
+  transition: opacity 0.45s var(--ease);
+  backface-visibility: hidden;
 }
-.fin-viewport.is-drag .fin-slide { transition: none; }
+.fin-viewport.is-drag .fin-track { transition: none; }
 
 .fin-card {
   position: relative;
@@ -580,11 +582,11 @@ b, strong { font-weight: 600; }
   padding: 12px 14px;
   font-family: var(--fm);
   font-size: 9.5px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   border-bottom: 1px solid var(--line);
 }
 .fin-card--dark .fin-bar { color: var(--on-dark-62); border-bottom-color: var(--sheen-14); }
-.fin-bar b { font-weight: 500; color: var(--ink-2); }
+.fin-bar b { font-weight: 500; color: var(--ink); }
 .fin-card--dark .fin-bar b { color: var(--on-dark-90); }
 
 .fin-live {
@@ -738,7 +740,7 @@ b, strong { font-weight: 600; }
   font-size: 9px;
   letter-spacing: 0.01em;
   line-height: 1.2;
-  color: var(--ink-3);
+  color: var(--ink-2);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -892,14 +894,16 @@ b, strong { font-weight: 600; }
 .fin-arrows {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   justify-self: start;
 }
 .fin-arrow {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
+  position: relative;
+  z-index: 2;
   color: var(--ink);
   background: var(--panel);
   border: 1px solid var(--line-2);
@@ -1661,7 +1665,7 @@ html { interpolate-size: allow-keywords; }
   .fin-hero { padding-top: calc(var(--head) + 8px); }
   .fin-viewport { height: clamp(290px, 92vw, 380px); }
   .fin-slide { width: min(80vw, 320px); }
-  .fin-arrow { width: 44px; height: 44px; }
+  .fin-arrow { width: 48px; height: 48px; }
   .fin-cta { height: 50px; font-size: 14px; }
   .fin-figures { gap: 22px; }
   .fin-sec h2 { font-size: clamp(28px, 9vw, 40px); }

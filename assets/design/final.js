@@ -108,29 +108,31 @@
         });
       }
 
+      /* Настоящее 3D-кольцо (docs/03): карточки лежат на окружности радиуса R
+         в пространстве, кольцо вращается одним углом theta вокруг оси Y.
+         Слайды закреплены на кольце статично; вращается общий .fin-track. */
+      const TWO_PI = 2 * Math.PI;
+      const rad2deg = (r) => (r * 180) / Math.PI;
+
       const render = (extra = 0, animate = true) => {
         const rect = viewport.getBoundingClientRect();
         const w = rect.width || 1;
         const narrow = w < 620;
-        const cardW = (slides[0] && slides[0].offsetWidth) || 300;
-        const step = cardW * (narrow ? 0.86 : 0.95);
-        const rotBase = narrow ? 10 : 15;
-        const scaleFactor = narrow ? 0.9 : 1;
+        const R = narrow ? 160 : 340;            // радиус кольца, px
+        const step = TWO_PI / n;                 // угол между карточками, рад
+        const theta = -index * step + extra / R; // drag двигает кольцо по касательной
+
+        track.style.transform = "rotateY(" + rad2deg(theta) + "deg)";
 
         slides.forEach((slide, i) => {
           let rel = relOf(i);
           if (rel > n / 2) rel -= n;
           if (rel < -n / 2) rel += n;
           const abs = Math.abs(rel);
-          const z = -abs * (narrow ? 80 : 110);
-          const x = rel * step + extra;
-          const rotY = -rel * (rotBase / 6) * (1 - z / -330);
-          const scale = 1 - abs * 0.075;
-          const opacity = abs === 0 ? 1 : Math.max(0.5, 0.86 - (abs - 1) * 0.12);
           slide.style.transform =
-            "translate(-50%,-50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + rotY + "deg) scale(" + scale * scaleFactor + ")";
+            "translate(-50%,-50%) rotateY(" + rad2deg(i * step) + "deg) translateZ(" + R + "px)";
+          const opacity = rel === 0 ? 1 : Math.max(0.82, 1 - abs * 0.09);
           slide.style.opacity = String(opacity);
-          slide.style.zIndex = String(100 - Math.round(abs * 10));
           const hidden = abs > 2.2;
           slide.inert = hidden;
           slide.classList.toggle("is-active", rel === 0);
