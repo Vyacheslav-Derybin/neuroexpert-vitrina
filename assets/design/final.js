@@ -80,7 +80,8 @@
         const card = slide.querySelector(".fin-card");
         const body = card && card.querySelector(".fin-body");
         if (!card || !body || body.querySelector(".fin-path")) return;
-        const u = new URL(card.getAttribute("href"), location.href);
+        const a = card.matches("a") ? card : card.querySelector('a[href]');
+        const u = new URL(a ? a.getAttribute("href") : "/", location.href);
         let label = u.origin === location.origin ? u.pathname + u.hash : u.host + u.pathname;
         label = label.replace(/\/$/, "") || "/";
         const path = document.createElement("span");
@@ -196,9 +197,25 @@
         }
       }, { passive: false });
 
-      /* После протяжки ссылка не должна срабатывать. */
+      /* После протяжки ссылка не должна срабатывать.
+         Из-за pointer capture мышиные события уходят на viewport, поэтому
+         обычный клик по ссылке внутри слайда здесь обрабатываем вручную. */
       viewport.addEventListener("click", (e) => {
-        if (!suppressClick) return;
+        if (!suppressClick) {
+          const t = document.elementFromPoint(e.clientX, e.clientY);
+          const a = t && t.closest ? t.closest("a[href]") : null;
+          if (a && (e.button === 0 || e.button === undefined)) {
+            const url = new URL(a.getAttribute("href"), location.href);
+            if (e.ctrlKey || e.metaKey || e.shiftKey) {
+              window.open(url, "_blank", "noopener");
+            } else {
+              window.location.assign(url);
+            }
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          return;
+        }
         e.preventDefault();
         e.stopPropagation();
         suppressClick = false;

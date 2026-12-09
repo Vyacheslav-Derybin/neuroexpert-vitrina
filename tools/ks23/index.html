@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="khero.css?v=20261209">
 <style>/* Hallmark · shape: app screen · genre: technical · theme: custom (dark technical, wade system kept)
  * surface: absolute · nav: fixed bar, wordmark, animated slogan, burger · footer: drawer (меню, база знаний, контакты)
  * signature: подсказка, собирающаяся из букв, и вращающийся двутавр-индикатор в чате
@@ -148,8 +149,15 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,va
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px}
 .burger i::before{top:-6px}.burger i::after{top:6px}
 
+/* справа в шапке: скачивание десктоп-версии */
+.bar-right{display:flex;align-items:center;gap:12px;justify-self:end}
+.win{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--cy-a20);background:var(--nv-a50);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text2);font:500 13px/1 var(--body);white-space:nowrap;transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.win svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.win:hover{color:var(--cyan-l);border-color:var(--cy-a55);background:var(--nv-a70)}
+
 /* ---------- сцена ---------- */
 .stage{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 22px 80px}
+#step1{scroll-margin-top:110px}
 .step{width:100%;max-width:780px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--body);color:var(--cyan-l)}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
@@ -328,6 +336,8 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   .qs{margin-top:16px}
   .qs button{flex:1 1 auto;min-width:0}
   .tips{min-height:36px}
+  /* на телефоне скачивание живёт в меню */
+  .win{display:none}
   /* чат на телефоне — нижний лист с ручкой и клавиатурой */
   .agent{right:0;left:0;width:auto;bottom:var(--vk,0px);max-height:min(86dvh,720px);border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);transform:translateY(24px)}
   .agent::before{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--w-a20)}
@@ -357,8 +367,52 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
     </div>
     <div class="prog" id="prog">шаг 1 · загрузка</div>
   </div>
-  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i aria-hidden="true"></i></button>
+  <div class="bar-right">
+    <a class="win" href="downloads/" aria-label="Скачать десктоп-версию для Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 20h14"/></svg>Скачать для Windows</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i aria-hidden="true"></i></button>
+  </div>
 </header>
+
+<!-- главный экран: Кс2 / Кс3, полный комплект -->
+<section class="khero" aria-label="КС-2 и КС-3, полный комплект">
+  <h1 class="khero-sr">Кс2, Кс3, полный комплект</h1>
+  <div class="khero-frame">
+    <div class="khero-stage">
+      <div class="khero-world">
+        <div class="khero-layer">
+          <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+            <defs>
+              <linearGradient id="kg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+              <linearGradient id="kg1" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#eceef2"/><stop offset="1" stop-color="#f8f9fa"/></linearGradient>
+              <linearGradient id="kg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfc"/><stop offset="1" stop-color="#e6e8ec"/></linearGradient>
+              <filter id="ksoft"><feGaussianBlur stdDeviation="28"/></filter>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#kg0)"/>
+            <polygon points="0,0 1920,0 1920,120 520,140 100,80" fill="#f1f2f5"/>
+            <polygon points="1500,0 1920,0 1920,640 1350,360" fill="url(#kg2)"/>
+            <polygon points="1300,820 1920,700 1920,1080 1180,1080" fill="#e9ebef"/>
+          </svg>
+        </div>
+        <div class="khero-layer">
+          <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+            <polygon points="110,92 1480,290 1350,360 1500,520 1300,820 1180,1080 120,1080" fill="black" opacity=".07" filter="url(#ksoft)" transform="translate(10,26)"/>
+            <polygon points="100,80 1490,282 1350,360 1500,520 1300,820 1180,1080 100,1080" fill="url(#kg1)"/>
+            <path d="M100,80 L1490,282 M1350,360 L1500,520 M1300,820 L1180,1080 M100,80 L100,1080" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+            <path d="M1490,282 L1350,360 L1500,520 L1300,820" stroke="#c9cdd4" stroke-width="1.2" fill="none"/>
+            <path d="M1500,0 L1350,360 M1920,640 L1500,520 M1300,820 L1920,700 M520,140 L1500,0 M1640,1080 L1920,760" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".95"/>
+            <path d="M1540,880 L1920,830 M1350,860 L1350,1080" stroke="#cfd3d9" stroke-width="1" fill="none"/>
+            <path d="M0,760 C300,700 700,880 1100,1000" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/>
+          </svg>
+        </div>
+        <canvas id="kcv" width="1920" height="1080"></canvas>
+        <a class="khero-btn" href="#step1">
+          <svg width="48" height="52" viewBox="0 0 48 52" fill="none" stroke="#9a9ea5" stroke-width="2.6" aria-hidden="true"><circle cx="24" cy="14" r="11"/><path d="M3,50 C3,36 12,30 24,30 C36,30 45,36 45,50 Z" stroke-linejoin="round"/></svg>
+          <span>Начать работу</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <main class="stage">
   <!-- шаг 1 -->
@@ -434,6 +488,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <button class="mi" data-kb="templates"><span class="ico">⌂</span>Шаблоны заказчиков</button>
   <button class="mi" data-kb="req"><span class="ico">§</span>Требования к документам</button>
   <button class="mi" data-kb="checks"><span class="ico">✓</span>Контур проверки</button>
+  <a href="downloads/"><span class="ico">↓</span>Скачать для Windows</a>
   <a href="/tools/"><span class="ico">←</span>Все инструменты</a>
   <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><span class="ico">→</span>Написать мне</a>
   <button class="mi" id="resetBtn"><span class="ico">↺</span>Сбросить данные</button>
@@ -476,6 +531,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 <div class="drop" id="drop" aria-hidden="true"><span>Отпустите файл, я его разберу</span></div>
 
 <script src="kb.js?v=20261207"></script>
+<script src="khero.js?v=20261209" defer></script>
 <script>
 (function(){
 "use strict";

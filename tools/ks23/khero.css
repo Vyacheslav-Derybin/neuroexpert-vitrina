@@ -1,0 +1,73 @@
+/* Hallmark · checked: 2026-12-09 · genre: technical · theme: custom
+ * surface: absolute (paper hero on deep app) · posture: restrained
+ * hero: Кс2/Кс3 — полный комплект, particles per TZ_Kc2_Kc3_hero.md
+ * floor: 0 FAIL · built: ks23 new home interface */
+:root{
+  --k-paper:#f6f7f9;
+  --k-paper2:#e3e6ea;
+  --k-glass:#fbfbfc;
+  --k-glass2:#e6e8ec;
+  --k-line:#c9cdd4;
+  --k-shade:rgb(0 0 0/.55);
+  --k-btn-b1:rgba(255,255,255,.55);
+  --k-btn-b2:rgba(240,242,246,.35);
+  --k-btn-bd:rgba(255,255,255,.95);
+  --k-btn-s1:rgba(90,98,112,.16);
+  --k-btn-s2:rgba(255,255,255,.9);
+  --k-btn-s3:rgba(170,176,186,.35);
+  --k-btn-s4:rgba(90,98,112,.22);
+  --k-ink:#8c9097;
+  --k-ink2:#9a9ea5;
+  --k-font:"M",sans-serif;
+  --k-focus:#3a57cd;
+}
+@font-face{font-family:M;src:url(vendor/fonts/Montserrat.ttf);font-weight:100 900}
+
+.khero{
+  position:relative;
+  width:100%;
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 22px;
+  z-index:1;
+}
+.khero-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid var(--w-a12);
+  background:linear-gradient(160deg,var(--k-paper),var(--k-paper2));
+  box-shadow:0 30px 70px -40px var(--k-shade);
+}
+.khero-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.khero-world{position:absolute;inset:0;transform-origin:50% 45%}
+.khero-layer{position:absolute;inset:0}
+.khero-layer svg{position:absolute;inset:0}
+#kcv{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.khero-btn{
+  position:absolute;left:72px;top:883px;width:403px;height:115px;border-radius:26px;
+  background:linear-gradient(180deg,var(--k-btn-b1),var(--k-btn-b2));
+  border:1.5px solid var(--k-btn-bd);
+  box-shadow:0 18px 40px var(--k-btn-s1),0 2px 0 var(--k-btn-s2) inset,0 -1px 0 var(--k-btn-s3) inset;
+  display:flex;align-items:center;gap:30px;padding-left:40px;box-sizing:border-box;
+  color:var(--k-ink);font-family:var(--k-font);font-weight:400;font-size:29px;letter-spacing:.2px;
+  transition:box-shadow .25s var(--ease,cubic-bezier(.2,.7,.2,1)),transform .15s var(--ease,cubic-bezier(.2,.7,.2,1));
+}
+.khero-btn:hover{box-shadow:0 22px 46px var(--k-btn-s4),0 2px 0 var(--k-btn-s2) inset,0 -1px 0 var(--k-btn-s3) inset}
+.khero-btn:active{transform:scale(.98)}
+.khero-btn:focus-visible{outline:3px solid var(--k-focus);outline-offset:4px}
+.khero-btn svg{position:static;flex:none;stroke:var(--k-ink2)}
+.khero-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* после сборки герой статичен, ниже — рабочая зона */
+.khero.ready .khero-stage{pointer-events:none}
+.khero.ready .khero-btn{pointer-events:auto}
+
+@media (max-width:1024px){
+  .khero{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .khero-btn{transition:none}
+}
