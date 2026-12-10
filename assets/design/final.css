@@ -549,7 +549,7 @@ b, strong { font-weight: 600; }
   align-items: center;
   gap: 0.06em;
   margin: 0;
-  font-size: clamp(38px, min(8vw, 15vh), 138px);
+  font-size: clamp(32px, min(7.1vw, 13.5vh), 118px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -564,6 +564,33 @@ b, strong { font-weight: 600; }
     0 18px 30px var(--metal-shadow);
 }
 .fin-title span { display: block; white-space: nowrap; }
+.fin-ai-tag {
+  display: inline-block;
+  font-style: normal;
+  color: var(--blue-deep);
+  text-shadow:
+    0 0 22px var(--frame-strong),
+    0 2px 0 var(--frame-line),
+    0 14px 26px var(--metal-shadow);
+  animation: fin-ai-pulse 4.5s ease-in-out infinite alternate;
+}
+@keyframes fin-ai-pulse {
+  0% {
+    color: var(--blue-deep);
+    text-shadow:
+      0 0 14px var(--frame-glow),
+      0 2px 0 var(--frame-line),
+      0 14px 26px var(--metal-shadow);
+  }
+  100% {
+    color: var(--blue);
+    text-shadow:
+      0 0 28px var(--frame-strong),
+      0 0 10px var(--frame),
+      0 2px 0 var(--frame),
+      0 14px 28px var(--metal-shadow);
+  }
+}
 
 /* Сборка заголовка: canvas поверх, текст появляется в конце. */
 .fin-build {
@@ -2470,7 +2497,7 @@ html { interpolate-size: allow-keywords; }
 
 @media (max-height: 880px) and (min-width: 900px) {
   .fin-hero { padding-top: calc(var(--head) + 8px); }
-  .fin-title { font-size: clamp(34px, min(7vw, 11vh), 84px); }
+  .fin-title { font-size: clamp(30px, min(6.5vw, 10.5vh), 82px); }
   .fin-sub { margin-top: 10px; font-size: 14.5px; }
   .fin-carousel { margin-top: 10px; }
   .fin-viewport { height: clamp(200px, 30vh, 260px); }

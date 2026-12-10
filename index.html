@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Автоматизация бизнеса под ключ: онлайн-запись, админка, CRM и Telegram-боты — Нижний Новгород</title>
+<title>Автоматизация бизнеса под ключ: онлайн-запись, админка, CRM и Telegram-боты, Нижний Новгород</title>
 <meta name="description" content="Комплект автоматизации для малого бизнеса: онлайн-запись, админ-панель, CRM с историей клиентов, Telegram-бот и ИИ-секретарь. Рабочее демо под вашу нишу до оплаты.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Автоматизация бизнеса под ключ: онлайн-запись, админка, CRM">
@@ -44,7 +44,8 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261212a">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212c">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=2">
 <script>
 document.documentElement.classList.add("fin-js");
 setTimeout(function () {
@@ -55,7 +56,7 @@ setTimeout(function () {
 </head>
 <body>
 
-<canvas class="fin-gl" id="fin-gl" aria-hidden="true"></canvas>
+
 
 <a class="skip" href="#main">К содержанию</a>
 
@@ -139,6 +140,8 @@ setTimeout(function () {
 </header>
 
 <main id="main">
+<div class="wf-sheet">
+  <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
 <section class="fin-hero" aria-labelledby="fin-title">
   <div class="fin-hero-bg" aria-hidden="true">
@@ -167,7 +170,7 @@ setTimeout(function () {
   </div>
 
   <div class="fin-wrap fin-hero-in">
-    <h1 class="fin-title" id="fin-title"><span>Автоматизация</span><span>для бизнеса</span></h1>
+    <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ</span>-<b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
 
     <p class="fin-sub">
       <span>Онлайн-запись + админка + CRM</span><i>//</i>
@@ -381,7 +384,7 @@ setTimeout(function () {
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span></div>
         <h3>Админ-панель</h3>
-        <p>Расписание, статусы записей, услуги и цены, смены сотрудников. Права доступа по ролям: администратор видит своё, владелец — всё.</p>
+        <p>Расписание, статусы записей, услуги и цены, смены сотрудников. Права доступа по ролям: администратор видит своё, владелец видит всё.</p>
         <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/portfolio/#avtoklub">Пример: автосервис</a></p>
       </article>
 
@@ -389,7 +392,7 @@ setTimeout(function () {
         <div class="fin-svc-top"><span class="fin-svc-num">03</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-crm"/></svg></span></div>
         <h3>CRM и база клиентов</h3>
         <p>Карточка клиента с историей визитов и заявок, источник обращения, заметки, напоминание о повторном визите. Выгрузка в Excel/CSV.</p>
-        <p class="fin-svc-foot"><b>Важно:</b> данные клиентов хранятся у вас, на вашем сервере или хостинге; согласие на обработку — в форме записи.</p>
+        <p class="fin-svc-foot"><b>Важно:</b> данные клиентов хранятся у вас, на вашем сервере или хостинге; согласие на обработку: в форме записи.</p>
       </article>
 
       <article class="fin-svc">
@@ -409,7 +412,7 @@ setTimeout(function () {
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">06</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span></div>
         <h3>Документы и отчёты</h3>
-        <p>Сверки, отчёты по расписанию, парсинг прайсов. Для строительных компаний — сметы и КС-2/КС-3: знаю их структуру изнутри.</p>
+        <p>Сверки, отчёты по расписанию, парсинг прайсов. Для строительных компаний: сметы и КС-2/КС-3: знаю их структуру изнутри.</p>
         <p class="fin-svc-foot"><b>Отдаю:</b> Excel или CSV с колонкой «источник». <a href="/tools/ks23/">Приложение КС-2/КС-3</a></p>
       </article>
     </div>
@@ -443,7 +446,7 @@ setTimeout(function () {
       <li class="fin-step">
         <span class="fin-step-num">Шаг 03</span>
         <h3>Старт</h3>
-        <p>Предоплата 50%, договор, фиксируем состав и срок. Бот или лендинг — 3–5 дней, комплект — от 7 дней до 4 недель.</p>
+        <p>Предоплата 50%, договор, фиксируем состав и срок. Бот или лендинг за 3–5 дней, комплект от 7 дней до 4 недель.</p>
       </li>
       <li class="fin-step">
         <span class="fin-step-num">Шаг 04</span>
@@ -512,7 +515,7 @@ setTimeout(function () {
         <div class="fin-price-row"><span>CRM: база клиентов, история, выгрузка</span><b>от 30 000 ₽</b></div>
         <div class="fin-price-row"><span>ИИ-секретарь</span><b>от 35 000 ₽</b></div>
         <div class="fin-price-row"><span>Каталог / личный кабинет</span><b>от 45 000 ₽</b></div>
-        <p class="fin-price-note">Бот или лендинг — 3–5 дней. Хостинг, домен и оплата ИИ-запросов на стороне заказчика.</p>
+        <p class="fin-price-note">Бот или лендинг за 3–5 дней. Хостинг, домен и оплата ИИ-запросов на стороне заказчика.</p>
       </div>
     </div>
 
@@ -613,7 +616,7 @@ setTimeout(function () {
       </details>
       <details>
         <summary>Сколько стоит и как быстро?</summary>
-        <p>Комплект «Старт» (сайт с записью, админка, уведомления) от 55 000 ₽ за 7–10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ — 3–5 дней. Точную смету фиксируем до старта.</p>
+        <p>Комплект «Старт» (сайт с записью, админка, уведомления) от 55 000 ₽ за 7–10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ за 3–5 дней. Точную смету фиксируем до старта.</p>
       </details>
       <details>
         <summary>Чьи права на код?</summary>
@@ -625,7 +628,7 @@ setTimeout(function () {
       </details>
       <details>
         <summary>Что с моими данными и данными клиентов?</summary>
-        <p>База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку — в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы.</p>
+        <p>База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку: в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы.</p>
       </details>
       <details>
         <summary>Можно только бота, без сайта?</summary>
@@ -635,6 +638,7 @@ setTimeout(function () {
   </div>
 </section>
 
+</div><!-- /wf-sheet -->
 <section class="fin-sec" id="contacts">
   <div class="fin-wrap">
     <div class="fin-contact">
@@ -708,8 +712,7 @@ setTimeout(function () {
   </style>
 </noscript>
 
-<script src="/assets/design/title-build.js?v=20261212a" defer></script>
-<script src="/assets/design/sheet-gl.js?v=20261212a" defer></script>
-<script src="/assets/design/final.js?v=20261212a" defer></script>
+<script src="/assets/design/title-build.js?v=workflow1" defer></script>
+<script src="/assets/design/final.js?v=20261212c" defer></script>
 </body>
 </html>
