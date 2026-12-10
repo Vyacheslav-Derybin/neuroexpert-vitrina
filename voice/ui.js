@@ -176,7 +176,7 @@ export function initVoiceAgent(root) {
             call.callId,
             JSON.stringify({ ok: false, error: "missing_contact" })
           );
-          agentLines.push(failText);
+          agentTurns.push(failText);
           agentStream = "";
           renderLines();
           return;
@@ -192,7 +192,7 @@ export function initVoiceAgent(root) {
               call.callId,
               JSON.stringify({ ok: true, saved: "Заявка сохранена" })
             );
-            agentLines.push(okText);
+            agentTurns.push(okText);
             agentStream = "";
             renderLines();
           })
@@ -201,7 +201,7 @@ export function initVoiceAgent(root) {
               call.callId,
               JSON.stringify({ ok: false, error: "save_failed" })
             );
-            agentLines.push(
+            agentTurns.push(
               "Заявку не удалось сохранить автоматически — напишите, пожалуйста, в Telegram, Вячеслав ответит."
             );
             agentStream = "";

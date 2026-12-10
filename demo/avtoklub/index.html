@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоклуб8: онлайн-запись на ТО и ремонт | демо</title>
+<meta name="description" content="Демо онлайн-записи автосервиса: услуги и цены, выбор слота, код брони, мои записи, панель администратора и экран цеха. Данные вымышленные.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1f19">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="/demo/avtoklub/style.css?v=1">
+</head>
+<body>
+
+<div class="demo-banner">
+  <span>Демо: сайт автосервиса в фирменном стиле. Данные вымышленные, заявки хранятся только в вашем браузере.</span>
+  <a href="/portfolio/#avtoklub">К портфолио автора</a>
+</div>
+
+<header class="app-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Автоклуб8, наверх страницы">
+      <span class="mark" aria-hidden="true">8</span>
+      <span class="brand-txt"><b>Автоклуб8</b><small>онлайн-запись / демо</small></span>
+    </a>
+    <nav aria-label="Разделы демо">
+      <a href="#services">Услуги</a>
+      <a href="#book">Запись</a>
+      <a href="#mine">Мои записи <span class="navcnt" id="mineCnt">0</span></a>
+      <a href="#admin">Админка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Запись на ТО и ремонт без звонков</h1>
+      <p class="hero-lead">Выберите услугу и свободное время, оставьте телефон и получите код брони. Администратор видит запись сразу, в цехе на экране видно, что делать дальше.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">Записаться онлайн</a>
+        <a class="btn btn-ghost-light" href="#services">Смотреть услуги</a>
+      </div>
+      <ul class="chips" aria-label="Условия записи">
+        <li>подтверждение сразу</li>
+        <li>напоминание за 2 часа</li>
+        <li>без предоплаты</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Услуги и цены</h2>
+      <p class="section-lead">Цены из прайса демо. Точную стоимость подтверждает администратор после осмотра.</p>
+      <div class="svc-grid">
+        <article class="svc">
+          <h3>Замена масла и фильтров</h3>
+          <p class="svc-meta">45 мин / 3 900 ₽</p>
+          <p>Масло, масляный фильтр и проверка уровней под капотом.</p>
+          <button class="btn btn-small" type="button" data-book-service="oil">Записаться</button>
+        </article>
+        <article class="svc">
+          <h3>Шиномонтаж сезонный</h3>
+          <p class="svc-meta">60 мин / от 2 800 ₽</p>
+          <p>Снятие, балансировка и установка колёс на ваш автомобиль.</p>
+          <button class="btn btn-small" type="button" data-book-service="tires">Записаться</button>
+        </article>
+        <article class="svc">
+          <h3>Диагностика подвески</h3>
+          <p class="svc-meta">40 мин / 2 400 ₽</p>
+          <p>Подъёмник, осмотр узлов и заключение, что менять сейчас, а что подождёт.</p>
+          <button class="btn btn-small" type="button" data-book-service="diag">Записаться</button>
+        </article>
+        <article class="svc">
+          <h3>Замена тормозных колодок</h3>
+          <p class="svc-meta">50 мин / 3 200 ₽</p>
+          <p>Новые колодки, проверка диска и пробная поездка по территории.</p>
+          <button class="btn btn-small" type="button" data-book-service="brakes">Записаться</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="book" aria-labelledby="book-title">
+    <div class="wrap book-grid">
+      <div>
+        <h2 id="book-title">Онлайн-запись</h2>
+        <p class="section-lead">Занятые слоты подсвечены и не выбираются. После отправки заявки вы получите код брони.</p>
+        <form id="bookForm" novalidate>
+          <label for="serviceSelect">Услуга</label>
+          <select id="serviceSelect" name="service" required></select>
+
+          <label for="dateInput">Дата</label>
+          <input id="dateInput" type="date" name="date" required>
+
+          <span class="fld-label" id="slotsLabel">Свободное время</span>
+          <div class="slots" id="slots" role="group" aria-labelledby="slotsLabel"></div>
+          <p class="hint" id="slotHint" aria-live="polite">Выберите время записи.</p>
+
+          <label for="clientName">Ваше имя</label>
+          <input id="clientName" type="text" name="name" autocomplete="name" placeholder="Как обращаться" required>
+
+          <label for="clientPhone">Телефон</label>
+          <input id="clientPhone" type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+
+          <label for="clientCar">Автомобиль</label>
+          <input id="clientCar" type="text" name="car" placeholder="Например, Kia Rio" required>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn-wide" type="submit">Отправить заявку</button>
+        </form>
+
+        <div class="success" id="bookSuccess" hidden tabindex="-1">
+          <h3>Заявка подтверждена</h3>
+          <p class="success-code">Код брони <b id="successCode"></b></p>
+          <ul class="success-list" id="successList"></ul>
+          <p>Напомню за 2 часа до визита. В настоящей системе напоминание уходит в Telegram и звонком на телефон, здесь текст показывается только на экране.</p>
+          <div class="hero-cta">
+            <a class="btn btn-small" href="#mine">Мои записи</a>
+            <button class="btn btn-small btn-outline" type="button" id="againBtn">Новая запись</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h3>Как это работает</h3>
+        <ol class="steps">
+          <li><b>Выберите услугу и время.</b> Слоты занятых машин уже закрыты.</li>
+          <li><b>Оставьте имя, телефон и автомобиль.</b> Администратор видит заявку сразу.</li>
+          <li><b>Получите код брони.</b> С ним вас встретят в приёмке, напоминание придёт за 2 часа.</li>
+        </ol>
+        <p class="side-note">Предоплата не нужна. Если время не подойдёт, запись отменяется одной кнопкой в разделе «Мои записи».</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="mine" aria-labelledby="mine-title">
+    <div class="wrap">
+      <h2 id="mine-title">Мои записи</h2>
+      <p class="section-lead">Записи этого браузера. В настоящей системе список открывается по номеру телефона из подтверждения.</p>
+      <p class="empty" id="mineEmpty">Пока пусто: запишитесь в форме выше, и запись появится здесь.</p>
+      <ul class="mine-list" id="mineList"></ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="admin" aria-labelledby="admin-title">
+    <div class="wrap">
+      <h2 id="admin-title">Панель администратора</h2>
+      <p class="section-lead">Демо-версия для сайта автора: записи хранятся в браузере, первые три строки это примеры. В настоящей системе администратор заходит по паролю, а записи лежат на сервере владельца.</p>
+      <div class="tabs" role="group" aria-label="Режим панели">
+        <button class="tab is-on" type="button" id="tabAdmin" aria-pressed="true">Записи</button>
+        <button class="tab" type="button" id="tabShop" aria-pressed="false">Экран цеха</button>
+      </div>
+      <div id="adminList"></div>
+      <div class="shop" id="shopList" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <details>
+        <summary>Нужна ли предоплата при записи?</summary>
+        <p>Нет. Предоплата в демо не предусмотрена, оплата на месте по факту работ. В настоящей системе предоплату можно включить для дорогих услуг, тогда слот без оплаты не бронируется.</p>
+      </details>
+      <details>
+        <summary>Что делать, если время не подойдёт?</summary>
+        <p>Отмените запись кнопкой в разделе «Мои записи» и выберите другое время. Слот сразу освободится для следующего клиента.</p>
+      </details>
+      <details>
+        <summary>Где хранятся мои данные?</summary>
+        <p>В этом демо всё остаётся в вашем браузере. В настоящей системе записи хранятся на сервере владельца автосервиса, а персональные данные не передаются третьим лицам.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <h2 id="contacts-title">Контакты демо</h2>
+      <p class="section-lead light">Адрес и телефон вымышленные, это демонстрация интерфейса, а не настоящий автосервис.</p>
+      <ul class="contacts">
+        <li><span>Адрес</span><b>ул. Демонстрационная, 8</b></li>
+        <li><span>Телефон</span><b><a href="tel:+79000000000">+7 (900) 000-00-00</a></b></li>
+        <li><span>Часы работы</span><b>с 9:00 до 19:00, воскресенье выходной</b></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-foot">
+  <div class="wrap foot-in">
+    <span>Автоклуб8 / демо онлайн-записи</span>
+    <span>Демо Вячеслава Дерябина: <a href="/portfolio/#avtoklub">портфолио</a> · <a href="/">сайт автора</a></span>
+  </div>
+</footer>
+
+<script src="/demo/avtoklub/app.js?v=1" defer></script>
+</body>
+</html>

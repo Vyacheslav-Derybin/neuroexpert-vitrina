@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>print-demo: образцы печатной продукции и проверка макетов | Вячеслав Дерябин</title>
+<meta name="description" content="Живой пример вёрстки под типографию: визитки, листовки, блокноты, сетка макета, поля, вылеты и проверка перед печатью. Данные тестовые.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="print-demo: образцы печатной продукции и проверка макетов">
+<meta property="og:description" content="Образцы печатной продукции и проверка макета до печати: поля, вылеты, сетка. Живое демо открывается сразу.">
+<meta property="og:url" content="https://ai-deryabin.ru/demo/print/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<link rel="canonical" href="https://ai-deryabin.ru/demo/print/">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eff1f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+<style>
+/* Hallmark / checked: 2026-12-10 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+</style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
+<script>
+document.documentElement.classList.add("js");
+setTimeout(function () {
+  document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
+}, 3000);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
+      <span class="fin-mark" aria-hidden="true">AI</span>
+      <span class="fin-domain">ai-deryabin.ru</span>
+    </a>
+
+    <nav class="fin-nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/stroyka/">Стройка</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+
+    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
+      <span class="fin-id-txt">
+        <strong>Вячеслав Дерябин</strong>
+        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
+      </span>
+      <img src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
+    </a>
+
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
+  </div>
+
+  <div class="fin-mnav" id="fin-mnav" hidden>
+    <a href="/">Главная <span>01</span></a>
+    <a href="/portfolio/">Портфолио <span>02</span></a>
+    <a href="/stroyka/">Стройка <span>03</span></a>
+    <a href="/tools/">Инструменты <span>04</span></a>
+    <a href="/blog/">Блог <span>05</span></a>
+    <a href="/#contacts">Контакты <span>06</span></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wf-sheet">
+<div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+<section class="in-hero" aria-labelledby="pr-title">
+  <div class="fin-wrap in-hero-in">
+    <span class="fin-sec-num">Направление / печать</span>
+    <h1 class="in-title" id="pr-title">print-demo: образцы печатной продукции</h1>
+    <p class="in-lead">Живой пример вёрстки под типографию: визитки, листовки и блокноты, сетка макета и проверка полей с вылетами до печати. Данные тестовые.</p>
+    <ul class="fin-chips" aria-label="Что внутри">
+      <li>визитки и листовки</li>
+      <li>блокноты и сценарии</li>
+      <li>поля и вылеты</li>
+      <li>проверка до печати</li>
+    </ul>
+    <div class="fin-contact-actions">
+      <a class="fin-contact-btn" href="https://deryabin-print.surge.sh" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Открыть живое демо</a>
+      <a class="fin-contact-ghost" href="#samples">Смотреть образцы <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <div class="fin-wrap">
+    <div class="fin-sheetline">
+      <span>Лист 04 / Демо</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="samples" aria-labelledby="samples-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="samples-title">Образцы</h2>
+      <span class="fin-sec-num">02 / Образцы</span>
+      <p class="fin-sec-lead">Три типовых формата из живого демо. Полный набор с вариантами открывается по кнопке выше.</p>
+    </div>
+
+    <div class="pr-grid">
+      <article class="fin-svc fin-reveal">
+        <div class="pr-specimen" aria-hidden="true">
+          <div class="pr-visit"><b>Анна Соколова</b><span>дизайн и вёрстка</span><span class="pr-visit-phone">+7 900 000-00-00</span></div>
+        </div>
+        <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag">90 на 50 мм</span></div>
+        <h3>Визитка</h3>
+        <p>Стандартный размер, имя и контакты крупно, остальное мелкой подписью: карточку читают за две секунды.</p>
+        <p class="fin-svc-foot">Образец из живого демо. <a href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Смотреть в демо</a></p>
+      </article>
+
+      <article class="fin-svc fin-reveal">
+        <div class="pr-specimen" aria-hidden="true">
+          <div class="pr-flyer"><b>Открытие студии</b><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="in-tag">А5</span></div>
+        <h3>Листовка</h3>
+        <p>Заголовок, короткое предложение и контакт. Полосы текста здесь условные: в демо они заменены настоящими абзацами.</p>
+        <p class="fin-svc-foot">Образец из живого демо. <a href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Смотреть в демо</a></p>
+      </article>
+
+      <article class="fin-svc fin-reveal">
+        <div class="pr-specimen" aria-hidden="true">
+          <div class="pr-notebook"><b>Сценарии</b><span>записи и планы</span></div>
+        </div>
+        <div class="fin-svc-top"><span class="fin-svc-num">03</span><span class="in-tag">А5, пружина</span></div>
+        <h3>Блокнот</h3>
+        <p>Обложка и страницы под записи: корешок с пружиной слева, запас по краю под крепление.</p>
+        <p class="fin-svc-foot">Образец из живого демо. <a href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Смотреть в демо</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="grid" aria-labelledby="grid-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="grid-title">Сетка, поля и вылеты</h2>
+      <span class="fin-sec-num">03 / Сетка</span>
+      <p class="fin-sec-lead">Макет собираю по сетке формата: текст стоит внутри безопасного поля, фон уходит за обрезной край на вылет.</p>
+    </div>
+
+    <div class="fin-verify fin-reveal">
+      <div class="pr-diagram-grid">
+        <div class="pr-sheet" role="img" aria-label="Схема макета: обрезной край, безопасное поле внутри и вылет 3 миллиметра снаружи">
+          <span class="pr-tag pr-tag-trim">обрезной край</span>
+          <div class="pr-field"><span class="pr-tag pr-tag-field">безопасное поле</span>Текст и важные элементы</div>
+          <span class="pr-tag pr-tag-bleed">вылет 3 мм</span>
+        </div>
+        <ul class="fin-facts">
+          <li><b>Формат и обрезной край.</b> Размер страницы задаю по ТЗ типографии, линию реза держу одной рамкой.</li>
+          <li><b>Безопасное поле.</b> Текст, логотип и номера страниц стоят внутри поля, чтобы рез их не зацепил.</li>
+          <li><b>Вылеты 3 мм.</b> Фон и картинки уходят за край макета на 3 миллиметра со всех сторон.</li>
+          <li><b>Финальный файл.</b> Собираю файл для типографии с вылетами и метками реза, проверяю по списку ниже.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="check" aria-labelledby="check-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="check-title">Проверка макета до печати</h2>
+      <span class="fin-sec-num">04 / Проверка</span>
+      <p class="fin-sec-lead">Типовые ошибки ловлю до типографии, когда править ещё дёшево.</p>
+    </div>
+
+    <ol class="fin-process">
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 01</span>
+        <h3>Поля и вылеты</h3>
+        <p>Текст внутри безопасного поля, фон уходит за край на 3 миллиметра со всех сторон.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 02</span>
+        <h3>Шрифты и картинки</h3>
+        <p>Шрифты встроены, картинки в разрешении для печати, без чужих водяных знаков.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 03</span>
+        <h3>Текст и переносы</h3>
+        <p>Висячие строки, лишние пробелы и ошибки в именах и телефонах вычитываю по финальному файлу.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 04</span>
+        <h3>Финальный файл</h3>
+        <p>Один файл для типографии с вылетами и метками реза, сдаю вместе с исходниками макета.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact fin-reveal">
+      <p class="fin-contact-kicker">Лист 04 / Демо / print-demo</p>
+      <h2 id="start-title">Нужна вёрстка под вашу типографию?</h2>
+      <p class="fin-contact-lead">Пришлите текст и требования типографии: формат, бумагу и тираж. Соберу макет с полями и вылетами и проверю перед печатью. Живое демо выше показывает образцы вживую.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-contact-ghost" href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Живое демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="fin-contact-links">
+        <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">@VyacheslavAiDeryabin</a>
+        <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
+        <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
+        <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
+        <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="fin-legal">Самозанятый. Работаю по договору: предоплата 50%, наличный и безналичный расчёт, чек через «Мой налог». Нижний Новгород, работаю удалённо.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="fin-foot">
+  <div class="fin-wrap fin-foot-in">
+    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
+    <div class="fin-foot-links">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/stroyka/">Стройка</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <span class="fin-foot-meta"><span>Лист 04 / Демо</span><span>56.3269° N / 44.0959° E</span></span>
+  </div>
+</footer>
+
+<script src="/assets/design/page.js?v=20261210a" defer></script>
+</body>
+</html>

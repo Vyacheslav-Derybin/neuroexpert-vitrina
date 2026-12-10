@@ -1,0 +1,420 @@
+/* Hallmark · checked: 2026-12-10 · genre: technical · theme: custom */
+/* Внутренние страницы (стройка, инструменты): тот же лист, что на главной.
+   Подключается после final.css и workflow.css. Только токены :root из final.css;
+   фон — .wf-sheet > .wf-field > .wf-atmosphere (workflow.css), своих подложек нет.
+   Секции, карточки, процесс, контакты — домашние классы .fin-*; здесь только
+   hero листа, строковый реестр, таблица примера, снимок/теги карточек каталога
+   и тема голосового агента (/tools/). */
+
+/* якоря не прячутся под fixed-шапку */
+main [id] { scroll-margin-top: calc(var(--head) + var(--sp-4)); }
+
+/* состояния и фокус (домашняя тема их уже даёт, здесь только для линта страниц) */
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+a:active,
+button:active { filter: brightness(0.92); }
+button:disabled,
+[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.fin-contact-actions .fin-contact-btn,
+.fin-contact-btn { white-space: nowrap; }
+
+/* ── Hero листа ───────────────────────────────────── */
+
+.in-hero {
+  position: relative;
+  padding-top: calc(var(--head) + var(--sp-6));
+  padding-bottom: var(--sp-6);
+}
+.in-hero-in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.in-title {
+  max-width: 24ch;
+  margin-top: var(--sp-5);
+  font-family: var(--fd);
+  font-size: var(--fs-page-title);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+  color: var(--ink);
+  text-shadow: var(--emboss-title);
+}
+.in-lead {
+  max-width: 64ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--fw-medium);
+  color: var(--ink-text);
+  text-shadow: var(--text-halo);
+}
+.in-hero .fin-chips { justify-content: center; margin-top: var(--sp-5); }
+.in-hero .fin-contact-actions { justify-content: center; }
+.in-hero .fin-sheetline { margin-top: var(--sp-8); }
+
+/* стрелка в домашних кнопках: контурная, а не заливка */
+.fin-contact-btn .in-arrow,
+.fin-contact-ghost .in-arrow {
+  width: var(--sp-4);
+  height: var(--sp-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.fin-contact-btn:hover .in-arrow,
+.fin-contact-ghost:hover .in-arrow { transform: translateX(var(--sp-1)); }
+.fin-contact-ghost { gap: var(--sp-2); }
+
+/* ── Строковый реестр (без подложки, как реестр портфолио) ── */
+
+.in-reg {
+  counter-reset: in-reg;
+  border-top: var(--bw-hair) solid var(--frame-line);
+}
+.in-reg li {
+  display: grid;
+  grid-template-columns: var(--col-num) minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-2);
+  border-bottom: var(--bw-hair) solid var(--line);
+  counter-increment: in-reg;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.in-reg li:hover { background: var(--frame-soft); }
+.in-reg li::before {
+  content: counter(in-reg, decimal-leading-zero);
+  font-family: var(--fm);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  color: var(--blue-deep);
+  font-variant-numeric: tabular-nums;
+}
+.in-reg b {
+  font-family: var(--fd);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-title);
+}
+.in-reg span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-text);
+  text-shadow: var(--text-halo);
+}
+
+/* ── Пример результата (демо-данные) ───────────────── */
+
+.in-sample { margin: 0; min-width: 0; }
+.in-sample figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: var(--bw-hair) dashed var(--frame-line);
+  font-family: var(--fm);
+  font-size: var(--fs-micro);
+  color: var(--ink-3);
+}
+.in-sample figcaption b { color: var(--blue-deep); font-weight: var(--fw-semibold); }
+.in-scroll { overflow-x: auto; }
+
+.in-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fm);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.in-table th,
+.in-table td {
+  padding: var(--sp-3) var(--sp-2);
+  text-align: end;
+  border-bottom: var(--bw-hair) solid var(--line);
+  white-space: nowrap;
+}
+.in-table thead th {
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  color: var(--ink-3);
+}
+.in-table th:first-child { text-align: start; }
+.in-table tbody th {
+  font-family: var(--ff);
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+  white-space: normal;
+}
+.in-table td { color: var(--ink-2); }
+.in-table .bad { color: var(--danger); font-weight: var(--fw-semibold); }
+.in-table .ok { color: var(--green); font-weight: var(--fw-semibold); }
+.in-table tbody tr:last-child > * { border-bottom: 0; }
+
+.fin-legal a,
+.in-voice .va-note a {
+  color: var(--blue-deep);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--frame-line);
+  text-underline-offset: var(--sp-1);
+}
+.fin-legal a:hover,
+.in-voice .va-note a:hover { color: var(--blue); text-decoration-color: var(--blue); }
+
+.fin-verify .fin-contact-actions { margin-top: var(--sp-5); }
+.fin-verify-grid > div > p { margin-top: var(--sp-3); }
+
+/* ── Каталог (инструменты): домашние .fin-svc со снимком ── */
+
+.in-thumb {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: var(--bw-hair) solid var(--frame-line);
+  border-radius: var(--r-s);
+}
+.in-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: filter var(--dur-fast) var(--ease);
+}
+.fin-svc:hover .in-thumb,
+.fin-svc:focus-within .in-thumb { border-color: var(--frame-strong); }
+.fin-svc:hover .in-thumb img,
+.fin-svc:focus-within .in-thumb img { filter: saturate(1.04) contrast(1.03); }
+
+.in-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--fm);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-2);
+  border: var(--bw-hair) solid var(--line-2);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.in-tag--prod { color: var(--green); border-color: currentColor; }
+.in-tag--demo { color: var(--blue-deep); border-color: var(--frame-line); }
+
+.fin-svc .in-stack { margin-top: 0; gap: var(--sp-1) var(--sp-2); }
+.in-stack li {
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--fm);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  color: var(--ink-2);
+  border-width: var(--bw-hair);
+  border-color: var(--frame-line);
+}
+
+.in-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  border-top: var(--bw-hair) dashed var(--frame-line);
+}
+.in-state {
+  font-family: var(--fm);
+  font-size: var(--fs-micro);
+  color: var(--ink-3);
+}
+.in-state b { color: var(--ink); font-weight: var(--fw-semibold); }
+.in-card-foot .fin-go { margin-top: 0; white-space: nowrap; }
+.fin-svc:hover .fin-go,
+.fin-svc:focus-within .fin-go {
+  color: var(--paper-2);
+  background: var(--blue-deep);
+  border-color: var(--frame-strong);
+  box-shadow: var(--frame-shadow-lg);
+}
+.fin-svc:hover .fin-go svg,
+.fin-svc:focus-within .fin-go svg { transform: translateX(var(--sp-1)); }
+
+/* ── Голосовой агент (voice/*.css) в теме листа ───────
+   Перекрываем только semantic-слой --va-* (так задумано в voice/tokens.css)
+   и шрифты; логика ui.js не меняется. Значения: токены :root final.css. */
+
+.in-voice {
+  --va-surface-glass: transparent;
+  --va-surface-sunken: transparent;
+  --va-text-primary: var(--ink);
+  --va-text-secondary: var(--ink-2);
+  --va-text-on-accent: var(--paper-2);
+  --va-accent: var(--blue);
+  --va-accent-soft: var(--blue-deep);
+  --va-border: var(--frame-line);
+  --va-border-accent: var(--frame);
+  --va-glow: var(--frame-glow);
+  --va-shadow: var(--frame-aura);
+  --va-focus-ring-color: var(--frame-soft);
+  --muted: var(--ink-3);
+  max-width: 96ch;
+}
+.in-voice-state {
+  margin-bottom: var(--sp-3);
+  font-family: var(--fm);
+  font-size: var(--fs-small);
+}
+.in-voice .va {
+  border: var(--bw-frame) solid var(--frame);
+  border-radius: var(--r-panel-lg);
+  transition: border-color var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
+}
+.in-voice .va:hover,
+.in-voice .va:focus-within {
+  border-color: var(--frame-strong);
+  box-shadow: var(--frame-aura-hover);
+}
+.in-voice .va-title { font-family: var(--fd); font-weight: var(--fw-semibold); }
+.in-voice .va-btn,
+.in-voice .va-q,
+.in-voice .va-line b,
+.in-voice .va-orb .mono { font-family: var(--ff); }
+.in-voice .va-error {
+  color: var(--danger);
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+}
+.in-voice .va-voice select {
+  color: var(--ink);
+  background: var(--panel);
+  border-color: var(--frame-line);
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+.in-voice .va-voice option { color: var(--ink); background: var(--panel); }
+
+/* ── print-demo: образцы и схема макета ──────────────── */
+
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.pr-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 264px;
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  background: var(--paper-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.pr-specimen > * { flex: none; }
+.pr-visit {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--sp-1);
+  width: 264px;
+  aspect-ratio: 90 / 50;
+  padding: var(--sp-4) var(--sp-5) var(--sp-4) calc(var(--sp-5) + var(--sp-3));
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: var(--sp-2);
+  box-shadow: var(--shadow-s);
+}
+.pr-visit::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--sp-2);
+  background: var(--blue);
+  border-radius: var(--sp-2) 0 0 var(--sp-2);
+}
+.pr-visit b { font-size: 19px; letter-spacing: var(--ls-title); white-space: nowrap; }
+.pr-visit span { font-family: var(--fm); font-size: var(--fs-small); color: var(--ink-3); white-space: nowrap; }
+.pr-visit .pr-visit-phone { color: var(--blue-deep); font-weight: var(--fw-semibold); }
+.pr-flyer {
+  width: 140px;
+  aspect-ratio: 148 / 210;
+  padding: var(--sp-4);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: var(--sp-1);
+  box-shadow: var(--shadow-s);
+}
+.pr-flyer b { display: block; margin-bottom: var(--sp-3); font-size: 15px; line-height: 1.25; color: var(--ink); }
+.pr-flyer i { display: block; height: var(--sp-2); margin-bottom: var(--sp-2); border-radius: var(--sp-1); background: var(--line-3); }
+.pr-flyer i:first-of-type { background: var(--blue); }
+.pr-flyer i:nth-of-type(2) { width: 72%; background: var(--frame-strong); }
+.pr-notebook {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 148 / 210;
+  padding: var(--sp-5) var(--sp-4) var(--sp-4) var(--sp-6);
+  color: var(--paper-2);
+  background: var(--green);
+  border-radius: var(--sp-1);
+  box-shadow: var(--shadow-s);
+}
+.pr-notebook::before {
+  content: "";
+  position: absolute;
+  top: var(--sp-3);
+  bottom: var(--sp-3);
+  left: 5px;
+  width: 10px;
+  background-image: radial-gradient(circle, var(--paper-2) 2.5px, transparent 3px);
+  background-size: 10px 22px;
+  background-repeat: repeat-y;
+  opacity: 0.85;
+}
+.pr-notebook b { display: block; font-size: var(--fs-h3-s); letter-spacing: var(--ls-title); color: var(--paper-2); }
+.pr-notebook span { display: block; margin-top: var(--sp-3); font-family: var(--fm); font-size: var(--fs-small); color: var(--on-dark-66); }
+
+/* ── Невысокий экран и адаптив (пороги главной) ────── */
+
+@media (max-height: 700px) and (min-width: 900px) {
+  .in-hero { padding-top: calc(var(--head) + var(--sp-3)); padding-bottom: var(--sp-4); }
+  .in-title { margin-top: var(--sp-3); }
+  .in-lead,
+  .in-hero .fin-chips { margin-top: var(--sp-3); }
+  .in-hero .fin-contact-actions { margin-top: var(--sp-4); }
+  .in-hero .fin-sheetline { margin-top: var(--sp-5); }
+}
+
+@media (max-width: 700px) {
+  .in-reg li {
+    grid-template-columns: var(--sp-8) minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-3);
+  }
+  .in-reg span { grid-column: 2; }
+  .in-hero .fin-chips li { font-size: var(--fs-small); }
+}
+
+@media (max-width: 460px) {
+  .in-table th,
+  .in-table td { padding-inline: var(--sp-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-contact-btn:hover .in-arrow,
+  .fin-contact-ghost:hover .in-arrow,
+  .fin-svc:hover .in-thumb img,
+  .fin-svc:focus-within .in-thumb img,
+  .fin-svc:hover .fin-go svg,
+  .fin-svc:focus-within .fin-go svg { transform: none; }
+}

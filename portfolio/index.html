@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфолио — сайты, боты и автоматизация | Вячеслав Дерябин</title>
-<meta name="description" content="Девять проектов: корпоративный сайт, мобильное приложение, онлайн-запись, сверка смет и КС-2, аудит сайта. Живые ссылки и рабочие демо.">
-<meta name="theme-color" content="#f4f1e8">
+<title>Портфолио: 9 работ, сайты, приложения и инструменты | Вячеслав Дерябин</title>
+<meta name="description" content="Девять работ: корпоративный сайт, приложение, онлайн-запись, сверка смет, аудит сайта. Два проекта в продакшене, остальные рабочие демо и инструменты. Всё открывается вживую.">
+<meta name="theme-color" content="#eff1f4">
 <link rel="canonical" href="https://ai-deryabin.ru/portfolio/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Портфолио — сайты, боты и автоматизация">
-<meta property="og:description" content="Девять проектов: два в продакшене, остальные — рабочие демо и инструменты. Каждый можно открыть.">
+<meta property="og:title" content="Портфолио: 9 работ, сайты, приложения и инструменты">
+<meta property="og:description" content="Два проекта в продакшене, остальные рабочие демо и инструменты. Каждый открывается вживую: без мокапов.">
 <meta property="og:url" content="https://ai-deryabin.ru/portfolio/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,313 +17,405 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Портфолио — сайты, боты и автоматизация">
-<meta name="twitter:description" content="Девять проектов: два в продакшене, остальные — рабочие демо и инструменты.">
+<meta name="twitter:title" content="Портфолио: 9 работ, сайты, приложения и инструменты">
+<meta name="twitter:description" content="Два проекта в продакшене, остальные рабочие демо и инструменты. Каждый открывается вживую.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og.jpg">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/themes.css?v=20261208">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
-
-<link rel="stylesheet" href="/portfolio/style.css?v=20261208">
-<script src="/assets/design/boot.js"></script>
-<script src="/assets/design/apple.js?v=20261219c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Портфолио","url":"https://ai-deryabin.ru/portfolio/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"about":["корпоративные сайты","онлайн-запись","Telegram-боты","автоматизация документов","аудит сайта"]}</script>
-<link rel="stylesheet" href="/assets/design/apple.css?v=20261218">
-<link rel="stylesheet" href="/assets/design/light.css?v=20261219">
+<style>
+/* Hallmark / checked: 2026-12-10 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:active, button:active { filter: brightness(0.92); }
+</style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212f">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/portfolio/style.css?v=20261210d">
+<script>
+document.documentElement.classList.add("js");
+setTimeout(function () {
+  var t = document.querySelector(".pf-title");
+  if (t) t.classList.add("is-in");
+  document.querySelectorAll(".pf-case").forEach(function (c) { c.classList.add("is-in"); });
+}, 3000);
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Портфолио","url":"https://ai-deryabin.ru/portfolio/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"about":["корпоративные сайты","мобильные приложения","онлайн-запись","Telegram-боты","автоматизация документов","аудит сайта","внедрение ИИ в бизнес-процессы"],"mainEntity":{"@type":"ItemList","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"name":"Арсенал","url":"https://ai-deryabin.ru/portfolio/#arsenal"},{"@type":"ListItem","position":2,"name":"Arbarea Mobile","url":"https://ai-deryabin.ru/portfolio/#arbarea"},{"@type":"ListItem","position":3,"name":"Автосервис","url":"https://ai-deryabin.ru/portfolio/#avtoklub"},{"@type":"ListItem","position":4,"name":"Фотостудия","url":"https://ai-deryabin.ru/portfolio/#photo"},{"@type":"ListItem","position":5,"name":"print-demo","url":"https://ai-deryabin.ru/portfolio/#print"},{"@type":"ListItem","position":6,"name":"Сверка сметы и КС-2","url":"https://ai-deryabin.ru/portfolio/#sverka"},{"@type":"ListItem","position":7,"name":"Аудит сайта","url":"https://ai-deryabin.ru/portfolio/#audit"},{"@type":"ListItem","position":8,"name":"Прайс поставщиков","url":"https://ai-deryabin.ru/portfolio/#parser"},{"@type":"ListItem","position":9,"name":"Смета","url":"https://ai-deryabin.ru/portfolio/#smeta"}]}}</script>
 </head>
 <body>
+
 <a class="skip" href="#main">К содержанию</a>
-<header class="top" id="top">
-<div class="wrap">
-<a class="brand" href="/">Вячеслав Дерябин <span>— инженер и разработчик</span></a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
-<nav id="nav" aria-label="Разделы">
-<a href="/">Главная</a>
-<a href="/portfolio/" aria-current="page">Портфолио</a>
-<a href="/stroyka/">Стройка</a>
-<a href="/tools/">Демо</a>
-<a href="/blog/">Блог</a>
-</nav>
-<a class="cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать</a>
-<button class="theme-btn" type="button" aria-label="Переключить тему">
-<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
-</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
+      <span class="fin-mark" aria-hidden="true">AI</span>
+      <span class="fin-domain">ai-deryabin.ru</span>
+    </a>
+
+    <nav class="fin-nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/portfolio/" aria-current="page">Портфолио</a>
+      <a href="/stroyka/">Стройка</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+
+    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
+      <span class="fin-id-txt">
+        <strong>Вячеслав Дерябин</strong>
+        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
+      </span>
+      <img src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
+    </a>
+
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
+  </div>
+
+  <div class="fin-mnav" id="fin-mnav" hidden>
+    <a href="/">Главная <span>01</span></a>
+    <a href="/portfolio/">Портфолио <span>02</span></a>
+    <a href="/stroyka/">Стройка <span>03</span></a>
+    <a href="/tools/">Инструменты <span>04</span></a>
+    <a href="/blog/">Блог <span>05</span></a>
+    <a href="/#contacts">Контакты <span>06</span></a>
+  </div>
 </header>
 
 <main id="main">
-<section class="hero">
-<div class="wrap">
-<div class="hero-main">
-<p class="kicker">Портфолио · 2024—2026</p>
-<h1><span class="line"><i>Портфолио</i></span></h1>
-<p class="hero-lead">Девять проектов: <b>два в продакшене</b>, остальные — рабочие демо и инструменты. Каждый можно открыть и потрогать. Ни одного мокапа, который нельзя запустить.</p>
-<div class="hero-stats">
-<div><b>09</b><span>проектов</span></div>
-<div><b>02</b><span>в продакшене</span></div>
-<div><b>01</b><span>для стройки</span></div>
-</div>
-</div>
-<div class="hero-art" aria-hidden="true">
-<svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
-<path class="d" pathLength="1" d="M60 220 V120 L160 60 L260 120 V220"/>
-<path class="d thin" pathLength="1" d="M100 220 V150 L160 118 L220 150 V220"/>
-<path class="d" pathLength="1" d="M40 220 H280 M36 234 H284"/>
-<path class="d thin" d="M46 236 l8 10 M62 236 l8 10 M78 236 l8 10 M94 236 l8 10 M110 236 l8 10 M126 236 l8 10 M142 236 l8 10 M158 236 l8 10 M174 236 l8 10 M190 236 l8 10 M206 236 l8 10 M222 236 l8 10 M238 236 l8 10 M254 236 l8 10 M270 236 l8 10"/>
-<path class="d thin" d="M40 227 v-14 m0 0 h6 m-6 0 v-6 M280 227 v-14 m0 0 h-6 m6 0 v-6"/>
-<path class="d acc" pathLength="1" d="M300 60 V220 M296 60 h8 M296 220 h8"/>
-<path class="d acc" d="M300 140 l6 0 m-3 -4 3 4 -3 4"/>
-<circle class="d acc" pathLength="1" cx="160" cy="60" r="5"/>
-<circle class="dot" cx="160" cy="60" r="1.7"/>
-<circle class="dot" cx="100" cy="220" r="1.7"/>
-<circle class="dot" cx="220" cy="220" r="1.7"/>
-<path class="d thin" stroke-dasharray="3 4" d="M40 260 H280"/>
-<text x="145" y="276">24 000</text>
-<text x="312" y="144" transform="rotate(90 312 144)">6 000</text>
-<text x="64" y="96">Ø12 A500C</text>
-<text x="178" y="50">узел К-1</text>
-</svg>
-<p class="note">схема узла К-1<br>масштаб 1:20</p>
-</div>
-</div>
+
+<section class="pf-hero" aria-labelledby="pf-title">
+  <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+  <div class="fin-wrap pf-hero-in">
+    <h1 class="pf-title" id="pf-title">Портфолио</h1>
+    <p class="pf-sub">
+      <span>9 работ</span><i>//</i>
+      <span>2 в продакшене</span><i>//</i>
+      <span>Каждая открывается вживую</span>
+    </p>
+    <p class="pf-lead">Девять работ: <b>два проекта в продакшене</b>, остальные рабочие демо и инструменты. У каждой есть живая ссылка: откройте и проверьте сами.</p>
+    <p class="pf-hero-cta">
+      <a class="fin-contact-btn" href="#works">Смотреть работы <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-contact-ghost" href="/#prices">Комплект и цены</a>
+    </p>
+
+    <dl class="pf-stats">
+      <div class="pf-stat"><b>09</b><span>работ</span></div>
+      <div class="pf-stat"><b>02</b><span>в продакшене</span></div>
+      <div class="pf-stat"><b>09</b><span>живых ссылок</span></div>
+    </dl>
+  </div>
+
+  <div class="fin-wrap">
+    <div class="fin-sheetline">
+      <span>Лист 02 / Портфолио</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
+  </div>
 </section>
 
-<section class="register" aria-labelledby="reg-title">
-<div class="wrap">
-<div class="register-head"><h2 id="reg-title">Реестр проектов</h2><span>09 записей</span></div>
-<ol class="reg">
-<li><a href="#arsenal"><span class="n">01</span><span class="t">Арсенал</span><span class="k">корпоративный сайт</span><span class="y">2025</span><span class="s prod">продакшн</span></a></li>
-<li><a href="#arbarea"><span class="n">02</span><span class="t">Arbarea Mobile</span><span class="k">мобильное приложение</span><span class="y">2024—26</span><span class="s prod">продакшн</span></a></li>
-<li><a href="#avtoklub"><span class="n">03</span><span class="t">Автосервис</span><span class="k">онлайн-запись</span><span class="y">2025</span><span class="s demo">демо</span></a></li>
-<li><a href="#photo"><span class="n">04</span><span class="t">Фотостудия</span><span class="k">запись и PWA</span><span class="y">2025</span><span class="s demo">демо</span></a></li>
-<li><a href="#print"><span class="n">05</span><span class="t">print-demo</span><span class="k">печатная продукция</span><span class="y">2025</span><span class="s demo">демо</span></a></li>
-<li><a href="#sverka"><span class="n">06</span><span class="t">Сверка сметы и КС-2</span><span class="k">инструмент для стройки</span><span class="y">2026</span><span class="s tool">инструмент</span></a></li>
-<li><a href="#audit"><span class="n">07</span><span class="t">Аудит сайта</span><span class="k">12 проверок по домену</span><span class="y">2025</span><span class="s tool">инструмент</span></a></li>
-<li><a href="#parser"><span class="n">08</span><span class="t">Прайс поставщиков</span><span class="k">таблицы и CSV</span><span class="y">2025</span><span class="s tool">инструмент</span></a></li>
-<li><a href="#smeta"><span class="n">09</span><span class="t">Смета</span><span class="k">разбор и пересчёт</span><span class="y">2025</span><span class="s tool">инструмент</span></a></li>
-</ol>
-</div>
+<section class="fin-sec" aria-labelledby="reg-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="reg-title">Реестр работ</h2>
+      <span class="fin-sec-num">02 / Реестр</span>
+      <p class="fin-sec-lead">Девять записей в порядке готовности. Нажмите строку, чтобы перейти к описанию работы ниже.</p>
+    </div>
+
+    <ol class="pf-reg">
+      <li><a href="#arsenal"><span class="pf-r-num">01</span><span class="pf-r-name">Арсенал</span><span class="pf-r-kind">сайт</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--prod"><i aria-hidden="true"></i>в продакшене</span></a></li>
+      <li><a href="#arbarea"><span class="pf-r-num">02</span><span class="pf-r-name">Arbarea Mobile</span><span class="pf-r-kind">приложение</span><span class="pf-r-year">2024-2026</span><span class="pf-r-state pf-r-state--prod"><i aria-hidden="true"></i>в продакшене</span></a></li>
+      <li><a href="#avtoklub"><span class="pf-r-num">03</span><span class="pf-r-name">Автосервис</span><span class="pf-r-kind">запись</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--demo"><i aria-hidden="true"></i>демо</span></a></li>
+      <li><a href="#photo"><span class="pf-r-num">04</span><span class="pf-r-name">Фотостудия</span><span class="pf-r-kind">запись</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--demo"><i aria-hidden="true"></i>демо</span></a></li>
+      <li><a href="#print"><span class="pf-r-num">05</span><span class="pf-r-name">print-demo</span><span class="pf-r-kind">печать</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--demo"><i aria-hidden="true"></i>демо</span></a></li>
+      <li><a href="#sverka"><span class="pf-r-num">06</span><span class="pf-r-name">Сверка сметы и КС-2</span><span class="pf-r-kind">стройка</span><span class="pf-r-year">2026</span><span class="pf-r-state pf-r-state--tool"><i aria-hidden="true"></i>инструмент</span></a></li>
+      <li><a href="#audit"><span class="pf-r-num">07</span><span class="pf-r-name">Аудит сайта</span><span class="pf-r-kind">сервис</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--tool"><i aria-hidden="true"></i>инструмент</span></a></li>
+      <li><a href="#parser"><span class="pf-r-num">08</span><span class="pf-r-name">Прайс поставщиков</span><span class="pf-r-kind">таблицы</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--tool"><i aria-hidden="true"></i>инструмент</span></a></li>
+      <li><a href="#smeta"><span class="pf-r-num">09</span><span class="pf-r-name">Смета</span><span class="pf-r-kind">расчёт</span><span class="pf-r-year">2025</span><span class="pf-r-state pf-r-state--tool"><i aria-hidden="true"></i>инструмент</span></a></li>
+    </ol>
+  </div>
 </section>
 
-<section class="cases" aria-label="Проекты">
-<article class="case" id="arsenal">
-<div class="wrap">
-<header class="case-head"><span class="n">01</span><h2>Арсенал</h2><span class="k">продакшн · корпоративный сайт</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Промышленный поставщик герметиков, компаундов и клеев. Нужен каталог, в котором инженер находит материал по отрасли и задаче, а не листает PDF-прайс.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Каталог с фильтрами и подбором по отрасли, карточки материалов, форма заявки, адаптивная вёрстка, SEO-структура и метаданные.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Живой сайт, который клиент ведёт сам. Заявки приходят с форм, каталог обновляется без разработчика.</p></div>
-<div class="stack"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Supabase</span></div>
-<a class="case-link" href="https://arsenalcom.ru" target="_blank" rel="noopener">Открыть сайт</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="https://arsenalcom.ru" target="_blank" rel="noopener"><img src="/assets/case-arsenal.webp" alt="Сайт Арсенал: главная страница, каталог и форма заявки" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>arsenalcom.ru · главная и каталог</span><span>продакшн</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+<section class="fin-sec" id="works" aria-labelledby="works-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="works-title">Работы</h2>
+      <span class="fin-sec-num">03 / Работы</span>
+      <p class="fin-sec-lead">Сначала два проекта в продакшене, затем демо и инструменты. У каждой работы задача, состав и результат, ссылка открывается сразу.</p>
+    </div>
 
-<article class="case" id="arbarea">
-<div class="wrap">
-<header class="case-head"><span class="n">02</span><h2>Arbarea Mobile</h2><span class="k">продакшн · мобильное приложение</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Продавать изделия из дерева ручной работы без маркетплейса: свой каталог, оплата и доставка.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>PWA: каталог, корзина, оплата через Т-Банк, карта доставки, ИИ-консультант, установка на телефон.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Работает около года. Приложение открывается с телефона, оплата и заказы идут без посредников.</p></div>
-<div class="stack"><span>React</span><span>Vite</span><span>Supabase</span><span>Vercel</span><span>Т-Банк</span></div>
-<a class="case-link" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">Открыть приложение</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener"><img src="/assets/case-arbarea.webp" alt="Приложение Arbarea: каталог изделий, оплата и ИИ-консультант" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>arbarea-mobile-app.vercel.app</span><span>PWA</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+    <div class="pf-tools">
+      <div class="pf-filter" data-filter hidden role="group" aria-label="Фильтр работ по статусу">
+        <button type="button" data-kind="all" aria-pressed="true">Все <span data-filter-count="all">9</span></button>
+        <button type="button" data-kind="prod" aria-pressed="false">Продакшн <span data-filter-count="prod">2</span></button>
+        <button type="button" data-kind="demo" aria-pressed="false">Демо <span data-filter-count="demo">3</span></button>
+        <button type="button" data-kind="tool" aria-pressed="false">Инструменты <span data-filter-count="tool">4</span></button>
+      </div>
+      <p class="pf-count" data-count aria-live="polite">Показано 9 из 9</p>
+    </div>
 
-<article class="case" id="avtoklub">
-<div class="wrap">
-<header class="case-head"><span class="n">03</span><h2>Автосервис</h2><span class="k">демо · онлайн-запись</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Запись без звонков: клиент выбирает услугу и время, администратор видит загрузку смены.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Онлайн-запись, подтверждение и напоминание, панель администратора, экран записей для цеха.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Демо на тестовых данных. Полный цикл записи можно пройти с телефона.</p></div>
-<div class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>PythonAnywhere</span></div>
-<a class="case-link" href="https://vyacheslavvvv.pythonanywhere.com/" target="_blank" rel="noopener">Открыть демо</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="https://vyacheslavvvv.pythonanywhere.com/" target="_blank" rel="noopener"><img src="/assets/case-avtoklub.webp" alt="Онлайн-запись для автосервиса: выбор услуги и времени" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>запись · выбор слота</span><span>демо</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+    <div class="pf-grid" data-grid>
 
-<article class="case" id="photo">
-<div class="wrap">
-<header class="case-head"><span class="n">04</span><h2>Фотостудия</h2><span class="k">демо · запись и PWA</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Показать, как выглядит запись в фотостудию: свободные слоты, брони, напоминания.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Свободные слоты, подтверждение и код брони, установка на телефон, голосовой помощник.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Демо на вымышленных данных. После установки работает офлайн.</p></div>
-<div class="stack"><span>HTML</span><span>CSS</span><span>JS</span><span>Service Worker</span><span>PWA</span></div>
-<a class="case-link" href="/demo/photo-studio/">Открыть демо</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="/demo/photo-studio/"><img src="/assets/case-ivanovs-photo.webp" alt="Онлайн-запись для фотостудии: слоты и подтверждение брони" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>фотостудия · запись</span><span>демо</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="arsenal" data-kind="prod">
+        <header class="pf-head">
+          <span class="pf-num">01</span>
+          <span class="pf-state pf-state--prod"><i aria-hidden="true"></i>в продакшене</span>
+        </header>
+        <h3>Арсенал</h3>
+        <p class="pf-meta">корпоративный сайт / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Промышленный поставщик герметиков, компаундов и клеев. Нужен каталог, в котором инженер находит материал по отрасли и задаче, а не листает прайс в файле.</dd></div>
+          <div><dt>Что сделано</dt><dd>Каталог с фильтрами и подбором по отрасли, карточки материалов, форма заявки, адаптивная вёрстка, поисковая структура и метаданные.</dd></div>
+          <div><dt>Результат</dt><dd>Сайт живёт в продакшене, клиент ведёт каталог сам. Заявки приходят с форм, обновление контента без разработчика.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Supabase</li></ul>
+          <a class="pf-open" href="https://arsenalcom.ru" target="_blank" rel="noopener">Открыть сайт <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+        </footer>
+      </article>
 
-<article class="case" id="print">
-<div class="wrap">
-<header class="case-head"><span class="n">05</span><h2>print-demo</h2><span class="k">демо · печатная продукция</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Показать вёрстку печатной продукции до печати: блокноты, сценарии, сверка макетов.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Набор образцов, сетка под типографию, проверка полей и вылетов.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Живой пример, который можно листать с телефона.</p></div>
-<div class="stack"><span>HTML</span><span>CSS</span><span>JS</span><span>Surge</span></div>
-<a class="case-link" href="https://deryabin-print.surge.sh" target="_blank" rel="noopener">Открыть демо</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="https://deryabin-print.surge.sh" target="_blank" rel="noopener"><img src="/assets/case-print.png" alt="print-demo: образцы печатной продукции" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>print-demo · образцы</span><span>демо</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="arbarea" data-kind="prod">
+        <header class="pf-head">
+          <span class="pf-num">02</span>
+          <span class="pf-state pf-state--prod"><i aria-hidden="true"></i>в продакшене</span>
+        </header>
+        <h3>Arbarea Mobile</h3>
+        <p class="pf-meta">мобильное приложение / 2024-2026</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Продавать изделия из дерева ручной работы без маркетплейса: свой каталог, оплата и доставка.</dd></div>
+          <div><dt>Что сделано</dt><dd>Веб-приложение для телефона: каталог, корзина, оплата, карта доставки, консультант на базе искусственного интеллекта, установка на главный экран.</dd></div>
+          <div><dt>Результат</dt><dd>Работает около года. Приложение открывается с телефона, оплата и заказы идут без посредников.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>React</li><li>Vite</li><li>Supabase</li><li>Vercel</li><li>Т-Банк</li></ul>
+          <a class="pf-open" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">Открыть приложение <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+        </footer>
+      </article>
 
-<article class="case" id="sverka">
-<div class="wrap">
-<header class="case-head"><span class="n">06</span><h2>Сверка сметы и КС-2</h2><span class="k">инструмент · стройка</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Сметчик вручную сверяет позиции, количества и суммы. Ошибки всплывают при оплате, когда исправлять поздно.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Браузерная сверка двух таблиц: расхождения по позициям, количествам и суммам, отчёт в CSV. Плюс CLI на Python для Excel-файлов.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Демо на шести позициях находит расхождение и две отсутствующие строки. CLI проверен на пяти позициях: два расхождения, пропуск и лишняя строка.</p></div>
-<div class="stack"><span>HTML</span><span>JS</span><span>Python</span><span>pandas</span><span>openpyxl</span></div>
-<a class="case-link" href="/demo/sverka/">Открыть демо</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="/demo/sverka/"><img src="/assets/case-sverka.webp" alt="Сверка сметы и КС-2: таблица расхождений" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>сверка · таблица расхождений</span><span>инструмент</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="avtoklub" data-kind="demo">
+        <header class="pf-head">
+          <span class="pf-num">03</span>
+          <span class="pf-state pf-state--demo"><i aria-hidden="true"></i>демо</span>
+        </header>
+        <h3>Автосервис</h3>
+        <p class="pf-meta">онлайн-запись / демо / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Запись без звонков: клиент выбирает услугу и время, администратор видит загрузку смены.</dd></div>
+          <div><dt>Что сделано</dt><dd>Запись по шагам, подтверждение и напоминание, панель администратора, экран записей для цеха.</dd></div>
+          <div><dt>Результат</dt><dd>Демо на тестовых данных. Полный цикл записи проходится с телефона.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>PythonAnywhere</li></ul>
+          <a class="pf-open" href="/demo/avtoklub/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
 
-<article class="case" id="audit">
-<div class="wrap">
-<header class="case-head"><span class="n">07</span><h2>Аудит сайта</h2><span class="k">инструмент · 12 проверок</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Быстро понять, что не так с сайтом, без недельного аудита.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>12 проверок по домену: DNS, TLS, заголовки безопасности, SPF/DMARC, SEO, битые ссылки. Оценка A–F и PDF.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Инструмент открыт без регистрации. Отчёт формируется за минуту.</p></div>
-<div class="stack"><span>Python</span><span>FastAPI</span><span>httpx</span><span>dnspython</span><span>Docker</span></div>
-<a class="case-link" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">Открыть инструмент</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener"><img src="/assets/case-audit.webp" alt="Аудит сайта: отчёт с оценкой A–F" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>audit.ai-deryabin.ru</span><span>инструмент</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="photo" data-kind="demo">
+        <header class="pf-head">
+          <span class="pf-num">04</span>
+          <span class="pf-state pf-state--demo"><i aria-hidden="true"></i>демо</span>
+        </header>
+        <h3>Фотостудия</h3>
+        <p class="pf-meta">запись и приложение / демо / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Показать, как выглядит запись в фотостудию: свободные слоты, брони, напоминания.</dd></div>
+          <div><dt>Что сделано</dt><dd>Свободные слоты, подтверждение и код брони, установка на телефон, голосовой помощник.</dd></div>
+          <div><dt>Результат</dt><dd>Демо на вымышленных данных. После установки работает без сети.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li><li>Service Worker</li><li>PWA</li></ul>
+          <a class="pf-open" href="/demo/photo-studio/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
 
-<article class="case" id="parser">
-<div class="wrap">
-<header class="case-head"><span class="n">08</span><h2>Прайс поставщиков</h2><span class="k">инструмент · таблицы</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Свести прайсы поставщиков в одну таблицу, убрать дубли и позиции без цены.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Поиск по словам, категории, фильтры, отсев дублей, выгрузка CSV.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Рабочий пример на тестовых данных: таблица собирается из того, что видно на экране.</p></div>
-<div class="stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
-<a class="case-link" href="/tools/parser/">Открыть пример</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="/tools/parser/"><img src="/assets/case-parser.webp" alt="Прайс поставщиков: таблица с фильтрами и категориями" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>прайс · фильтры и CSV</span><span>пример</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="print" data-kind="demo">
+        <header class="pf-head">
+          <span class="pf-num">05</span>
+          <span class="pf-state pf-state--demo"><i aria-hidden="true"></i>демо</span>
+        </header>
+        <h3>print-demo</h3>
+        <p class="pf-meta">печатная продукция / демо / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Показать вёрстку печатной продукции до печати: блокноты, сценарии, сверка макетов.</dd></div>
+          <div><dt>Что сделано</dt><dd>Набор образцов, сетка под типографию, проверка полей и вылетов.</dd></div>
+          <div><dt>Результат</dt><dd>Живой пример, который листается с телефона.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li><li>Surge</li></ul>
+          <a class="pf-open" href="/demo/print/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
 
-<article class="case" id="smeta">
-<div class="wrap">
-<header class="case-head"><span class="n">09</span><h2>Смета</h2><span class="k">инструмент · разбор и пересчёт</span></header>
-<div class="case-body">
-<div class="case-copy">
-<div class="block"><span class="lbl">Задача</span><p>Разобрать документ по колонкам и пересчитать объёмы без Excel-макросов.</p></div>
-<div class="block"><span class="lbl">Что сделано</span><p>Редактируемые объёмы, пересчёт строк и итога на ходу, пометка спорных позиций, CSV.</p></div>
-<div class="block"><span class="lbl">Результат</span><p>Пример на тестовых данных. Правки объёмов сразу меняют итог.</p></div>
-<div class="stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
-<a class="case-link" href="/tools/smeta/">Открыть пример</a>
-</div>
-<figure class="case-media reveal">
-<a class="shot" href="/tools/smeta/"><img src="/assets/case-smeta.webp" alt="Смета: таблица с редактируемыми объёмами и итогом" width="1280" height="800" loading="lazy" decoding="async"></a>
-<figcaption><span>смета · пересчёт объёмов</span><span>пример</span></figcaption>
-</figure>
-</div>
-</div>
-</article>
+      <article class="pf-case" id="sverka" data-kind="tool">
+        <header class="pf-head">
+          <span class="pf-num">06</span>
+          <span class="pf-state pf-state--tool"><i aria-hidden="true"></i>инструмент</span>
+        </header>
+        <h3>Сверка сметы и КС-2</h3>
+        <p class="pf-meta">инструмент для стройки / 2026</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Сметчик вручную сверяет позиции, количества и суммы. Ошибки всплывают при оплате, когда исправлять поздно.</dd></div>
+          <div><dt>Что сделано</dt><dd>Браузерная сверка двух таблиц: расхождения по позициям, количествам и суммам, отчёт в табличном файле. Плюс программа на Python для файлов Excel.</dd></div>
+          <div><dt>Результат</dt><dd>Демо на шести позициях находит расхождение и две отсутствующие строки. Программа проверена на пяти позициях: два расхождения, пропуск и лишняя строка.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>JS</li><li>Python</li><li>pandas</li><li>openpyxl</li></ul>
+          <a class="pf-open" href="/demo/sverka/">Открыть инструмент <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
+
+      <article class="pf-case" id="audit" data-kind="tool">
+        <header class="pf-head">
+          <span class="pf-num">07</span>
+          <span class="pf-state pf-state--tool"><i aria-hidden="true"></i>инструмент</span>
+        </header>
+        <h3>Аудит сайта</h3>
+        <p class="pf-meta">сервис / 12 проверок / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Быстро понять, что не так с сайтом, без недельного аудита.</dd></div>
+          <div><dt>Что сделано</dt><dd>12 проверок по домену: адрес и сертификат, заголовки безопасности, почтовые записи, поисковая оптимизация, битые ссылки. Оценка по буквенной шкале и отчёт в файле.</dd></div>
+          <div><dt>Результат</dt><dd>Инструмент открыт без регистрации. Отчёт формируется за минуту.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>Python</li><li>FastAPI</li><li>httpx</li><li>dnspython</li><li>Docker</li></ul>
+          <a class="pf-open" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">Открыть сервис <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+        </footer>
+      </article>
+
+      <article class="pf-case" id="parser" data-kind="tool">
+        <header class="pf-head">
+          <span class="pf-num">08</span>
+          <span class="pf-state pf-state--tool"><i aria-hidden="true"></i>инструмент</span>
+        </header>
+        <h3>Прайс поставщиков</h3>
+        <p class="pf-meta">инструмент / таблицы / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Свести прайсы поставщиков в одну таблицу, убрать дубли и позиции без цены.</dd></div>
+          <div><dt>Что сделано</dt><dd>Поиск по словам, категории, фильтры, отсев дублей, выгрузка в табличный файл.</dd></div>
+          <div><dt>Результат</dt><dd>Рабочий пример на тестовых данных: таблица собирается из того, что видно на экране.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+          <a class="pf-open" href="/tools/parser/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
+
+      <article class="pf-case" id="smeta" data-kind="tool">
+        <header class="pf-head">
+          <span class="pf-num">09</span>
+          <span class="pf-state pf-state--tool"><i aria-hidden="true"></i>инструмент</span>
+        </header>
+        <h3>Смета</h3>
+        <p class="pf-meta">инструмент / разбор и пересчёт / 2025</p>
+        <dl class="pf-facts">
+          <div><dt>Задача</dt><dd>Разобрать документ по колонкам и пересчитать объёмы без макросов в таблицах.</dd></div>
+          <div><dt>Что сделано</dt><dd>Редактируемые объёмы, пересчёт строк и итога на ходу, пометка спорных позиций, выгрузка в табличный файл.</dd></div>
+          <div><dt>Результат</dt><dd>Пример на тестовых данных. Правки объёмов сразу меняют итог.</dd></div>
+        </dl>
+        <footer class="pf-foot">
+          <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+          <a class="pf-open" href="/tools/smeta/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </footer>
+      </article>
+
+    </div>
+  </div>
 </section>
 
-<section class="end" aria-labelledby="end-title">
-<div class="wrap">
-<div class="end-copy">
-<h2 id="end-title">Нужен такой же результат?</h2>
-<p>Пришлите нишу и задачу. Соберу рабочее демо до оплаты: сайт с записью, бота или инструмент под ваши файлы.</p>
-</div>
-<div class="end-act">
-<a class="btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать в Telegram</a>
-<a class="link-quiet" href="/stroyka/">Автоматизация для стройки</a>
-</div>
-</div>
+<section class="fin-sec" id="ai" aria-labelledby="ai-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="ai-title">Внедрение ИИ в бизнес-процессы</h2>
+      <span class="fin-sec-num">04 / Направление</span>
+      <p class="fin-sec-lead">Отдельное направление, в девять работ выше не входит: здесь подход и стек, а как это ложится на вашу компанию, показываю на разборе вашего процесса. Корпоративные и личные данные обрабатывают только локальные модели.</p>
+    </div>
+
+    <div class="fin-verify">
+      <div class="fin-verify-grid">
+        <div>
+          <h3>Подход</h3>
+          <p class="fin-verify-sub">Сначала процесс и данные, потом модель</p>
+          <ul class="fin-facts">
+            <li><b>Разбор процесса.</b> Смотрю, где сотрудники теряют время, какие данные участвуют и что можно доверить ИИ, а что нельзя.</li>
+            <li><b>Пилот на одном участке.</b> Запускаю на ваших или обезличенных данных и показываю, как это работает, до полного внедрения.</li>
+            <li><b>Внедрение в вашем контуре.</b> Переношу на ваш сервер, подключаю базу знаний, права доступа и журнал запросов.</li>
+            <li><b>Решение за человеком.</b> Всё, что касается денег, договоров и клиентов, ИИ готовит, а подтверждает сотрудник.</li>
+            <li><b>Облако только для открытого.</b> Облачная модель допустима там, где нет закрытых данных: например, ИИ-секретарь по открытому прайсу.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Стек и защита данных</h3>
+          <p class="fin-verify-sub">Каждый слой простыми словами</p>
+          <div class="fin-price-row"><span><strong>Локальные модели.</strong> Открытые языковые модели работают на вашем сервере: корпоративные и личные данные не уходят в облачные ИИ-сервисы.</span><b>Ollama / vLLM</b></div>
+          <div class="fin-price-row"><span><strong>База знаний.</strong> Регламенты, инструкции, договоры и прайсы собираются в одну базу: ИИ отвечает по ним и показывает, из какого документа ответ.</span><b>RAG / pgvector</b></div>
+          <div class="fin-price-row"><span><strong>База данных и интеграции.</strong> Данные лежат в вашей базе, ИИ работает с CRM, таблицами, почтой и Telegram только через разрешённые операции.</span><b>PostgreSQL / API</b></div>
+          <div class="fin-price-row"><span><strong>Контурные надстройки.</strong> Слой правил вокруг модели: фильтр запросов и ответов, маскирование персональных данных, запрет действий без подтверждения.</span><b>guardrails</b></div>
+          <div class="fin-price-row"><span><strong>Защита и безопасность.</strong> Доступ по ролям, журнал всех запросов, шифрование и резервные копии. Сервер оформлен на вас.</span><b>роли / журнал</b></div>
+          <div class="fin-price-row"><span><strong>Запуск и сопровождение.</strong> Каждый сервис в отдельном контейнере, исходный код и доступы передаются вам по договору.</span><b>Python / Docker</b></div>
+        </div>
+      </div>
+      <p class="fin-verify-note">Корпоративные и персональные данные / только локальные модели / стоимость после разбора процесса, фиксируем в договоре</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+        <a class="fin-contact-ghost" href="/#ai">Подробнее на главной</a>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact">
+      <p class="fin-contact-kicker">Лист 02 / Портфолио / 09 работ</p>
+      <h2 id="start-title">Нужен такой же результат?</h2>
+      <p class="fin-contact-lead">Пришлите нишу и задачу: соберу рабочее демо до оплаты, сайт с записью, бота или инструмент под ваши файлы. Внедрение ИИ начинаю с разбора одного процесса. Состав, срок и цену фиксируем в договоре до старта.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-contact-ghost" href="/#prices">Комплект и цены</a>
+      </div>
+      <div class="fin-contact-links">
+        <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">@VyacheslavAiDeryabin</a>
+        <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
+        <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
+        <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
+        <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="fin-legal">Самозанятый. Работаю по договору: предоплата 50%, наличный и безналичный расчёт, чек через «Мой налог». Нижний Новгород, работаю удалённо.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="foot">
-<div class="wrap">
-<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
-<span class="sp"><a href="/">Главная</a><a href="/tools/">Демо</a><a href="/blog/">Блог</a><a href="https://github.com/Vyacheslav-Deryabin" target="_blank" rel="noopener">GitHub</a></span>
-</div>
+<footer class="fin-foot">
+  <div class="fin-wrap fin-foot-in">
+    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
+    <div class="fin-foot-links">
+      <a href="/">Главная</a>
+      <a href="/stroyka/">Стройка</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <span class="fin-foot-meta"><span>Лист 02 / Портфолио</span><span>56.3269° N / 44.0959° E</span></span>
+  </div>
 </footer>
 
-<script>
-(function(){
-  var top=document.getElementById('top'),btn=top.querySelector('.menu');
-  function setMenu(open){
-    top.classList.toggle('open',open);
-    btn.setAttribute('aria-expanded',open?'true':'false');
-  }
-  btn.addEventListener('click',function(){setMenu(!top.classList.contains('open'))});
-  top.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-  }else{
-    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
-  }
-})();
-</script>
-<script src="/assets/design/site.js" defer></script>
+<script src="/portfolio/app.js?v=20261210b" defer></script>
 </body>
 </html>
