@@ -136,7 +136,7 @@
         const w = viewport.getBoundingClientRect().width || 1;
         const narrow = w < 620;
         const cardW = (slides[0] && slides[0].offsetWidth) || 260;
-        return narrow ? Math.max(470, cardW * 2.7) : Math.max(575, cardW * 2.48);
+        return narrow ? Math.max(400, cardW * 2.15) : Math.max(480, cardW * 1.96);
       };
 
       let R = 470;
@@ -205,13 +205,13 @@
           const dist = angularStepsFromFront(i, deg);
           slide.style.transform = slideTransform(i, deg, dist);
 
-          // Плавное затухание задней полусферы до 0.14 без резких скачков
+          // Боковые и дальние карточки остаются хорошо читаемыми: лёгкое приглушение, без «выцветания»
           const opacity = dist < 0.15
             ? 1
-            : Math.max(0.14, 1 - Math.min(dist, 3.2) * 0.34);
+            : Math.max(0.86, 1 - Math.min(dist, 3.2) * 0.07);
           slide.style.opacity = opacity.toFixed(3);
 
-          const blurPx = dist < 0.38 ? 0 : Math.min(3.2, (dist - 0.38) * 1.15);
+          const blurPx = dist < 0.6 ? 0 : Math.min(0.4, (dist - 0.6) * 0.18);
           slide.style.filter = blurPx > 0.15 ? "blur(" + blurPx.toFixed(2) + "px)" : "";
           slide.style.zIndex = String(Math.round((n - dist) * 10));
 

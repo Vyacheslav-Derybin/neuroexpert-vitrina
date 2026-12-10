@@ -44,8 +44,8 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261212c">
-<link rel="stylesheet" href="/assets/design/workflow.css?v=2">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212f">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <script>
 document.documentElement.classList.add("fin-js");
 setTimeout(function () {
@@ -170,13 +170,14 @@ setTimeout(function () {
   </div>
 
   <div class="fin-wrap fin-hero-in">
-    <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ</span>-<b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
+    <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
 
     <p class="fin-sub">
       <span>Онлайн-запись + админка + CRM</span><i>//</i>
       <span>Бесплатное демо до оплаты</span><i>//</i>
       <span>Работаю по договору</span>
     </p>
+    <p class="fin-hero-cta"><a class="fin-contact-btn" href="#contacts">Смотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 
     <div class="fin-carousel" data-carousel data-start="1" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
       <h2 class="sr-only">Работы, демо и инструменты</h2>
@@ -187,7 +188,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 10: Арсенал">
             <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
               <div class="fin-bar"><b>01 / Портфолио</b><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
-              <div class="fin-shot"><img src="/assets/case-arsenal.webp" alt="" width="1280" height="800" loading="eager" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/m-arsenal.jpg" alt="" width="390" height="620" loading="eager" decoding="async"></div>
               <div class="fin-body">
                 <h3>Арсенал</h3>
                 <p>Каталог, подбор по отрасли и заявки для поставщика промышленной химии.</p>
@@ -199,11 +200,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 10: Фотостудия, демо записи">
             <a class="fin-card" href="/demo/photo-studio/">
               <div class="fin-bar"><span>02 / Демо</span><b>Запись</b></div>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-nav"><b>Фотостудия</b><span>слоты / 12 мая</span></div>
-                <div class="mini-times"><span>09:00</span><span class="off">11:00</span><span>12:00</span><span class="on">13:00</span><span>15:00</span><span>16:00</span></div>
-                <div class="mini-note"><span>КОД БРОНИ / ГОЛОСОВОЙ ПОМОЩНИК</span><span class="mini-voice" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-              </div>
+              <div class="fin-shot"><img src="/assets/m-photostudio.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Фотостудия</h3>
                 <p>Слоты, код брони, установка на телефон и голосовой помощник (премиум-демо).</p>
@@ -215,15 +212,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 10: Блог">
             <a class="fin-card" href="/blog/">
               <div class="fin-bar"><span>03 / Блог</span><b>04 статьи</b></div>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-nav"><b>Разборы</b><span>без жаргона</span></div>
-                <ul class="mini-rows">
-                  <li>Онлайн-запись для студии</li>
-                  <li>Telegram-бот для записи</li>
-                  <li>Аудит сайта: 12 проверок</li>
-                  <li>Документы и сметы в Excel</li>
-                </ul>
-              </div>
+              <div class="fin-shot"><img src="/assets/m-blog.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Блог</h3>
                 <p>Онлайн-запись, боты и автоматизация на рабочих примерах.</p>
@@ -235,11 +224,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 10: Приложение КС-2 / КС-3">
             <a class="fin-card" href="/tools/ks23/">
               <div class="fin-bar"><span>04 / Приложение</span><b class="fin-live2">Обновлено</b></div>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-nav"><b>КС-2 / КС-3</b><span>комплект</span></div>
-                <div class="mini-flow"><span>Смета</span><i>→</i><span>КС-2</span><i>→</i><span>КС-3</span><i>→</i><span>Письмо</span><i>→</i><span>Реестр</span></div>
-                <div class="mini-total"><span>ПРОВЕРКА</span><span>✓ ГОТОВО</span></div>
-              </div>
+              <div class="fin-shot"><img src="/assets/m-ks23.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Приложение КС-2 / КС-3</h3>
                 <p>Смета файлом или фото акта: приложение собирает готовый комплект для печати.</p>
@@ -251,7 +236,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 10: Автосервис, демо записи">
             <a class="fin-card" href="/portfolio/#avtoklub">
               <div class="fin-bar"><span>05 / Демо</span><b>Автосервис</b></div>
-              <div class="fin-shot"><img src="/assets/case-avtoklub.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/m-avtoklub.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Автосервис</h3>
                 <p>Запись на ТО и ремонт, статусы и смена администратора.</p>
@@ -263,14 +248,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 10: Telegram-бот">
             <a class="fin-card" href="/demo/ny-record/">
               <div class="fin-bar"><span>06 / Услуга</span><b>Telegram</b></div>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-nav"><b>Бот записи</b><span class="mini-online">online</span></div>
-                <div class="mini-chat">
-                  <div class="mini-bubble me">Записаться на завтра</div>
-                  <div class="mini-bubble">Свободно 12:00 и 16:00. Выберите время.</div>
-                  <div class="mini-bubble mono">12:00 / подтверждено / админ уведомлён</div>
-                </div>
-              </div>
+              <div class="fin-shot"><img src="/assets/m-nyrecord.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Telegram-бот</h3>
                 <p>Заявки и запись без звонков; админ-панель в Telegram.</p>
@@ -282,14 +260,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 10: ИИ-секретарь">
             <a class="fin-card" href="/demo/photo-studio/">
               <div class="fin-bar"><span>07 / Услуга</span><b>AI</b></div>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-nav"><b>ИИ-секретарь</b><span class="mini-online">online</span></div>
-                <div class="mini-chat">
-                  <div class="mini-bubble me">Сколько стоит съёмка?</div>
-                  <div class="mini-bubble">Съёмка от 3 000 ₽. Свободно 13:00 и 16:00, записать?</div>
-                  <div class="mini-bubble mono">СЛОЖНЫЙ ВОПРОС → АДМИНИСТРАТОРУ</div>
-                </div>
-              </div>
+              <div class="fin-shot"><img src="/assets/m-booking.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>ИИ-секретарь</h3>
                 <p>Отвечает по вашему прайсу и правилам, сложное передаёт человеку.</p>
@@ -301,7 +272,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 10: Парсер прайса">
             <a class="fin-card" href="/tools/parser/">
               <div class="fin-bar"><span>08 / Инструмент</span><b>Парсер</b></div>
-              <div class="fin-shot"><img src="/assets/case-parser.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/m-parser.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Парсер прайса</h3>
                 <p>Таблица из чужого прайса: поля, источники и спорные строки.</p>
@@ -313,7 +284,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="9 из 10: Arbarea Mobile">
             <a class="fin-card" href="/portfolio/#arbarea">
               <div class="fin-bar"><span>09 / Портфолио</span><b>PWA</b></div>
-              <div class="fin-shot"><img src="/assets/case-arbarea.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/m-arbarea.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Arbarea Mobile</h3>
                 <p>Каталог, оплата через Т-Банк, доставка на карте и ИИ-консультант.</p>
@@ -325,7 +296,7 @@ setTimeout(function () {
           <li class="fin-slide" aria-roledescription="слайд" aria-label="10 из 10: Аудит сайта">
             <a class="fin-card" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">
               <div class="fin-bar"><span>10 / Сервис</span><b>Аудит</b></div>
-              <div class="fin-shot"><img src="/assets/case-audit.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/m-audit.jpg" alt="" width="390" height="620" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Аудит сайта</h3>
                 <p>12 проверок: индексация, скорость, ссылки и формы.</p>
@@ -446,7 +417,7 @@ setTimeout(function () {
       <li class="fin-step">
         <span class="fin-step-num">Шаг 03</span>
         <h3>Старт</h3>
-        <p>Предоплата 50%, договор, фиксируем состав и срок. Бот или лендинг за 3–5 дней, комплект от 7 дней до 4 недель.</p>
+        <p>Предоплата 50%, договор, фиксируем состав и срок. Бот или лендинг за три-пять дней, комплект от 7 дней до 4 недель.</p>
       </li>
       <li class="fin-step">
         <span class="fin-step-num">Шаг 04</span>
@@ -503,7 +474,7 @@ setTimeout(function () {
         <div class="fin-price-row"><span>Старт: сайт с записью + админка + уведомления в Telegram</span><b>от 55 000 ₽</b></div>
         <div class="fin-price-row"><span>Бизнес: Старт + CRM, напоминания, отчёты</span><b>от 90 000 ₽</b></div>
         <div class="fin-price-row"><span>Под ключ: Бизнес + ИИ-секретарь и интеграции</span><b>от 130 000 ₽</b></div>
-        <p class="fin-price-note">Срок: Старт 7–10 дней, Бизнес 2–3 недели, Под ключ 3–4 недели. Предоплата 50%, договор, код и доступы ваши.</p>
+        <p class="fin-price-note">Срок: Старт от 7 до 10 дней, Бизнес от 2 до 3 недель, Под ключ от 3 до 4 недель. Предоплата 50%, договор, код и доступы ваши.</p>
       </div>
       <div class="fin-price-col">
         <h3>Модули по отдельности</h3>
@@ -515,7 +486,7 @@ setTimeout(function () {
         <div class="fin-price-row"><span>CRM: база клиентов, история, выгрузка</span><b>от 30 000 ₽</b></div>
         <div class="fin-price-row"><span>ИИ-секретарь</span><b>от 35 000 ₽</b></div>
         <div class="fin-price-row"><span>Каталог / личный кабинет</span><b>от 45 000 ₽</b></div>
-        <p class="fin-price-note">Бот или лендинг за 3–5 дней. Хостинг, домен и оплата ИИ-запросов на стороне заказчика.</p>
+        <p class="fin-price-note">Бот или лендинг за три-пять дней. Хостинг, домен и оплата ИИ-запросов на стороне заказчика.</p>
       </div>
     </div>
 
@@ -616,7 +587,7 @@ setTimeout(function () {
       </details>
       <details>
         <summary>Сколько стоит и как быстро?</summary>
-        <p>Комплект «Старт» (сайт с записью, админка, уведомления) от 55 000 ₽ за 7–10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ за 3–5 дней. Точную смету фиксируем до старта.</p>
+        <p>Комплект «Старт» (сайт с записью, админка, уведомления) от 55 000 ₽, сроком от 7 до 10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ за три-пять дней. Точную смету фиксируем до старта.</p>
       </details>
       <details>
         <summary>Чьи права на код?</summary>
@@ -642,7 +613,6 @@ setTimeout(function () {
 <section class="fin-sec" id="contacts">
   <div class="fin-wrap">
     <div class="fin-contact">
-      <span class="fin-contact-kicker">08 / Контакты и демо</span>
       <h2>Начнём с бесплатного демо</h2>
       <p class="fin-contact-lead">Отметьте нужные модули или напишите в Telegram: ваша ниша и что должно работать. Соберу демо, покажу границы и назову срок. Демо до оплаты.</p>
 
