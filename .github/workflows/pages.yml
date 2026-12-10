@@ -1,0 +1,65 @@
+# Чистый деплой витрины на GitHub Pages.
+# Публикуется только сайт: рабочие заметки, планы, скрипты и конфиги
+# деплоя Worker-а в dist/ не попадают и по прямой ссылке не открываются.
+#
+# Запуск ТОЛЬКО вручную (кнопка Run workflow) — деплой по GO оператора.
+# Один раз: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Deploy vitrine (clean dist)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build dist (only public files)
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          rsync -a ./ dist/ \
+            --exclude '.git/' --exclude '.github/' --exclude 'dist/' \
+            --exclude '.gitignore' --exclude '.gitattributes' --exclude '**/.gitignore' \
+            --exclude '*.md' --exclude '*.ps1' --exclude '*.toml' --exclude '*.py' \
+            --exclude '.env' --exclude '.env.*' --exclude '.wrangler/' \
+            --exclude 'promo/' --exclude 'scripts/' --exclude '_tmp/' \
+            --exclude 'voice/relay-worker.js' \
+            --exclude 'ivanovs/backend/' --exclude 'ivanovs/data/' --exclude 'ivanovs/_build/' \
+            --exclude '*.db' --exclude '*.db-*' --exclude '*.log' --exclude '*.onnx' --exclude '*.onnx.json'
+          touch dist/.nojekyll
+
+      - name: Guard — no secrets or internal files in dist
+        run: |
+          set -euo pipefail
+          if find dist -name '*.md' -o -name '*.ps1' -o -name '*.toml' -o -name '.env*' | grep -q .; then
+            echo "Internal files leaked into dist"; exit 1
+          fi
+          if grep -rIlE '(POLYAI_API_KEY|CLOUDFLARE_API_TOKEN|TELEGRAM_BOT_TOKEN)\s*=\s*["'"'"']?[A-Za-z0-9_\-:]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}' dist; then
+            echo "Possible secret found in dist"; exit 1
+          fi
+          echo "dist ok: $(find dist -type f | wc -l) files"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

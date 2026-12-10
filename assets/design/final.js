@@ -1,14 +1,35 @@
-/* ai-deryabin.ru — главная: шапка, карусель. */
+/* ai-deryabin.ru — главная: шапка, 3D-карусель-кольцо, живые блоки, быстрый конструктор заявки. */
 (() => {
   "use strict";
 
-  /* ── Шапка ─────────────────────────────────────────── */
+  /* ── Шапка и подсветка активного раздела ─────────────── */
 
   const head = document.querySelector(".fin-head");
   if (head) {
     const onScroll = () => head.classList.toggle("is-stuck", window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('.fin-nav a[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const map = new Map();
+    navLinks.forEach((a) => {
+      const id = a.getAttribute("href").slice(1);
+      const sec = document.getElementById(id);
+      if (sec) map.set(sec, a);
+    });
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const link = map.get(en.target);
+        if (!link) return;
+        if (en.isIntersecting) {
+          navLinks.forEach((l) => l.removeAttribute("aria-current"));
+          link.setAttribute("aria-current", "true");
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    map.forEach((_, sec) => navIO.observe(sec));
   }
 
   const burger = document.querySelector(".fin-burger");
@@ -47,7 +68,7 @@
     });
   }
 
-  /* ── Карусель ──────────────────────────────────────── */
+  /* ── 3D-карусель-кольцо ────────────────────────────── */
 
   const carousel = document.querySelector("[data-carousel]");
   if (carousel) {
@@ -68,19 +89,13 @@
 
     if (n) {
       const pad = (v) => String(v).padStart(2, "0");
-      const relOf = (i) => {
-        let r = i - index;
-        if (r > n / 2) r -= n;
-        if (r < -n / 2) r += n;
-        return r;
-      };
 
       // Реальный путь каждой карточки — прямо из её ссылки.
       slides.forEach((slide) => {
         const card = slide.querySelector(".fin-card");
         const body = card && card.querySelector(".fin-body");
         if (!card || !body || body.querySelector(".fin-path")) return;
-        const a = card.matches("a") ? card : card.querySelector('a[href]');
+        const a = card.matches("a") ? card : card.querySelector("a[href]");
         const u = new URL(a ? a.getAttribute("href") : "/", location.href);
         let label = u.origin === location.origin ? u.pathname + u.hash : u.host + u.pathname;
         label = label.replace(/\/$/, "") || "/";
@@ -98,61 +113,229 @@
           const b = document.createElement("button");
           b.type = "button";
           b.className = "fin-tick";
-          b.setAttribute("aria-label", slide.getAttribute("aria-label") || "Слайд " + (i + 1));
+          const titleEl = slide.querySelector("h3");
+          const label = slide.getAttribute("aria-label") || "Слайд " + (i + 1);
+          b.setAttribute("aria-label", label);
+          if (titleEl && titleEl.textContent.trim()) {
+            b.title = titleEl.textContent.trim();
+          }
           b.addEventListener("click", () => {
-            index = i;
-            render();
+            go(0, i);
           });
           ticks.appendChild(b);
           tickBtns.push(b);
         });
       }
 
-      /* Настоящее 3D-кольцо (docs/03): карточки лежат на окружности радиуса R
-         в пространстве, кольцо вращается одним углом theta вокруг оси Y.
-         Слайды закреплены на кольце статично; вращается общий .fin-track. */
       const TWO_PI = 2 * Math.PI;
       const rad2deg = (r) => (r * 180) / Math.PI;
+      const STEP_DEG = 360 / n;
+      const SPIN_SPEED = 6; // град/сек — плавный кинематический оборот
 
-      const render = (extra = 0, animate = true) => {
-        const rect = viewport.getBoundingClientRect();
-        const w = rect.width || 1;
+      const ringR = () => {
+        const w = viewport.getBoundingClientRect().width || 1;
         const narrow = w < 620;
-        const R = narrow ? 160 : 340;            // радиус кольца, px
-        const step = TWO_PI / n;                 // угол между карточками, рад
-        const theta = -index * step + extra / R; // drag двигает кольцо по касательной
+        const cardW = (slides[0] && slides[0].offsetWidth) || 260;
+        return narrow ? Math.max(470, cardW * 2.7) : Math.max(575, cardW * 2.48);
+      };
 
-        track.style.transform = "rotateY(" + rad2deg(theta) + "deg)";
+      let R = 470;
+      let prefersReduce = false;
+      try { prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (_) {}
 
-        slides.forEach((slide, i) => {
-          let rel = relOf(i);
-          if (rel > n / 2) rel -= n;
-          if (rel < -n / 2) rel += n;
-          const abs = Math.abs(rel);
-          slide.style.transform =
-            "translate(-50%,-50%) rotateY(" + rad2deg(i * step) + "deg) translateZ(" + R + "px)";
-          const opacity = rel === 0 ? 1 : Math.max(0.82, 1 - abs * 0.09);
-          slide.style.opacity = String(opacity);
-          const hidden = abs > 2.2;
-          slide.inert = hidden;
-          slide.classList.toggle("is-active", rel === 0);
-          slide.setAttribute("aria-hidden", hidden ? "true" : "false");
-        });
+      const startIdx = Math.min(n - 1, Math.max(0, parseInt(carousel.dataset.start || "0", 10) || 0));
+      index = startIdx;
+      let spin = -startIdx * STEP_DEG;
+      let spinRAF = null;
+      let animRAF = null;
+      let resumeTimer = 0;
 
+      const holds = new Set();
+      const hold = (why, on) => {
+        if (on) holds.add(why); else holds.delete(why);
+        if (holds.size) spinStop();
+        else if (!dragging && !animRAF) spinStart();
+      };
+
+      const applyTrack = (deg) => {
+        track.style.transform = "rotateY(" + deg.toFixed(3) + "deg)";
+      };
+
+      // Угловая дистанция карточки i от фронтальной точки при угле кольца deg (в единицах шага 0..n/2)
+      const angularStepsFromFront = (i, deg) => {
+        const a = i * STEP_DEG;
+        let diff = ((a + deg) % 360 + 540) % 360 - 180;
+        return Math.abs(diff) / STEP_DEG;
+      };
+
+      // Позиция карточки i на кольце + billboard-компенсация + лёгкий масштаб переднего плана
+      const slideTransform = (i, deg, stepDist) => {
+        const a = i * STEP_DEG;
+        const scale = stepDist < 1.2 ? 1 + (1 - stepDist / 1.2) * 0.045 : 0.94;
+        return (
+          "translate(-50%,-50%) rotateY(" +
+          a.toFixed(2) +
+          "deg) translateZ(" +
+          R.toFixed(1) +
+          "px) rotateY(" +
+          (-(deg + a)).toFixed(3) +
+          "deg) scale(" +
+          scale.toFixed(3) +
+          ")"
+        );
+      };
+
+      const indexOfSpin = (deg) => {
+        const a = ((-deg % 360) + 360) % 360;
+        return Math.round(a / STEP_DEG) % n;
+      };
+
+      const syncIndicators = () => {
         tickBtns.forEach((b, i) => {
           if (i === index) b.setAttribute("aria-current", "true");
           else b.removeAttribute("aria-current");
         });
-
         if (count) count.textContent = `${pad(index + 1)} / ${pad(n)}`;
+      };
+
+      // Непрерывное обновление глубины, резкости и прозрачности для заданного угла deg
+      const updateSlidesForAngle = (deg) => {
+        const activeIdx = indexOfSpin(deg);
+        slides.forEach((slide, i) => {
+          const dist = angularStepsFromFront(i, deg);
+          slide.style.transform = slideTransform(i, deg, dist);
+
+          // Плавное затухание задней полусферы до 0.14 без резких скачков
+          const opacity = dist < 0.15
+            ? 1
+            : Math.max(0.14, 1 - Math.min(dist, 3.2) * 0.34);
+          slide.style.opacity = opacity.toFixed(3);
+
+          const blurPx = dist < 0.38 ? 0 : Math.min(3.2, (dist - 0.38) * 1.15);
+          slide.style.filter = blurPx > 0.15 ? "blur(" + blurPx.toFixed(2) + "px)" : "";
+          slide.style.zIndex = String(Math.round((n - dist) * 10));
+
+          const hidden = dist > 2.35;
+          slide.inert = hidden;
+          slide.classList.toggle("is-active", i === activeIdx);
+          slide.setAttribute("aria-hidden", hidden ? "true" : "false");
+        });
+
+        if (activeIdx !== index) {
+          index = activeIdx;
+          syncIndicators();
+        }
+      };
+
+      const render = (extra = 0, animate = true) => {
+        R = ringR();
+        updateSlidesForAngle(spin);
+        syncIndicators();
         if (!animate) viewport.classList.add("is-drag");
         else viewport.classList.remove("is-drag");
       };
 
-      const go = (dir) => {
-        index = (index + dir + n) % n;
-        render();
+      const spinStop = () => {
+        if (spinRAF) { cancelAnimationFrame(spinRAF); spinRAF = null; }
+        viewport.classList.remove("is-spin");
       };
+
+      const animStop = () => {
+        if (animRAF) { cancelAnimationFrame(animRAF); animRAF = null; }
+      };
+
+      const spinStart = () => {
+        if (prefersReduce || holds.size || animRAF) return;
+        spinStop();
+        viewport.classList.add("is-spin");
+        let last = performance.now();
+        const frame = (now) => {
+          spinRAF = requestAnimationFrame(frame);
+          const dt = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          spin = (spin + SPIN_SPEED * dt) % 360;
+          applyTrack(spin);
+          updateSlidesForAngle(spin);
+        };
+        spinRAF = requestAnimationFrame(frame);
+      };
+
+      // Магнитный доворот кратчайшим путём по дуге
+      const shortestTargetSpin = (targetIdx) => {
+        const desiredMod = (-targetIdx * STEP_DEG) % 360;
+        let delta = ((desiredMod - spin) % 360 + 540) % 360 - 180;
+        return spin + delta;
+      };
+
+      // Синхронная плавная интерполяция трека и billboard-карточек (без перекоса)
+      const animateToSpin = (targetSpin, duration = 520) => {
+        animStop();
+        spinStop();
+        if (prefersReduce) {
+          spin = targetSpin;
+          applyTrack(spin);
+          updateSlidesForAngle(spin);
+          return;
+        }
+        const fromSpin = spin;
+        const delta = targetSpin - fromSpin;
+        if (Math.abs(delta) < 0.05) {
+          spin = targetSpin;
+          applyTrack(spin);
+          updateSlidesForAngle(spin);
+          return;
+        }
+        viewport.classList.add("is-spin");
+        const startT = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - startT) / duration);
+          const ease = 1 - Math.pow(1 - p, 3);
+          spin = fromSpin + delta * ease;
+          applyTrack(spin);
+          updateSlidesForAngle(spin);
+          if (p < 1) {
+            animRAF = requestAnimationFrame(step);
+          } else {
+            animRAF = null;
+            spin = ((spin % 360) + 360) % 360;
+            if (spin > 180) spin -= 360;
+            applyTrack(spin);
+            updateSlidesForAngle(spin);
+            viewport.classList.remove("is-spin");
+          }
+        };
+        animRAF = requestAnimationFrame(step);
+      };
+
+      const go = (dir, to = null) => {
+        const cur = indexOfSpin(spin);
+        const ni = to == null ? (cur + dir + n) % n : ((to % n) + n) % n;
+        const target = shortestTargetSpin(ni);
+        index = ni;
+        syncIndicators();
+        animateToSpin(target);
+        clearTimeout(resumeTimer);
+        if (!prefersReduce) resumeTimer = window.setTimeout(() => spinStart(), 1100);
+      };
+
+      carousel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold("hover", true); });
+      carousel.addEventListener("pointerleave", () => hold("hover", false));
+      carousel.addEventListener("focusin", () => hold("focus", true));
+      carousel.addEventListener("focusout", (e) => { if (!carousel.contains(e.relatedTarget)) hold("focus", false); });
+      document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((en) => hold("offscreen", !en[0].isIntersecting), { threshold: 0 }).observe(viewport);
+      }
+      const pauseBtn = carousel.querySelector("[data-pause]");
+      if (pauseBtn) {
+        if (prefersReduce) pauseBtn.hidden = true;
+        pauseBtn.addEventListener("click", () => {
+          const on = !holds.has("user");
+          pauseBtn.setAttribute("aria-pressed", String(on));
+          pauseBtn.setAttribute("aria-label", on ? "Включить вращение" : "Остановить вращение");
+          hold("user", on);
+        });
+      }
 
       if (prev) prev.addEventListener("click", () => go(-1));
       if (next) next.addEventListener("click", () => go(1));
@@ -166,17 +349,13 @@
           go(1);
         } else if (e.key === "Home") {
           e.preventDefault();
-          index = 0;
-          render();
+          go(0, 0);
         } else if (e.key === "End") {
           e.preventDefault();
-          index = n - 1;
-          render();
+          go(0, n - 1);
         }
       });
 
-      /* Колесо: только горизонтальный жест (тачпад, Shift+колесо) —
-         вертикальный скролл страницы карусель не перехватывает. */
       let wheelAcc = 0;
       let wheelLast = 0;
       let wheelLock = 0;
@@ -185,7 +364,6 @@
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         const d = e.deltaX;
         if (!d) return;
-        if ((index === 0 && d < 0) || (index === n - 1 && d > 0)) return;
         e.preventDefault();
         const now = performance.now();
         if (now < wheelLock) return;
@@ -199,16 +377,26 @@
         }
       }, { passive: false });
 
-      /* После протяжки ссылка не должна срабатывать.
-         Из-за pointer capture мышиные события уходят на viewport, поэтому
-         обычный клик по ссылке внутри слайда здесь обрабатываем вручную. */
+      // Клик по боковой карточке плавно поворачивает кольцо к ней;
+      // клик по центральной карточке или кнопке .fin-go — переходит по ссылке.
       viewport.addEventListener("click", (e) => {
         if (!suppressClick) {
           const t = document.elementFromPoint(e.clientX, e.clientY);
+          const slideEl = t && t.closest ? t.closest(".fin-slide") : null;
           const a = t && t.closest ? t.closest("a[href]") : null;
+          const goBtn = t && t.closest ? t.closest(".fin-go") : null;
+          if (slideEl) {
+            const clickedIdx = slides.indexOf(slideEl);
+            if (clickedIdx !== -1 && clickedIdx !== index && !goBtn) {
+              e.preventDefault();
+              e.stopPropagation();
+              go(0, clickedIdx);
+              return;
+            }
+          }
           if (a && (e.button === 0 || e.button === undefined)) {
             const url = new URL(a.getAttribute("href"), location.href);
-            if (e.ctrlKey || e.metaKey || e.shiftKey) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank") {
               window.open(url, "_blank", "noopener");
             } else {
               window.location.assign(url);
@@ -223,39 +411,64 @@
         suppressClick = false;
       }, true);
 
+      let dragBaseSpin = 0;
+      let dragLastX = 0;
+      let dragLastT = 0;
+      let dragVel = 0;
       viewport.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch" && e.isPrimary === false) return;
         dragging = true;
         suppressClick = false;
         dragStart = e.clientX;
+        dragLastX = e.clientX;
+        dragLastT = performance.now();
+        dragVel = 0;
         dragDelta = 0;
+        dragBaseSpin = spin;
+        animStop();
+        spinStop();
         viewport.classList.add("is-drag");
         viewport.setPointerCapture(e.pointerId);
       });
 
       viewport.addEventListener("pointermove", (e) => {
         if (!dragging) return;
+        const now = performance.now();
+        const dt = Math.max(8, now - dragLastT);
+        dragVel = (e.clientX - dragLastX) / dt;
+        dragLastX = e.clientX;
+        dragLastT = now;
         dragDelta = e.clientX - dragStart;
         if (Math.abs(dragDelta) > 6) suppressClick = true;
-        render(dragDelta, false);
+        spin = dragBaseSpin + (dragDelta / ringR()) * rad2deg(1);
+        applyTrack(spin);
+        updateSlidesForAngle(spin);
       });
 
-      viewport.addEventListener("pointerup", () => {
+      const endDrag = () => {
         if (!dragging) return;
         dragging = false;
         viewport.classList.remove("is-drag");
         const cardW = (slides[0] && slides[0].offsetWidth) || 300;
-        const threshold = cardW * 0.22;
+        const threshold = cardW * 0.18;
 
-        if (dragDelta < -threshold) go(1);
-        else if (dragDelta > threshold) go(-1);
-        else render();
-      });
+        // Учитываем инерционный импульс при резком свайпе
+        if (Math.abs(dragVel) > 0.45) {
+          const steps = Math.abs(dragVel) > 1.25 ? 2 : 1;
+          go(dragVel < 0 ? steps : -steps, indexOfSpin(spin) + (dragVel < 0 ? steps : -steps));
+        } else if (dragDelta < -threshold) {
+          go(1, indexOfSpin(dragBaseSpin) + 1);
+        } else if (dragDelta > threshold) {
+          go(-1, indexOfSpin(dragBaseSpin) - 1);
+        } else {
+          go(0, indexOfSpin(spin));
+        }
+      };
+      viewport.addEventListener("pointerup", endDrag);
+      viewport.addEventListener("pointercancel", endDrag);
 
-      let ro = null;
       if ("ResizeObserver" in window) {
-        ro = new ResizeObserver(() => render());
-        ro.observe(viewport);
+        new ResizeObserver(() => render()).observe(viewport);
       } else {
         window.addEventListener("resize", render, { passive: true });
       }
@@ -266,11 +479,155 @@
           render(0, !first);
           if (first) {
             first = false;
+            applyTrack(spin);
             viewport.classList.add("is-in");
+            spinStart();
           }
         });
       };
       layout();
     }
+  }
+
+  /* ── Интерактивный конструктор быстрой заявки (#contacts) ── */
+
+  const brief = document.querySelector("[data-brief]");
+  if (brief) {
+    const chips = Array.from(brief.querySelectorAll("[data-brief-chip]"));
+    const input = brief.querySelector("[data-brief-niche]");
+    const preview = brief.querySelector("[data-brief-preview]");
+    const copyBtn = brief.querySelector("[data-brief-copy]");
+    const tgBtn = document.querySelector("[data-contact-tg]");
+    const mailBtn = document.querySelector("[data-contact-mail]");
+    let currentMsg = "";
+
+    const updateBrief = () => {
+      const selected = chips
+        .filter((c) => c.getAttribute("aria-pressed") === "true")
+        .map((c) => c.dataset.briefChip);
+      const niche = input ? input.value.trim() : "";
+      const tasksText = selected.length ? selected.join(", ") : "комплект автоматизации";
+      currentMsg = niche
+        ? `Здравствуйте, Вячеслав! Ниша: ${niche}. Интересует: ${tasksText}. Хочу обсудить бесплатное демо.`
+        : `Здравствуйте, Вячеслав! Интересует: ${tasksText}. Хочу обсудить бесплатное демо под мою задачу.`;
+
+      if (preview) preview.textContent = currentMsg;
+      if (tgBtn) {
+        tgBtn.href = "https://t.me/VyacheslavAiDeryabin?text=" + encodeURIComponent(currentMsg);
+      }
+      if (mailBtn) {
+        mailBtn.href =
+          "mailto:neuroexpertv.d@gmail.com?subject=" +
+          encodeURIComponent("Задача для демо: " + tasksText) +
+          "&body=" +
+          encodeURIComponent(currentMsg);
+      }
+    };
+
+    if (copyBtn) {
+      let copyTimer = 0;
+      copyBtn.addEventListener("click", async () => {
+        const text = currentMsg || (preview ? preview.textContent : "");
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "✓ Скопировано";
+          copyBtn.setAttribute("data-copied", "true");
+        } catch (_) {
+          copyBtn.textContent = "Скопируйте текст выше";
+        }
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = "Скопировать текст";
+          copyBtn.removeAttribute("data-copied");
+        }, 2000);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const pressed = chip.getAttribute("aria-pressed") === "true";
+        chip.setAttribute("aria-pressed", String(!pressed));
+        updateBrief();
+      });
+    });
+
+    if (input) {
+      input.addEventListener("input", updateBrief);
+    }
+    updateBrief();
+  }
+
+  /* ── Живые блоки: spotlight за курсором, мягкий tilt с инерцией, reveal ── */
+
+  const finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".fin-card,.fin-svc,.fin-step,.fin-verify,.fin-price-col,.fin-limits > div,.fin-figures,.fin-faq details,.fin-contact,.fin-portrait,.fin-kit-note").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      el.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+    }, { passive: true });
+  });
+
+  if (finePointer && !reduceMotion) {
+    const tiltSpecs = [
+      [".fin-svc", 4], [".fin-price-col", 3.5],
+      [".fin-step", 3], [".fin-limits > div", 3], [".fin-figures", 3], [".fin-portrait", 3],
+      [".fin-verify", 2], [".fin-contact", 1.8], [".fin-faq details", 2],
+    ];
+    tiltSpecs.forEach(([sel, max]) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        let raf = null, inside = false, tx = 0, ty = 0, cx = 0, cy = 0;
+        const step = () => {
+          cx += (tx - cx) * 0.16;
+          cy += (ty - cy) * 0.16;
+          if (!inside && Math.abs(cx) < 0.002 && Math.abs(cy) < 0.002) {
+            el.style.transform = "";
+            raf = null; tx = 0; ty = 0; cx = 0; cy = 0;
+            return;
+          }
+          el.style.transform =
+            "perspective(960px) translateY(-3px) rotateX(" +
+            (-cy * max).toFixed(2) +
+            "deg) rotateY(" +
+            (cx * max).toFixed(2) +
+            "deg)";
+          if (inside && Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002) { raf = null; return; }
+          raf = requestAnimationFrame(step);
+        };
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          inside = true;
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          if (!raf) raf = requestAnimationFrame(step);
+        }, { passive: true });
+        el.addEventListener("pointerleave", () => {
+          inside = false; tx = 0; ty = 0;
+          if (!raf) raf = requestAnimationFrame(step);
+        });
+      });
+    });
+  }
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealEls = document.querySelectorAll(".fin-sec .fin-svc,.fin-sec .fin-step,.fin-sec .fin-verify,.fin-sec .fin-price-col,.fin-limits > div,.fin-portrait,.fin-figures,.fin-faq details,.fin-contact,.fin-kit-note");
+    document.documentElement.classList.add("js");
+    const byParent = new Map();
+    revealEls.forEach((el) => {
+      el.classList.add("fin-reveal");
+      const n = (byParent.get(el.parentElement) || 0) + 1;
+      byParent.set(el.parentElement, n);
+      el.style.setProperty("--rd", (((n - 1) % 4) * 0.08).toFixed(2) + "s");
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "600px 0px 600px 0px" });
+    revealEls.forEach((el) => io.observe(el));
   }
 })();

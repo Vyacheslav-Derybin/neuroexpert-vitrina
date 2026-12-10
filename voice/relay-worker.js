@@ -38,6 +38,18 @@ const leadHits = new Map(); // ip -> [час, счётчик]
  * клиент тогда просит написать в Telegram вручную.
  */
 async function handleLead(request, env) {
+  if (request.method !== "POST") {
+    return json({ ok: false, error: "method" }, 405);
+  }
+  // Формы с чужих сайтов отсекаем сразу (вторая линия после проверки Origin).
+  const ctype = (request.headers.get("content-type") || "").toLowerCase();
+  if (ctype.startsWith("application/x-www-form-urlencoded") || ctype.startsWith("multipart/")) {
+    return json({ ok: false, error: "content_type" }, 415);
+  }
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > 8192) {
+    return json({ ok: false, error: "too_large" }, 413);
+  }
   const allowed = env.POLY_ALLOWED_ORIGIN || DEFAULT_ORIGIN;
   const origin = request.headers.get("Origin") || "";
   if (!allowed.split(",").map((s) => s.trim()).includes(origin)) {
@@ -58,8 +70,13 @@ async function handleLead(request, env) {
 
   let lead;
   try {
-    lead = await request.json();
+    const raw = await request.text();
+    if (raw.length > 8192) return json({ ok: false, error: "too_large" }, 413);
+    lead = JSON.parse(raw);
   } catch (_) {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  if (!lead || typeof lead !== "object") {
     return json({ ok: false, error: "bad_json" }, 400);
   }
 
@@ -110,7 +127,22 @@ async function handleLead(request, env) {
 function json(body, status) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8" },
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+function text(body, status) {
+  return new Response(body, {
+    status,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
   });
 }
 
@@ -127,8 +159,9 @@ function json(body, status) {
 
 export default {
   async fetch(request, env) {
+    // Всё same-origin: CORS не нужен, preflight с чужих сайтов не одобряем.
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204 });
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
     }
 
     // Заявки из разговора: /realtime-relay-leads. Сюда же можно будет
@@ -140,10 +173,7 @@ export default {
 
     const upgrade = (request.headers.get("Upgrade") || "").toLowerCase();
     if (upgrade !== "websocket") {
-      return new Response(
-        "Голосовой релей: ожидается WebSocket.\n",
-        { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } },
-      );
+      return text("Голосовой релей: ожидается WebSocket.\n", 400);
     }
 
     // Ключей пользуется только витрина: иначе любой пришедший на адрес
@@ -152,29 +182,27 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const allowList = allowed.split(",").map((s) => s.trim()).filter(Boolean);
     if (allowList.length && !allowList.includes(origin)) {
-      return new Response("Origin не разрешён.\n", {
-        status: 403,
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      });
+      return text("Origin не разрешён.\n", 403);
+    }
+
+    if (!env.POLY_API_KEY) {
+      return text("Голосовой помощник временно недоступен.\n", 503);
     }
 
     // Лимит одновременных разговоров с одного IP: ограничивает расход на модель.
+    // Счётчик занимаем только перед рукопожатием и обязательно освобождаем при
+    // любой ошибке апстрима — иначе адрес навсегда упирался бы в лимит.
     const ip = request.headers.get("cf-connecting-ip") || "?";
     const active = activeSessions.get(ip) || 0;
     if (active >= MAX_SESSIONS_PER_IP) {
-      return new Response("Слишком много одновременных разговоров.\n", {
-        status: 429,
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      });
+      return text("Слишком много одновременных разговоров.\n", 429);
     }
     activeSessions.set(ip, active + 1);
-
-    if (!env.POLY_API_KEY) {
-      return new Response("Релей не настроен: нет POLY_API_KEY.\n", {
-        status: 500,
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      });
-    }
+    if (activeSessions.size > 2000) activeSessions.clear();
+    const release = () => {
+      const left = (activeSessions.get(ip) || 1) - 1;
+      if (left > 0) activeSessions.set(ip, left); else activeSessions.delete(ip);
+    };
 
     // Workers не принимают схему wss:// в fetch: рукопожатие идёт через https://
     const upstreamUrl = (env.POLY_UPSTREAM || DEFAULT_UPSTREAM)
@@ -197,19 +225,18 @@ export default {
       });
       upstream = resp.webSocket;
       if (!upstream) {
-        // Ответ без WebSocket: отдадим статус и тело, иначе диагностики нет.
+        // Тело ответа апстрима посетителю не отдаём (там могут быть детали
+        // аккаунта) — только в лог Worker-а: `wrangler tail`.
         const body = await resp.text().catch(() => "");
-        return new Response("upstream " + resp.status + " " + body.slice(0, 200), {
-          status: 502,
-          headers: { "content-type": "text/plain; charset=utf-8" },
-        });
+        console.warn("upstream refused", resp.status, body.slice(0, 300));
+        release();
+        return text("Голосовой помощник временно недоступен.\n", 502);
       }
       upstream.accept();
     } catch (err) {
-      return new Response("upstream unreachable: " + String(err).slice(0, 200), {
-        status: 502,
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      });
+      console.warn("upstream unreachable", String(err).slice(0, 300));
+      release();
+      return text("Голосовой помощник временно недоступен.\n", 502);
     }
 
     server.accept({ allowHalfOpen: true });
@@ -238,8 +265,7 @@ export default {
       clearTimeout(timer);
       if (!closed) {
         closed = true;
-        const left = (activeSessions.get(ip) || 1) - 1;
-        if (left > 0) activeSessions.set(ip, left); else activeSessions.delete(ip);
+        release();
       }
       reject(server, 1000, "closed");
       reject(upstream, 1000, "closed");

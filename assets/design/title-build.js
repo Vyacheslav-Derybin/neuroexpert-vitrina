@@ -1,6 +1,7 @@
-/* ai-deryabin.ru, hero: заголовок собирается из хромовых кусочков,
-   затем документ переходит от буквы к букве. Canvas 2D, детерминированный
-   хеш, пауза вне экрана, reduced-motion = сразу готовый заголовок. */
+/* ai-deryabin.ru, hero: заголовок собирается из хромовых микро-сфер,
+   по буквам пробегает инженерный световой импульс, после чего частицы
+   бесшовно кристаллизуются в чёткий 3D-металлический заголовок (.fin-title.is-ready).
+   Canvas 2D, детерминированный хеш, пауза вне экрана, reduced-motion = сразу готовый заголовок. */
 (() => {
   "use strict";
 
@@ -15,7 +16,7 @@
     return;
   }
 
-  // Мелкий кегль: шарики сливаются в пыль, оставляем живой текст.
+  // На узких экранах сразу показываем чёткий векторный заголовок
   if (window.innerWidth < 600) {
     show();
     return;
@@ -34,20 +35,21 @@
 
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   const PAD_TOP = 56;
-  const HOP = 0.22;
-  const RELAY = 3.2;
+  const HOP = 0.095;
+  const RELAY = 1.35;
+  const FADE_DUR = 0.55;
 
   let W = 0;
   let H = 0;
   let parts = [];
   let letters = [];
   let sparks = [];
-  let total = 0;
   let startAt = 0;
   let raf = 0;
   let lastHop = -1;
   let ready = false;
   let finished = false;
+  let revealedText = false;
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -61,26 +63,26 @@
     return x - Math.floor(x);
   };
 
-  // Хромовый кусочек: сфера с бликом и тёмной кромкой.
+  // Хромовая микро-сфера с холодным циановым рефлексом
   const sprite = (() => {
     const s = document.createElement("canvas");
     s.width = s.height = 48;
     const g = s.getContext("2d");
     const r = 24;
-    const body = g.createRadialGradient(r * 0.58, r * 0.42, r * 0.05, r, r, r * 0.94);
-    body.addColorStop(0, "#ffffff");
-    body.addColorStop(0.22, "#eef1f5");
-    body.addColorStop(0.52, "#b9c0ca");
-    body.addColorStop(0.78, "#7e8692");
-    body.addColorStop(1, "#4e5561");
+    const body = g.createRadialGradient(r * 0.56, r * 0.38, r * 0.04, r, r, r * 0.94);
+    body.addColorStop(0, "#eef4fa");
+    body.addColorStop(0.2, "#9cb0c9");
+    body.addColorStop(0.52, "#515d6e");
+    body.addColorStop(0.8, "#29313d");
+    body.addColorStop(1, "#12161c");
     g.fillStyle = body;
     g.beginPath();
     g.arc(r, r, r * 0.9, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = "rgba(255,255,255,.5)";
+    g.strokeStyle = "rgba(140,225,250,.65)";
     g.lineWidth = 1.5;
     g.beginPath();
-    g.arc(r, r, r * 0.78, Math.PI, Math.PI * 1.6);
+    g.arc(r, r, r * 0.78, Math.PI * 0.95, Math.PI * 1.65);
     g.stroke();
     return s;
   })();
@@ -98,6 +100,7 @@
     canvas.style.top = top + "px";
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
+    canvas.style.opacity = "1";
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -132,12 +135,19 @@
       g.fillText(text, 0, 0);
       g.restore();
 
-      // границы каждой буквы: ширина префикса текста
       const x0 = cx - rect.width / 2;
       for (let i = 0; i < text.length; i++) {
         const a = g.measureText(text.slice(0, i)).width * sx;
         const b = g.measureText(text.slice(0, i + 1)).width * sx;
-        if (text[i].trim()) boxes.push({ l: x0 + a, r: x0 + b, cy: cy - rect.height * 0.1, line: li, idx: boxes.length });
+        if (text[i].trim()) {
+          boxes.push({
+            l: x0 + a,
+            r: x0 + b,
+            cy: cy - rect.height * 0.08,
+            line: li,
+            idx: boxes.length
+          });
+        }
       }
     });
 
@@ -149,7 +159,6 @@
       return img[((py | 0) * off.width + (px | 0)) * 4 + 3];
     };
 
-    // маска букв и карта расстояний до края: шарик всегда вписан в глиф
     const mw = Math.max(1, Math.round(W));
     const mh = Math.max(1, Math.round(H));
     const dt = new Float32Array(mw * mh);
@@ -185,9 +194,8 @@
       }
     }
 
-    // один шаг сетки на весь заголовок: плотность ровная
     const fontSize = parseFloat(getComputedStyle(h1).fontSize) || 100;
-    const step = Math.max(4.4, Math.min(6.2, fontSize * 0.048));
+    const step = Math.max(4.2, Math.min(5.8, fontSize * 0.045));
     const list = [];
     const used = new Set();
     let id = 0;
@@ -210,14 +218,15 @@
           const h2 = hash2(i);
           const dd = dt[key];
           const ang = Math.atan2(y - H / 2, x - W / 2) + (h2 - 0.5) * 0.9;
-          const travel = 380 + h * 420;
+          const travel = 280 + h * 360;
           list.push({
-            x, y,
+            x,
+            y,
             sx: x + Math.cos(ang) * travel,
-            sy: y + Math.sin(ang) * travel * 0.8,
-            r: Math.max(0.95, Math.min(2.75, dd * 0.7, step * 0.48)) * (0.9 + 0.2 * h),
-            delay: 0.04 + 0.32 * h + 0.5 * (bi / Math.max(1, boxes.length)),
-            dur: 0.72 + 0.3 * (1 - h),
+            sy: y + Math.sin(ang) * travel * 0.78,
+            r: Math.max(1.05, Math.min(2.85, dd * 0.72, step * 0.5)) * (0.9 + 0.2 * h),
+            delay: 0.02 + 0.24 * h + 0.38 * (bi / Math.max(1, boxes.length)),
+            dur: 0.56 + 0.24 * (1 - h),
             letter: bi
           });
         }
@@ -227,51 +236,25 @@
     if (!list.length) return false;
     parts = list;
     letters = boxes;
-    total = boxes.length;
     sparks = [];
     return true;
   };
 
-  // Документ: лист с загнутым углом и парой строк.
-  const docSprite = (() => {
-    const s = document.createElement("canvas");
-    s.width = 34;
-    s.height = 42;
-    const g = s.getContext("2d");
-    g.translate(17, 21);
-    g.fillStyle = "rgba(255,255,255,.96)";
-    g.strokeStyle = "rgba(58,87,205,.8)";
-    g.lineWidth = 1.4;
-    g.beginPath();
-    g.moveTo(-7, -9);
-    g.lineTo(3, -9);
-    g.lineTo(8, -4);
-    g.lineTo(8, 9);
-    g.lineTo(-7, 9);
-    g.closePath();
-    g.fill();
-    g.stroke();
-    g.beginPath();
-    g.moveTo(3, -9);
-    g.lineTo(3, -4);
-    g.lineTo(8, -4);
-    g.stroke();
-    g.strokeStyle = "rgba(58,87,205,.45)";
-    g.lineWidth = 1;
-    for (let i = 0; i < 3; i++) {
-      g.beginPath();
-      g.moveTo(-4, 0 + i * 3.4);
-      g.lineTo(5 - i * 1.6, 0 + i * 3.4);
-      g.stroke();
-    }
-    return s;
-  })();
+  const CRYSTALLIZE_AT = () => RELAY + letters.length * HOP + 0.12;
+  const END = () => CRYSTALLIZE_AT() + FADE_DUR;
 
   const drawFrame = (t) => {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    // кусочки
+    const crystT = clamp01((t - CRYSTALLIZE_AT()) / FADE_DUR);
+    const canvasFade = 1 - easeInOut(crystT);
+
+    if (t >= CRYSTALLIZE_AT() - 0.08 && !revealedText) {
+      revealedText = true;
+      show();
+    }
+
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       if (t < p.delay) continue;
@@ -282,12 +265,11 @@
       const scale = 0.5 + 0.5 * e;
       const r = p.r * scale;
       if (r < 0.15) continue;
-      ctx.globalAlpha = 0.3 + 0.7 * e;
+      ctx.globalAlpha = (0.3 + 0.7 * e) * canvasFade;
       ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
     }
     ctx.globalAlpha = 1;
 
-    // документ идёт по буквам
     const rt = t - RELAY;
     if (rt >= 0 && letters.length > 1) {
       const k = Math.min(letters.length - 2, Math.floor(rt / HOP));
@@ -296,47 +278,33 @@
       const to = letters[k + 1];
       const e = easeInOut(clamp01((f - 0.18) / 0.64));
       const x = (from.l + from.r) / 2 + ((to.l + to.r) / 2 - (from.l + from.r) / 2) * e;
-      const y = from.cy + (to.cy - from.cy) * e - 20 - Math.sin(f * Math.PI) * 10;
+      const y = from.cy + (to.cy - from.cy) * e - 18 - Math.sin(f * Math.PI) * 8;
 
       if (k !== lastHop) {
         lastHop = k;
         for (let s = 0; s < 2; s++) {
-          sparks.push({ x, y, vx: (hash(s + k * 7) - 0.5) * 44, vy: -26 - hash(s + k * 3) * 40, life: 0.7, t: 0 });
+          sparks.push({
+            x,
+            y,
+            vx: (hash(s + k * 7) - 0.5) * 44,
+            vy: -24 - hash(s + k * 3) * 36,
+            life: 0.6,
+            t: 0
+          });
         }
       }
 
-      // документ долетел до последней буквы и уходит
-      if (rt < (letters.length - 1) * HOP) {
-        // мягкое свечение под документом
-        ctx.save();
-        ctx.globalAlpha = 0.18;
-        const gl = ctx.createRadialGradient(x, y, 0, x, y, 20);
-        gl.addColorStop(0, "rgba(58,87,205,.7)");
-        gl.addColorStop(1, "rgba(58,87,205,0)");
-        ctx.fillStyle = gl;
-        ctx.beginPath();
-        ctx.arc(x, y, 20, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(Math.sin(rt * 6) * 0.06);
-        ctx.drawImage(docSprite, -17, -21);
-        ctx.restore();
-      }
-
-      // буква вспыхивает, когда документ её достиг
       letters.forEach((L, i) => {
         const age = rt - i * HOP;
-        if (age < 0 || age > 0.5) return;
-        const a = (1 - age / 0.5) * 0.24;
+        if (age < 0 || age > 0.45) return;
+        const a = (1 - age / 0.45) * 0.28 * canvasFade;
         const cx = (L.l + L.r) / 2;
         const cy = L.cy;
-        const rx = Math.max(8, (L.r - L.l) * 0.75);
-        const ry = 20;
+        const rx = Math.max(10, (L.r - L.l) * 0.8);
+        const ry = 22;
         const fl = ctx.createRadialGradient(cx, cy, 0, cx, cy, 1);
-        fl.addColorStop(0, "rgba(58,87,205," + a + ")");
+        fl.addColorStop(0, "rgba(110,205,226," + a + ")");
+        fl.addColorStop(0.5, "rgba(58,87,205," + a * 0.65 + ")");
         fl.addColorStop(1, "rgba(58,87,205,0)");
         ctx.save();
         ctx.translate(cx, cy);
@@ -349,7 +317,6 @@
       });
     }
 
-    // искры
     for (let i = sparks.length - 1; i >= 0; i--) {
       const s = sparks[i];
       s.t += 1 / 60;
@@ -360,23 +327,20 @@
       const k = s.t / s.life;
       const x = s.x + s.vx * s.t;
       const y = s.y + s.vy * s.t + 90 * s.t * s.t;
-      ctx.globalAlpha = (1 - k) * 0.45;
-      ctx.fillStyle = "#5d6673";
-      ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
+      ctx.globalAlpha = (1 - k) * 0.55 * canvasFade;
+      ctx.fillStyle = "#38bee0";
+      ctx.fillRect(x - 1, y - 1, 2, 2);
     }
     ctx.globalAlpha = 1;
-
   };
-
-  // Шарики остаются заголовком: после сборки и передачи документа
-  // canvas держит финальный кадр, живой текст под ним скрыт.
-  const END = () => RELAY + letters.length * HOP + 0.55;
 
   const loop = (now) => {
     const t = (now - startAt) / 1000;
     drawFrame(t);
     if (t >= END()) {
       finished = true;
+      show();
+      canvas.style.opacity = "0";
       return;
     }
     raf = requestAnimationFrame(loop);
@@ -389,6 +353,7 @@
       return;
     }
     h1.classList.remove("is-ready");
+    revealedText = false;
     lastHop = -1;
     finished = false;
     startAt = performance.now();
@@ -403,19 +368,26 @@
     }
   };
 
-  // Шрифт должен быть загружен до выборки букв.
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(boot).catch(boot);
-    setTimeout(boot, 1500);
+    setTimeout(boot, 1400);
   } else {
     setTimeout(boot, 250);
   }
 
   let resizeTimer = 0;
+  let lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
+    if (Math.abs(window.innerWidth - lastWidth) < 20) return;
+    lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       cancelAnimationFrame(raf);
+      if (window.innerWidth < 600) {
+        canvas.style.opacity = "0";
+        show();
+        return;
+      }
       ready = false;
       boot();
     }, 260);
@@ -426,8 +398,9 @@
     if (document.hidden) {
       cancelAnimationFrame(raf);
     } else {
-      startAt = performance.now() - 1;
-      raf = requestAnimationFrame(loop);
+      show();
+      finished = true;
+      canvas.style.opacity = "0";
     }
   });
 })();
