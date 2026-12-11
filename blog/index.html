@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Блог: онлайн-запись, Telegram-боты, автоматизация</title>
-<meta name="description" content="Разборы по онлайн-записи, Telegram-ботам, аудиту сайта и автоматизации документов: простыми словами, с рабочими демо.">
+<meta name="description" content="Разборы по онлайн-записи, Telegram-ботам, аудиту сайта и автоматизации документов: простыми словами, с рабочими демо и примерами для малого бизнеса.">
 <link rel="canonical" href="https://ai-deryabin.ru/blog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Статьи об онлайн-записи, ботах и автоматизации">
@@ -37,6 +37,11 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .in-title { font-size: calc(var(--fs-page-title) * .94); }
+.in-blog-intro { display: grid; gap: 16px; max-width: 72ch; margin-bottom: 28px; color: var(--ink-2); font-size: 15px; line-height: 1.65; }
+.in-blog-intro p { margin: 0; }
+.in-blog-intro ul { margin: 0; padding-left: 20px; }
+.in-blog-intro li { margin: 4px 0; }
+.in-blog-intro a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
 .fin-sec { padding-top: clamp(28px, 4vw, 52px); }
 @media (max-width: 1350px) { .fin-id-txt span { display: none; } }
 @media (max-width: 700px) { .in-hero .fin-chips { max-width: 300px; } }
@@ -138,6 +143,20 @@ setTimeout(function () {
       <p class="fin-sec-lead">От записи ночью до документов в таблицу, каждая тема с рабочим примером.</p>
     </div>
 
+    <div class="in-blog-intro">
+      <p>Это рабочие заметки по автоматизации малого бизнеса и стройки. Я инженер: 15 лет в строительстве, из них 10 инженером, поэтому пишу не про хайп, а про места, где заявки, сметы и прайсы теряются в рутине. Каждая тема: коротко, по делу и с примером, который можно потрогать до оплаты.</p>
+      <p>Блог будет полезен владельцам салонов, студий и автосервисов, у которых клиенты записываются через сообщения и звонки; мастерам и небольшим студиям, которым нужна запись без администратора; а также ПТО, сметчикам и снабженцам, которые каждый месяц сверяют сметы, собирают КС-2/КС-3 и сводят прайсы поставщиков вручную.</p>
+      <p>Что здесь:</p>
+      <ul>
+        <li>онлайн-запись: слоты, подтверждение и уведомление в Telegram; <a href="/blog/online-zapis/">клиент записывается ночью сам</a>;</li>
+        <li>Telegram-боты: сценарий диалога, границы автоматизации и запуск без сайта; <a href="/blog/telegram-bot-zapis/">бот для записи клиентов</a>;</li>
+        <li>аудит сайта: 12 проверок, которые влияют на заявки; <a href="/blog/audit-saita/">что смотреть в первую очередь</a>;</li>
+        <li>документы и Excel: перенос из PDF, DOCX и XLSX в таблицу и ручная проверка; <a href="/blog/excel-dokumenty/">документы в Excel</a>.</li>
+      </ul>
+      <p>Статьи не обещают рост в процентах и не продают волшебные кнопки. Наоборот: честно показываю, что автоматизация берёт на себя, а что остаётся за человеком, сколько стоит работа и где проходят границы задачи. <a href="/#prices">Цены и составы комплектов</a> лежат на главной, а <a href="/tools/">рабочие примеры</a> от парсера прайсов до сборки КС-2 и КС-3 собраны в инструментах.</p>
+      <p>Если узнали свою ситуацию, самый короткий следующий шаг: написать в Telegram и прислать пример: сайт, файл сметы или прайс. Сначала покажу демо под вашу нишу, потом зафиксируем цену и срок в договоре. Все контакты есть на <a href="/contacts/">странице контактов</a>.</p>
+    </div>
+
     <div class="fin-services">
       <article class="fin-svc fin-reveal">
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag">Онлайн-запись</span></div>
@@ -201,6 +220,7 @@ setTimeout(function () {
         <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
         <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
         <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
+        <a href="/contacts/">Контакты</a>
         <a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="fin-legal">Точная стоимость: после просмотра задачи, ориентиры в <a href="/#prices">общем прайсе</a>. Персональные данные из файлов не публикуются и не передаются третьим лицам.</p>

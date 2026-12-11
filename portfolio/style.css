@@ -35,7 +35,7 @@
 .pf-title {
   margin: 24px 0 0;
   font-family: var(--fd);
-  font-size: clamp(44px, 9vw, 120px);
+  font-size: clamp(30px, 4.6vw, 58px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -498,7 +498,7 @@
 }
 
 @media (max-width: 700px) {
-  .pf-title { font-size: clamp(36px, 11vw, 64px); }
+  .pf-title { font-size: clamp(26px, 8vw, 34px); }
   .pf-sub { gap: 4px 12px; }
   .pf-tools { align-items: flex-start; flex-direction: column; }
   .pf-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: var(--r-panel-lg); }
