@@ -507,9 +507,10 @@
         .map((c) => c.dataset.briefChip);
       const niche = input ? input.value.trim() : "";
       const tasksText = selected.length ? selected.join(", ") : "комплект автоматизации";
+      const pageTag = "Страница: ai-deryabin.ru" + (window.location.pathname || "/");
       currentMsg = niche
-        ? `Здравствуйте, Вячеслав! Ниша: ${niche}. Интересует: ${tasksText}. Хочу обсудить бесплатное демо.`
-        : `Здравствуйте, Вячеслав! Интересует: ${tasksText}. Хочу обсудить бесплатное демо под мою задачу.`;
+        ? `Здравствуйте, Вячеслав! Ниша: ${niche}. Интересует: ${tasksText}. Хочу обсудить бесплатное демо.\n\n${pageTag}`
+        : `Здравствуйте, Вячеслав! Интересует: ${tasksText}. Хочу обсудить бесплатное демо под мою задачу.\n\n${pageTag}`;
 
       if (preview) preview.textContent = currentMsg;
       if (tgBtn) {
@@ -557,6 +558,14 @@
     }
     updateBrief();
   }
+
+  /* ── Метка источника: у Telegram-ссылок без своего текста подставляем страницу ── */
+  document.querySelectorAll('a[href^="https://t.me/VyacheslavAiDeryabin"]').forEach((a) => {
+    if (a.hasAttribute("data-contact-tg")) return;
+    if (a.href.indexOf("text=") !== -1) return;
+    const msg = "Здравствуйте, Вячеслав! Пишу с сайта: ai-deryabin.ru" + (window.location.pathname || "/");
+    a.href += (a.href.indexOf("?") === -1 ? "?" : "&") + "text=" + encodeURIComponent(msg);
+  });
 
   /* ── Живые блоки: spotlight за курсором, мягкий tilt с инерцией, reveal ── */
 
