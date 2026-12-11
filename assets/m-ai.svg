@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1240" viewBox="0 0 780 1240" role="img" aria-label="Внедрение ИИ в бизнес-процессы: локальные модели на сервере компании">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Внедрение ИИ в бизнес-процессы: локальные модели на сервере компании">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#eef2f7"/>
@@ -9,40 +9,31 @@
       <path d="M48 0H0V48" fill="none" stroke="#3a57cd" stroke-opacity=".08"/>
     </pattern>
   </defs>
-  <rect width="780" height="1240" fill="url(#bg)"/>
-  <rect width="780" height="1240" fill="url(#grid)"/>
-  <path d="M-40 300 C180 220 520 360 830 240" fill="none" stroke="#6ecde2" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 10"/>
-  <path d="M-40 980 C220 1060 540 900 830 1020" fill="none" stroke="#6ecde2" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 10"/>
-  <circle cx="390" cy="452" r="118" fill="none" stroke="#3a57cd" stroke-opacity=".35" stroke-width="2"/>
-  <circle cx="390" cy="452" r="84" fill="none" stroke="#0e7490" stroke-opacity=".5" stroke-width="2"/>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <path d="M-60 240 C280 165 800 310 1280 185" fill="none" stroke="#6ecde2" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 10"/>
+  <path d="M-60 560 C340 635 840 500 1280 615" fill="none" stroke="#6ecde2" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 10"/>
+  <circle cx="600" cy="330" r="125" fill="none" stroke="#3a57cd" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="600" cy="330" r="87" fill="none" stroke="#0e7490" stroke-opacity=".5" stroke-width="2"/>
 
-  <text x="390" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#2c419a" letter-spacing="3">ИИ В ПРОЦЕССЫ</text>
-  <text x="390" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#101317">Локально.</text>
-  <text x="390" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#101317">Под вашим контролем</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#2c419a" letter-spacing="5">ИИ В ПРОЦЕССЫ</text>
+  <text x="600" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="68" font-weight="700" fill="#101317">Локально.</text>
+  <text x="600" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="68" font-weight="700" fill="#101317">Под вашим контролем</text>
 
   <g font-family="Arial, sans-serif" font-weight="700">
-    <rect x="190" y="392" width="400" height="120" rx="22" fill="#fdfdfd" stroke="#6ecde2" stroke-width="3"/>
-    <text x="390" y="442" text-anchor="middle" font-size="34" fill="#101317">Ваш сервер</text>
-    <text x="390" y="484" text-anchor="middle" font-size="24" font-weight="400" fill="#4c545f">локальные модели</text>
+    <rect x="300" y="240" width="600" height="84" rx="22" fill="#fdfdfd" stroke="#6ecde2" stroke-width="3"/>
+    <text x="600" y="287" text-anchor="middle" font-size="36" fill="#101317">Ваш сервер</text>
+    <text x="600" y="309" text-anchor="middle" font-size="23" font-weight="400" fill="#4c545f">локальные модели</text>
 
-    <path d="M390 512v44" stroke="#2c419a" stroke-width="4"/>
-    <path d="M376 542l14 18 14-18" fill="none" stroke="#2c419a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M600 324v20" stroke="#2c419a" stroke-width="4"/>
+    <path d="M587 338l13 16 13-16" fill="none" stroke="#2c419a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <rect x="190" y="572" width="400" height="120" rx="22" fill="#fdfdfd" stroke="#6ecde2" stroke-width="3"/>
-    <text x="390" y="622" text-anchor="middle" font-size="34" fill="#101317">База знаний</text>
-    <text x="390" y="664" text-anchor="middle" font-size="24" font-weight="400" fill="#4c545f">ваши документы и регламенты</text>
-
-    <path d="M390 692v44" stroke="#2c419a" stroke-width="4"/>
-    <path d="M376 722l14 18 14-18" fill="none" stroke="#2c419a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <rect x="190" y="752" width="400" height="120" rx="22" fill="#fdfdfd" stroke="#6ecde2" stroke-width="3"/>
-    <text x="390" y="802" text-anchor="middle" font-size="34" fill="#101317">Контур и журнал</text>
-    <text x="390" y="844" text-anchor="middle" font-size="24" font-weight="400" fill="#4c545f">роли · фильтры · запись запросов</text>
+    <rect x="300" y="362" width="600" height="84" rx="22" fill="#fdfdfd" stroke="#6ecde2" stroke-width="3"/>
+    <text x="600" y="409" text-anchor="middle" font-size="36" fill="#101317">База знаний и контур</text>
+    <text x="600" y="431" text-anchor="middle" font-size="23" font-weight="400" fill="#4c545f">документы · роли · журнал</text>
   </g>
 
-  <rect x="150" y="952" width="480" height="128" rx="24" fill="#101317"/>
-  <text x="390" y="1008" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#f5f6f8">Решение за человеком</text>
-  <text x="390" y="1052" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#9fb3c8">данные не уходят в облако</text>
-
-  <text x="390" y="1172" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#5d6673">пилот на ваших данных до оплаты внедрения</text>
+  <rect x="260" y="468" width="680" height="88" rx="24" fill="#101317"/>
+  <text x="600" y="518" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#f5f6f8">Решение за человеком</text>
+  <text x="600" y="546" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#9fb3c8">данные не уходят в облако</text>
 </svg>

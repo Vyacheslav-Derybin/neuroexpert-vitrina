@@ -796,7 +796,7 @@ b, strong { font-weight: 600; }
 .fin-shot {
   position: relative;
   flex: 1 1 auto;
-  min-height: 110px;
+  min-height: 0;
   padding: 0;
   overflow: hidden;
   background: var(--paper-3);
@@ -821,6 +821,8 @@ b, strong { font-weight: 600; }
 .fin-body {
   position: relative;
   flex: none;
+  display: flex;
+  flex-direction: column;
   padding: 14px 16px 16px;
   color: var(--ink);
   background: var(--panel);
@@ -840,6 +842,7 @@ b, strong { font-weight: 600; }
 }
 .fin-card--dark .fin-tag { color: var(--on-dark-55); }
 .fin-body h3 {
+  min-height: 2.36em;
   font-family: var(--fd);
   font-size: clamp(15px, 1.25vw, 19px);
   font-weight: var(--fw-semibold);
@@ -850,6 +853,8 @@ b, strong { font-weight: 600; }
 .fin-card--dark .fin-body h3 { font-size: clamp(16px, 1.35vw, 20px); color: var(--paper-2); }
 .fin-body p {
   display: -webkit-box;
+  min-height: 3em;
+  margin-bottom: 11px;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -862,9 +867,10 @@ b, strong { font-weight: 600; }
 
 .fin-go {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 7px;
-  margin-top: 11px;
+  margin-top: auto;
   padding: 7px 13px;
   font-size: 12px;
   font-weight: var(--fw-semibold);
@@ -882,7 +888,7 @@ b, strong { font-weight: 600; }
   box-shadow: var(--frame-shadow-lg);
 }
 .fin-card--dark .fin-go {
-  margin-top: 11px;
+  margin-top: auto;
   padding: 7px 14px;
   color: var(--dark);
   background: var(--paper-2);
@@ -2462,7 +2468,7 @@ html { interpolate-size: allow-keywords; }
   .fin-viewport { --vph: clamp(300px, 62vw, 400px); height: var(--vph); }
   .fin-slide { width: min(66vw, calc(var(--vph, 340px) * 0.68)); }
   .fin-bar { font-size: 10.5px; }
-  .fin-ctrl { grid-template-columns: 1fr; gap: 12px; }
+  .fin-ctrl { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
   .fin-cta { grid-row: 3; width: 100%; justify-content: center; }
   .fin-arrows { grid-row: 1; width: 100%; justify-content: space-between; }
   .fin-ticks { grid-row: 2; justify-self: stretch; }
@@ -2527,6 +2533,7 @@ html { interpolate-size: allow-keywords; }
   .fin-viewport { --vph: clamp(260px, 38vh, 330px); height: var(--vph); }
   .fin-slide { height: 100%; width: calc(var(--vph, 230px) * 0.62); }
   .fin-body { padding: 11px 14px 13px; }
+  .fin-body h3 { font-size: 13.5px; }
   .fin-body p { display: none; }
   .fin-go { margin-top: 8px; padding: 6px 11px; font-size: 11.5px; }
   .fin-sheetline { margin-top: 8px; }
