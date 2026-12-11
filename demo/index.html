@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Демо — Вячеслав Дерябин</title>
+<title>Демо: Вячеслав Дерябин</title>
+<meta name="description" content="Открытые демонстрации на тестовых данных: запись без звонков, сверка смет и КС-2. Можно кликать всё.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="stylesheet" href="/assets/design/tokens.css?v=20261208">
@@ -12,8 +13,13 @@
 <link rel="stylesheet" href="/assets/design/light.css?v=20261219">
 <script src="/assets/design/boot.js"></script>
 <style>
+/* Hallmark / checked: 2026-12-11 / genre: technical / surface: light */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+a:active { filter: brightness(0.92); }
+@media (prefers-reduced-motion: reduce) { .demos li a::after { transition: none; } }
 .demos{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) var(--gutter)}
-.demos h1{font-family:var(--font-display);font-size:var(--text-3xl);letter-spacing:var(--tracking-tight);margin:0 0 var(--sp-3)}
+.demos h1{font-family:var(--font-display);font-size:var(--text-3xl);letter-spacing:var(--tracking-tight);text-wrap:balance;margin:0 0 var(--sp-3)}
 .demos>p{color:var(--muted);max-width:56ch;margin:0 0 var(--sp-8)}
 .demos ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
 .demos li{border-bottom:1px solid var(--line);padding:var(--sp-5) 0}
@@ -30,11 +36,8 @@
 <h1>Демо</h1>
 <p>Открытые демонстрации на тестовых данных. Можно кликать всё: запись, слоты, подтверждения. Настоящие клиенты и их данные не используются.</p>
 <ul>
-<li><a href="/demo/photo-studio/">Фотостудия</a><p>Онлайн-запись: слоты, код брони, установка на телефон, голосовой помощник.</p></li>
 <li><a href="/demo/ny-record/">Праздничная запись</a><p>Запись на праздник и подарочный сертификат без звонков.</p></li>
 <li><a href="/demo/sverka/">Сверка сметы и КС-2</a><p>Инструмент для строительных документов: позиции, объёмы, расхождения.</p></li>
-<li><a href="/demo/avtoklub/">Автосервис Автоклуб8</a><p>Онлайн-запись в фирменном стиле: услуги и цены, слоты, код брони, панель администратора и экран цеха.</p></li>
-<li><a href="/demo/print/">print-demo</a><p>Образцы печатной продукции, сетка макета, поля и вылеты, проверка до печати.</p></li>
 </ul>
 <p class="back"><a href="/">← На главную</a></p>
 </main>

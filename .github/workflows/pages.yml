@@ -33,7 +33,7 @@ jobs:
             --exclude '.gitignore' --exclude '.gitattributes' --exclude '**/.gitignore' \
             --exclude '*.md' --exclude '*.ps1' --exclude '*.toml' --exclude '*.py' \
             --exclude '.env' --exclude '.env.*' --exclude '.wrangler/' \
-            --exclude 'promo/' --exclude 'scripts/' --exclude '_tmp/' \
+            --exclude 'promo/' --exclude 'scripts/' --exclude 'archive/' --exclude '_tmp/' \
             --exclude 'voice/relay-worker.js' \
             --exclude 'ivanovs/backend/' --exclude 'ivanovs/data/' --exclude 'ivanovs/_build/' \
             --exclude '*.db' --exclude '*.db-*' --exclude '*.log' --exclude '*.onnx' --exclude '*.onnx.json'

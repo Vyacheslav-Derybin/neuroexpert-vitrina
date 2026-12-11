@@ -208,7 +208,7 @@
           // Боковые и дальние карточки остаются хорошо читаемыми: лёгкое приглушение, без «выцветания»
           const opacity = dist < 0.15
             ? 1
-            : Math.max(0.86, 1 - Math.min(dist, 3.2) * 0.07);
+            : Math.max(0.97, 1 - Math.min(dist, 3.2) * 0.015);
           slide.style.opacity = opacity.toFixed(3);
 
           const blurPx = dist < 0.6 ? 0 : Math.min(0.4, (dist - 0.6) * 0.18);

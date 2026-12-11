@@ -50,8 +50,11 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 document.documentElement.classList.add("fin-js");
 setTimeout(function () {
   var t = document.querySelector(".fin-title");
-  if (t && !t.classList.contains("is-ready") && !document.querySelector(".fin-build")) t.classList.add("is-ready");
-}, 2500);
+  if (!t || t.classList.contains("is-ready")) return;
+  var c = document.querySelector(".fin-build");
+  if (c) c.style.opacity = "0";
+  t.classList.add("is-ready");
+}, 2600);
 </script>
 </head>
 <body>
@@ -179,13 +182,13 @@ setTimeout(function () {
     </p>
     <p class="fin-hero-cta"><a class="fin-contact-btn" href="#contacts">Смотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 
-    <div class="fin-carousel" data-carousel data-start="1" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
+    <div class="fin-carousel" data-carousel data-start="0" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
       <h2 class="sr-only">Работы, демо и инструменты</h2>
 
       <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками или тяните мышью">
         <ul class="fin-track" data-track>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 11: Арсенал">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 8: Арсенал">
             <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
               <div class="fin-bar"><b>01 / Портфолио</b><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
               <div class="fin-shot"><img src="/assets/m-arsenal.jpg" alt="" width="480" height="360" loading="eager" decoding="async"></div>
@@ -197,21 +200,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 11: Фотостудия, демо записи">
-            <a class="fin-card" href="/demo/photo-studio/">
-              <div class="fin-bar"><span>02 / Демо</span><b>Запись</b></div>
-              <div class="fin-shot"><img src="/assets/m-photostudio.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Фотостудия</h3>
-                <p>Слоты и код брони онлайн, голосовой помощник (премиум-демо).</p>
-                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 11: Блог">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Блог">
             <a class="fin-card" href="/blog/">
-              <div class="fin-bar"><span>03 / Блог</span><b>04 статьи</b></div>
+              <div class="fin-bar"><span>02 / Блог</span><b>04 статьи</b></div>
               <div class="fin-shot"><img src="/assets/m-blog.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Блог</h3>
@@ -221,9 +212,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 11: Приложение КС-2 / КС-3">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 8: Приложение КС-2 / КС-3">
             <a class="fin-card" href="/tools/ks23/">
-              <div class="fin-bar"><span>04 / Приложение</span><b class="fin-live2">Обновлено</b></div>
+              <div class="fin-bar"><span>03 / Приложение</span><b class="fin-live2">Обновлено</b></div>
               <div class="fin-shot"><img src="/assets/m-ks23.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Приложение КС-2 / КС-3</h3>
@@ -233,21 +224,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 11: Автосервис, демо записи">
-            <a class="fin-card" href="/portfolio/#avtoklub">
-              <div class="fin-bar"><span>05 / Демо</span><b>Автосервис</b></div>
-              <div class="fin-shot"><img src="/assets/m-avtoklub.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Автосервис</h3>
-                <p>Запись на ТО и ремонт, статусы и смена администратора.</p>
-                <span class="fin-go">Смотреть кейс <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 11: Telegram-бот">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 8: Telegram-бот">
             <a class="fin-card" href="/demo/ny-record/">
-              <div class="fin-bar"><span>06 / Услуга</span><b>Telegram</b></div>
+              <div class="fin-bar"><span>04 / Услуга</span><b>Telegram</b></div>
               <div class="fin-shot"><img src="/assets/m-nyrecord.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Telegram-бот</h3>
@@ -257,21 +236,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 11: ИИ-секретарь">
-            <a class="fin-card" href="/demo/photo-studio/">
-              <div class="fin-bar"><span>07 / Услуга</span><b>AI</b></div>
-              <div class="fin-shot"><img src="/assets/m-booking.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>ИИ-секретарь</h3>
-                <p>Отвечает по прайсу, сложное передаёт человеку.</p>
-                <span class="fin-go">Посмотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 11: Парсер прайса">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 8: Парсер прайса">
             <a class="fin-card" href="/tools/parser/">
-              <div class="fin-bar"><span>08 / Инструмент</span><b>Парсер</b></div>
+              <div class="fin-bar"><span>05 / Инструмент</span><b>Парсер</b></div>
               <div class="fin-shot"><img src="/assets/m-parser.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Парсер прайса</h3>
@@ -281,9 +248,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="9 из 11: Arbarea Mobile">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 8: Arbarea Mobile">
             <a class="fin-card" href="/portfolio/#arbarea">
-              <div class="fin-bar"><span>09 / Портфолио</span><b>PWA</b></div>
+              <div class="fin-bar"><span>06 / Портфолио</span><b>PWA</b></div>
               <div class="fin-shot"><img src="/assets/m-arbarea.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Arbarea Mobile</h3>
@@ -293,9 +260,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="10 из 11: Аудит сайта">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит сайта">
             <a class="fin-card" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">
-              <div class="fin-bar"><span>10 / Сервис</span><b>Аудит</b></div>
+              <div class="fin-bar"><span>07 / Сервис</span><b>Аудит</b></div>
               <div class="fin-shot"><img src="/assets/m-audit.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Аудит сайта</h3>
@@ -305,9 +272,9 @@ setTimeout(function () {
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="11 из 11: Внедрение ИИ в бизнес-процессы">
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 8: Внедрение ИИ в бизнес-процессы">
             <a class="fin-card" href="/ai/">
-              <div class="fin-bar"><span>11 / Направление</span><b>Локально</b></div>
+              <div class="fin-bar"><span>08 / Направление</span><b>Локально</b></div>
               <div class="fin-shot"><img src="/assets/m-ai.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Внедрение ИИ в бизнес-процессы</h3>
@@ -323,7 +290,7 @@ setTimeout(function () {
       <div class="fin-ctrl">
         <div class="fin-arrows">
           <button class="fin-arrow" type="button" data-prev aria-label="Предыдущая работа"><svg aria-hidden="true"><use href="#i-arrow" style="transform:rotate(180deg);transform-origin:12px 12px"/></svg></button>
-          <span class="fin-count" data-count aria-live="polite">02 / 11</span>
+          <span class="fin-count" data-count aria-live="polite">01 / 08</span>
           <button class="fin-arrow" type="button" data-next aria-label="Следующая работа"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
@@ -361,14 +328,14 @@ setTimeout(function () {
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-site"/></svg></span></div>
         <h3>Онлайн-запись</h3>
         <p>Клиент сам выбирает услугу, дату и время на вашем сайте. Слоты, код брони, подтверждение, напоминания, предоплата при записи против неявок и защита от двойной записи.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> рабочую запись на вашем домене и инструкцию. <a href="/demo/photo-studio/">Открыть демо</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> рабочую запись на вашем домене и инструкцию. <a href="/demo/ny-record/">Открыть демо записи</a></p>
       </article>
 
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span></div>
         <h3>Админ-панель</h3>
         <p>Расписание, статусы записей, услуги и цены, смены сотрудников. Права доступа по ролям: администратор видит своё, владелец видит всё.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/portfolio/#avtoklub">Пример: автосервис</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/demo/ny-record/">Демо записи с админкой</a></p>
       </article>
 
       <article class="fin-svc">
@@ -389,7 +356,7 @@ setTimeout(function () {
         <div class="fin-svc-top"><span class="fin-svc-num">05</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-ai"/></svg></span></div>
         <h3>ИИ-секретарь</h3>
         <p>Отвечает по вашему прайсу и правилам в чатах Telegram, ВК и на сайте, записывает в свободные слоты, сложное передаёт человеку.</p>
-        <p class="fin-svc-foot"><b>Важно:</b> оплата ИИ-запросов на стороне заказчика, с лимитом расхода. <a href="/demo/photo-studio/">Посмотреть демо</a></p>
+        <p class="fin-svc-foot"><b>Важно:</b> оплата ИИ-запросов на стороне заказчика, с лимитом расхода. <a href="/ai/">Как устроен ИИ-секретарь</a></p>
       </article>
 
       <article class="fin-svc">
@@ -743,6 +710,6 @@ setTimeout(function () {
 </noscript>
 
 <script src="/assets/design/title-build.js?v=workflow1" defer></script>
-<script src="/assets/design/final.js?v=20261212c" defer></script>
+<script src="/assets/design/final.js?v=20261212d" defer></script>
 </body>
 </html>
