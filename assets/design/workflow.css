@@ -44,6 +44,7 @@ body { --grid: transparent; --grid-2: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wf-atmosphere { animation: none; }
+  .wf-letter, .wf-letter::before, .wf-call::after, .wf-record::after { animation: none !important; }
 }
 @keyframes wf-offer { 0%, 16%, 100% { transform: none; } 8% { transform: translateY(-2px) rotate(-4deg); color: var(--wf-cobalt); } }
 @keyframes wf-document { 0%, 34%, 100% { opacity: 0; } 5%, 28% { opacity: 1; } 0%, 10% { transform: translate(0, 1px) rotate(-6deg); } 19% { transform: translate(calc(var(--leg1) * .5), -9px) rotate(4deg); } 28%, 34% { transform: translate(var(--leg1), 0); } }

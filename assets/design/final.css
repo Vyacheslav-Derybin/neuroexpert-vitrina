@@ -2826,6 +2826,9 @@ html { interpolate-size: allow-keywords; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Do not leave the semantic heading hidden while deferred JS boots. */
+  .fin-js .fin-title,
+  .fin-js .fin-title.is-ready { opacity: 1; pointer-events: auto; }
   *,
   *::before,
   *::after {

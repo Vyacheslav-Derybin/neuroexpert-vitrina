@@ -35,6 +35,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Автоматизация бизнеса под ключ","url":"https://ai-deryabin.ru/","inLanguage":"ru-RU"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"ИИ-автоматизация бизнеса","url":"https://ai-deryabin.ru/","provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"}},"areaServed":"Россия","serviceType":["Онлайн-запись","Telegram-бот","CRM","ИИ-секретарь","Аудит сайта"],"offers":[{"@type":"Offer","name":"Комплект Старт","price":"55000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Бизнес","price":"90000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Под ключ","price":"130000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"}]}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <style>
 /* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
  * inline guard layer: focus ring, horizontal containment, press states
@@ -48,14 +49,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <link rel="stylesheet" href="/assets/design/final.css?v=20261211b">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <script>
+/* title-build.js owns the reveal; a second timer caused a mid-build flash. */
 document.documentElement.classList.add("fin-js");
-setTimeout(function () {
-  var t = document.querySelector(".fin-title");
-  if (!t || t.classList.contains("is-ready")) return;
-  var c = document.querySelector(".fin-build");
-  if (c) c.style.opacity = "0";
-  t.classList.add("is-ready");
-}, 2600);
 </script>
 </head>
 <body>
@@ -298,7 +293,7 @@ setTimeout(function () {
           <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
         <div class="fin-ticks" data-ticks role="group" aria-label="Выбор слайда"></div>
-        <a class="fin-cta" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-cta" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
       </div>
 
       <div class="fin-sheetline" aria-hidden="true">
@@ -372,7 +367,7 @@ setTimeout(function () {
 
     <div class="fin-kit-note">
       <p>Комплект собираю под вашу нишу: сначала бесплатное демо, потом смета по модулям. Состав, срок и цену фиксируем в договоре до старта.</p>
-      <a class="fin-contact-btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить комплект</a>
+      <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить комплект</a>
     </div>
   </div>
 </section>
@@ -411,7 +406,7 @@ setTimeout(function () {
       </div>
       <p class="fin-verify-note">Корпоративные и персональные данные / только локальные модели / стоимость после разбора процесса, фиксируем в договоре</p>
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
         <a class="fin-contact-ghost" href="#contacts">Описать задачу</a>
         <a class="fin-contact-ghost" href="/ai/">Подробнее о внедрении</a>
       </div>
@@ -760,7 +755,7 @@ setTimeout(function () {
       </div>
 
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" data-contact-tg href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Отправить в Telegram</a>
+        <a class="fin-contact-btn" data-contact-tg href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Отправить в Telegram</a>
         <a class="fin-contact-ghost" data-contact-mail href="mailto:neuroexpertv.d@gmail.com?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D0%BC%D0%BE">Написать на почту</a>
       </div>
       <div class="fin-contact-links">
@@ -787,7 +782,7 @@ setTimeout(function () {
       <a href="/blog/">Блог</a>
       <a href="/contacts/">Контакты</a>
       <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
     </div>
     <span class="fin-foot-meta"><span>Лист 01 / Главная</span><span>56.3269° N / 44.0959° E</span></span>
   </div>

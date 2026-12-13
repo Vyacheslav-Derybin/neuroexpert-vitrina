@@ -42,6 +42,8 @@
   let W = 0;
   let H = 0;
   let parts = [];
+  let settleAt = 0;
+  let introFrame = 0;
   let links = [];
   let orbiters = [];
   let letters = [];
@@ -111,6 +113,34 @@
     return s;
   })();
 
+  // Гранёный осколок для краевых частиц (приём из приложения КС: кромка глифа —
+  // фасет, нутро буквы — сфера). Краевая частица опознаётся по дистант-трансформе:
+  // dd мал у границы буквы, см. сборку частиц ниже.
+  const fragSprite = (() => {
+    const s = document.createElement("canvas");
+    s.width = s.height = 48;
+    const g = s.getContext("2d");
+    const m = 24, R = 20;
+    g.translate(m, m);
+    g.fillStyle = "rgba(10,14,20,.5)";
+    g.beginPath();
+    g.moveTo(R * 0.2, -R + R * 0.4); g.lineTo(R + R * 0.2, R * 0.4); g.lineTo(R * 0.2, R + R * 0.4); g.lineTo(-R + R * 0.2, R * 0.4);
+    g.closePath(); g.fill();
+    const facets = [
+      ["#ffffff", [0, -R], [R, 0], [0, 0]],
+      ["#6fa8d8", [R, 0], [0, R], [0, 0]],
+      ["#22344a", [0, R], [-R, 0], [0, 0]],
+      ["#cfe2f2", [-R, 0], [0, -R], [0, 0]]
+    ];
+    for (const [col, a, b, c] of facets) {
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]);
+      g.closePath(); g.fill();
+    }
+    return s;
+  })();
+
   const build = () => {
     const h1r = h1.getBoundingClientRect();
     const hr = host.getBoundingClientRect();
@@ -138,7 +168,10 @@
     g.textAlign = "center";
     g.textBaseline = "middle";
 
-    const lines = Array.from(h1.querySelectorAll("span")).filter((s) => s.textContent.trim());
+    // Only the three layout lines are canvas targets.  The first line contains
+    // .fin-ai-tag as a nested span; including it here duplicated that line and
+    // made the particle geometry drift away from the real heading.
+    const lines = Array.from(h1.children).filter((s) => s.textContent.trim());
     const boxes = [];
     const originX = left;
     const originY = top;
@@ -148,7 +181,8 @@
       const rect = span.getBoundingClientRect();
       const cx = rect.left - hr.left - originX + rect.width / 2;
       const cy = rect.top - hr.top - originY + rect.height / 2;
-      g.font = `${cs.fontStyle} ${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`;
+      const fontStr = `${cs.fontStyle} ${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`;
+      g.font = fontStr;
       if ("letterSpacing" in g) g.letterSpacing = cs.letterSpacing;
       const text = span.textContent;
       const mw = g.measureText(text).width || 1;
@@ -185,6 +219,8 @@
     }
 
     const img = g.getImageData(0, 0, off.width, off.height).data;
+
+    // (Промежуточные тела букв для перехода убраны: частицы переходят напрямую в DOM-статику.)
     const alphaAt = (x, y) => {
       const px = x * DPR;
       const py = y * DPR;
@@ -230,8 +266,8 @@
     const fontSize = parseFloat(getComputedStyle(h1).fontSize) || 92;
     const narrow = window.innerWidth < 600;
     const step = narrow
-      ? Math.max(5.5, Math.min(7.5, fontSize * 0.085))
-      : Math.max(4.4, Math.min(6.0, fontSize * 0.048));
+      ? Math.max(3.4, Math.min(4.6, fontSize * 0.055))
+      : Math.max(2.6, Math.min(3.6, fontSize * 0.03));
     const list = [];
     const used = new Set();
     let id = 0;
@@ -254,14 +290,18 @@
           const h2 = hash2(i);
           const dd = dt[key];
           const ang = Math.atan2(y - H / 2, x - W / 2) + (h2 - 0.5) * 1.1;
-          const travel = 240 + h * 340;
+          const travel = 420 + h * 520;
           list.push({
             x,
             y,
             sx: x + Math.cos(ang) * travel,
             sy: y + Math.sin(ang) * travel * 0.72,
             swirl: (h2 - 0.5) * 2.4,
-            r: Math.max(1.05, Math.min(2.85, dd * 0.72, step * 0.5)) * (0.9 + 0.2 * h),
+            bend: (hash2(i * 3 + 1) - 0.5) * 0.7,
+            edge: dd < 2.05,
+            ux: Math.cos(ang),
+            uy: Math.sin(ang),
+            r: Math.max(0.65, Math.min(1.7, dd * 0.5, step * 0.38)) * (0.9 + 0.2 * h),
             delay: 0.02 + 0.22 * h + 0.34 * (bi / Math.max(1, boxes.length)),
             dur: 0.58 + 0.24 * (1 - h),
             letter: bi,
@@ -272,7 +312,15 @@
     });
 
     if (!list.length) return false;
+    if (list.length > 11000) { // потолок для слабых устройств: равномерное прореживание
+      const stride = Math.ceil(list.length / 11000);
+      const thinned = list.filter((_, idx) => idx % stride === 0);
+      list.length = 0;
+      list.push(...thinned);
+    }
     parts = list;
+    settleAt = 0;
+    for (const p of list) settleAt = Math.max(settleAt, p.delay + p.dur + 0.55);
     letters = boxes;
     sparks = [];
 
@@ -332,41 +380,8 @@
     ctx.stroke();
   };
 
-  const drawAIRing = (t, alpha) => {
-    if (alpha <= 0.01 || !aiCenter.r) return;
-    const { x, y, r } = aiCenter;
-    ctx.save();
-    ctx.translate(x, y);
-
-    // Внешняя прерывистая орбита вокруг «ИИ»
-    ctx.rotate(t * 0.45);
-    ctx.strokeStyle = "rgba(56,190,224," + (0.42 * alpha).toFixed(3) + ")";
-    ctx.lineWidth = 1.15;
-    ctx.setLineDash([12, 10, 4, 10]);
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 1.18, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Внутренний встречный контур
-    ctx.rotate(-t * 1.05);
-    ctx.strokeStyle = "rgba(58,87,205," + (0.36 * alpha).toFixed(3) + ")";
-    ctx.setLineDash([6, 14]);
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // 2 орбитальных маркера-узла
-    for (let k = 0; k < 2; k++) {
-      const a = t * 1.2 + k * Math.PI;
-      const ox = Math.cos(a) * r * 1.18;
-      const oy = Math.sin(a) * r * 1.18;
-      ctx.globalAlpha = 0.85 * alpha;
-      ctx.drawImage(cyanSprite, ox - 4, oy - 4, 8, 8);
-    }
-    ctx.restore();
-    ctx.globalAlpha = 1;
-  };
+  // (Орбитальное кольцо вокруг «ИИ» удалено: по отзыву оператора за заголовком
+  // ничего крутиться не должно.)
 
   const drawIntro = (t) => {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -380,65 +395,41 @@
       show();
     }
 
-    // 1. Частицы со спиральным 3D-прилётом
+    // 1. Частицы прилетают по дугам Безье (сборка как в приложении КС): без завихрений,
+    // контрольная точка уводит путь перпендикулярно старту, в конце — щелчок на место.
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       if (t < p.delay) continue;
       const local = clamp01((t - p.delay) / p.dur);
-      const e = easeOut(local);
+      const e = easeInOut(local);
       const inv = 1 - e;
       const dx = p.sx - p.x;
       const dy = p.sy - p.y;
-      const sw = p.swirl * inv * inv;
-      const cs = Math.cos(sw);
-      const sn = Math.sin(sw);
-      const x = p.x + (dx * cs - dy * sn) * inv;
-      const y = p.y + (dx * sn + dy * cs) * inv;
+      const cxp = (p.sx + p.x) / 2 - dy * p.bend;
+      const cyp = (p.sy + p.y) / 2 + dx * p.bend;
+      let x = inv * inv * p.sx + 2 * inv * e * cxp + e * e * p.x;
+      let y = inv * inv * p.sy + 2 * inv * e * cyp + e * e * p.y;
+      if (local >= 1) { // затухающий отскок при сборке (приём из КС): частица «щёлкает» на место
+        const tau = t - p.delay - p.dur;
+        if (tau < 0.55) {
+          const o = 4.5 * Math.exp(-tau * 10) * Math.sin(tau * 30);
+          x += p.ux * o;
+          y += p.uy * o;
+        }
+      }
       const scale = 0.35 + 0.65 * e + 0.25 * Math.sin(local * Math.PI) * inv;
       const r = p.r * scale;
       if (r < 0.15) continue;
       ctx.globalAlpha = (0.25 + 0.75 * e) * canvasFade;
-      ctx.drawImage(p.ai ? cyanSprite : sprite, x - r, y - r, r * 2, r * 2);
+      const spr = p.edge ? fragSprite : p.ai ? cyanSprite : sprite;
+      const sr = p.edge ? r * 2.2 : r;
+      ctx.drawImage(spr, x - sr, y - sr, sr * 2, sr * 2);
     }
 
-    // 2. Динамическая нейронная сеть + пакеты данных
-    if (links.length && t > 0.24) {
-      ctx.lineWidth = 1;
-      for (let i = 0; i < links.length; i++) {
-        const L = links[i];
-        const la = clamp01((t - L.a.delay) / L.a.dur);
-        const lb = clamp01((t - L.b.delay) / L.b.dur);
-        const gate = Math.min(la, lb);
-        if (gate < 0.3) continue;
-        const ea = easeOut(la);
-        const eb = easeOut(lb);
-        const ax = L.a.sx + (L.a.x - L.a.sx) * ea;
-        const ay = L.a.sy + (L.a.y - L.a.sy) * ea;
-        const bx = L.b.sx + (L.b.x - L.b.sx) * eb;
-        const by = L.b.sy + (L.b.y - L.b.sy) * eb;
-
-        const pulse = 0.5 + 0.5 * Math.sin(t * 7 + L.phase * 6.28);
-        ctx.globalAlpha = (0.14 + 0.28 * pulse) * gate * canvasFade;
-        ctx.strokeStyle = "#38bee0";
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(bx, by);
-        ctx.stroke();
-
-        // Пакет данных, бегущий по синапсу
-        const pkt = (t * L.speed + L.phase) % 1;
-        const px = ax + (bx - ax) * pkt;
-        const py = ay + (by - ay) * pkt;
-        ctx.globalAlpha = 0.8 * gate * canvasFade;
-        ctx.fillStyle = "#8ce1fa";
-        ctx.fillRect(px - 1.2, py - 1.2, 2.4, 2.4);
-      }
-    }
     ctx.globalAlpha = 1;
 
-    // 3. Орбитальный прицел вокруг «ИИ» и голографический сканер
-    const ringAlpha = clamp01((t - 0.55) / 0.4) * canvasFade;
-    drawAIRing(t, ringAlpha);
+    // 2. Голографический сканер (сеть связей при сборке и кольцо-прицел вокруг «ИИ»
+    // убраны по отзыву оператора: сборка чистая, за заголовком ничего не крутится)
 
     const scanProg = clamp01((t - 0.85) / 1.15);
     if (scanProg > 0 && scanProg < 1) {
@@ -519,10 +510,7 @@
     const fadeIn = clamp01((t - CRYSTALLIZE_AT()) / 0.7);
     if (fadeIn <= 0.01) return;
 
-    // 1. Деликатная орбита вокруг «ИИ»
-    drawAIRing(t, 0.52 * fadeIn);
-
-    // 2. Периодический ИИ-сканер раз в 5.5 секунд
+    // 1. Периодический ИИ-сканер раз в 5.5 секунд
     const cycle = (t - END_INTRO()) % 5.5;
     if (cycle >= 0 && cycle < 1.35) {
       const p = cycle / 1.35;
@@ -573,13 +561,14 @@
     if (!isVisible || document.hidden) return;
     const t = (now - startAt) / 1000;
     if (t <= END_INTRO()) {
+      if (t > settleAt && introFrame++ % 2) { raf = requestAnimationFrame(loop); return; }
       drawIntro(t);
       raf = requestAnimationFrame(loop);
     } else {
       show();
       canvas.style.opacity = '0';
       measureRoute();
-      h1.classList.add('wf-live');
+      setTimeout(() => h1.classList.add('wf-live'), 650);
       parts = []; links = []; sparks = []; orbiters = [];
     }
   };

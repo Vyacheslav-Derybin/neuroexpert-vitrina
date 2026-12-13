@@ -514,7 +514,7 @@
 
       if (preview) preview.textContent = currentMsg;
       if (tgBtn) {
-        tgBtn.href = "https://t.me/VyacheslavAiDeryabin?text=" + encodeURIComponent(currentMsg);
+        tgBtn.href = "https://t.me/neuroslide_pro_bot?text=" + encodeURIComponent(currentMsg);
       }
       if (mailBtn) {
         mailBtn.href =
@@ -560,7 +560,7 @@
   }
 
   /* ── Метка источника: у Telegram-ссылок без своего текста подставляем страницу ── */
-  document.querySelectorAll('a[href^="https://t.me/VyacheslavAiDeryabin"]').forEach((a) => {
+  document.querySelectorAll('a[href^="https://t.me/neuroslide_pro_bot"]').forEach((a) => {
     if (a.hasAttribute("data-contact-tg")) return;
     if (a.href.indexOf("text=") !== -1) return;
     const msg = "Здравствуйте, Вячеслав! Пишу с сайта: ai-deryabin.ru" + (window.location.pathname || "/");
