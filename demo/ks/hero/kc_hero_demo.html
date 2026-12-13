@@ -1,0 +1,195 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Кс2 и Кс3: полный комплект строительных документов. Проверка сметы, печать A4, всё локально в браузере.">
+<title>Кс2 / Кс3: полный комплект</title>
+<style>
+/* Hallmark · shape: hero (existing system, operator spec TZ_Kc2_Kc3_hero) · nav: none · footer: none · hero: centred full-bleed canvas stage */
+:root{--bg:#eef0f3;--btn-ink:#454e5c;--font:M;--btn-bg-hi:rgba(255,255,255,.55);--btn-bg-lo:rgba(240,242,246,.35);--btn-edge:rgba(255,255,255,.95);--btn-shadow:rgba(90,98,112,.16);--btn-hi-inset:rgba(255,255,255,.9);--btn-lo-inset:rgba(170,176,186,.35);--btn-focus:#6c717a;--sheen:rgba(255,255,255,.65)}
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+html,body{margin:0;height:100%;overflow:hidden;overflow-x:clip;background:var(--bg)}
+body{position:fixed;inset:0;height:100dvh}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#stage{position:absolute;inset:0}
+#world{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+.layer{position:absolute;inset:-4%;will-change:transform}
+svg{position:absolute;inset:0;width:100%;height:100%}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#btn{position:absolute;left:max(20px,3.75vw);bottom:max(18px,7.6dvh);width:clamp(272px,21vw,403px);height:clamp(82px,10.6dvh,115px);border-radius:26px;
+ background:linear-gradient(180deg,var(--btn-bg-hi),var(--btn-bg-lo));
+ border:1.5px solid var(--btn-edge);
+ box-shadow:0 18px 40px var(--btn-shadow),0 2px 0 var(--btn-hi-inset) inset,0 -1px 0 var(--btn-lo-inset) inset;
+ display:flex;align-items:center;gap:clamp(20px,1.6vw,32px);padding-left:clamp(24px,2.1vw,40px);box-sizing:border-box;cursor:pointer;font:inherit;opacity:0;overflow:hidden}
+#btn:hover{filter:brightness(1.03)}
+#btn:active{filter:brightness(.97)}
+#btn:disabled{opacity:.55;cursor:default}
+#btn:focus-visible{outline:2px solid var(--btn-focus);outline-offset:3px}
+#btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,var(--sheen) 50%,transparent 65%);transform:translateX(-120%);animation:btnSheen 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes btnSheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+#btn:hover{filter:brightness(1.04)}
+@media (prefers-reduced-motion: reduce){#btn::after{animation:none}}
+#btn svg{position:static;width:clamp(26px,2vw,32px);height:auto;flex:none}
+#btn span{font-family:var(--font);font-weight:600;font-size:clamp(21px,1.6vw,31px);color:var(--btn-ink);letter-spacing:.01em}
+</style><noscript><style>#btn{opacity:1}</style></noscript></head><body>
+<h1 class="sr-only">Кс2, Кс3: полный комплект</h1>
+<div id="stage"><div id="world">
+ <div class="layer" id="bg0">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#eceef2"/><stop offset="1" stop-color="#f8f9fa"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfc"/><stop offset="1" stop-color="#e6e8ec"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+   </defs>
+   <rect width="1920" height="1080" fill="url(#g0)"/>
+   <polygon points="0,0 1920,0 1920,120 520,140 100,80" fill="#f1f2f5"/>
+   <polygon points="1500,0 1920,0 1920,640 1350,360" fill="url(#g2)"/>
+   <polygon points="1300,820 1920,700 1920,1080 1180,1080" fill="#e9ebef"/>
+  </svg>
+ </div>
+ <div class="layer" id="bg1">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <polygon points="110,92 1480,290 1350,360 1500,520 1300,820 1180,1080 120,1080" fill="black" opacity=".07" filter="url(#soft)" transform="translate(10,26)"/>
+   <polygon points="100,80 1490,282 1350,360 1500,520 1300,820 1180,1080 100,1080" fill="url(#g1)"/>
+   <path d="M100,80 L1490,282 M1350,360 L1500,520 M1300,820 L1180,1080 M100,80 L100,1080" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+   <path d="M1490,282 L1350,360 L1500,520 L1300,820" stroke="#c9cdd4" stroke-width="1.2" fill="none"/>
+   <path d="M1500,0 L1350,360 M1920,640 L1500,520 M1300,820 L1920,700 M520,140 L1500,0 M1640,1080 L1920,760" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".95"/>
+   <path d="M1540,880 L1920,830 M1350,860 L1350,1080" stroke="#cfd3d9" stroke-width="1" fill="none"/>
+   <path d="M0,760 C300,700 700,880 1100,1000" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/>
+  </svg>
+ </div>
+ <canvas id="cv" width="1920" height="1080" aria-hidden="true"></canvas>
+ <button id="btn" type="button"><svg aria-hidden="true" style="position:static" width="32" height="32" viewBox="0 0 32 32"><defs><radialGradient id="btnSphere" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".35" stop-color="#d9dce1"/><stop offset=".75" stop-color="#9ea3ab"/><stop offset="1" stop-color="#6c717a"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#btnSphere)"/></svg><span>личный кабинет</span></button>
+</div></div>
+<script>
+// ---- helpers (детерминированные, без внешних библиотек) ----
+const Stage={
+  hash(i){let x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);},
+  prog(t,a,b){return Math.min(1,Math.max(0,(t-a)/(b-a)));},
+  lerp(a,b,k){return a+(b-a)*k;},
+  ease:{out:p=>1-Math.pow(1-p,3),inOut:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+};
+const DPR=Math.min(2,window.devicePixelRatio||1);
+let W=innerWidth,H=innerHeight; const cv=document.getElementById('cv'); function sizeCanvas(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);} sizeCanvas(); const ctx=cv.getContext('2d');
+const H1=(i)=>Stage.hash(i);
+let P=[], bodies=[], ready=false, SPR={};
+
+function sprite(r, kind){ // pre-rendered at 4x
+  const s=Math.ceil(r*2*4+8), c=document.createElement('canvas'); c.width=c.height=s; const g=c.getContext('2d'), m=s/2, R=r*4;
+  if(kind==='sphere'||kind==='hi'){
+    if(kind==='sphere'){ // contact shadow
+      const sh=g.createRadialGradient(m+R*.25,m+R*.45,0,m+R*.25,m+R*.45,R*1.15); sh.addColorStop(0,'rgba(40,46,56,.45)'); sh.addColorStop(1,'rgba(40,46,56,0)');
+      g.fillStyle=sh; g.beginPath(); g.arc(m+R*.25,m+R*.45,R*1.15,0,7); g.fill();
+      const gr=g.createRadialGradient(m-R*.35,m-R*.4,R*.05,m,m,R);
+      gr.addColorStop(0,'#fbfcfd'); gr.addColorStop(.35,'#d9dce1'); gr.addColorStop(.75,'#9ea3ab'); gr.addColorStop(1,'#6c717a');
+      g.fillStyle=gr; g.beginPath(); g.arc(m,m,R,0,7); g.fill();
+    } else {
+      const gr=g.createRadialGradient(m-R*.2,m-R*.25,0,m,m,R); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.6,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(m,m,R,0,7); g.fill();
+    }
+  } else { // milled fragment: faceted diamond
+    g.translate(m,m);
+    g.fillStyle='rgba(40,46,56,.35)'; g.beginPath(); g.moveTo(R*.2,-R+R*.4); g.lineTo(R+R*.2,R*.4); g.lineTo(R*.2,R+R*.4); g.lineTo(-R+R*.2,R*.4); g.fill();
+    const f=[['#f4f5f7',[0,-R],[R,0],[0,0]],['#c3c7cd',[R,0],[0,R],[0,0]],['#8d929a',[0,R],[-R,0],[0,0]],['#e2e4e8',[-R,0],[0,-R],[0,0]]];
+    for(const [col,a,b,c2] of f){g.fillStyle=col;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c2);g.fill();}
+  }
+  return c;
+}
+
+function sampleLine(text, cx, top, targetW, spacing, base, idx0, fontW){
+  const oc=document.createElement('canvas'); oc.width=W; oc.height=400; const g=oc.getContext('2d');
+  let fs=200; g.font=`${fontW} ${fs}px M`; fs=fs*targetW/g.measureText(text).width; g.font=`${fontW} ${fs}px M`;
+  g.textBaseline='alphabetic'; g.fillStyle='#000';
+  const m=g.measureText(text); const asc=m.actualBoundingBoxAscent;
+  const x0=cx-m.width/2, by=asc+40; g.fillText(text,x0,by);
+  const img=g.getImageData(0,0,W,400).data, A=(x,y)=>{x=Math.round(x);y=Math.round(y);return (x<0||y<0||x>=W||y>=400)?0:img[(y*W+x)*4+3];};
+  const pts=[]; let row=0;
+  for(let y=0;y<400;y+=spacing*0.866,row++){ for(let x=(row%2)*spacing/2;x<W;x+=spacing){
+    if(A(x,y)>140){ const e=Math.min(A(x+spacing,y),A(x-spacing,y),A(x,y+spacing),A(x,y-spacing))<60; pts.push([x,y,e]); } } }
+  const minX=Math.min(...pts.map(p=>p[0])), maxX=Math.max(...pts.map(p=>p[0])); const radScale=Math.min(1.8,Math.max(0.5,Math.max(W,H)/1920));
+  const yoff=top-(by-asc);
+  pts.forEach((p,k)=>{ const i=idx0+k, h=H1(i*3+1), h2=H1(i*3+2), h3=H1(i*7+5);
+    const side=h<0.5?-1:1, ang=(side<0?Math.PI:0)+(h2-0.5)*1.9, rad=(1050+H1(i*17+9)*500)*radScale;
+    const sx=W/2+Math.cos(ang)*rad, sy=H*0.45+Math.sin(ang)*rad*0.55;
+    const frag = p[2] && h3<0.55;
+    const L = base + h3*0.7 + 0.25*(p[0]-minX)/(maxX-minX+1);
+    const D = (spacing>4.5?1.25:1.05) + H1(i*11+3)*0.45;
+    P.push({tx:p[0],ty:p[1]+yoff,sx,sy,L,D,frag,ph:h2*6.283,dep:0.55+h*0.9,bend:(H1(i*13+7)-0.5)*0.7,rot:(h2-0.5)*9,r:spacing*0.43});
+  });
+  let lockEnd=0; for(const q of P.slice(idx0)) lockEnd=Math.max(lockEnd,q.L+q.D);
+  bodies.push({text,font:`${fontW} ${fs}px M`,x:x0,y:by+yoff,start:base+1.45,end:lockEnd});
+  return pts.length;
+}
+
+function layout(w,h){ const u=Math.min(w/1920,h/1080); const wFull=Math.min(w*0.92,1132*Math.max(u,0.55)); const wKS=wFull*0.305; const kKS=Math.min(1.5,Math.max(0.42,wKS/345)); const kFull=Math.min(1.5,Math.max(0.42,wFull/1132)); return { cx:w/2, topKS2:h*0.255, topKS3:h*0.405, topFull:h*0.604, wKS, wFull, spKS:5.2*kKS, spFull:3.6*kFull }; }
+function buildScene(){ P=[]; bodies=[]; SPR={}; ready=false; const L=layout(W,H); let n=0;
+  n+=sampleLine('Кс2', L.cx, L.topKS2, L.wKS, L.spKS, -0.55, n, 600);
+  n+=sampleLine('Кс3', L.cx, L.topKS3, L.wKS, L.spKS, -0.35, n, 600);
+  n+=sampleLine('полный комплект', L.cx, L.topFull, L.wFull, L.spFull, 0.85, n, 600);
+  SPR.s52=sprite(L.spKS*0.43,'sphere'); SPR.s36=sprite(L.spFull*0.43,'sphere');
+  SPR.f52=sprite(L.spKS*0.5,'frag'); SPR.f36=sprite(L.spFull*0.5,'frag');
+  SPR.h52=sprite(L.spKS*0.6,'hi'); SPR.h36=sprite(L.spFull*0.6,'hi');
+  ready=true; }
+const boot=(async()=>{ await document.fonts.load('700 200px M'); await document.fonts.load('400 30px M'); buildScene(); })();
+
+
+function inOut(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+function frame(t){
+  const bp=Stage.ease.out(Stage.prog(t,1.35,2.1)), btn=document.getElementById('btn');
+  btn.style.opacity=bp; btn.style.transform=`translateY(${34*(1-bp)}px)`;
+  // camera: slow push during assembly; background stays alive afterwards (gentle drift, layers oversized by 4% and amplitude capped by viewport so no edge gaps)
+  const cp=Stage.ease.out(Stage.prog(t,0,4.2));
+  document.getElementById('world').style.transform=`scale(${1.045-0.045*cp})`;
+  const drift = reduce ? 0 : 1;
+  const ax = drift * Math.sin(t*0.23) * Math.min(12, W*0.022), ay = drift * Math.cos(t*0.17) * Math.min(7, H*0.012);
+  document.getElementById('bg0').style.transform=`translate(${-14*(1-cp)+ax}px,${ay}px)`;
+  document.getElementById('bg1').style.transform=`translate(${8*(1-cp)-ax*1.4}px,${-ay*0.8}px)`;
+  if(!ready) return;
+  frameN++; if(t>6.2 && frameN%3) return; // settled letters redraw identically: keep frames for the living background
+  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+  // sweep band
+  const sc=Stage.lerp((W+0.45*H)*0.08,(W+0.45*H)*1.02,inOut(Stage.prog(t,3.25,4.15)));
+  // bodies (extruded letters) under the dots
+  for(const b of bodies){
+    const a=Stage.ease.inOut(Stage.prog(t,b.start,b.end));
+    if(a<=0) continue;
+    ctx.save(); ctx.font=b.font; ctx.globalAlpha=a;
+    ctx.shadowColor='rgba(60,66,78,.28)'; ctx.shadowBlur=22; ctx.shadowOffsetY=12; ctx.shadowOffsetX=4;
+    ctx.fillStyle='#8f949c'; ctx.fillText(b.text,b.x+2,b.y+5);
+    ctx.shadowColor='transparent';
+    ctx.fillStyle='#a9adb4'; ctx.fillText(b.text,b.x+1,b.y+2.5);
+    ctx.fillStyle='#c9ccd1'; ctx.fillText(b.text,b.x,b.y);
+    ctx.restore();
+  }
+  for(let i=0;i<P.length;i++){
+    const q=P[i], big=q.r>2;
+    let x,y,s,rot=0;
+    const p=Stage.prog(t,q.L,q.L+q.D);
+    const e=inOut(p), dx=q.tx-q.sx, dy=q.ty-q.sy, cx=(q.sx+q.tx)/2-dy*q.bend, cy=(q.sy+q.ty)/2+dx*q.bend;
+    const u=1-e; x=u*u*q.sx+2*u*e*cx+e*e*q.tx; y=u*u*q.sy+2*u*e*cy+e*e*q.ty;
+    s=1+(1.6+q.dep*1.1)*(1-e); rot=q.rot*(1-e);
+    if(p>=1){ const tau=t-(q.L+q.D), d=Math.hypot(dx,dy)||1, o=2.2*Math.exp(-tau*16)*Math.sin(tau*38);
+      x=q.tx+dx/d*o; y=q.ty+dy/d*o; s=1; rot=0; }
+    if(x<-40||x>W+40||y<-40||y>H+40) continue;
+    const spr=q.frag?(big?SPR.f52:SPR.f36):(big?SPR.s52:SPR.s36);
+    const w=spr.width/4*s;
+    ctx.globalAlpha=1;
+    if(rot){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.drawImage(spr,-w/2,-w/2,w,w); ctx.restore(); }
+    else ctx.drawImage(spr,x-w/2,y-w/2,w,w);
+    if(p>=1){ const d=(x+0.45*y)-sc, I=Math.exp(-(d*d)/(2*150*150))*1.0;
+      if(I>0.02){ const hs=big?SPR.h52:SPR.h36, hw=hs.width/4; ctx.globalAlpha=I; ctx.drawImage(hs,x-hw/2,y-hw/2,hw,hw);} }
+  }
+  ctx.globalAlpha=1;
+}
+// ---- запуск: сборка один раз, фон живёт дальше; reduced-motion: статичный финальный кадр ----
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rafId=0, t0ref=0, frameN=0;
+function startLoop(){ cancelAnimationFrame(rafId); t0ref=performance.now(); frameN=0;
+  const loop=now=>{ const t=reduce?6:(now-t0ref)/1000; frame(t); if(!reduce) rafId=requestAnimationFrame(loop); };
+  if(reduce){ frame(6); } else { rafId=requestAnimationFrame(loop); } }
+boot.then(()=>{ startLoop(); });
+// резиновый экран: пересборка сцены под текущий размер окна (дебаунс)
+let resizeTimer=0;
+addEventListener('resize',()=>{ clearTimeout(resizeTimer); resizeTimer=setTimeout(()=>{ sizeCanvas(); buildScene(); startLoop(); },160); });
+// В кабинете главная открывается в iframe: кнопка ведёт на вход, а не остаётся демо-пустышкой.
+document.getElementById('btn').addEventListener('click',()=>{ if(window.parent!==window){ window.parent.location.href=window.location.pathname.replace(/\/hero\/kc_hero_demo\.html$/,'')+'/cabinet/'; } });
+</script></body></html>

@@ -46,8 +46,10 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/tokens.css">
 <link rel="stylesheet" href="/assets/design/final.css?v=20261211b">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/carousel.css?v=1">
 <script>
 /* title-build.js owns the reveal; a second timer caused a mid-build flash. */
 document.documentElement.classList.add("fin-js");
@@ -180,16 +182,16 @@ document.documentElement.classList.add("fin-js");
     </p>
     <p class="fin-hero-cta"><a class="fin-contact-btn" href="#contacts">Смотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 
-    <div class="fin-carousel" data-carousel data-start="0" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
+    <div class="fin-carousel" data-carousel data-start="3" role="region" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
       <h2 class="sr-only">Работы, демо и инструменты</h2>
 
-      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками или тяните мышью">
+      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками, мышью или свайпом">
         <ul class="fin-track" data-track>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 8: Арсенал">
             <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
               <div class="fin-bar"><b>01 / Портфолио</b><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
-              <div class="fin-shot"><img src="/assets/m-arsenal.jpg" alt="Скриншот каталога материалов Arsenal" width="480" height="360" loading="eager" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/arsenal.webp" alt="Арсенал" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Арсенал</h3>
                 <p>Каталог, подбор по отрасли и заявки для поставщика химии.</p>
@@ -201,7 +203,7 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Блог">
             <a class="fin-card" href="/blog/">
               <div class="fin-bar"><span>02 / Блог</span><b>04 статьи</b></div>
-              <div class="fin-shot"><img src="/assets/m-blog.jpg" alt="Скриншот страницы блога" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/blog.webp" alt="Статьи" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Блог</h3>
                 <p>Онлайн-запись, боты и автоматизация на рабочих примерах.</p>
@@ -211,13 +213,13 @@ document.documentElement.classList.add("fin-js");
           </li>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 8: Приложение КС-2 / КС-3">
-            <a class="fin-card" href="/tools/ks23/">
+            <a class="fin-card" href="/demo/ks/">
               <div class="fin-bar"><span>03 / Приложение</span><b class="fin-live2">Обновлено</b></div>
-              <div class="fin-shot"><img src="/assets/m-ks23.jpg" alt="Скриншот приложения для смет КС-2 и КС-3" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/ks.webp" alt="Кабинет КС-2 и КС-3" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
-                <h3>Приложение КС-2 / КС-3</h3>
-                <p>Смета файлом или фото акта, готовый комплект для печати.</p>
-                <span class="fin-go">Открыть онлайн <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                <h3>КС-2 / КС-3</h3>
+                <p>Закрытие по смете и актам, история периодов и остаток.</p>
+                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
             </a>
           </li>
@@ -225,9 +227,9 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 8: Telegram-бот">
             <a class="fin-card" href="/demo/ny-record/">
               <div class="fin-bar"><span>04 / Услуга</span><b>Telegram</b></div>
-              <div class="fin-shot"><img src="/assets/m-nyrecord.jpg" alt="Скриншот Telegram-бота онлайн-записи" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/nyrecord.webp" alt="Демо онлайн-записи" width="1280" height="800" loading="eager" decoding="async"></div>
               <div class="fin-body">
-                <h3>Telegram-бот</h3>
+                <h3>Онлайн-запись</h3>
                 <p>Заявки и запись без звонков; админ-панель в Telegram.</p>
                 <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
@@ -237,7 +239,7 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 8: Парсер прайса">
             <a class="fin-card" href="/tools/parser/">
               <div class="fin-bar"><span>05 / Инструмент</span><b>Парсер</b></div>
-              <div class="fin-shot"><img src="/assets/m-parser.jpg" alt="Скриншот таблицы парсера прайсов" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/parser.webp" alt="Таблица прайса" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Парсер прайса</h3>
                 <p>Прайсы в одну таблицу: без дублей и позиций без цены.</p>
@@ -249,7 +251,7 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 8: Arbarea Mobile">
             <a class="fin-card" href="/portfolio/#arbarea">
               <div class="fin-bar"><span>06 / Портфолио</span><b>PWA</b></div>
-              <div class="fin-shot"><img src="/assets/m-arbarea.jpg" alt="Скриншот мобильного каталога Arbarea" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/arbarea.webp" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Arbarea Mobile</h3>
                 <p>Каталог, оплата в Т-Банк, доставка на карте и ИИ-консультант.</p>
@@ -261,7 +263,7 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит сайта">
             <a class="fin-card" href="/blog/audit-saita/">
               <div class="fin-bar"><span>07 / Сервис</span><b>Аудит</b></div>
-              <div class="fin-shot"><img src="/assets/m-audit.jpg" alt="Скриншот отчёта аудита сайта" width="480" height="360" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/audit.webp" alt="Разбор аудита сайта" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Аудит сайта</h3>
                 <p>12 проверок: сертификат, защита, почта, SEO и битые ссылки.</p>
@@ -273,9 +275,9 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 8: Внедрение ИИ в бизнес-процессы">
             <a class="fin-card" href="/ai/">
               <div class="fin-bar"><span>08 / Направление</span><b>Локально</b></div>
-              <div class="fin-shot"><img src="/assets/m-ai.svg" alt="Схема внедрения локального ИИ на сервере заказчика" width="1200" height="900" loading="lazy" decoding="async"></div>
+              <div class="fin-shot"><img src="/assets/shots-02/ai.webp" alt="Внедрение ИИ" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
-                <h3>Внедрение ИИ в бизнес-процессы</h3>
+                <h3>Локальный ИИ</h3>
                 <p>Локальные модели на вашем сервере. Решение за человеком.</p>
                 <span class="fin-go">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
@@ -293,7 +295,6 @@ document.documentElement.classList.add("fin-js");
           <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
         <div class="fin-ticks" data-ticks role="group" aria-label="Выбор слайда"></div>
-        <a class="fin-cta" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
       </div>
 
       <div class="fin-sheetline" aria-hidden="true">
@@ -799,7 +800,7 @@ document.documentElement.classList.add("fin-js");
 </noscript>
 
 <script src="/assets/design/title-build.js?v=workflow1" defer></script>
-<script src="/assets/design/final.js?v=20261212e" defer></script>
+<script src="/assets/design/final.js?v=20261213r3" defer></script>
 <script src="/assets/design/reviews.js?v=1" defer></script>
 </body>
 </html>

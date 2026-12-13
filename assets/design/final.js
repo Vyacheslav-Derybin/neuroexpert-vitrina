@@ -130,13 +130,16 @@
       const TWO_PI = 2 * Math.PI;
       const rad2deg = (r) => (r * 180) / Math.PI;
       const STEP_DEG = 360 / n;
-      const SPIN_SPEED = 6; // град/сек — плавный кинематический оборот
+      // Непрерывный ход: 8 карточек за 56 секунд. Скорость в градусах/мс.
+      const speed = STEP_DEG / 7000;
+      const links = slides.map(slide => slide.querySelector('a'));
+      const concealed = new Array(n);
+      let front = -1;
+      if (count) count.setAttribute('aria-live', 'off');
 
       const ringR = () => {
-        const w = viewport.getBoundingClientRect().width || 1;
-        const narrow = w < 620;
-        const cardW = (slides[0] && slides[0].offsetWidth) || 260;
-        return narrow ? Math.max(400, cardW * 2.15) : Math.max(480, cardW * 1.96);
+        // Нормируем радиус по ширине карточки и шагу кольца, не экрана.
+        return Math.max(1, slides[0].offsetWidth * 0.945 / Math.sin(TWO_PI / n));
       };
 
       let R = 470;
@@ -148,17 +151,18 @@
       let spin = -startIdx * STEP_DEG;
       let spinRAF = null;
       let animRAF = null;
-      let resumeTimer = 0;
+      let lastFrame = null;
+      let keyboard = false;
 
       const holds = new Set();
       const hold = (why, on) => {
         if (on) holds.add(why); else holds.delete(why);
         if (holds.size) spinStop();
-        else if (!dragging && !animRAF) spinStart();
+        else spinStart();
       };
 
       const applyTrack = (deg) => {
-        track.style.transform = "rotateY(" + deg.toFixed(3) + "deg)";
+        track.style.transform = `translateZ(${-R}px) rotateY(${deg}deg)`;
       };
 
       // Угловая дистанция карточки i от фронтальной точки при угле кольца deg (в единицах шага 0..n/2)
@@ -171,14 +175,16 @@
       // Позиция карточки i на кольце + billboard-компенсация + лёгкий масштаб переднего плана
       const slideTransform = (i, deg, stepDist) => {
         const a = i * STEP_DEG;
-        const scale = stepDist < 1.2 ? 1 + (1 - stepDist / 1.2) * 0.045 : 0.94;
+        const t = Math.min(1, stepDist);
+        const scale = 1 - t*t*(3 - 2*t)*0.12;
+        const yaw = -Math.sin((deg + a) * Math.PI / 180) * 22;
         return (
           "translate(-50%,-50%) rotateY(" +
           a.toFixed(2) +
           "deg) translateZ(" +
           R.toFixed(1) +
           "px) rotateY(" +
-          (-(deg + a)).toFixed(3) +
+          (yaw - deg - a).toFixed(3) +
           "deg) scale(" +
           scale.toFixed(3) +
           ")"
@@ -203,24 +209,26 @@
         const activeIdx = indexOfSpin(deg);
         slides.forEach((slide, i) => {
           const dist = angularStepsFromFront(i, deg);
+          const hidden = dist >= 2;
+          if (front !== activeIdx) {
+            if (links[i]) links[i].tabIndex = i === activeIdx ? 0 : -1;
+            slide.classList.toggle('is-active', i === activeIdx);
+          }
+          if (concealed[i] !== hidden) {
+            concealed[i] = hidden;
+            slide.inert = hidden;
+            slide.setAttribute('aria-hidden', String(hidden));
+            if (hidden) slide.style.opacity = '0';
+          }
+          if (hidden) return;
           slide.style.transform = slideTransform(i, deg, dist);
-
-          // Боковые и дальние карточки остаются хорошо читаемыми: лёгкое приглушение, без «выцветания»
-          const opacity = dist < 0.15
-            ? 1
-            : Math.max(0.97, 1 - Math.min(dist, 3.2) * 0.015);
-          slide.style.opacity = opacity.toFixed(3);
-
-          const blurPx = dist < 0.6 ? 0 : Math.min(0.4, (dist - 0.6) * 0.18);
-          slide.style.filter = blurPx > 0.15 ? "blur(" + blurPx.toFixed(2) + "px)" : "";
-          slide.style.zIndex = String(Math.round((n - dist) * 10));
-
-          const hidden = dist > 2.35;
-          slide.inert = hidden;
-          slide.classList.toggle("is-active", i === activeIdx);
-          slide.setAttribute("aria-hidden", hidden ? "true" : "false");
+          const side = Math.min(1,dist);
+          const fade = Math.max(0,dist-1);
+          slide.style.opacity = ((1 - side*side*0.16)*(1 - fade*fade*(3-2*fade))).toFixed(3);
+          slide.style.zIndex = String(Math.round((n-dist)*10));
         });
 
+        front = activeIdx;
         if (activeIdx !== index) {
           index = activeIdx;
           syncIndicators();
@@ -229,6 +237,7 @@
 
       const render = (extra = 0, animate = true) => {
         R = ringR();
+        applyTrack(spin);
         updateSlidesForAngle(spin);
         syncIndicators();
         if (!animate) viewport.classList.add("is-drag");
@@ -236,28 +245,29 @@
       };
 
       const spinStop = () => {
-        if (spinRAF) { cancelAnimationFrame(spinRAF); spinRAF = null; }
-        viewport.classList.remove("is-spin");
+        if (spinRAF !== null) cancelAnimationFrame(spinRAF);
+        spinRAF = null;
+        lastFrame = null;
+        if (!animRAF) viewport.classList.remove('is-spin');
       };
 
       const animStop = () => {
         if (animRAF) { cancelAnimationFrame(animRAF); animRAF = null; }
       };
 
+      const advance = now => {
+        const dt = lastFrame === null ? 0 : Math.min(50, Math.max(0, now - lastFrame));
+        lastFrame = now;
+        spin = (spin - dt * speed) % 360;
+        applyTrack(spin);
+        updateSlidesForAngle(spin);
+        spinRAF = requestAnimationFrame(advance);
+      };
       const spinStart = () => {
-        if (prefersReduce || holds.size || animRAF) return;
-        spinStop();
-        viewport.classList.add("is-spin");
-        let last = performance.now();
-        const frame = (now) => {
-          spinRAF = requestAnimationFrame(frame);
-          const dt = Math.min(0.1, (now - last) / 1000);
-          last = now;
-          spin = (spin + SPIN_SPEED * dt) % 360;
-          applyTrack(spin);
-          updateSlidesForAngle(spin);
-        };
-        spinRAF = requestAnimationFrame(frame);
+        if (n < 2 || prefersReduce || holds.size || animRAF || dragging || spinRAF !== null) return;
+        viewport.classList.add('is-spin');
+        lastFrame = null;
+        spinRAF = requestAnimationFrame(advance);
       };
 
       // Магнитный доворот кратчайшим путём по дуге
@@ -283,6 +293,7 @@
           spin = targetSpin;
           applyTrack(spin);
           updateSlidesForAngle(spin);
+          spinStart();
           return;
         }
         viewport.classList.add("is-spin");
@@ -301,26 +312,31 @@
             if (spin > 180) spin -= 360;
             applyTrack(spin);
             updateSlidesForAngle(spin);
-            viewport.classList.remove("is-spin");
+            viewport.classList.remove('is-spin');
+            spinStart();
           }
         };
         animRAF = requestAnimationFrame(step);
       };
 
       const go = (dir, to = null) => {
+        if (viewport.contains(document.activeElement) && document.activeElement !== viewport) viewport.focus({preventScroll:true});
         const cur = indexOfSpin(spin);
         const ni = to == null ? (cur + dir + n) % n : ((to % n) + n) % n;
         const target = shortestTargetSpin(ni);
-        index = ni;
-        syncIndicators();
         animateToSpin(target);
-        clearTimeout(resumeTimer);
-        if (!prefersReduce) resumeTimer = window.setTimeout(() => spinStart(), 1100);
       };
 
-      carousel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold("hover", true); });
-      carousel.addEventListener("pointerleave", () => hold("hover", false));
-      carousel.addEventListener("focusin", () => hold("focus", true));
+      // Курсор над сценой не останавливает кольцо. Навигация Tab остаётся неподвижной.
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Tab' || carousel.contains(e.target)) keyboard = true;
+        if (keyboard && carousel.contains(e.target)) hold('focus', true);
+      }, true);
+      carousel.addEventListener('pointerdown', () => {
+        keyboard = false;
+        hold('focus', false);
+      }, true);
+      carousel.addEventListener('focusin', () => hold('focus', keyboard));
       carousel.addEventListener("focusout", (e) => { if (!carousel.contains(e.relatedTarget)) hold("focus", false); });
       document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));
       if ("IntersectionObserver" in window) {
@@ -333,7 +349,8 @@
           const on = !holds.has("user");
           pauseBtn.setAttribute("aria-pressed", String(on));
           pauseBtn.setAttribute("aria-label", on ? "Включить вращение" : "Остановить вращение");
-          hold("user", on);
+          if (!on) hold('focus', false);
+          hold('user', on);
         });
       }
 
@@ -360,7 +377,7 @@
       let wheelLast = 0;
       let wheelLock = 0;
       viewport.addEventListener("wheel", (e) => {
-        if (e.ctrlKey) return;
+        if (e.ctrlKey || e.metaKey) return;
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         const d = e.deltaX;
         if (!d) return;
@@ -380,6 +397,7 @@
       // Клик по боковой карточке плавно поворачивает кольцо к ней;
       // клик по центральной карточке или кнопке .fin-go — переходит по ссылке.
       viewport.addEventListener("click", (e) => {
+        if (e.detail === 0) return;
         if (!suppressClick) {
           const t = document.elementFromPoint(e.clientX, e.clientY);
           const slideEl = t && t.closest ? t.closest(".fin-slide") : null;
@@ -416,7 +434,7 @@
       let dragLastT = 0;
       let dragVel = 0;
       viewport.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "touch" && e.isPrimary === false) return;
+        if (!e.isPrimary || e.button !== 0) return;
         dragging = true;
         suppressClick = false;
         dragStart = e.clientX;
@@ -440,22 +458,26 @@
         dragLastT = now;
         dragDelta = e.clientX - dragStart;
         if (Math.abs(dragDelta) > 6) suppressClick = true;
-        spin = dragBaseSpin + (dragDelta / ringR()) * rad2deg(1);
+        spin = dragBaseSpin + (dragDelta / R) * rad2deg(1);
         applyTrack(spin);
         updateSlidesForAngle(spin);
       });
 
-      const endDrag = () => {
+      const endDrag = (event) => {
         if (!dragging) return;
         dragging = false;
         viewport.classList.remove("is-drag");
         const cardW = (slides[0] && slides[0].offsetWidth) || 300;
         const threshold = cardW * 0.18;
+        // Не передаём фокус ссылке отложенным кликом после свайпа.
+        if (Math.abs(dragDelta) > 12) suppressClick = true;
 
         // Учитываем инерционный импульс при резком свайпе
-        if (Math.abs(dragVel) > 0.45) {
-          const steps = Math.abs(dragVel) > 1.25 ? 2 : 1;
-          go(dragVel < 0 ? steps : -steps, indexOfSpin(spin) + (dragVel < 0 ? steps : -steps));
+        if (event.type === 'pointercancel') {
+          suppressClick = false;
+          go(0, indexOfSpin(dragBaseSpin));
+        } else if (Math.abs(dragDelta) > 12 && Math.abs(dragVel) > 0.45) {
+          go(0, indexOfSpin(dragBaseSpin) + (dragDelta < 0 ? 1 : -1));
         } else if (dragDelta < -threshold) {
           go(1, indexOfSpin(dragBaseSpin) + 1);
         } else if (dragDelta > threshold) {
@@ -466,6 +488,16 @@
       };
       viewport.addEventListener("pointerup", endDrag);
       viewport.addEventListener("pointercancel", endDrag);
+      viewport.addEventListener('lostpointercapture', endDrag);
+      hold('hidden', document.hidden);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      reducedMotion.addEventListener?.('change', event => {
+        prefersReduce = event.matches;
+        if (pauseBtn) pauseBtn.hidden = prefersReduce;
+        animStop();
+        spinStop();
+        go(0, indexOfSpin(spin));
+      });
 
       if ("ResizeObserver" in window) {
         new ResizeObserver(() => render()).observe(viewport);
