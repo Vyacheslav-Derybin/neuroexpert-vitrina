@@ -38,7 +38,6 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/tokens.css">
 <link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <link rel="stylesheet" href="/voice/tokens.css?v=20261208">
@@ -51,7 +50,6 @@ setTimeout(function () {
 }, 3000);
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Проекты и инструменты","item":"https://ai-deryabin.ru/tools/"}]}</script>
-<link rel="stylesheet" href="/assets/design/edition.css?v=2">
 </head>
 <body>
 
@@ -104,26 +102,41 @@ setTimeout(function () {
 <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
 <section class="in-hero" aria-labelledby="tl-title">
+  <div class="fin-wrap in-hero-in">
+    <span class="fin-sec-num">Каталог / 01</span>
+    <h1 class="in-title" id="tl-title">Проекты и инструменты</h1>
+    <p class="in-lead">Всё, что сделано и работает: проекты в продакшне и небольшие инструменты. Каждую карточку можно открыть и пощупать.</p>
+    <ul class="fin-chips" aria-label="Каталог">
+      <li>7 проектов</li>
+      <li>продакшн / инструменты</li>
+      <li>Нижний Новгород</li>
+    </ul>
+    <div class="fin-contact-actions">
+      <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать</a>
+      <a class="fin-contact-ghost" href="#tools">К инструментам <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
   <div class="fin-wrap">
-    <p class="ed-mark">Инструменты / 05</p>
-    <h1 class="ed-title" id="tl-title">Выберите <span class="accent">задачу</span></h1>
-    <nav class="ed-links" aria-label="Быстрый запуск">
-      <a href="/demo/ks/">Собрать КС-2 и КС-3</a>
-      <a href="/tools/smeta/">Пересчитать смету</a>
-      <a href="/tools/parser/">Разобрать прайс</a>
-      <a href="#voice">Спросить голосом</a>
-    </nav>
+    <div class="fin-sheetline">
+      <span>Лист 04 / Инструменты</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
   </div>
 </section>
 
-<div class="fin-wrap">
-  <details class="ed-index" id="prod">
-    <summary id="prod-title">Проекты клиентов: Арсенал и Arbarea Mobile</summary>
-    <h2 class="sr-only">Сайты и приложения клиентов</h2>
+<section class="fin-sec" id="prod" aria-labelledby="prod-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="prod-title">Продакшн</h2>
+      <span class="fin-sec-num">01 / Продакшн</span>
+      <p class="fin-sec-lead">Реальные клиенты и живые продукты.</p>
+    </div>
 
     <div class="fin-services">
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/arsenal.webp" alt="Арсенал" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-arsenal.webp" alt="Сайт Арсенал: главная, каталог и форма заявки" width="1280" height="800" fetchpriority="high"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag in-tag--prod">Продакшн</span></div>
         <h3>Арсенал</h3>
         <p>Сайт промышленного поставщика герметиков, компаундов и клеев. Каталог с фильтрами, подбор по отрасли, форма заявки. Реальный клиент, живой сайт: <b>arsenalcom.ru</b>.</p>
@@ -132,7 +145,7 @@ setTimeout(function () {
       </article>
 
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/arbarea.webp" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-arbarea.webp" alt="Приложение Arbarea: каталог, оплата, ИИ-консультант" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="in-tag in-tag--prod">Продакшн</span></div>
         <h3>Arbarea Mobile</h3>
         <p>Приложение для заказа изделий из дерева ручной работы: каталог, онлайн-оплата через Т-Банк, доставка на карте, ИИ-консультант. Работает около года как PWA: <b>arbarea-mobile-app.vercel.app</b>.</p>
@@ -140,16 +153,20 @@ setTimeout(function () {
         <div class="in-card-foot"><span class="in-state">статус: <b>работает</b></span><a class="fin-go" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">Открыть приложение <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
     </div>
-  </details>
-</div>
+  </div>
+</section>
 
 <section class="fin-sec" id="tools" aria-labelledby="tools-title">
   <div class="fin-wrap">
-    <h2 class="sr-only" id="tools-title">Инструменты</h2>
+    <div class="fin-sec-head">
+      <h2 id="tools-title">Инструменты</h2>
+      <span class="fin-sec-num">02 / Инструменты</span>
+      <p class="fin-sec-lead">Рабочие вещи без регистрации.</p>
+    </div>
 
     <div class="fin-services fin-services--kit">
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/audit.webp" alt="Разбор аудита сайта" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-audit.webp" alt="Аудит сайта: отчёт с оценкой A-F" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag">Инструмент</span></div>
         <h3>Аудит сайта по домену</h3>
         <p>Введите домен: через минуту отчёт из 12 проверок с оценкой A-F: DNS, TLS, заголовки безопасности, SPF/DMARC, SEO, битые ссылки. Отчёт сохраняется в PDF.</p>
@@ -158,25 +175,25 @@ setTimeout(function () {
       </article>
 
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/parser.webp" alt="Таблица прайса" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-parser.webp" alt="Интерактивный пример: таблица прайса с фильтрами" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="in-tag">Пример</span></div>
-        <h3>Разбор прайса</h3>
+        <h3>Пример: прайс</h3>
         <p>Строки из каталогов поставщиков на тестовых данных: поиск по словам, категория, отсев дублей и позиций без цены. CSV собирается из того, что видно на экране.</p>
         <ul class="fin-chips in-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
         <div class="in-card-foot"><span class="in-state">статус: <b>тестовые данные</b></span><a class="fin-go" href="/tools/parser/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
 
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/smeta.webp" alt="Смета" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-smeta.webp" alt="Интерактивный пример: смета и проверенная таблица" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">03</span><span class="in-tag">Пример</span></div>
-        <h3>Расчёт сметы</h3>
+        <h3>Пример: смета</h3>
         <p>Документ разобран по колонкам на тестовых данных, объёмы можно править: строки и итог пересчитываются на ходу, спорные позиции помечаются. Выгрузка CSV.</p>
         <ul class="fin-chips in-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
         <div class="in-card-foot"><span class="in-state">статус: <b>тестовые данные</b></span><a class="fin-go" href="/tools/smeta/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
 
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/voice.webp" alt="Голосовой ассистент" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/voice-avatar.webp" alt="Голосовой ассистент: аватар" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">04</span><span class="in-tag">Инструмент</span></div>
         <h3>Голосовой ассистент</h3>
         <p>Живая приёмная: отвечает вслух на вопросы про услуги, сроки и демо. Работает прямо в браузере.</p>
@@ -185,12 +202,12 @@ setTimeout(function () {
       </article>
 
       <article class="fin-svc fin-reveal">
-        <figure class="in-thumb"><img src="/assets/shots-02/ks.webp" alt="Кабинет КС-2 и КС-3" width="1280" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="in-thumb"><img src="/assets/case-ks23.webp" alt="Комплект КС-2 / КС-3: акт, справка, письмо" loading="lazy" width="1280" height="800"></figure>
         <div class="fin-svc-top"><span class="fin-svc-num">05</span><span class="in-tag">Инструмент</span></div>
         <h3>Комплект КС-2 / КС-3</h3>
-        <p>Закрывайте работы по смете и актам. Смотрите историю периодов, проверяйте остаток и собирайте акт КС-2 и справку КС-3.</p>
-        <ul class="fin-chips in-stack" aria-label="Документы"><li>Смета</li><li>КС-2</li><li>КС-3</li></ul>
-        <div class="in-card-foot"><a href="/tools/ks23/">Об инструменте</a><a class="fin-go" href="/demo/ks/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <p>Смета файлом или фото акта: приложение само найдёт колонки, проверит полноту и соберёт КС-2, КС-3, письмо и реестр в ZIP. Распознавание фото и Excel прямо в браузере, файлы никуда не уходят.</p>
+        <ul class="fin-chips in-stack" aria-label="Технологии"><li>OCR в браузере</li><li>Excel</li><li>Без сервера</li></ul>
+        <div class="in-card-foot"><span class="in-state">статус: <b>работает</b></span><a class="fin-go" href="/tools/ks23/">Открыть инструмент <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
     </div>
   </div>
