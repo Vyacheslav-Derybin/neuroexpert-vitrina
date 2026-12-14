@@ -775,6 +775,7 @@ b, strong { font-weight: 600; }
   border-bottom-color: var(--sheen-14);
 }
 .fin-bar b { font-weight: 600; color: var(--ink); }
+.fin-bar > :only-child { margin-left: auto; }
 .fin-card--dark .fin-bar b { color: var(--on-dark-90); }
 
 .fin-live {
@@ -811,6 +812,17 @@ b, strong { font-weight: 600; }
   object-position: top center;
   filter: saturate(1.02) contrast(1.03);
   transition: transform 0.55s var(--ease), filter 0.35s var(--ease);
+}
+.fin-shot img.fin-shot-pip {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  width: 44%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: var(--bw-frame) solid var(--paper);
+  border-radius: var(--r-s);
+  box-shadow: var(--frame-aura);
 }
 .fin-card:hover .fin-shot img {
   transform: scale(1.035);
@@ -889,6 +901,18 @@ b, strong { font-weight: 600; }
   border-color: var(--frame-strong);
   box-shadow: var(--frame-shadow-lg);
 }
+.fin-shot-link {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.fin-go-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.fin-go-row a { text-decoration: none; }
 .fin-card--dark .fin-go {
   margin-top: auto;
   padding: 7px 14px;
@@ -1364,6 +1388,7 @@ b, strong { font-weight: 600; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
+.fin-services--kit .fin-svc--wide { grid-column: 1 / -1; }
 .fin-svc {
   position: relative;
   display: flex;
@@ -1877,6 +1902,16 @@ b, strong { font-weight: 600; }
 }
 .fin-price-row:last-of-type { border-bottom: 0; }
 .fin-price-row:hover { background: var(--frame-soft); }
+#ai .fin-price-row { border-bottom: 1px solid var(--frame-strong); }
+#ai .fin-price-row:last-of-type { border-bottom: 0; }
+#ai .fin-facts { gap: 0; }
+#ai .fin-facts li {
+  padding: 12px 0 12px 26px;
+  border-bottom: 1px solid var(--frame-strong);
+  line-height: 1.55;
+}
+#ai .fin-facts li:last-child { border-bottom: 0; }
+#ai .fin-facts li::before { top: 12px; }
 @media (max-width: 700px) {
   #ai .fin-price-row,
   .in-stack-rows .fin-price-row { flex-direction: column; align-items: flex-start; gap: var(--sp-1); }

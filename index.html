@@ -47,7 +47,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
 <link rel="stylesheet" href="/assets/design/tokens.css">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261211b">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261214e">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <link rel="stylesheet" href="/assets/design/carousel.css?v=1">
 <script>
@@ -70,6 +70,7 @@ document.documentElement.classList.add("fin-js");
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5.5 19v-3.5H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="m18.4 15.8.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6M9 19h4"/></symbol>
   <symbol id="i-admin" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3.5"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.5v4.2h-4.2"/></symbol>
   <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 6.5h5M16 10h5M17.5 13.5H21"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
@@ -176,7 +177,7 @@ document.documentElement.classList.add("fin-js");
     <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
 
     <p class="fin-sub">
-      <span>Онлайн-запись + админка + CRM</span><i>//</i>
+      <span>Интерфейс + CRM + сопровождение</span><i>//</i>
       <span>Бесплатное демо до оплаты</span><i>//</i>
       <span>Работаю по договору</span>
     </p>
@@ -190,8 +191,8 @@ document.documentElement.classList.add("fin-js");
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 8: Арсенал">
             <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
-              <div class="fin-bar"><b>01 / Портфолио</b><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
-              <div class="fin-shot"><img src="/assets/shots-02/arsenal.webp" alt="Арсенал" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-bar"><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
+              <div class="fin-shot"><img src="/assets/shots-02/arsenal-main.webp?v=1" alt="Арсенал: главная страница" width="1280" height="800" loading="lazy" decoding="async"><img class="fin-shot-pip" src="/assets/case-arsenal-catalog.webp?v=1" alt="Арсенал: каталог продукции" width="1280" height="800" decoding="async"></div>
               <div class="fin-body">
                 <h3>Арсенал</h3>
                 <p>Каталог, подбор по отрасли и заявки для поставщика химии.</p>
@@ -202,7 +203,7 @@ document.documentElement.classList.add("fin-js");
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Блог">
             <a class="fin-card" href="/blog/">
-              <div class="fin-bar"><span>02 / Блог</span><b>04 статьи</b></div>
+              <div class="fin-bar"><b>04 статьи</b></div>
               <div class="fin-shot"><img src="/assets/shots-02/blog.webp" alt="Статьи" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Блог</h3>
@@ -213,20 +214,22 @@ document.documentElement.classList.add("fin-js");
           </li>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 8: Приложение КС-2 / КС-3">
-            <a class="fin-card" href="/demo/ks/">
-              <div class="fin-bar"><span>03 / Приложение</span><b class="fin-live2">Обновлено</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/ks.webp?v=2" alt="Кабинет КС-2 и КС-3" width="1280" height="800" loading="lazy" decoding="async"></div>
+            <article class="fin-card">
+              <div class="fin-bar"><b class="fin-live2">Обновлено</b></div>
+              <a class="fin-shot-link" href="/demo/ks/" aria-label="Приложение КС-2 / КС-3: главная страница с анимацией">
+                <div class="fin-shot"><img src="/assets/shots-02/ks-hero.webp?v=1" alt="КС-2 / КС-3: полный комплект, главная страница приложения" width="1280" height="800" loading="lazy" decoding="async"></div>
+              </a>
               <div class="fin-body">
                 <h3>КС-2 / КС-3</h3>
-                <p>Закрытие по смете и актам, история периодов и остаток.</p>
-                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                <p>Загрузил смету и акты, получил готовый комплект по образцам заказчика: проверка, печать A4, всё локально.</p>
+                <p class="fin-go-row"><a class="fin-go" href="/demo/ks/">Об приложении <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="fin-go" href="/downloads/KS-Avtomatizaciya-Setup-0.1.0.exe" download>Скачать <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
               </div>
-            </a>
+            </article>
           </li>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 8: Telegram-бот">
             <a class="fin-card" href="/demo/ny-record/">
-              <div class="fin-bar"><span>04 / Услуга</span><b>Telegram</b></div>
+              <div class="fin-bar"><b>Telegram</b></div>
               <div class="fin-shot"><img src="/assets/shots-02/nyrecord.webp" alt="Демо онлайн-записи" width="1280" height="800" loading="eager" decoding="async"></div>
               <div class="fin-body">
                 <h3>Онлайн-запись</h3>
@@ -238,7 +241,7 @@ document.documentElement.classList.add("fin-js");
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 8: Парсер прайса">
             <a class="fin-card" href="/tools/parser/">
-              <div class="fin-bar"><span>05 / Инструмент</span><b>Парсер</b></div>
+              <div class="fin-bar"><b>Парсер</b></div>
               <div class="fin-shot"><img src="/assets/shots-02/parser.webp" alt="Таблица прайса" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Парсер прайса</h3>
@@ -250,8 +253,8 @@ document.documentElement.classList.add("fin-js");
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 8: Arbarea Mobile">
             <a class="fin-card" href="/portfolio/#arbarea">
-              <div class="fin-bar"><span>06 / Портфолио</span><b>PWA</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/arbarea.webp" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="fin-bar"><b>PWA</b></div>
+              <div class="fin-shot"><img src="/assets/case-arbarea.webp?v=1" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Arbarea Mobile</h3>
                 <p>Каталог, оплата в Т-Банк, доставка на карте и ИИ-консультант.</p>
@@ -261,20 +264,20 @@ document.documentElement.classList.add("fin-js");
           </li>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит сайта">
-            <a class="fin-card" href="/blog/audit-saita/">
-              <div class="fin-bar"><span>07 / Сервис</span><b>Аудит</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/audit.webp?v=2" alt="Разбор аудита сайта" width="1280" height="800" loading="lazy" decoding="async"></div>
+            <a class="fin-card" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">
+              <div class="fin-bar"><b>Аудит</b></div>
+              <div class="fin-shot"><img src="/assets/shots-02/audit-live.webp?v=3" alt="Аудит сайта по домену: форма проверки" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Аудит сайта</h3>
-                <p>12 проверок: сертификат, защита, почта, SEO и битые ссылки.</p>
-                <span class="fin-go">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                <p>12 проверок: сертификат, защита, почта, SEO и битые ссылки. Одна проверка в день.</p>
+                <span class="fin-go">Проверить сайт <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
             </a>
           </li>
 
           <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 8: Внедрение ИИ в бизнес-процессы">
             <a class="fin-card" href="/ai/">
-              <div class="fin-bar"><span>08 / Направление</span><b>Локально</b></div>
+              <div class="fin-bar"><b>Локально</b></div>
               <div class="fin-shot"><img src="/assets/shots-02/ai.webp" alt="Внедрение ИИ" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
                 <h3>Локальный ИИ</h3>
@@ -311,23 +314,23 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-sec-head">
       <h2>Комплект под ключ</h2>
       <span class="fin-sec-num">02 / Комплект</span>
-      <p class="fin-sec-lead">Одна связанная система вместо пяти разрозненных сервисов: клиент записывается сам, вы видите всё в админке, история клиентов копится в CRM, уведомления приходят в Telegram. Модули подключаются вместе или по отдельности.</p>
+      <p class="fin-sec-lead">Автоматизация под ключ: интерфейс для клиента (веб, десктоп, мобильный), админка и CRM, уведомления, документы. Одна связанная система вместо пяти разрозненных сервисов. Модули подключаются вместе или по отдельности.</p>
     </div>
 
     <ol class="fin-kit-flow" aria-label="Как движется заявка">
       <li>Клиент</li>
-      <li>Онлайн-запись</li>
-      <li>Админка</li>
-      <li>CRM</li>
+      <li>Интерфейс</li>
+      <li>Админка и CRM</li>
       <li>Уведомления и отчёты</li>
+      <li>Сопровождение</li>
     </ol>
 
     <div class="fin-services fin-services--kit">
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-site"/></svg></span></div>
-        <h3>Онлайн-запись</h3>
-        <p>Клиент сам выбирает услугу, дату и время на вашем сайте. Слоты, код брони, подтверждение, напоминания, предоплата при записи против неявок и защита от двойной записи.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> рабочую запись на вашем домене и инструкцию. <a href="/demo/ny-record/">Открыть демо записи</a></p>
+        <h3>Интерфейс для клиента</h3>
+        <p>Клиент сам выбирает услугу, дату и время: на сайте, в мобильной версии или в Telegram. Слоты, код брони, подтверждение, напоминания, предоплата против неявок и защита от двойной записи.</p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> рабочий интерфейс на вашем домене и инструкцию. <a href="/demo/ny-record/">Открыть демо записи</a></p>
       </article>
 
       <article class="fin-svc">
@@ -364,10 +367,17 @@ document.documentElement.classList.add("fin-js");
         <p>Сверки, отчёты по расписанию, разбор прайсов. Для строительных компаний: сметы и КС-2/КС-3, структуру которых знаю изнутри.</p>
         <p class="fin-svc-foot"><b>Отдаю:</b> Excel или CSV с колонкой «источник». <a href="/tools/ks23/">Приложение КС-2/КС-3</a></p>
       </article>
+
+      <article class="fin-svc fin-svc--wide">
+        <div class="fin-svc-top"><span class="fin-svc-num">07</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-cycle"/></svg></span></div>
+        <h3>Сопровождение и развитие</h3>
+        <p>После запуска веду систему: мониторинг, обновления, правки, новые функции. Вы не остаётесь один с продуктом.</p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> доступы, журнал работ и канал связи. <a href="/contacts/">Связаться</a></p>
+      </article>
     </div>
 
     <div class="fin-kit-note">
-      <p>Комплект собираю под вашу нишу: сначала бесплатное демо, потом смета по модулям. Состав, срок и цену фиксируем в договоре до старта.</p>
+      <p>Комплект собираю под вашу нишу: сначала бесплатное демо, потом смета по модулям. Состав, срок и цену фиксируем в договоре до старта. После запуска остаюсь на сопровождении.</p>
       <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить комплект</a>
     </div>
   </div>
@@ -420,29 +430,29 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-sec-head">
       <h2>Как работаю</h2>
       <span class="fin-sec-num">04 / Процесс</span>
-      <p class="fin-sec-lead">Без «уточню позже»: сначала демо, потом деньги. Состав и срок фиксируем до старта.</p>
+      <p class="fin-sec-lead">Сначала разбираю ваш процесс, потом показываю демо. Деньги после того, как вы увидели результат. Состав, срок и цену фиксируем в договоре до старта.</p>
     </div>
 
     <ol class="fin-process">
       <li class="fin-step">
         <span class="fin-step-num">Шаг 01</span>
-        <h3>Заявка</h3>
-        <p>Напишите в Telegram: ваша ниша и что должно работать. Скажу, что реально получится и где ограничения.</p>
+        <h3>Разбор</h3>
+        <p>Смотрю, как устроена работа: где теряются заявки, какие документы ведутся руками, кто что делает. Скажу, что реально автоматизировать, а что не стоит.</p>
       </li>
       <li class="fin-step">
         <span class="fin-step-num">Шаг 02</span>
         <h3>Демо</h3>
-        <p>Бесплатно соберу рабочее демо под вашу нишу: сайт с записью, бот или ИИ-секретарь. Вы видите результат до оплаты.</p>
+        <p>Бесплатно собираю рабочее демо под вашу нишу: интерфейс, сценарий, CRM на тестовых данных. Вы видите результат до оплаты.</p>
       </li>
       <li class="fin-step">
         <span class="fin-step-num">Шаг 03</span>
-        <h3>Старт</h3>
-        <p>Предоплата 50%, договор, фиксируем состав и срок. Бот или лендинг за три-пять дней, комплект от 7 дней до 4 недель.</p>
+        <h3>Договор и запуск</h3>
+        <p>Предоплата 50%, договор, фиксируем состав и срок. Собираю интерфейс (веб, десктоп, мобильный), CRM и интеграции, обучаю сотрудников.</p>
       </li>
       <li class="fin-step">
         <span class="fin-step-num">Шаг 04</span>
-        <h3>Сдача</h3>
-        <p>Передаю готовое: доступы, инструкцию и права на код по договору. Поддержка и правки обсуждаются отдельно.</p>
+        <h3>Сопровождение</h3>
+        <p>После запуска не бросаю: мониторинг, обновления, правки и новые функции по мере роста. Это часть комплекта, а не «отдельно потом».</p>
       </li>
     </ol>
   </div>
@@ -581,7 +591,7 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-prices">
       <div class="fin-price-col">
         <h3>Комплекты автоматизации</h3>
-        <div class="fin-price-row"><span>Старт: сайт с записью + админка + уведомления в Telegram</span><b>от 55 000 ₽</b></div>
+        <div class="fin-price-row"><span>Старт: интерфейс с записью + админка + уведомления в Telegram</span><b>от 55 000 ₽</b></div>
         <div class="fin-price-row"><span>Бизнес: Старт + CRM, напоминания, отчёты</span><b>от 90 000 ₽</b></div>
         <div class="fin-price-row"><span>Под ключ: Бизнес + ИИ-секретарь и интеграции</span><b>от 130 000 ₽</b></div>
         <p class="fin-price-note">Срок: Старт от 7 до 10 дней, Бизнес от 2 до 3 недель, Под ключ от 3 до 4 недель. Предоплата 50%, договор, код и доступы ваши.</p>
@@ -635,7 +645,7 @@ document.documentElement.classList.add("fin-js");
           <li>демо до оплаты</li>
           <li>договор и предоплата 50%</li>
           <li>исходный код по договору</li>
-          <li>правки обсуждаются отдельно</li>
+          <li>сопровождение после запуска</li>
           <li>публичные данные и ваши файлы</li>
           <li>закрытые данные только в локальных моделях</li>
         </ul>
@@ -649,7 +659,7 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-sec-head">
       <h2>Обо мне</h2>
       <span class="fin-sec-num">08 / Обо мне</span>
-      <p class="fin-sec-lead">Вячеслав Дерябин, Нижний Новгород. 15 лет в строительной отрасли, из них 10 лет инженером. Теперь строю сайты, ботов, автоматизацию и внедряю ИИ в рабочие процессы.</p>
+      <p class="fin-sec-lead">Вячеслав Дерябин, Нижний Новгород. 15 лет в строительной отрасли, из них 10 лет инженером. Теперь собираю интерфейсы, CRM и автоматизацию, внедряю ИИ в рабочие процессы.</p>
     </div>
 
     <div class="fin-about">
@@ -660,12 +670,12 @@ document.documentElement.classList.add("fin-js");
 
       <div class="fin-about-txt">
         <p>Проектная документация и сметы для меня рабочая среда: читаю их так же свободно, как код. Знаю объект от анализа почвы до ввода в эксплуатацию, поэтому понимаю, что именно и зачем вы автоматизируете.</p>
-        <p>Строительные компании понимают меня с полуслова: говорю на языке ПТО, снабжения и смет, а не только кодом. Для остального бизнеса собираю сайты с записью, ботов и ИИ-секретарей: показываю рабочее демо до оплаты, без «магии».</p>
+        <p>Строительные компании понимают меня с полуслова: говорю на языке ПТО, снабжения и смет, а не только кодом. Для остального бизнеса собираю интерфейсы с записью, CRM и ботов: показываю рабочее демо до оплаты, без «магии».</p>
 
         <div class="fin-figures">
           <div class="fin-figure"><b>15</b><span>лет в стройке</span></div>
           <div class="fin-figure"><b>10</b><span>из них инженером</span></div>
-          <div class="fin-figure"><b>3-5</b><span>дней на бота или лендинг</span></div>
+          <div class="fin-figure"><b>7-28</b><span>дней на комплект</span></div>
         </div>
 
         <ul class="fin-facts">
@@ -690,19 +700,19 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-faq">
       <details>
         <summary>Что входит в комплект автоматизации?</summary>
-        <p>Онлайн-запись, админ-панель, CRM с базой клиентов, Telegram-бот с уведомлениями, по желанию ИИ-секретарь и отчёты. Можно начать с одного модуля и добавлять остальные позже: все работают с одним расписанием и одной базой.</p>
+        <p>Интерфейс для клиента (веб, десктоп, мобильный), админ-панель, CRM с базой клиентов, Telegram-бот с уведомлениями, по желанию ИИ-секретарь и отчёты. После запуска сопровождение: мониторинг, обновления, правки. Можно начать с одного модуля и добавлять остальные позже: все работают с одной базой.</p>
       </details>
       <details>
         <summary>Что такое демо до оплаты?</summary>
-        <p>Бесплатно собираю рабочее демо под вашу нишу: сайт с записью, бот или ИИ-секретарь. Вы видите, как это будет работать, до оплаты.</p>
+        <p>Бесплатно собираю рабочее демо под вашу нишу: интерфейс с записью, CRM на тестовых данных, бот или ИИ-секретарь. Вы видите, как это будет работать, до оплаты.</p>
       </details>
       <details>
         <summary>Сколько стоит и как быстро?</summary>
-        <p>Комплект «Старт» (сайт с записью, админка, уведомления) от 55 000 ₽, сроком от 7 до 10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ за три-пять дней. Точную смету фиксируем до старта.</p>
+        <p>Комплект «Старт» (интерфейс с записью, админка, уведомления) от 55 000 ₽, сроком от 7 до 10 дней, с CRM от 90 000 ₽. По отдельности: Telegram-бот от 15 000 ₽, лендинг от 20 000 ₽ за три-пять дней. Точную смету фиксируем до старта.</p>
       </details>
       <details>
         <summary>Чьи права на код?</summary>
-        <p>При заказе под ключ исходный код передаётся вам вместе с результатом; детали прав фиксируем в договоре. Правки после сдачи обсуждаются отдельно.</p>
+        <p>При заказе под ключ исходный код передаётся вам вместе с результатом; детали прав фиксируем в договоре. Правки после сдачи: 14 дней бесплатно, дальше сопровождение или смета.</p>
       </details>
       <details>
         <summary>Как договор и оплата?</summary>
