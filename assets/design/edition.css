@@ -1,0 +1,127 @@
+/* Hallmark · checked: 2026-12-13 · genre: technical · theme: custom
+ * surface: tokens.css → final.css (тема) → компонентыedition */
+/* Чертёж 02: tokens.css → final.css (тема) → компоненты. */
+.wf-field { position:fixed; inset:0; }
+.wf-atmosphere { inset:-6%; }
+.wf-atmosphere::after { opacity:.49; }
+.wf-atmosphere::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 75% 35%,var(--frame-glow),transparent 40%),radial-gradient(ellipse at 22% 74%,var(--blue-soft),transparent 36%); }
+.wf-field::after { content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 40%,var(--paper-shine) 50%,transparent 60%); }
+@media (prefers-reduced-motion:no-preference) {
+  .wf-atmosphere::before { animation:tide 14s ease-in-out infinite alternate; }
+  .wf-field::after { animation:trace 18s ease-in-out infinite; }
+}
+@keyframes tide { to { transform:translate3d(-12%,9%,0) scale(1.14); } }
+@keyframes trace { from { transform:translateX(-80%); } to { transform:translateX(80%); } }
+body:has(.fin-pause[aria-pressed=true]) .wf-atmosphere,
+body:has(.fin-pause[aria-pressed=true]) .wf-atmosphere::before,
+body:has(.fin-pause[aria-pressed=true]) .wf-field::after,
+body:has(.fin-pause[aria-pressed=true]) .fin-shot img { animation-play-state:paused; }
+.fin-sec { padding-block:clamp(var(--sp-6),4vw,var(--sp-16)); }
+.fin-sec-head h2 { text-wrap:balance; text-shadow:none; }
+.fin-svc,.pf-case { border-radius:var(--r-panel-lg); background-image:none; border-color:var(--frame-line); box-shadow:var(--shadow-panel); }
+.fin-svc:hover,.pf-case:hover,.pf-case:target { border-color:var(--frame-strong); box-shadow:var(--frame-aura-hover); }
+.fin-svc>p,.pf-facts dd { font-size:var(--fs-body-lg); line-height:var(--leading-body); }
+.fin-svc :is(h3,p),.pf-case h3 { overflow-wrap:anywhere; }
+.ed-mark { display:flex; gap:var(--sp-3); align-items:center; color:var(--blue-deep); font:var(--fw-medium) var(--fs-small)/var(--lh-lead) var(--fm); letter-spacing:var(--tracking-label); text-transform:uppercase; }
+.ed-mark::before { content:''; width:var(--sp-8); height:var(--bw-frame); background:currentColor; }
+.ed-title,.ed-copy .fin-title { margin:var(--sp-4) 0 0; font:var(--fw-bold) var(--text-4xl)/var(--leading-snug) var(--fd); letter-spacing:var(--tracking-tight); color:var(--ink); text-wrap:balance; text-shadow:none; align-items:start; text-align:left; gap:0; }
+.ed-title .accent,.ed-copy .accent { color:var(--blue); }
+.ed-lead { margin-top:var(--sp-5); max-width:64ch; font:400 var(--text-lg)/var(--lh-lead) var(--ff); color:var(--ink-2); text-wrap:pretty; }
+.fin-hero { padding:var(--head) 0 0; }
+.fin-hero-in { display:grid; grid-template-columns:minmax(0,37fr) minmax(0,63fr); gap:var(--sp-5); align-items:center; padding-block:var(--sp-8); }
+.ed-copy { position:relative; min-width:0; }
+.ed-copy .route-title { font-size:min(5.2vw,var(--sp-20)); line-height:1.04; letter-spacing:-.045em; padding-bottom:.39em; }
+.route-title > span { display:block; position:relative; width:max-content; max-width:100%; }
+.route-title .route-mark { display:block; position:absolute; inset:100% auto auto 0; width:100%; height:auto; pointer-events:none; overflow:visible; }
+.route-line { opacity:.56; }
+.route-check { color:var(--blue-deep); }
+@media (prefers-reduced-motion:no-preference) {
+  .route-title > span { animation:route-in .68s cubic-bezier(.18,.78,.21,1) backwards; }
+  .route-title > .accent { animation-delay:.12s; }
+  .route-mark path { stroke-dasharray:1; animation:route-draw .56s cubic-bezier(.4,0,.17,1) .4s backwards; }
+  .route-mark .route-check { animation-duration:.25s; animation-delay:.88s; }
+}
+@keyframes route-in { from { opacity:0; transform:translateY(.22em); } to { opacity:1; transform:none; } }
+@keyframes route-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+.ed-copy .ed-lead { max-width:45ch; }
+.ed-actions,.ed-links { display:flex; flex-wrap:wrap; gap:var(--sp-3); margin-top:var(--sp-6); }
+.ed-actions a { width:auto; justify-content:center; height:var(--sp-12); padding-inline:var(--sp-4); font-size:var(--fs-body-lg); }
+.ed-actions .fin-contact-btn { background:var(--blue); border-color:var(--blue); }
+.ed-actions .fin-contact-btn:hover { background:var(--blue-deep); }
+.ed-actions a:active,.ed-links a:active { transform:translateY(1px); }
+.ed-actions svg { stroke:currentColor; stroke-width:1.8; }
+.ed-note { margin-top:var(--sp-3); color:var(--ink-2); font-size:var(--text-md); }
+.ed-flow { display:flex; gap:var(--sp-3); margin:var(--sp-8) 0 0; padding:0; color:var(--blue-deep); font:var(--fw-medium) var(--fs-small)/var(--lh-h3) var(--fm); list-style:none; }
+.ed-flow li { flex:auto; padding-top:var(--sp-2); border-top:var(--bw-frame) dotted currentColor; }
+.ed-flow li:last-child { border-top-style:solid; }
+/* Кольцо сохраняет перспективу во всех режимах. */
+.fin-carousel { margin:0; min-width:0; container-type:inline-size; }
+.fin-carousel .fin-viewport { height:clamp(23rem,55cqi,28rem); perspective:65rem; perspective-origin:50% 46%; touch-action:pan-y pinch-zoom; overflow:clip; overflow-clip-margin:var(--sp-2); }
+.fin-carousel .fin-viewport.is-in { mask-image:linear-gradient(to right,transparent,var(--ink) 6%,var(--ink) 94%,transparent); }
+.fin-carousel .fin-viewport:focus-visible { outline:var(--bw-frame) solid var(--blue); outline-offset:calc(-1 * var(--bw-frame)); }
+.fin-carousel .fin-track { transition:none; margin:0; padding:0; }
+/* Трансформации задаёт единый rAF. Без повторного easing и скачка масштаба изображения на полушаге. */
+.fin-carousel .fin-viewport .fin-slide { transition:none; }
+.fin-carousel .fin-viewport .fin-slide .fin-shot img { animation:none; transform:none; }
+.fin-carousel .fin-viewport.is-spin .fin-card { transform:none; }
+.fin-carousel .fin-slide :is(.fin-bar,.fin-body) { transition:opacity .48s ease; }
+.fin-carousel .fin-slide { width:clamp(16rem,50cqi,23rem); height:94%; }
+.fin-carousel .fin-card { border-radius:var(--r-panel-lg); border-width:var(--bw-hair); box-shadow:var(--shadow-panel); }
+.fin-carousel .is-active .fin-card { border-color:var(--frame-strong); box-shadow:var(--frame-shadow-lg),var(--shadow-soft); }
+.fin-carousel .fin-bar { padding:var(--sp-3) var(--sp-4); font-size:var(--text-sm); }
+.fin-carousel .fin-shot { min-height:0; flex:1 1 auto; }
+.fin-carousel .fin-shot img { object-fit:cover; object-position:top; }
+.fin-carousel .fin-body { padding:var(--sp-4); gap:var(--sp-2); }
+.fin-carousel .fin-body h3 { min-height:0; font-size:var(--text-xl); line-height:var(--leading-snug); }
+.fin-carousel .fin-body p { display:block; min-height:0; font-size:var(--text-base); line-height:var(--lh-h3); margin:0; overflow:visible; }
+.fin-carousel .fin-go,#tools .fin-go { align-self:flex-start; font-size:var(--text-md); min-height:var(--sp-10); margin-top:var(--sp-1); }
+.fin-carousel .fin-path,.fin-carousel .fin-sheetline,.fin-carousel .fin-pause[hidden] { display:none; }
+.fin-carousel .fin-ctrl { display:flex; align-items:center; justify-content:center; margin-top:var(--sp-3); gap:var(--sp-4); }
+.fin-carousel .fin-arrow { width:var(--sp-12); height:var(--sp-12); }
+.fin-carousel .fin-ticks { padding:0; border:none; }
+.fin-carousel .fin-tick::before { background:var(--line-2); height:var(--sp-1); width:75%; border-radius:var(--r-pill); transform:translate(-50%,-50%); }
+.fin-carousel .fin-tick[aria-current]::before { background:var(--blue); }
+@container (width < 33rem) {
+  .fin-ctrl .fin-ticks { display:none; }
+  .fin-ctrl .fin-arrows { justify-content:space-evenly; width:100%; }
+  .is-in .fin-slide:not(.is-active) :is(.fin-bar,.fin-body) { opacity:.16; pointer-events:none; }
+}
+/* Внутренние листы */
+.pf-hero,.in-hero { padding:calc(var(--head) + var(--sp-10)) 0 var(--sp-6); }
+.ed-index { border-block:var(--bw-hair) solid var(--line-2); scroll-margin-top:var(--head); }
+.ed-index summary { padding-block:var(--sp-4); font-weight:var(--fw-semibold); color:var(--blue-deep); cursor:pointer; }
+.ed-index[open] { padding-bottom:var(--sp-4); }
+#works,#tools { padding-top:var(--sp-6); }
+.pf-preview,#tools .in-thumb,#prod .in-thumb { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; object-position:top; border:var(--bw-hair) solid var(--frame-line); border-radius:var(--r-s); margin:0 0 var(--sp-4); overflow:hidden; }
+.pf-filter button { min-height:var(--sp-12); }
+.ed-links a { display:flex; align-items:center; gap:var(--sp-3); border-bottom:var(--bw-frame) solid var(--blue); padding:var(--sp-3) 0; margin-right:var(--sp-4); color:var(--blue-deep); font-weight:var(--fw-semibold); }
+.ed-links a::after { content:'↗'; }
+.ed-links a:hover { color:var(--ink); border-color:currentColor; }
+#tools .in-card-foot { flex-wrap:wrap; gap:var(--sp-3); margin-top:auto; }
+@media (max-width:60em) {
+  .fin-hero-in { grid-template-columns:minmax(0,1fr); max-width:var(--wrap-text); gap:var(--sp-4); padding-top:var(--sp-4); }
+  .ed-copy .route-title { font-size:min(10vw,var(--sp-16)); margin-top:var(--sp-2); }
+  .ed-flow { display:none; }
+  .ed-copy .ed-lead { margin-top:var(--sp-3); line-height:var(--lh-h3); }
+  .ed-actions { margin-top:var(--sp-4); }
+  .ed-note { margin-top:var(--sp-2); font-size:var(--fs-small); }
+}
+@media (max-width:42em) {
+  .pf-filter { display:grid; grid-template-columns:auto 1fr 1fr; width:100%; border-radius:var(--r-pill); }
+  .pf-filter button { padding-inline:var(--sp-2); gap:var(--sp-1); font-size:var(--fs-small); justify-content:center; }
+  .ed-title { font-size:8vw; }
+  .ed-actions { gap:var(--sp-2); }
+  .ed-actions a { flex:auto; font-size:var(--text-md); padding-inline:var(--sp-2); }
+  .ed-links { display:grid; grid-template-columns:repeat(2,1fr); font-size:var(--text-base); }
+  .ed-links a { margin:0; justify-content:space-between; gap:var(--sp-1); }
+  .fin-carousel { margin-inline:calc(-1 * var(--pad)); }
+  .fin-carousel .fin-slide { width:min(72cqi,19rem); }
+  .fin-carousel .fin-viewport { height:clamp(21rem,94cqi,24rem); }
+  .fin-carousel .fin-body { padding:var(--sp-3); gap:var(--sp-1); }
+  .fin-carousel .fin-body h3 { font-size:var(--text-lg); }
+  .fin-carousel .fin-body p { font-size:var(--text-md); }
+  .fin-carousel .fin-bar { padding:var(--sp-2) var(--sp-3); font-size:var(--text-xs); }
+  .fin-carousel .fin-ctrl { margin-top:var(--sp-1); }
+}
+@media (max-width:23em) { .pf-filter button span { display:none; } }
+@media (prefers-reduced-motion:reduce) { .wf-atmosphere,.fin-carousel * { transition:none; animation:none; } }
