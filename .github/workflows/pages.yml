@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Build dist (only public files)
         run: |
@@ -47,6 +49,9 @@ jobs:
           fi
           if grep -rIlE '(POLYAI_API_KEY|CLOUDFLARE_API_TOKEN|TELEGRAM_BOT_TOKEN)\s*=\s*["'"'"']?[A-Za-z0-9_\-:]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}' dist; then
             echo "Possible secret found in dist"; exit 1
+          fi
+          if grep -rIl '^version https://git-lfs.github.com/spec/v1' dist --include='*.exe'; then
+            echo "Git LFS pointer instead of installer in dist"; exit 1
           fi
           echo "dist ok: $(find dist -type f | wc -l) files"
 

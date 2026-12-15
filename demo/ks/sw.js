@@ -2,7 +2,7 @@
    Стратегия: навигации — сеть, офлайн — кэш оболочки; статика с хэшами
    (_next/static) — кэш-первым. Данные приложения на сервере не хранятся,
    в SW только статические файлы сборки. Версию поднимать при смене стратегии. */
-const CACHE = 'ks-pwa-v4';
+const CACHE = 'ks-pwa-v6';
 // SW может лежать под basePath (/demo/ks/sw.js на витрине): префикс из своего URL.
 const BP = self.location.pathname.replace(/\/sw\.js$/, '');
 const SHELL = [`${BP}/`, `${BP}/cabinet/`, `${BP}/demo/`, `${BP}/manifest.webmanifest`, `${BP}/icon-192.png`, `${BP}/icon-512.png`, `${BP}/maskable-512.png`];
@@ -44,7 +44,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith(`${BP}/_next/static/`) || url.pathname.startsWith(`${BP}/hero/`)) {
+  if (
+    url.pathname.startsWith(`${BP}/_next/static/`) ||
+    url.pathname.startsWith(`${BP}/hero/`) ||
+    url.pathname.startsWith(`${BP}/ocr/`)
+  ) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>

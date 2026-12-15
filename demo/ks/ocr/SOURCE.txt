@@ -1,0 +1,12 @@
+Офлайн-распознавание актов (Tesseract.js): все файлы лежат в приложении,
+в рантайме ничего не загружается извне — сеть для распознавания не нужна.
+
+- worker.min.js — tesseract.js 7.0.0 (dist), лицензия Apache-2.0.
+- tesseract-core-*-lstm.wasm / .wasm.js — tesseract.js-core (зависимость
+  tesseract.js 7.0.0), три варианта под возможности CPU, лицензия Apache-2.0.
+- rus.traineddata, eng.traineddata — языковые модели LSTM из поставки
+  Tesseract OCR 5.4 (tessdata), лицензия Apache-2.0.
+
+Обновление: переустановить tesseract.js, перекопировать worker.min.js и
+ядра из node_modules, traineddata не трогать без проверки распознавания
+на реальном акте.

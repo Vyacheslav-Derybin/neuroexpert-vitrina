@@ -1,6 +1,9 @@
 User-agent: *
 Content-Signal: search=yes, ai-train=no, use=reference
 Allow: /
+Disallow: /demo/ks/spike/
+Disallow: /demo/ks/cabinet/
+Disallow: /demo/ks/login/
 Disallow: /_tmp/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&fbclid
 

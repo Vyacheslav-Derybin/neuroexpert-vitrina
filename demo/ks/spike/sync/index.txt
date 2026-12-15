@@ -2,30 +2,32 @@
 2:"/demo/ks/_next/static/chunks/024jp4k_wm2ui.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-5:I[63534,["$2"],"default"]
-6:I[48507,["$2"],"default"]
-b:I[47257,["$2"],"ClientPageRoot"]
-c:"/demo/ks/_next/static/chunks/21lnx8hux7nzr.js"
-d:"/demo/ks/_next/static/chunks/06qted6uuz6_f.js"
-e:"/demo/ks/_next/static/chunks/21rmh-_k16siy.js"
-f:I[32270,["$2","$c","$d","$e"],"default"]
-12:I[97367,["$2"],"OutletBoundary"]
-13:"$Sreact.suspense"
-15:"ViewportBoundary"
-16:I[97367,["$2"],"$15"]
-18:"MetadataBoundary"
-19:I[97367,["$2"],"$18"]
-1b:I[68027,["$2"],"default",1]
-:HL["/demo/ks/_next/static/chunks/28bd0hcq_s9_s.css","style"]
-8:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lb",null,{"Component":"$f","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@10","$@11"]}}],[["$","script","script-0",{"src":"/demo/ks/_next/static/chunks/21lnx8hux7nzr.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/demo/ks/_next/static/chunks/06qted6uuz6_f.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/demo/ks/_next/static/chunks/21rmh-_k16siy.js","async":true,"nonce":"$undefined"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":false,"v":null}}]]
-9:[["children",{"s":"sync","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Qa"}]]
-7:[["children",{"s":"spike","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
-0:{"P":null,"c":["","spike","sync",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo/ks/_next/static/chunks/28bd0hcq_s9_s.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demo/ks/_next/static/chunks/024jp4k_wm2ui.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ru","children":["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L5",null,{}],["$","$L6",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":"$L17"}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":"$L1a"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1b",[["$","link","0",{"rel":"stylesheet","href":"/demo/ks/_next/static/chunks/28bd0hcq_s9_s.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"6CbIufQryOl9zrunsM9VW"}
-8:C
-10:{}
-11:"$a:0:1:d:r:props:children:0:props:serverProvidedParams:params"
-17:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e4d7a"}]]
-1c:I[27201,["$2"],"IconMark"]
-14:null
-1a:[["$","title","0",{"children":"КС-2 / КС-3: полный комплект"}],["$","meta","1",{"name":"description","content":"Кс2 и Кс3: полный комплект строительных документов. Проверка сметы, печать A4, всё локально в браузере."}],["$","link","2",{"rel":"manifest","href":"/demo/ks/manifest.webmanifest","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/demo/ks/favicon.ico"}],["$","link","4",{"rel":"apple-touch-icon","href":"/demo/ks/apple-touch-icon.png"}],["$","$L1c","5",{}]]
+5:"/demo/ks/_next/static/chunks/2609n_5bxr_yz.js"
+6:I[22016,["$2","$5"],""]
+7:I[63534,["$2"],"default"]
+8:I[48507,["$2"],"default"]
+d:I[47257,["$2"],"ClientPageRoot"]
+e:"/demo/ks/_next/static/chunks/21lnx8hux7nzr.js"
+f:"/demo/ks/_next/static/chunks/06qted6uuz6_f.js"
+10:"/demo/ks/_next/static/chunks/21rmh-_k16siy.js"
+11:I[32270,["$2","$e","$f","$10"],"default"]
+14:I[97367,["$2"],"OutletBoundary"]
+15:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+1d:I[68027,["$2"],"default",1]
+:HL["/demo/ks/_next/static/chunks/04pzsdfi1q87o.css","style"]
+b:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"Component":"$11","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@12","$@13"]}}],[["$","script","script-0",{"src":"/demo/ks/_next/static/chunks/21lnx8hux7nzr.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/demo/ks/_next/static/chunks/06qted6uuz6_f.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/demo/ks/_next/static/chunks/21rmh-_k16siy.js","async":true,"nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":false,"v":null}}]]
+a:[["children",{"s":"sync","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
+9:[["children",{"s":"spike","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":null},"c":"$Qa"}]]
+0:{"P":null,"c":["","spike","sync",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo/ks/_next/static/chunks/04pzsdfi1q87o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demo/ks/_next/static/chunks/024jp4k_wm2ui.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ru","children":["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"login-wrap","children":["$","section",null,{"className":"login-card","aria-label":"Страница не найдена","children":[["$","h1",null,{"children":"Страница не найдена"}],["$","p",null,{"children":"Такого адреса нет: возможно, ссылка устарела или в ней опечатка."}],["$","$L6",null,{"className":"login-btn","href":"/","children":"На главную"}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L7",null,{}],["$","$L8",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[["$","link","0",{"rel":"stylesheet","href":"/demo/ks/_next/static/chunks/04pzsdfi1q87o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"lJaYfFWq0WFKUH1ckLtkI"}
+b:C
+12:{}
+13:"$c:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0e4d7a"}]]
+1e:I[27201,["$2"],"IconMark"]
+16:null
+1c:[["$","title","0",{"children":"Спайк Т2: синхронизация — КС-2 / КС-3: полный комплект"}],["$","meta","1",{"name":"description","content":"Внутренний тест синхронизации Evolu. Страница не для посетителей."}],["$","meta","2",{"name":"application-name","content":"КС Автоматизация"}],["$","link","3",{"rel":"author","href":"https://ai-deryabin.ru"}],["$","meta","4",{"name":"author","content":"Вячеслав Дерябин"}],["$","link","5",{"rel":"manifest","href":"/demo/ks/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","6",{"name":"creator","content":"Вячеслав Дерябин"}],["$","meta","7",{"name":"robots","content":"noindex, nofollow"}],["$","meta","8",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","9",{"name":"apple-mobile-web-app-title","content":"КС-2 / КС-3"}],["$","meta","10",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","11",{"property":"og:title","content":"КС-2 / КС-3: полный комплект"}],["$","meta","12",{"property":"og:description","content":"КС-2 и КС-3: полный комплект строительных документов. Проверка сметы, печать A4, всё локально в браузере."}],["$","meta","13",{"property":"og:url","content":"https://ai-deryabin.ru/demo/ks/"}],["$","meta","14",{"property":"og:site_name","content":"КС-2 / КС-3: полный комплект"}],["$","meta","15",{"property":"og:locale","content":"ru_RU"}],["$","meta","16",{"property":"og:image","content":"https://ai-deryabin.ru/assets/og.jpg"}],["$","meta","17",{"property":"og:image:width","content":"1200"}],["$","meta","18",{"property":"og:image:height","content":"630"}],["$","meta","19",{"property":"og:image:alt","content":"КС-2 / КС-3: полный комплект — приложение для строительных документов"}],["$","meta","20",{"property":"og:type","content":"website"}],["$","meta","21",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","22",{"name":"twitter:title","content":"КС-2 / КС-3: полный комплект"}],["$","meta","23",{"name":"twitter:description","content":"КС-2 и КС-3: полный комплект строительных документов. Проверка сметы, печать A4, всё локально в браузере."}],["$","meta","24",{"name":"twitter:image","content":"https://ai-deryabin.ru/assets/og.jpg"}],["$","link","25",{"rel":"icon","href":"/demo/ks/favicon.ico"}],["$","link","26",{"rel":"apple-touch-icon","href":"/demo/ks/apple-touch-icon.png"}],["$","$L1e","27",{}]]

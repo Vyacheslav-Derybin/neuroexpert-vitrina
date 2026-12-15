@@ -13,14 +13,16 @@
 <meta property="og:title" content="КС-2 и КС-3 за 5 минут — смета файлом или фото">
 <meta property="og:description" content="Загрузите смету в Excel или сфотографируйте акт — приложение соберёт КС-2, КС-3, письмо и реестр. Всё в браузере, файлы никуда не уходят.">
 <meta property="og:url" content="https://ai-deryabin.ru/tools/ks23/">
-<meta property="og:image" content="https://ai-deryabin.ru/assets/case-ks23.webp">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/case-ks23.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Комплект КС-2 и КС-3: приложение в браузере">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="КС-2 и КС-3 за 5 минут">
 <meta name="twitter:description" content="Смета файлом или фото акта — готовый комплект для печати.">
-<meta name="twitter:image" content="https://ai-deryabin.ru/assets/case-ks23.webp">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/case-ks23.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -355,7 +357,53 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "КС-2 / КС-3: полный комплект",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows 10, Windows 11, веб-браузер",
+  "inLanguage": "ru-RU",
+  "url": "https://ai-deryabin.ru/tools/ks23/",
+  "description": "Проверка сметы и подготовка КС-2, КС-3, сопроводительного письма и реестра документов: печать A4, данные обрабатываются в браузере или локально в приложении для Windows.",
+  "image": "https://ai-deryabin.ru/assets/case-ks23.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "1490",
+    "priceCurrency": "RUB",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "1490",
+      "priceCurrency": "RUB",
+      "billingDuration": "P1M"
+    },
+    "availability": "https://schema.org/InStock",
+    "url": "https://ai-deryabin.ru/tools/ks23/downloads/"
+  },
+  "provider": {
+    "@type": "Person",
+    "name": "Вячеслав Дерябин",
+    "url": "https://ai-deryabin.ru/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ai-deryabin.ru/" },
+    { "@type": "ListItem", "position": 2, "name": "Инструменты", "item": "https://ai-deryabin.ru/tools/" },
+    { "@type": "ListItem", "position": 3, "name": "КС-2 / КС-3", "item": "https://ai-deryabin.ru/tools/ks23/" }
+  ]
+}
+</script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
@@ -405,7 +453,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
             <path d="M0,760 C300,700 700,880 1100,1000" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/>
           </svg>
         </div>
-        <canvas id="kcv" width="1920" height="1080"></canvas>
+        <canvas id="kcv" width="1920" height="1080" aria-hidden="true"></canvas>
         <a class="khero-btn" href="#step1">
           <svg width="48" height="52" viewBox="0 0 48 52" fill="none" stroke="#9a9ea5" stroke-width="2.6" aria-hidden="true"><circle cx="24" cy="14" r="11"/><path d="M3,50 C3,36 12,30 24,30 C36,30 45,36 45,50 Z" stroke-linejoin="round"/></svg>
           <span>Начать работу</span>
@@ -422,6 +470,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
     <h1>КС-2 и КС-3 <span class="accent">без ручной сборки</span></h1>
     <div class="tips" id="tips" aria-live="polite"></div>
     <p class="sub">Смета файлом или фото акта, остальное соберу сам. Данные не уходят с вашего компьютера.</p>
+    <p class="sub" style="font-size:13px">Демо: до 30 позиций сметы. Полная версия без ограничения: <a href="downloads/">приложение для Windows</a>, 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
 
     <div class="upload-wrap">
       <button class="upload" id="upBtn" type="button">
@@ -493,7 +542,7 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
   <a href="/tools/"><span class="ico">←</span>Все инструменты</a>
   <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener"><span class="ico">→</span>Написать мне</a>
   <button class="mi" id="resetBtn"><span class="ico">↺</span>Сбросить данные</button>
-  <div class="note">Демо. Файлы обрабатываются в браузере и никуда не отправляются. Комплект документов, 500 ₽ без подписки.</div>
+  <div class="note">Демо. Файлы обрабатываются в браузере и никуда не отправляются. Полная версия: 1 490 ₽ в месяц на один компьютер после 7 дней бесплатно.</div>
 </nav>
 
 <!-- база знаний -->
@@ -516,7 +565,8 @@ h2{font:600 clamp(24px,3vw,34px)/1.15 var(--disp);letter-spacing:-.03em;margin:1
     <div class="ed-body">
       <p class="ed-note">Поправьте, если распозналось неточно. Сумма пересчитается сама.</p>
       <table>
-        <thead><tr><th>Наименование</th><th>Ед.</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
+        <caption class="sr-only">Проверка и правка распознанной сметы</caption>
+        <thead><tr><th scope="col">Наименование</th><th scope="col">Ед.</th><th scope="col">Кол-во</th><th scope="col">Цена</th><th scope="col">Сумма</th><th scope="col"><span class="sr-only">Действия</span></th></tr></thead>
         <tbody id="edRows"></tbody>
       </table>
     </div>
@@ -747,7 +797,7 @@ function colLabel(key,fallback){
 function ks2(d,sum){
   var cols=["№",colLabel("name","Наименование работ и затрат"),"№ позиции по смете",colLabel("unit","Ед."),colLabel("qty","Кол-во"),colLabel("price","Цена, ₽"),colLabel("sum","Стоимость, ₽")];
   var extra=d.extra.map(function(e){return e.header});
-  var head="<tr><th>"+cols.join("</th><th>")+"</th>"+extra.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr>";
+  var head="<tr><th scope=\"col\">"+cols.join("</th><th scope=\"col\">")+"</th>"+extra.map(function(h){return "<th scope=\"col\">"+esc(h)+"</th>"}).join("")+"</tr>";
   var body=d.rows.map(function(r,i){
     var cls=r._sev==="err"?"e":r._sev==="warn"?"w":"";
     var tds="<td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.code)+"</td><td>"+esc(r.unit)+"</td><td class=\"r "+cls+"\">"+fmt(r.qty)+"</td><td class=\"r "+cls+"\">"+fmt(r.price)+"</td><td class=\"r "+cls+"\">"+fmt(r.sum)+"</td>";
@@ -759,7 +809,7 @@ function ks2(d,sum){
 }
 function ks3(d,sum,accum,nds){
   var all=accum+sum,run=accum;
-  var head="<tr><th>№</th><th>Наименование видов работ</th><th class=\"r\">Стоимость с начала работ, ₽</th><th class=\"r\">В т.ч. за отчётный период, ₽</th></tr>";
+  var head="<tr><th scope=\"col\">№</th><th scope=\"col\">Наименование видов работ</th><th scope=\"col\" class=\"r\">Стоимость с начала работ, ₽</th><th scope=\"col\" class=\"r\">В т.ч. за отчётный период, ₽</th></tr>";
   var body=d.rows.map(function(r,i){run+=r.sum;return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td class=\"r\">"+fmt(run)+"</td><td class=\"r\">"+fmt(r.sum)+"</td></tr>"}).join("");
   var total='<tr><td colspan="2"><b>Итого по справке</b></td><td class="r"><b>'+fmt(all)+'</b></td><td class="r"><b>'+fmt(sum)+'</b></td></tr>';
   var ndsLine=nds?'<tr><td colspan="2">в т.ч. НДС 20%</td><td class="r">'+fmt(money(all/6))+'</td><td class="r">'+fmt(money(sum/6))+'</td></tr>':"";
@@ -775,7 +825,7 @@ function letter(p,sum,nds){
     '<p>Подрядчик: ____________________ / '+esc(p.contractor)+' /</p></div>';
 }
 function reestr(d){
-  return docTable('<tr><th>№</th><th>Наименование</th><th>Форма</th><th>Листов</th></tr><tr><td>1</td><td>Акт о приёмке выполненных работ</td><td>КС-2</td><td>'+d.rows.length+'</td></tr><tr><td>2</td><td>Справка о стоимости выполненных работ</td><td>КС-3</td><td>1</td></tr><tr><td>3</td><td>Сопроводительное письмо</td><td>—</td><td>1</td></tr>');
+  return docTable('<tr><th scope="col">№</th><th scope="col">Наименование</th><th scope="col">Форма</th><th scope="col">Листов</th></tr><tr><td>1</td><td>Акт о приёмке выполненных работ</td><td>КС-2</td><td>'+d.rows.length+'</td></tr><tr><td>2</td><td>Справка о стоимости выполненных работ</td><td>КС-3</td><td>1</td></tr><tr><td>3</td><td>Сопроводительное письмо</td><td>—</td><td>1</td></tr>');
 }
 function buildDocs(){
   var d=state.data;if(!d)return [];
@@ -882,7 +932,7 @@ $("agentClose").addEventListener("click",closeAgent);
 function agentReply(t){
   var s=(t||"").toLowerCase();
   if(/^(привет|здравств|добр)/.test(s))return "Здравствуйте. Загрузите смету файлом или сфотографируйте акт, остальное соберу сам.";
-  if(/(цен|стоимост|стоит|500|руб|деньг|плат|прайс)/.test(s))return "Комплект документов стоит 500 ₽, без подписки: письмо, КС-2, КС-3 и реестр в ZIP. Оплата разовая.";
+  if(/(цен|стоимост|стоит|1490|1 490|руб|деньг|плат|прайс)/.test(s))return "Демо — до 30 позиций сметы, бесплатно и без регистрации: документы можно собрать и распечатать. Полная версия без ограничения — приложение для Windows: 7 дней бесплатно, потом 1 490 ₽ в месяц на один компьютер. Купить или продлить можно в Telegram.";
   if(/(печата|принт|pdf|а4|бумаг)/.test(s))return "Скачайте ZIP, откройте файл в браузере и нажмите Ctrl+P: формат А4, «Сохранить как PDF». Жёлтые строки, это расхождения, розовые, ошибки значений.";
   if(/(что это|зачем|кс-2|кс-3|форм[аы])/i.test(s))return "КС-2, это акт о приёмке работ, КС-3, справка о стоимости. Из вашей сметы я собираю оба документа, письмо генподрядчику и реестр.";
   if(/(фото|скан|распозна|ocr|камер|снимок)/.test(s))return "Сфотографируйте акт при хорошем свете, таблицей целиком. Я распознаю строки и покажу таблицу на проверку, лишнее поправите вручную.";
@@ -1007,6 +1057,12 @@ function askParams(){
 }
 function finish(){
   stopSpin();
+  var DEMO_ROW_LIMIT=30;
+  if(state.data && state.data.rows.length>DEMO_ROW_LIMIT){
+    toast("Демо: до "+DEMO_ROW_LIMIT+" позиций");
+    chatAdd("a","В демо-версии — до "+DEMO_ROW_LIMIT+" позиций сметы, а в вашей "+state.data.rows.length+". Полная версия без ограничения: в приложении для Windows (<a href=\"downloads/\">скачать</a>), 7 дней бесплатно, потом 1 490 ₽ в месяц.");
+    return;
+  }
   var res=runChecks(state.data,state.params);
   renderChecklist(res);
   state.docs=buildDocs();
@@ -1473,11 +1529,11 @@ function setDataFromRows(rows){
 }
 function numStr(v){return String(v==null?"":v).replace(/[.]/g,",")}
 function edRowHtml(r){
-  return '<tr><td><input type="hidden" data-f="code" name="code" value="'+esc(r.code||"")+'"><input data-f="name" name="name" value="'+esc(r.name||"")+'" placeholder="Наименование работ"></td>'+
-  '<td class="num"><input data-f="unit" name="unit" value="'+esc(r.unit||"")+'" placeholder="м2"></td>'+
-  '<td class="num"><input data-f="qty" name="qty" inputmode="decimal" value="'+(r.qty?numStr(r.qty):"")+'" placeholder="0"></td>'+
-  '<td class="num"><input data-f="price" name="price" inputmode="decimal" value="'+(r.price?numStr(r.price):"")+'" placeholder="0"></td>'+
-  '<td class="num"><input data-f="sum" name="sum" inputmode="decimal" value="'+(r.sum?numStr(r.sum):"")+'" placeholder="0"></td>'+
+  return '<tr><td><input type="hidden" data-f="code" name="code" value="'+esc(r.code||"")+'"><input data-f="name" name="name" aria-label="Наименование работ" value="'+esc(r.name||"")+'" placeholder="Наименование работ"></td>'+
+  '<td class="num"><input data-f="unit" name="unit" aria-label="Единица измерения" value="'+esc(r.unit||"")+'" placeholder="м2"></td>'+
+  '<td class="num"><input data-f="qty" name="qty" inputmode="decimal" aria-label="Количество" value="'+(r.qty?numStr(r.qty):"")+'" placeholder="0"></td>'+
+  '<td class="num"><input data-f="price" name="price" inputmode="decimal" aria-label="Цена" value="'+(r.price?numStr(r.price):"")+'" placeholder="0"></td>'+
+  '<td class="num"><input data-f="sum" name="sum" inputmode="decimal" aria-label="Сумма" value="'+(r.sum?numStr(r.sum):"")+'" placeholder="0"></td>'+
   '<td class="num"><button class="del" data-del="1" type="button" aria-label="Удалить строку">×</button></td></tr>';
 }
 function openEditor(){
