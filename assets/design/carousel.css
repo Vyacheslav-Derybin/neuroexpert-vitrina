@@ -6,7 +6,8 @@ body:has(.fin-pause[aria-pressed=true]) .fin-shot img { animation-play-state:pau
 .fin-carousel .fin-viewport.is-in { mask-image:linear-gradient(to right,transparent,var(--ink) 6%,var(--ink) 94%,transparent); }
 .fin-carousel .fin-viewport:focus-visible { outline:var(--bw-frame) solid var(--blue); outline-offset:calc(-1 * var(--bw-frame)); }
 .fin-carousel .fin-track { transition:none; margin:0; padding:0; }
-.fin-carousel .fin-viewport .fin-slide { transition:none; }
+.fin-carousel .fin-viewport .fin-slide { transition:none; will-change:transform,opacity; contain:layout style; }
+.fin-carousel .fin-viewport .fin-track { will-change:transform; }
 .fin-carousel .fin-viewport .fin-slide .fin-shot img { animation:none; transform:none; }
 .fin-carousel .fin-viewport.is-spin .fin-card { transform:none; }
 .fin-carousel .fin-slide :is(.fin-bar,.fin-body) { transition:opacity .48s ease; }

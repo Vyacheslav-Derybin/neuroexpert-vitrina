@@ -599,18 +599,9 @@ b, strong { font-weight: 600; }
 }
 
 /* Сборка заголовка: canvas поверх, текст появляется в конце. */
-.fin-build {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  transition: opacity 0.45s var(--ease);
-}
-.fin-js .fin-title { opacity: 0; pointer-events: none; }
-.fin-js .fin-title.is-ready {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 0.55s var(--ease);
-}
+/* Заголовок видим сразу (LCP не ждёт шрифтов и интро).
+   Живость даёт лёгкий CSS-цикл букв (.wf-live), без canvas и постоянного JS-цикла. */
+.fin-js .fin-title { opacity: 1; pointer-events: auto; }
 
 .fin-sub {
   position: relative;

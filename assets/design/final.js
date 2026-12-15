@@ -134,6 +134,8 @@
       const speed = STEP_DEG / 7000;
       const links = slides.map(slide => slide.querySelector('a'));
       const concealed = new Array(n);
+      const lastOpacity = new Array(n);
+      const lastZ = new Array(n);
       let front = -1;
       if (count) count.setAttribute('aria-live', 'off');
 
@@ -224,8 +226,16 @@
           slide.style.transform = slideTransform(i, deg, dist);
           const side = Math.min(1,dist);
           const fade = Math.max(0,dist-1);
-          slide.style.opacity = ((1 - side*side*0.16)*(1 - fade*fade*(3-2*fade))).toFixed(3);
-          slide.style.zIndex = String(Math.round((n-dist)*10));
+          const op = ((1 - side*side*0.16)*(1 - fade*fade*(3-2*fade))).toFixed(3);
+          if (lastOpacity[i] !== op) {
+            lastOpacity[i] = op;
+            slide.style.opacity = op;
+          }
+          const zi = String(Math.round((n-dist)*10));
+          if (lastZ[i] !== zi) {
+            lastZ[i] = zi;
+            slide.style.zIndex = zi;
+          }
         });
 
         front = activeIdx;
@@ -256,12 +266,15 @@
       };
 
       const advance = now => {
-        const dt = lastFrame === null ? 0 : Math.min(50, Math.max(0, now - lastFrame));
+        spinRAF = requestAnimationFrame(advance);
+        // Автовращение: 30 кадров/с вместо 60 — вдвое меньше пересчёта стилей,
+        // визуально ход кольца не меняется.
+        if (lastFrame !== null && now - lastFrame < 30) return;
+        const dt = lastFrame === null ? 0 : Math.min(80, Math.max(0, now - lastFrame));
         lastFrame = now;
         spin = (spin - dt * speed) % 360;
         applyTrack(spin);
         updateSlidesForAngle(spin);
-        spinRAF = requestAnimationFrame(advance);
       };
       const spinStart = () => {
         if (n < 2 || prefersReduce || holds.size || animRAF || dragging || spinRAF !== null) return;

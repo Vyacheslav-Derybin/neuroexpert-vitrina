@@ -264,7 +264,7 @@
     if (empty) empty.hidden = true;
   };
 
-  fetch("/assets/reviews.json?ts=" + Date.now(), { cache: "no-store" })
+  fetch("/assets/reviews.json?v=1")
     .then((response) => (response.ok ? response.json() : []))
     .then(render)
     .catch(() => render([]));
