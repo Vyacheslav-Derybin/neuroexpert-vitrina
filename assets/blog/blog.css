@@ -57,6 +57,7 @@ html, body { overflow-x: clip; }
 .bl-channel:focus-visible,
 .bl-article-link:focus-visible,
 .bl-article-cta:focus-visible,
+.bl-service-cta:focus-visible,
 .bl-article-title a:focus-visible,
 .bl-source:focus-visible,
 .bl-featured-source:focus-visible,
@@ -953,6 +954,52 @@ body.bl-page .agw .agw-launch {
 
 .bl-article-cta:hover { color: var(--bl-ink); }
 
+/* Services */
+.bl-service-card {
+  background: var(--bl-blue-soft);
+  border-color: var(--bl-blue-line);
+}
+
+.bl-service-card:hover {
+  border-color: var(--bl-blue-deep);
+}
+
+.bl-price {
+  font-family: var(--bl-fd);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bl-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-service-card .bl-article-title { margin-top: 12px; }
+.bl-service-card .bl-article-foot { gap: 12px 16px; }
+
+.bl-service-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-family: var(--bl-ff);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  color: var(--bl-white);
+  background: var(--bl-blue);
+  border: 1px solid var(--bl-blue);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bl-service-cta:hover {
+  background: var(--bl-blue-hover);
+  border-color: var(--bl-blue-hover);
+}
+
 /* Channels */
 .bl-channels {
   display: grid;
@@ -1100,14 +1147,17 @@ body.bl-page .agw .agw-launch {
   .bl-story-side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .bl-channels { grid-template-columns: minmax(0, 1fr); }
   .bl-article-card { padding: 20px; }
+  .bl-service-card .bl-article-foot { flex-direction: column; align-items: stretch; }
+  .bl-service-card .bl-service-cta { width: 100%; }
   .bl-cta { padding: 24px 20px; }
   .bl-rules-strip { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-chip, .bl-btn, .bl-story, .bl-channel, .bl-article-card, .bl-search,
+  .bl-chip, .bl-btn, .bl-story, .bl-channel, .bl-article-card, .bl-service-cta, .bl-search,
   .bl-source, .bl-featured-source, .bl-sub-links a, .bl-cta-link { transition: none; }
   .bl-chip:hover, .bl-btn:hover, .bl-story:hover, .bl-channel:hover, .bl-article-card:hover { transform: none; }
+  .bl-service-cta:hover { transform: none; }
 }
 
 /* Article pages */
