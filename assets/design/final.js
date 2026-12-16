@@ -608,7 +608,7 @@
   document.querySelectorAll('a[href^="https://t.me/neuroslide_pro_bot"]').forEach((a) => {
     if (a.hasAttribute("data-contact-tg")) return;
     if (a.href.indexOf("text=") !== -1) return;
-    const msg = "Здравствуйте, Вячеслав! Пишу с сайта: ai-deryabin.ru" + (window.location.pathname || "/");
+    const msg = "Здравствуйте, Вячеслав! Пишу по задаче с ai-deryabin.ru" + (window.location.pathname || "/");
     a.href += (a.href.indexOf("?") === -1 ? "?" : "&") + "text=" + encodeURIComponent(msg);
   });
 

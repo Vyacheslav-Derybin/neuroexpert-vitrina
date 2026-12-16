@@ -126,7 +126,7 @@
   height: 42px;
   border-radius: var(--r-s);
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   border: 1px solid var(--agw-line-2);
 }
 
@@ -223,7 +223,7 @@
   height: var(--agw-face);
   border-radius: var(--r);
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   border: 1px solid var(--agw-line-2);
   box-shadow: var(--frame-aura);
 }
@@ -522,7 +522,7 @@
   height: var(--agw-face-s);
   border-radius: 8px;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   border: 1px solid var(--agw-line-2);
 }
 

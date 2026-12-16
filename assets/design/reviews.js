@@ -35,7 +35,7 @@
     const name = clean(field("name") && field("name").value);
     const project = clean(field("project") && field("project").value);
     const text = field("text") ? field("text").value.trim() : "";
-    const lines = ["Здравствуйте, Вячеслав! Оставляю отзыв с сайта: " + PAGE];
+    const lines = ["Здравствуйте, Вячеслав! Оставляю отзыв: " + PAGE];
     if (name) lines.push("Имя: " + name);
     if (project) lines.push("Проект: " + project);
     lines.push("Оценка: " + rating() + " из 5");
