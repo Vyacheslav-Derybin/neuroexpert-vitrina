@@ -1,0 +1,949 @@
+/* Агент Вячеслава — виджет сайта. Без зависимостей.
+ * Мозг: Cloudflare Worker /api/chat (DeepSeek V4.1 Flash 1214, model deepseek-flash).
+ * Заявка: POST /api/lead -> Telegram Вячеслава. Ноль секретов в браузере. */
+(function () {
+  "use strict";
+
+  var PHOTO = "/assets/portrait-160.webp";
+  var TG_OWNER = "https://t.me/VyacheslavAiDeryabin";
+  var API_CHAT = "/api/chat";
+  var API_LEAD = "/api/lead";
+
+  var PROFILES = {
+    main: {
+      title: "Агент Вячеслава",
+      role: "Приёмная: отвечаю по прайсу и работам",
+      launchName: "Агент Вячеслава",
+      launchSub: "на связи, спросите о задаче",
+      agentLabel: "Агент Вячеслава",
+      hello:
+        "Здравствуйте. Я агент Вячеслава: подберу решение под задачу, назову ориентир по цене и передам заявку. С чего начнём?",
+      label: "С чего начнём",
+      placeholder: "Опишите задачу или задайте вопрос",
+      defaultTask: "",
+      leadTitle: "Передать заявку Вячеславу",
+      leadSub:
+        "Вячеслав получит её в Telegram и свяжется с вами. Обычно отвечает в течение рабочего дня.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами по указанному контакту. Можно продолжить разговор или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Сайт с онлайн-записью",
+          sub: "запись 24/7 на сайте",
+          price: "от 35 000 ₽",
+          ask: "Расскажите про сайт с онлайн-записью: что входит, сроки и сколько стоит?",
+        },
+        {
+          title: "Telegram-бот для заявок и записи",
+          sub: "заявки, уведомления, слоты",
+          price: "от 15 000 ₽",
+          ask: "Какой Telegram-бот подойдёт для заявок и записи? Что входит и сколько стоит?",
+        },
+        {
+          title: "ИИ-секретарь",
+          sub: "отвечает клиентам по прайсу",
+          price: "от 35 000 ₽",
+          ask: "Как работает ИИ-секретарь для сайта и Telegram и сколько стоит?",
+        },
+        {
+          title: "Парсеры и документы",
+          sub: "прайсы, таблицы, сметы",
+          price: "от 5 000 ₽",
+          ask: "Нужно собрать прайсы в таблицу или разобрать документ. Что предложите и сколько стоит?",
+        },
+      ],
+    },
+    barber: {
+      title: "Секретарь барбершопа",
+      role: "Демо ИИ-секретаря · барбершоп «Бритва»",
+      launchName: "Демо: секретарь барбершопа",
+      launchSub: "пример агента для ниши",
+      agentLabel: "Демо-секретарь",
+      hello:
+        "Здравствуйте! Это демо ИИ-секретаря барбершопа «Бритва»: отвечу по услугам и свободным окнам, а заявку передам Вячеславу. Названия и цены — демонстрационные.",
+      label: "Попробуйте спросить",
+      placeholder: "Спросите про услугу, цену или запись",
+      defaultTask: "Интересует ИИ-секретарь для моего бизнеса",
+      leadTitle: "Заявка Вячеславу",
+      leadSub:
+        "Это демо. Заявка уйдёт Вячеславу: он покажет, как такой секретарь будет работать в вашем барбершопе.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами. Можно продолжить пробовать демо или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Записаться на стрижку с бородой",
+          sub: "75 мин · комплекс",
+          price: "3 900 ₽",
+          ask: "Хочу записаться на стрижку с бородой. Какие есть свободные окна?",
+        },
+        {
+          title: "Сколько стоит мужская стрижка?",
+          sub: "45 мин · мастер",
+          price: "2 500 ₽",
+          ask: "Сколько стоит мужская стрижка и что входит?",
+        },
+        {
+          title: "Хочу такого секретаря для бизнеса",
+          sub: "внедрение под вашу нишу",
+          price: "от 35 000 ₽",
+          ask: "Хочу такого ИИ-секретаря для своего бизнеса. Как это устроено и сколько стоит?",
+        },
+      ],
+    },
+    auto: {
+      title: "Секретарь автосервиса",
+      role: "Демо ИИ-секретаря · автосервис «Ось»",
+      launchName: "Демо: секретарь автосервиса",
+      launchSub: "пример агента для ниши",
+      agentLabel: "Демо-секретарь",
+      hello:
+        "Здравствуйте! Это демо ИИ-секретаря автосервиса «Ось»: подскажу цены и свободные окна, а заявку передам Вячеславу. Названия и цены — демонстрационные.",
+      label: "Попробуйте спросить",
+      placeholder: "Спросите про услугу, цену или запись",
+      defaultTask: "Интересует ИИ-секретарь для автосервиса",
+      leadTitle: "Заявка Вячеславу",
+      leadSub:
+        "Это демо. Заявка уйдёт Вячеславу: он покажет, как такой секретарь будет работать в вашем автосервисе.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами. Можно продолжить пробовать демо или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Записаться на ТО-2",
+          sub: "3 часа · масло и фильтры",
+          price: "9 500 ₽",
+          ask: "Хочу записаться на ТО-2. Какие есть свободные окна?",
+        },
+        {
+          title: "Сколько стоит шиномонтаж R16?",
+          sub: "60 мин · 4 колеса",
+          price: "2 800 ₽",
+          ask: "Сколько стоит шиномонтаж R16 и когда можно приехать?",
+        },
+        {
+          title: "Хочу такого секретаря для бизнеса",
+          sub: "внедрение под вашу нишу",
+          price: "от 35 000 ₽",
+          ask: "Хочу такого ИИ-секретаря для своего автосервиса. Как это устроено и сколько стоит?",
+        },
+      ],
+    },
+    photo: {
+      title: "Секретарь фотостудии",
+      role: "Демо ИИ-секретаря · фотостудия «Кадр»",
+      launchName: "Демо: секретарь фотостудии",
+      launchSub: "пример агента для ниши",
+      agentLabel: "Демо-секретарь",
+      hello:
+        "Здравствуйте! Это демо ИИ-секретаря фотостудии «Кадр»: подскажу цены и свободные окна, а заявку передам Вячеславу. Названия и цены — демонстрационные.",
+      label: "Попробуйте спросить",
+      placeholder: "Спросите про услугу, цену или запись",
+      defaultTask: "Интересует ИИ-секретарь для фотостудии",
+      leadTitle: "Заявка Вячеславу",
+      leadSub:
+        "Это демо. Заявка уйдёт Вячеславу: он покажет, как такой секретарь будет работать в вашей фотостудии.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами. Можно продолжить пробовать демо или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Забронировать семейную фотосессию",
+          sub: "90 мин · студия",
+          price: "6 000 ₽",
+          ask: "Хочу забронировать семейную фотосессию. Какие есть свободные окна?",
+        },
+        {
+          title: "Сколько стоит портретная съёмка?",
+          sub: "60 мин · 2 образа",
+          price: "4 500 ₽",
+          ask: "Сколько стоит портретная съёмка и что входит?",
+        },
+        {
+          title: "Хочу такого секретаря для бизнеса",
+          sub: "внедрение под вашу нишу",
+          price: "от 35 000 ₽",
+          ask: "Хочу такого ИИ-секретаря для своей фотостудии. Как это устроено и сколько стоит?",
+        },
+      ],
+    },
+    dental: {
+      title: "Секретарь стоматологии",
+      role: "Демо ИИ-секретаря · стоматология «Дента»",
+      launchName: "Демо: секретарь стоматологии",
+      launchSub: "пример агента для ниши",
+      agentLabel: "Демо-секретарь",
+      hello:
+        "Здравствуйте! Это демо ИИ-секретаря стоматологии «Дента»: подскажу цены и свободные окна, а заявку передам Вячеславу. Названия и цены — демонстрационные.",
+      label: "Попробуйте спросить",
+      placeholder: "Спросите про услугу, цену или запись",
+      defaultTask: "Интересует ИИ-секретарь для стоматологии",
+      leadTitle: "Заявка Вячеславу",
+      leadSub:
+        "Это демо. Заявка уйдёт Вячеславу: он покажет, как такой секретарь будет работать в вашей клинике.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами. Можно продолжить пробовать демо или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Записаться на профгигиену",
+          sub: "60 мин · ультразвук",
+          price: "5 500 ₽",
+          ask: "Хочу записаться на профессиональную гигиену. Какие есть свободные окна?",
+        },
+        {
+          title: "Сколько стоит консультация?",
+          sub: "30 мин · врач",
+          price: "1 200 ₽",
+          ask: "Сколько стоит консультация и план лечения?",
+        },
+        {
+          title: "Хочу такого секретаря для бизнеса",
+          sub: "внедрение под вашу нишу",
+          price: "от 35 000 ₽",
+          ask: "Хочу такого ИИ-секретаря для своей клиники. Как это устроено и сколько стоит?",
+        },
+      ],
+    },
+    tutor: {
+      title: "Секретарь учебного центра",
+      role: "Демо ИИ-секретаря · учебный центр «Фокус»",
+      launchName: "Демо: секретарь учебного центра",
+      launchSub: "пример агента для ниши",
+      agentLabel: "Демо-секретарь",
+      hello:
+        "Здравствуйте! Это демо ИИ-секретаря учебного центра «Фокус»: подскажу цены и свободные окна, а заявку передам Вячеславу. Названия и цены — демонстрационные.",
+      label: "Попробуйте спросить",
+      placeholder: "Спросите про услугу, цену или запись",
+      defaultTask: "Интересует ИИ-секретарь для учебного центра",
+      leadTitle: "Заявка Вячеславу",
+      leadSub:
+        "Это демо. Заявка уйдёт Вячеславу: он покажет, как такой секретарь будет работать в вашем учебном центре.",
+      doneText:
+        "Вячеслав получил заявку и свяжется с вами. Можно продолжить пробовать демо или написать ему в Telegram.",
+      tasks: [
+        {
+          title: "Записаться на диагностику уровня",
+          sub: "40 мин · преподаватель",
+          price: "бесплатно",
+          ask: "Хочу записаться на диагностику уровня. Какие есть свободные окна?",
+        },
+        {
+          title: "Сколько стоит подготовка к ЕГЭ?",
+          sub: "60 мин · индивидуально",
+          price: "2 800 ₽",
+          ask: "Сколько стоит подготовка к ЕГЭ и как проходят занятия?",
+        },
+        {
+          title: "Хочу такого секретаря для бизнеса",
+          sub: "внедрение под вашу нишу",
+          price: "от 35 000 ₽",
+          ask: "Хочу такого ИИ-секретаря для учебного центра. Как это устроено и сколько стоит?",
+        },
+      ],
+    },
+  };
+
+  var state = {
+    agent: "main",
+    open: false,
+    view: "home",
+    messages: [],
+    loading: false,
+    leadReturnView: "home",
+    lastFocus: null,
+    initialized: false,
+  };
+
+  var ui = {};
+
+  function profile() {
+    return PROFILES[state.agent] || PROFILES.main;
+  }
+
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function iconArrow() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "agw-task-ic");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M5 12h14M13 6l6 6-6 6");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function build() {
+    if (state.initialized) return;
+    state.initialized = true;
+
+    var root = make("div", "agw");
+    root.id = "agw";
+    root.dataset.state = "closed";
+    root.innerHTML =
+      '<button class="agw-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="agw-panel">' +
+      '<img class="agw-launch-face" src="' + PHOTO + '" alt="" width="42" height="42" decoding="async">' +
+      '<span class="agw-launch-txt"><span class="agw-launch-name" data-agw-launch-name></span><span class="agw-launch-sub" data-agw-launch-sub></span></span>' +
+      '<span class="agw-launch-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+      "</button>" +
+      '<section class="agw-panel" id="agw-panel" role="dialog" aria-modal="false" aria-labelledby="agw-title" tabindex="-1" data-view="home" hidden>' +
+      '<header class="agw-head">' +
+      '<img class="agw-face" src="' + PHOTO + '" alt="Вячеслав Дерябин" width="46" height="46" decoding="async">' +
+      '<div class="agw-head-txt"><h2 class="agw-title" id="agw-title" data-agw-title></h2><p class="agw-role" data-agw-role></p></div>' +
+      '<button class="agw-close" type="button" aria-label="Закрыть чат с агентом"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      "</header>" +
+      '<div class="agw-route" aria-label="Этапы разговора">' +
+      '<span data-agw-step="1" class="is-on">01 Задача</span>' +
+      '<span data-agw-step="2">02 Ориентир</span>' +
+      '<span data-agw-step="3">03 Заявка</span>' +
+      "</div>" +
+      '<div class="agw-body" data-agw-body>' +
+      '<div class="agw-view" data-agw-view="home">' +
+      '<p class="agw-hello" data-agw-hello></p>' +
+      '<p class="agw-label" data-agw-label></p>' +
+      '<div class="agw-tasks" data-agw-tasks role="group" aria-label="Быстрый старт"></div>' +
+      '<p class="agw-hint">Или напишите своими словами: разберу задачу и предложу следующий шаг.</p>' +
+      '<ul class="agw-facts" data-agw-facts aria-label="Условия работы"></ul>' +
+      "</div>" +
+      '<div class="agw-view" data-agw-view="chat" hidden>' +
+      '<div class="agw-log" data-agw-log role="log" aria-live="polite" aria-relevant="additions text"></div>' +
+      "</div>" +
+      '<div class="agw-view" data-agw-view="lead" hidden>' +
+      '<div class="agw-lead-head">' +
+      '<button class="agw-back" type="button" data-agw-lead-back><svg class="agw-back-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад</button>' +
+      '<h3 class="agw-lead-title" data-agw-lead-title></h3>' +
+      '<p class="agw-lead-sub" data-agw-lead-sub></p>' +
+      "</div>" +
+      '<form class="agw-lead-form" data-agw-lead-form novalidate>' +
+      '<label class="agw-field">Имя<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться" required></label>' +
+      '<label class="agw-field">Контакт<input name="contact" type="text" maxlength="120" autocomplete="tel" placeholder="Telegram, телефон или почта" required></label>' +
+      '<label class="agw-field">Задача<textarea name="task" rows="3" maxlength="1000" placeholder="Что нужно сделать или какая услуга интересует"></textarea></label>' +
+      '<label class="agw-consent"><input type="checkbox" name="consent" required><span>Согласен на обработку данных по <a href="/privacy.html" target="_blank" rel="noopener">политике</a></span></label>' +
+      '<div class="agw-hp" aria-hidden="true"><label>Не заполняйте<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="agw-error" data-agw-lead-error role="alert" hidden></p>' +
+      '<button class="agw-submit" type="submit">Отправить заявку</button>' +
+      "</form>" +
+      "</div>" +
+      '<div class="agw-view agw-done" data-agw-view="done" hidden>' +
+      '<div class="agw-done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<h3 class="agw-done-title">Заявка передана</h3>' +
+      '<p class="agw-done-text" data-agw-done-text></p>' +
+      '<p class="agw-done-id" data-agw-done-id></p>' +
+      '<div class="agw-done-actions">' +
+      '<button class="agw-btn" type="button" data-agw-continue>Продолжить разговор</button>' +
+      '<a class="agw-btn agw-btn--ghost" href="' + TG_OWNER + '" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<form class="agw-compose" data-agw-compose novalidate>' +
+      '<label class="sr-only" for="agw-input">Ваш вопрос агенту</label>' +
+      '<textarea class="agw-input" id="agw-input" rows="1" maxlength="1000" placeholder="Опишите задачу или задайте вопрос" autocomplete="off" enterkeyhint="send"></textarea>' +
+      '<button class="agw-send" type="submit" aria-label="Отправить сообщение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>' +
+      "</form>" +
+      '<div class="agw-foot" data-agw-foot>' +
+      '<span class="agw-note">ИИ-помощник. <a href="/privacy.html" target="_blank" rel="noopener">Политика</a></span>' +
+      '<button class="agw-lead-link" type="button" data-agw-lead-open>Оставить заявку</button>' +
+      "</div>" +
+      "</section>";
+
+    document.body.appendChild(root);
+
+    ui.root = root;
+    ui.launch = root.querySelector(".agw-launch");
+    ui.launchName = root.querySelector("[data-agw-launch-name]");
+    ui.launchSub = root.querySelector("[data-agw-launch-sub]");
+    ui.panel = root.querySelector(".agw-panel");
+    ui.title = root.querySelector("[data-agw-title]");
+    ui.role = root.querySelector("[data-agw-role]");
+    ui.close = root.querySelector(".agw-close");
+    ui.body = root.querySelector("[data-agw-body]");
+    ui.hello = root.querySelector("[data-agw-hello]");
+    ui.label = root.querySelector("[data-agw-label]");
+    ui.tasks = root.querySelector("[data-agw-tasks]");
+    ui.facts = root.querySelector("[data-agw-facts]");
+    ui.log = root.querySelector("[data-agw-log]");
+    ui.compose = root.querySelector("[data-agw-compose]");
+    ui.input = root.querySelector("#agw-input");
+    ui.send = root.querySelector(".agw-send");
+    ui.foot = root.querySelector("[data-agw-foot]");
+    ui.leadOpen = root.querySelector("[data-agw-lead-open]");
+    ui.leadBack = root.querySelector("[data-agw-lead-back]");
+    ui.leadTitle = root.querySelector("[data-agw-lead-title]");
+    ui.leadSub = root.querySelector("[data-agw-lead-sub]");
+    ui.leadForm = root.querySelector("[data-agw-lead-form]");
+    ui.leadError = root.querySelector("[data-agw-lead-error]");
+    ui.leadSubmit = ui.leadForm.querySelector(".agw-submit");
+    ui.doneText = root.querySelector("[data-agw-done-text]");
+    ui.doneId = root.querySelector("[data-agw-done-id]");
+    ui.continueBtn = root.querySelector("[data-agw-continue]");
+    ui.steps = [].slice.call(root.querySelectorAll("[data-agw-step]"));
+    ui.views = {};
+    [].slice.call(root.querySelectorAll("[data-agw-view]")).forEach(function (v) {
+      ui.views[v.getAttribute("data-agw-view")] = v;
+    });
+
+    ui.launch.addEventListener("click", function () {
+      open({});
+    });
+    ui.close.addEventListener("click", close);
+    ui.panel.addEventListener("keydown", onPanelKeydown);
+    ui.leadOpen.addEventListener("click", openLead);
+    ui.leadBack.addEventListener("click", function () {
+      showView(state.leadReturnView === "chat" && state.messages.length ? "chat" : state.messages.length ? "chat" : "home");
+    });
+    ui.compose.addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitInput();
+    });
+    ui.input.addEventListener("input", autoGrow);
+    ui.input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submitInput();
+      }
+    });
+    ui.leadForm.addEventListener("submit", submitLead);
+    ui.continueBtn.addEventListener("click", function () {
+      showView(state.messages.length ? "chat" : "home");
+      if (state.messages.length) ui.input.focus();
+    });
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest("[data-agw-open]") : null;
+      if (!trigger) return;
+      e.preventDefault();
+      var id = trigger.getAttribute("data-agw-open") || "main";
+      open({ agent: id });
+    });
+
+    applyProfile();
+    showView("home");
+  }
+
+  function applyProfile() {
+    var p = profile();
+    var isMain = state.agent === "main";
+    ui.root.dataset.agent = state.agent;
+    ui.title.textContent = p.title;
+    ui.role.textContent = p.role;
+    ui.launchName.textContent = p.launchName;
+    ui.launchSub.textContent = p.launchSub;
+    ui.hello.textContent = p.hello;
+    ui.label.textContent = p.label;
+    ui.input.placeholder = p.placeholder;
+    ui.leadTitle.textContent = p.leadTitle;
+    ui.leadSub.textContent = p.leadSub;
+    ui.doneText.textContent = p.doneText;
+    ui.leadOpen.textContent = isMain ? "Оставить заявку" : "Хочу такого агента";
+    ui.foot.querySelector(".agw-note").firstChild.nodeValue = isMain ? "ИИ-помощник. " : "Демо. ";
+    ui.facts.innerHTML = "";
+    var facts = isMain
+      ? ["Демо до оплаты", "Договор и предоплата 50%", "Исходный код и доступы по договору"]
+      : ["Это демо ИИ-секретаря", "Названия и цены демонстрационные", "Заявка уходит Вячеславу в Telegram"];
+    facts.forEach(function (f) {
+      ui.facts.appendChild(make("li", "", f));
+    });
+    ui.tasks.innerHTML = "";
+    p.tasks.forEach(function (t) {
+      var btn = make("button", "agw-task");
+      btn.type = "button";
+      var main = make("span", "agw-task-main");
+      main.appendChild(make("span", "agw-task-title", t.title));
+      main.appendChild(make("span", "agw-task-sub", t.sub));
+      var side = make("span", "agw-task-side");
+      side.appendChild(make("span", "agw-task-price", t.price));
+      side.appendChild(iconArrow());
+      btn.appendChild(main);
+      btn.appendChild(side);
+      btn.addEventListener("click", function () {
+        sendMessage(t.ask);
+      });
+      ui.tasks.appendChild(btn);
+    });
+  }
+
+  function setAgent(id) {
+    if (!PROFILES[id]) id = "main";
+    if (state.agent === id) return;
+    state.agent = id;
+    state.messages = [];
+    state.loading = false;
+    clearLog();
+    resetLeadForm();
+    applyProfile();
+    showView("home");
+  }
+
+  function open(opts) {
+    if (!state.initialized) build();
+    opts = opts || {};
+    if (opts.agent) setAgent(opts.agent);
+    if (state.open) return;
+    state.lastFocus = document.activeElement;
+    state.open = true;
+    ui.root.dataset.state = "open";
+    ui.launch.hidden = true;
+    ui.launch.setAttribute("aria-expanded", "true");
+    ui.panel.hidden = false;
+    ui.panel.scrollTop = 0;
+    try {
+      ui.panel.focus({ preventScroll: true });
+    } catch (_) {
+      ui.panel.focus();
+    }
+  }
+
+  function close() {
+    if (!state.open) return;
+    state.open = false;
+    ui.root.dataset.state = "closed";
+    ui.panel.hidden = true;
+    ui.launch.hidden = false;
+    ui.launch.setAttribute("aria-expanded", "false");
+    if (state.lastFocus && typeof state.lastFocus.focus === "function") {
+      try {
+        state.lastFocus.focus({ preventScroll: true });
+      } catch (_) {
+        state.lastFocus.focus();
+      }
+    } else {
+      ui.launch.focus();
+    }
+  }
+
+  function focusables() {
+    var nodes = ui.panel.querySelectorAll(
+      'button:not([disabled]):not([hidden]), a[href], input:not([disabled]):not([type="hidden"]), textarea:not([disabled])'
+    );
+    return [].slice.call(nodes).filter(function (el) {
+      return el.offsetParent !== null && !el.closest("[hidden]");
+    });
+  }
+
+  function onPanelKeydown(e) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    var list = focusables();
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === ui.panel)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function showView(name) {
+    if (!ui.views[name]) name = "home";
+    state.view = name;
+    ui.panel.dataset.view = name;
+    Object.keys(ui.views).forEach(function (key) {
+      ui.views[key].hidden = key !== name;
+    });
+    var chatMode = name === "home" || name === "chat";
+    ui.compose.hidden = !chatMode;
+    ui.foot.hidden = !chatMode;
+    updateRoute();
+    scrollBottom(true);
+  }
+
+  function updateRoute() {
+    var view = state.view;
+    var hasAssistant = state.messages.some(function (m) {
+      return m.role === "assistant";
+    });
+    ui.steps.forEach(function (step) {
+      var n = Number(step.getAttribute("data-agw-step"));
+      step.classList.remove("is-on", "is-done");
+      if (view === "home") {
+        if (n === 1) step.classList.add("is-on");
+      } else if (view === "chat") {
+        if (n === 1) step.classList.add(hasAssistant || state.loading ? "is-done" : "is-on");
+        if (n === 2 && (hasAssistant || state.loading)) step.classList.add("is-on");
+      } else if (view === "lead") {
+        if (n === 1 || n === 2) step.classList.add("is-done");
+        if (n === 3) step.classList.add("is-on");
+      } else if (view === "done") {
+        step.classList.add("is-done");
+      }
+    });
+  }
+
+  function autoGrow() {
+    ui.input.style.height = "auto";
+    ui.input.style.height = Math.min(ui.input.scrollHeight, 116) + "px";
+  }
+
+  function submitInput() {
+    var text = ui.input.value.trim();
+    if (!text || state.loading) return;
+    ui.input.value = "";
+    autoGrow();
+    sendMessage(text);
+  }
+
+  function scrollBottom(force) {
+    if (!ui.body) return;
+    if (force || state.view === "chat") {
+      ui.body.scrollTop = ui.body.scrollHeight;
+    }
+  }
+
+  function clearLog() {
+    ui.log.innerHTML = "";
+  }
+
+  function appendUser(text) {
+    var node = make("div", "agw-msg agw-msg--user", text);
+    ui.log.appendChild(node);
+    scrollBottom(true);
+  }
+
+  function appendAssistant(data) {
+    var p = profile();
+    var row = make("div", "agw-msg agw-msg--agent");
+    var face = make("img", "agw-msg-face");
+    face.src = PHOTO;
+    face.alt = "";
+    face.width = 24;
+    face.height = 24;
+    var body = make("div", "agw-msg-body");
+    body.appendChild(make("p", "agw-msg-who", p.agentLabel));
+    body.appendChild(make("p", "agw-msg-text", data.reply));
+    if (data.offer && data.offer.title && data.offer.price) {
+      var slip = make("div", "agw-slip");
+      var head = make("div", "agw-slip-head");
+      head.appendChild(make("span", "agw-slip-tag", "ориентир"));
+      head.appendChild(make("span", "agw-slip-title", data.offer.title));
+      slip.appendChild(head);
+      slip.appendChild(make("div", "agw-slip-price", data.offer.price));
+      if (Array.isArray(data.offer.includes) && data.offer.includes.length) {
+        var list = make("ul", "agw-slip-list");
+        data.offer.includes.forEach(function (item) {
+          if (item) list.appendChild(make("li", "", item));
+        });
+        slip.appendChild(list);
+      }
+      if (data.offer.note) slip.appendChild(make("p", "agw-slip-note", data.offer.note));
+      body.appendChild(slip);
+    }
+    if (Array.isArray(data.chips) && data.chips.length) {
+      var chips = make("div", "agw-chips");
+      data.chips.forEach(function (chip) {
+        var btn = make("button", "agw-chip", chip);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          sendMessage(chip);
+        });
+        chips.appendChild(btn);
+      });
+      body.appendChild(chips);
+    }
+    if (data.lead === true) {
+      var leadWrap = make("div", "agw-chips");
+      var leadBtn = make("button", "agw-chip agw-chip--lead", "Оставить заявку");
+      leadBtn.type = "button";
+      leadBtn.addEventListener("click", openLead);
+      leadWrap.appendChild(leadBtn);
+      body.appendChild(leadWrap);
+    }
+    row.appendChild(face);
+    row.appendChild(body);
+    ui.log.appendChild(row);
+    scrollBottom(true);
+  }
+
+  function appendNotice(text) {
+    var row = make("div", "agw-msg agw-msg--agent");
+    var body = make("div", "agw-msg-body");
+    var notice = make("div", "agw-notice", text + " ");
+    var link = make("a", "", "Написать Вячеславу в Telegram");
+    link.href = TG_OWNER;
+    link.target = "_blank";
+    link.rel = "noopener";
+    notice.appendChild(link);
+    body.appendChild(notice);
+    row.appendChild(body);
+    ui.log.appendChild(row);
+    scrollBottom(true);
+  }
+
+  function showThinking() {
+    var row = make("div", "agw-msg agw-msg--agent");
+    row.setAttribute("data-agw-thinking", "");
+    var face = make("img", "agw-msg-face");
+    face.src = PHOTO;
+    face.alt = "";
+    face.width = 24;
+    face.height = 24;
+    var body = make("div", "agw-msg-body");
+    var bar = make("div", "agw-thinking");
+    var bars = make("span", "agw-bars");
+    bars.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 3; i++) bars.appendChild(make("i", ""));
+    bar.appendChild(bars);
+    bar.appendChild(make("span", "", "Агент отвечает"));
+    body.appendChild(bar);
+    row.appendChild(face);
+    row.appendChild(body);
+    ui.log.appendChild(row);
+    scrollBottom(true);
+  }
+
+  function removeThinking() {
+    var nodes = ui.log.querySelectorAll("[data-agw-thinking]");
+    [].slice.call(nodes).forEach(function (n) {
+      n.parentNode.removeChild(n);
+    });
+  }
+
+  function disableChips(disabled) {
+    [].slice.call(ui.log.querySelectorAll(".agw-chip")).forEach(function (b) {
+      b.disabled = disabled;
+    });
+  }
+
+  function sendMessage(rawText) {
+    var text = String(rawText || "").trim();
+    if (!text || state.loading) return;
+    if (text.length > 1000) text = text.slice(0, 1000);
+    if (state.view !== "chat") showView("chat");
+    appendUser(text);
+    state.messages.push({ role: "user", content: text });
+    state.loading = true;
+    ui.send.disabled = true;
+    ui.input.disabled = true;
+    disableChips(true);
+    ui.log.setAttribute("aria-busy", "true");
+    showThinking();
+    updateRoute();
+
+    var payload = {
+      agent: state.agent,
+      page: location.pathname || "/",
+      messages: state.messages.slice(-8),
+    };
+
+    fetch(API_CHAT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return { ok: false, error: "bad_response" };
+          })
+          .then(function (data) {
+            return { status: res.status, data: data };
+          });
+      })
+      .then(function (result) {
+        removeThinking();
+        var data = result.data || {};
+        if (result.status === 200 && data.ok && data.reply) {
+          var reply = {
+            reply: String(data.reply),
+            chips: Array.isArray(data.chips) ? data.chips : [],
+            offer: data.offer || null,
+            lead: data.lead === true,
+          };
+          state.messages.push({ role: "assistant", content: reply.reply });
+          appendAssistant(reply);
+        } else if (result.status === 429) {
+          appendNotice("На сегодня лимит сообщений исчерпан. Напишите Вячеславу в Telegram — он ответит лично.");
+        } else {
+          appendNotice("Агент временно не ответил. Попробуйте ещё раз через минуту или напишите Вячеславу в Telegram.");
+        }
+      })
+      .catch(function () {
+        removeThinking();
+        appendNotice("Нет связи с агентом. Проверьте интернет или напишите Вячеславу в Telegram.");
+      })
+      .then(function () {
+        state.loading = false;
+        ui.send.disabled = false;
+        ui.input.disabled = false;
+        disableChips(false);
+        ui.log.removeAttribute("aria-busy");
+        updateRoute();
+        if (state.open && state.view === "chat") {
+          try {
+            ui.input.focus({ preventScroll: true });
+          } catch (_) {
+            /* ignore */
+          }
+        }
+      });
+  }
+
+  function resetLeadForm() {
+    ui.leadForm.reset();
+    hideLeadError();
+    ui.leadSubmit.disabled = false;
+    ui.leadSubmit.textContent = "Отправить заявку";
+  }
+
+  function hideLeadError() {
+    ui.leadError.hidden = true;
+    ui.leadError.textContent = "";
+  }
+
+  function showLeadError(text) {
+    ui.leadError.textContent = text;
+    ui.leadError.hidden = false;
+  }
+
+  function openLead() {
+    var p = profile();
+    state.leadReturnView = state.messages.length ? "chat" : "home";
+    var form = ui.leadForm.elements;
+    if (!form.task.value.trim()) {
+      var fromDialog = state.messages
+        .filter(function (m) {
+          return m.role === "user";
+        })
+        .slice(-2)
+        .map(function (m) {
+          return m.content;
+        })
+        .join("\n");
+      form.task.value = (fromDialog || p.defaultTask || "").slice(0, 1000);
+    }
+    hideLeadError();
+    showView("lead");
+    var first = form.name;
+    if (first && !first.value && window.matchMedia && window.matchMedia("(min-width: 641px)").matches) {
+      try {
+        first.focus({ preventScroll: true });
+      } catch (_) {
+        /* ignore */
+      }
+    }
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    hideLeadError();
+    var form = ui.leadForm.elements;
+    var name = String(form.name.value || "").trim();
+    var contact = String(form.contact.value || "").trim();
+    var task = String(form.task.value || "").trim();
+    var consent = Boolean(form.consent.checked);
+    var hp = String(form.hp.value || "");
+    if (name.length < 2) {
+      showLeadError("Напишите имя — как к вам обращаться.");
+      form.name.focus();
+      return;
+    }
+    if (contact.length < 3) {
+      showLeadError("Укажите контакт: Telegram, телефон или почту.");
+      form.contact.focus();
+      return;
+    }
+    if (!consent) {
+      showLeadError("Нужно согласие на обработку данных — отметьте галочку.");
+      form.consent.focus();
+      return;
+    }
+    ui.leadSubmit.disabled = true;
+    ui.leadSubmit.textContent = "Отправляю…";
+    fetch(API_LEAD, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        agent: state.agent,
+        name: name,
+        contact: contact,
+        task: task,
+        consent: true,
+        page: location.pathname || "/",
+        hp: hp,
+      }),
+    })
+      .then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return { ok: false, error: "bad_response" };
+          })
+          .then(function (data) {
+            return { status: res.status, data: data };
+          });
+      })
+      .then(function (result) {
+        if (result.status === 200 && result.data && result.data.ok) {
+          var id = result.data.id && result.data.id !== "ok" ? "Номер заявки: " + result.data.id : "";
+          ui.doneId.textContent = id;
+          ui.doneId.hidden = !id;
+          showView("done");
+          var heading = ui.views.done.querySelector(".agw-done-title");
+          if (heading) {
+            heading.setAttribute("tabindex", "-1");
+            try {
+              heading.focus({ preventScroll: true });
+            } catch (_) {
+              /* ignore */
+            }
+          }
+          return;
+        }
+        ui.leadSubmit.disabled = false;
+        ui.leadSubmit.textContent = "Отправить заявку";
+        if (result.status === 429) {
+          showLeadError("Слишком много заявок подряд. Напишите Вячеславу напрямую в Telegram: @VyacheslavAiDeryabin.");
+        } else if (result.status === 400) {
+          var err = result.data && result.data.error;
+          showLeadError(
+            err === "consent"
+              ? "Нужно согласие на обработку данных."
+              : err === "contact"
+              ? "Проверьте контакт: слишком короткий."
+              : "Проверьте имя: слишком короткое."
+          );
+        } else {
+          showLeadError("Не получилось отправить заявку. Попробуйте ещё раз или напишите Вячеславу в Telegram: @VyacheslavAiDeryabin.");
+        }
+      })
+      .catch(function () {
+        ui.leadSubmit.disabled = false;
+        ui.leadSubmit.textContent = "Отправить заявку";
+        showLeadError("Нет связи. Попробуйте ещё раз или напишите Вячеславу в Telegram: @VyacheslavAiDeryabin.");
+      });
+  }
+
+  function init() {
+    build();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.AgentWidget = {
+    open: function (opts) {
+      open(opts || {});
+    },
+    close: close,
+    ask: function (text, opts) {
+      init();
+      open(opts || {});
+      sendMessage(text);
+    },
+    getAgentId: function () {
+      return state.agent;
+    },
+  };
+})();
