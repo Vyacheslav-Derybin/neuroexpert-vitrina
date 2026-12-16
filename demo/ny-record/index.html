@@ -3,162 +3,594 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Праздничная запись + подарочный сертификат — демо</title>
-<meta name="description" content="Демо новогоднего пакета для салонов и студий: онлайн-запись на праздничные даты и подарочные сертификаты с кодами.">
+<title>Онлайн-запись — 5 примеров для бизнеса</title>
+<meta name="description" content="Онлайн-запись для барбершопа, автосервиса, фотостудии, стоматологии и учебного центра: клиент выбирает услугу и время, владелец получает уведомление в Telegram.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Вячеслав Дерябин">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f1e8">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/tokens.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/themes.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/base.css?v=20261208">
+<meta name="theme-color" content="#eff1f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-:root{--ny:#1f4d3b;--ny-deep:#0f2b21;--ny-gold:#c9a227;--ny-gold-ink:#8a6d14;--ny-line:rgb(15 43 33/.16)}
-body{background:var(--paper)}
-.ny-hero{background:var(--ny-deep);color:var(--paper-3);padding:clamp(40px,6vw,80px) 0 clamp(32px,5vw,56px)}
-.ny-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center}
-.ny-hero h1{color:var(--paper-3);font-size:clamp(30px,4.6vw,56px);line-height:.98;letter-spacing:-.04em;max-width:18ch;margin:var(--sp-4) 0 0}
-.ny-hero .lead{color:var(--paper-on-dark);max-width:46ch;margin-top:var(--sp-5);font-size:var(--text-lg)}
-.ny-hero .chip{display:inline-flex;align-items:center;gap:var(--sp-2);font:500 var(--text-2xs)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ny-gold)}
-.ny-hero .chip::before{content:"";width:7px;height:7px;background:var(--ny-gold)}
-.ny-card{background:var(--paper-3);border:1px solid var(--ny-line);box-shadow:var(--shadow-soft);padding:var(--sp-6)}
-.ny-card h2{margin:0 0 var(--sp-3);font-size:var(--text-md);font-family:var(--font-mono);font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ny-deep)}
-.actions{display:grid;gap:var(--sp-3)}
-.svc{display:flex;justify-content:space-between;gap:var(--sp-4);align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.svc:last-of-type{border-bottom:0}
-.svc b{font-size:var(--text-base);font-weight:600}
-.svc span{font:400 var(--text-xs)/1.4 var(--font-mono);color:var(--muted);white-space:nowrap}
-.svc .pick{width:18px;height:18px;border:1px solid var(--line-2);flex:none;display:grid;place-items:center;font-size:12px;color:transparent;transition:all var(--dur-1) var(--ease)}
-.svc.on .pick{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
-.svc:hover{background:var(--paper-2)}
-.ny-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-4)}
-.slot{border:1px solid var(--line-2);padding:10px 8px;text-align:center;font:400 var(--text-sm)/1.2 var(--font-mono);cursor:pointer;transition:all var(--dur-1) var(--ease)}
-.slot small{display:block;color:var(--muted);font-size:var(--text-2xs);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
-.slot.on{background:var(--ny);border-color:var(--ny);color:var(--paper-3)}
-.slot.on small{color:var(--paper-on-dark)}
-.slot.taken{opacity:.4;cursor:not-allowed;text-decoration:line-through}
-.book{padding:10px 0 0;border-top:1px solid var(--line-2);margin-top:var(--sp-5)}
-.book .btn{width:100%}
-.confirm{margin-top:var(--sp-4);border:1px solid var(--ny);padding:var(--sp-4);font-size:var(--text-md);line-height:1.6}
-.confirm b{color:var(--ny)}
-.ny-body{padding:var(--section) 0}
-.ny-body h2{font-size:clamp(24px,3.4vw,38px);margin:0 0 var(--sp-4);max-width:22ch}
-.ny-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);margin-top:var(--sp-6)}
-.ny-facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line-2)}
-.ny-facts li{display:flex;justify-content:space-between;gap:var(--sp-4);padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--text-md)}
-.ny-facts b{font-family:var(--font-mono);font-weight:500;color:var(--ny-deep)}
-.gift{background:linear-gradient(135deg,var(--paper-3),#f7f0d9);border:1px solid var(--ny-line);padding:var(--sp-6)}
-.gift .codeout{margin:var(--sp-4) 0;padding:var(--sp-4);border:2px dashed var(--ny-gold);text-align:center;font:600 clamp(26px,4vw,40px)/1 var(--font-mono);letter-spacing:.12em;color:var(--ny-deep)}
-.gift input{width:100%;min-height:44px;background:var(--paper);border:1px solid var(--line-2);padding:0 var(--sp-3);font:var(--text-md) var(--font-mono)}
-.gift .row{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}
-.gift .check{margin-top:var(--sp-3);font-size:var(--text-md)}
-.gift .check.ok{color:var(--ny)}
-.gift .check.bad{color:var(--danger)}
-.ny-final{background:var(--ink);color:var(--paper-3);padding:var(--sp-8);margin-top:var(--sp-12)}
-.ny-final h3{color:var(--paper-3);font-size:clamp(22px,3vw,32px);margin:0 0 var(--sp-3)}
-.ny-final p{color:var(--paper-on-dark);max-width:48ch;margin:0 0 var(--sp-5)}
-@media(max-width:900px){.ny-hero .wrap{grid-template-columns:1fr}.ny-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.ny-slots{grid-template-columns:1fr}}
+/* Hallmark / checked: 2026-12-16 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+/* Онлайн-запись: виджет в стиле витрины */
+.ob-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.ob-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 68px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid var(--frame-line);
+  border-radius: var(--r);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.ob-tab b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+.ob-tab small { font-family: var(--fm); font-size: 10.5px; color: var(--ink-3); line-height: 1.3; }
+.ob-tab:hover { border-color: var(--frame-strong); transform: translateY(-2px); }
+.ob-tab[aria-selected="true"] {
+  border-color: var(--frame-strong);
+  background: var(--panel);
+  box-shadow: var(--frame-aura);
+}
+.ob-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+.ob-card { padding: clamp(22px, 3vw, 36px); }
+.ob-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ob-kicker { font-family: var(--fm); font-size: 11px; color: var(--blue-deep); letter-spacing: 0.02em; }
+.ob-card h3 { margin: 8px 0 4px; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.ob-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  font-family: var(--fm);
+  font-size: 10.5px;
+  color: var(--ink-2);
+  border: 1px solid var(--frame-line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  white-space: nowrap;
+}
+.ob-label {
+  margin: 22px 0 10px;
+  font-family: var(--fm);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ob-services { display: grid; gap: 8px; }
+.ob-svc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.ob-svc:hover { border-color: var(--frame-strong); background: var(--paper-2); }
+.ob-svc[aria-pressed="true"] { border-color: var(--frame-strong); background: var(--panel); box-shadow: var(--frame-aura); }
+.ob-svc-name { display: flex; flex-direction: column; gap: 3px; }
+.ob-svc-name b { font-size: 14.5px; font-weight: 600; }
+.ob-svc-name small { font-family: var(--fm); font-size: 10.5px; color: var(--ink-3); }
+.ob-svc-price { font-family: var(--fm); font-size: 13px; color: var(--blue-deep); white-space: nowrap; }
+.ob-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ob-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.ob-slot b { font-family: var(--fm); font-size: 13.5px; font-weight: 500; }
+.ob-slot small { font-family: var(--fm); font-size: 10px; color: var(--ink-3); }
+.ob-slot:hover:not(:disabled) { border-color: var(--frame-strong); }
+.ob-slot[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.ob-slot[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.82); }
+.ob-slot:disabled { opacity: 0.45; text-decoration: line-through; }
+.ob-submit { width: 100%; justify-content: center; margin-top: 20px; cursor: pointer; font: inherit; font-size: 15.5px; }
+.ob-confirm {
+  margin-top: 16px;
+  padding: 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--frame-strong);
+  border-radius: var(--r-s);
+  box-shadow: var(--frame-aura);
+}
+.ob-confirm b { color: var(--blue-deep); }
+.ob-side { padding: clamp(22px, 3vw, 36px); }
+.ob-side h3 { color: var(--ink); }
+.ob-side .fin-contact-actions { margin-top: 22px; }
+.ob-side .fin-contact-btn { height: 48px; padding: 0 20px; font-size: 14px; }
+@media (max-width: 980px) {
+  .ob-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ob-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ob-tabs { grid-template-columns: 1fr 1fr; }
+  .ob-slots { grid-template-columns: 1fr 1fr; }
+  .ob-tab { min-height: 60px; padding: 10px 12px; }
+}
 </style>
-<link rel="stylesheet" href="/assets/design/light.css?v=20261219">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
+<script>
+document.documentElement.classList.add("js");
+setTimeout(function () {
+  document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
+}, 3000);
+</script>
 </head>
 <body>
-<button class="theme-btn" type="button" aria-label="Переключить тему" style="position:fixed;top:16px;right:16px;z-index:60;border-radius:50%">
-<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
-<script src="/assets/design/boot.js"></script>
+
 <a class="skip" href="#main">К содержанию</a>
 
-<section class="ny-hero">
-<div class="wrap">
-<div>
-<p class="chip">Новогодний пакет · демо</p>
-<h1>Запись на праздник — без звонков</h1>
-<p class="lead">Клиент сам выбирает свободные даты и получает подтверждение. Вы — уведомление в Telegram. Подарочные сертификаты с кодами — в подарок к запуску.</p>
-</div>
-<div class="ny-card">
-<h2>Запись · пример</h2>
-<div class="actions">
-<div class="svc on" data-svc="Семейная фотосессия" tabindex="0" role="button" aria-pressed="true"><b>Семейная фотосессия</b><span>3 500 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
-<div class="svc" data-svc="Предпраздничная укладка" tabindex="0" role="button" aria-pressed="false"><b>Предпраздничная укладка</b><span>1 800 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
-<div class="svc" data-svc="Праздничный маникюр" tabindex="0" role="button" aria-pressed="false"><b>Праздничный маникюр</b><span>2 200 ₽</span><i class="pick" aria-hidden="true">✓</i></div>
-</div>
-<div class="ny-slots">
-<div class="slot" data-day="Сегодня" data-time="18:00"><span>18:00</span><small>сегодня</small></div>
-<div class="slot on" data-day="Завтра" data-time="12:30"><span>12:30</span><small>завтра</small></div>
-<div class="slot taken"><span>15:00</span><small>завтра</small></div>
-<div class="slot" data-day="Пн" data-time="10:00"><span>10:00</span><small>27.12</small></div>
-<div class="slot" data-day="Ср" data-time="14:30"><span>14:30</span><small>29.12</small></div>
-<div class="slot" data-day="Пт" data-time="11:00"><span>11:00</span><small>31.12</small></div>
-</div>
-<div class="book"><button class="btn p" id="bookBtn" type="button">Записаться</button></div>
-<div class="confirm" id="confirm" hidden></div>
-</div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
+      <span class="fin-mark" aria-hidden="true">AI</span>
+      <span class="fin-domain">ai-deryabin.ru</span>
+    </a>
+
+    <nav class="fin-nav" id="site-nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+
+    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
+      <span class="fin-id-txt">
+        <strong>Вячеслав Дерябин</strong>
+        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
+      </span>
+      <img src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
+    </a>
+
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
+  </div>
+
+  <div class="fin-mnav" id="fin-mnav" hidden>
+    <a href="/">Главная <span>01</span></a>
+    <a href="/portfolio/">Портфолио <span>02</span></a>
+    <a href="/tools/">Инструменты <span>03</span></a>
+    <a href="/blog/">Блог <span>04</span></a>
+    <a href="/#contacts">Контакты <span>05</span></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wf-sheet">
+<div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+<section class="in-hero" aria-labelledby="ob-title">
+  <div class="fin-wrap in-hero-in">
+    <span class="fin-sec-num">Демо / Онлайн-запись</span>
+    <h1 class="in-title" id="ob-title">Онлайн-запись для бизнеса: 5 примеров</h1>
+    <p class="in-lead">Клиент сам выбирает услугу и свободное время, получает подтверждение, а вы — уведомление в Telegram. Попробуйте запись в одной из пяти популярных ниш: барбершоп, автосервис, фотостудия, стоматология и учебный центр.</p>
+    <ul class="fin-chips" aria-label="Коротко">
+      <li>5 ниш</li>
+      <li>24/7 без звонков</li>
+      <li>Telegram-уведомления</li>
+      <li>запуск 3–5 дней</li>
+    </ul>
+    <div class="fin-contact-actions">
+      <a class="fin-contact-btn" href="#booking">Попробовать запись <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-contact-ghost" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Написать в Telegram <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <div class="fin-wrap">
+    <div class="fin-sheetline">
+      <span>Лист 07 / Онлайн-запись</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
+  </div>
 </section>
 
-<main id="main" class="ny-body">
-<div class="wrap">
-<h2>Что входит в пакет</h2>
-<div class="ny-grid">
-<div>
-<ul class="ny-facts">
-<li><span>Онлайн-запись на праздничные даты</span><b>24/7</b></li>
-<li><span>Подтверждение и код брони клиенту</span><b>авто</b></li>
-<li><span>Уведомления владельцу</span><b>Telegram</b></li>
-<li><span>Панель администратора: даты, статусы</span><b>включено</b></li>
-<li><span>Запуск</span><b>3–5 дней</b></li>
-</ul>
-</div>
-<div class="gift">
-<h2 style="font-size:var(--text-lg)">Подарочный сертификат</h2>
-<p style="color:var(--muted);font-size:var(--text-sm);max-width:44ch;margin:0 0 var(--sp-3)">Генератор кодов: вручите клиентам подарок, который не потеряется.</p>
-<button class="btn" id="genBtn" type="button">Сгенерировать код</button>
-<div class="codeout" id="codeOut">NY-----</div>
-<div class="row"><input id="codeIn" placeholder="Введите код, например NY-A1B2" aria-label="Код сертификата"><button class="btn sm" id="checkBtn" type="button">Проверить</button></div>
-<div class="check" id="checkOut"></div>
-</div>
-</div>
+<section class="fin-sec" id="booking" aria-labelledby="booking-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="booking-title">Примеры записи по нишам</h2>
+      <span class="fin-sec-num">01 / 5 ниш</span>
+      <p class="fin-sec-lead">Выберите нишу — услуги, цены и свободное время обновятся. Это рабочий пример: выберите услугу и время, нажмите «Записаться» и получите код брони.</p>
+    </div>
 
-<div class="ny-final">
-<h3>Это демо. Соберу такое под вашу нишу — до оплаты</h3>
-<p>Даты, услуги, цены и дизайн — под вас. Клиент видит рабочую запись до того, как вы заплатите.</p>
-<div class="row"><a class="btn p" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="/tools/">Другие демо</a></div>
-</div>
+    <div class="ob-tabs" role="tablist" aria-label="Ниши онлайн-записи">
+      <button class="ob-tab" type="button" role="tab" id="tab-barber" aria-selected="true" aria-controls="ob-panel" data-niche="barber"><b>Барбершоп</b><small>стрижка и борода</small></button>
+      <button class="ob-tab" type="button" role="tab" id="tab-auto" aria-selected="false" aria-controls="ob-panel" data-niche="auto"><b>Автосервис</b><small>ТО и шиномонтаж</small></button>
+      <button class="ob-tab" type="button" role="tab" id="tab-photo" aria-selected="false" aria-controls="ob-panel" data-niche="photo"><b>Фотостудия</b><small>семейная и портрет</small></button>
+      <button class="ob-tab" type="button" role="tab" id="tab-dental" aria-selected="false" aria-controls="ob-panel" data-niche="dental"><b>Стоматология</b><small>гигиена и лечение</small></button>
+      <button class="ob-tab" type="button" role="tab" id="tab-tutor" aria-selected="false" aria-controls="ob-panel" data-niche="tutor"><b>Учебный центр</b><small>ЕГЭ и ОГЭ</small></button>
+    </div>
+
+    <div class="ob-layout">
+      <div class="fin-verify ob-card fin-reveal" id="ob-panel" role="tabpanel" aria-labelledby="tab-barber">
+        <div class="ob-head">
+          <div>
+            <span class="ob-kicker" id="ob-kicker">Барбершоп «Бритва» · Нижний Новгород</span>
+            <h3 id="ob-name">Мужская стрижка и борода</h3>
+            <p class="fin-verify-sub" id="ob-desc">Запись к мастеру без звонка: клиент выбирает услугу и удобное окно.</p>
+          </div>
+          <span class="ob-badge" id="ob-badge">6 свободных окон</span>
+        </div>
+
+        <h4 class="ob-label">Услуга</h4>
+        <div class="ob-services" id="ob-services"></div>
+
+        <h4 class="ob-label">Свободное время</h4>
+        <div class="ob-slots" id="ob-slots"></div>
+
+        <button class="fin-contact-btn ob-submit" id="ob-book" type="button">Записаться</button>
+        <div class="ob-confirm" id="ob-confirm" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <aside class="fin-verify ob-side fin-reveal">
+        <h3>Что видит клиент и владелец</h3>
+        <ul class="fin-facts">
+          <li>Клиент выбирает услугу и свободное окно без звонка и переписки.</li>
+          <li>После записи — подтверждение и код брони на экране.</li>
+          <li>Владелец получает уведомление в Telegram о новой записи.</li>
+          <li>Админ-панель: услуги, цены, расписание и статусы записей.</li>
+          <li>Дизайн, тексты и цены — под вашу нишу, запуск за 3–5 дней.</li>
+        </ul>
+        <p class="fin-verify-note">Демо: запись и уведомление имитируются в браузере. Реальные даты, цены и Telegram подключаются под ваш бизнес.</p>
+        <div class="fin-contact-actions">
+          <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Собрать под мою нишу <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="how" aria-labelledby="how-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="how-title">Как работает запись</h2>
+      <span class="fin-sec-num">02 / Процесс</span>
+      <p class="fin-sec-lead">Один короткий путь от выбора услуги до подтверждения. Владелец видит заявку сразу в Telegram.</p>
+    </div>
+
+    <ol class="fin-process">
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 01</span>
+        <h3>Клиент выбирает услугу</h3>
+        <p>Видит понятные названия, длительность и цену. Никаких звонков и уточнений в мессенджере.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 02</span>
+        <h3>Выбирает свободное окно</h3>
+        <p>Показываются только доступные даты и время. Занятые слоты сразу исключены.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 03</span>
+        <h3>Получает подтверждение</h3>
+        <p>На экране появляется код брони, а владельцу уходит уведомление в Telegram.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 04</span>
+        <h3>Админ-панель под рукой</h3>
+        <p>Услуги, цены, расписание и статусы записей меняются без программиста.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact fin-reveal">
+      <p class="fin-contact-kicker">Лист 07 / Онлайн-запись</p>
+      <h2 id="start-title">Это демо. Соберу такое под вашу нишу — до оплаты</h2>
+      <p class="fin-contact-lead">Даты, услуги, цены и дизайн — под вас. Клиент видит рабочую запись до того, как вы заплатите.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-contact-ghost" href="/tools/">Другие демо и инструменты <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="fin-legal">Подключение Telegram-уведомлений и админ-панели входит в запуск. Данные клиентов не передаются третьим лицам.</p>
+    </div>
+  </div>
+</section>
+
 </div>
 </main>
 
+<footer class="fin-foot">
+  <div class="fin-wrap fin-foot-in">
+    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
+    <div class="fin-foot-links">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <span class="fin-foot-meta"><span>Лист 07 / Онлайн-запись</span><span>56.3269° N / 44.0959° E</span></span>
+  </div>
+</footer>
+
+<script src="/assets/design/page.js?v=20261210a" defer></script>
 <script>
-(function(){
-"use strict";
-var svc=null,day=null;
-var svcs=[].slice.call(document.querySelectorAll(".svc"));
-var slots=[].slice.call(document.querySelectorAll(".slot"));
-var $=function(id){return document.getElementById(id)};
-function setSvc(el){svcs.forEach(function(s){s.classList.toggle("on",s===el);s.setAttribute("aria-pressed",s===el?"true":"false")});svc=el.dataset.svc}
-function setSlot(el){slots.forEach(function(s){s.classList.toggle("on",s===el)});day=el.dataset.day+" "+el.dataset.time}
-svcs.forEach(function(el){el.addEventListener("click",function(){setSvc(el)});el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSvc(el)}})});
-slots.forEach(function(el){el.addEventListener("click",function(){if(!el.classList.contains("taken"))setSlot(el)})});
-$("bookBtn").addEventListener("click",function(){
-  if(!svc||!day){$("confirm").hidden=false;$("confirm").innerHTML="<b>Выберите услугу и свободное время.</b>";return}
-  var code="NY-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  $("confirm").hidden=false;
-  $("confirm").innerHTML="Запись подтверждена:<br><b>"+svc+"</b> · "+day+"<br>Код брони: <b>"+code+"</b><br>Уведомление владельцу отправлено (в демо — имитация).";
-  $("bookBtn").textContent="Записаться ещё";
-});
-var codes={};
-$("genBtn").addEventListener("click",function(){
-  var code="NY-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  codes[code]=true;$("codeOut").textContent=code;$("checkOut").textContent="Код активен. Передайте его клиенту.";
-  $("checkOut").className="check ok";
-});
-$("checkBtn").addEventListener("click",function(){
-  var v=$("codeIn").value.trim().toUpperCase();
-  var out=$("checkOut");
-  if(codes[v]){out.textContent="Сертификат действителен. Сумма к списанию — по номиналу.";out.className="check ok"}
-  else{out.textContent="Код не найден или уже использован.";out.className="check bad"}
-});
+(function () {
+  "use strict";
+  var NICHES = {
+    barber: {
+      kicker: "Барбершоп «Бритва» · Нижний Новгород",
+      name: "Мужская стрижка и борода",
+      desc: "Запись к мастеру без звонка: клиент выбирает услугу и удобное окно.",
+      prefix: "BR",
+      services: [
+        { name: "Мужская стрижка", meta: "45 мин · мастер", price: "2 500 ₽" },
+        { name: "Стрижка + борода", meta: "75 мин · комплекс", price: "3 900 ₽" },
+        { name: "Камуфляж седины", meta: "40 мин · тонирование", price: "1 800 ₽" }
+      ],
+      slots: [
+        { day: "Сегодня", time: "18:00" },
+        { day: "Завтра", time: "12:30" },
+        { day: "Завтра", time: "15:00", taken: true },
+        { day: "Пн", time: "10:00" },
+        { day: "Ср", time: "14:30" },
+        { day: "Пт", time: "11:00" }
+      ]
+    },
+    auto: {
+      kicker: "Автосервис «Ось» · Нижний Новгород",
+      name: "Ремонт и техническое обслуживание",
+      desc: "Клиент выбирает работу и время, сервис получает заявку с автомобилем и услугой.",
+      prefix: "AV",
+      services: [
+        { name: "Шиномонтаж R16", meta: "60 мин · 4 колеса", price: "2 800 ₽" },
+        { name: "ТО-2", meta: "3 часа · масло и фильтры", price: "9 500 ₽" },
+        { name: "Компьютерная диагностика", meta: "40 мин · сканер", price: "1 500 ₽" }
+      ],
+      slots: [
+        { day: "Сегодня", time: "16:00" },
+        { day: "Завтра", time: "09:00" },
+        { day: "Завтра", time: "13:00", taken: true },
+        { day: "Вт", time: "11:00" },
+        { day: "Чт", time: "15:00" },
+        { day: "Сб", time: "10:00" }
+      ]
+    },
+    photo: {
+      kicker: "Фотостудия «Кадр» · Нижний Новгород",
+      name: "Фотосессии в студии и на выезде",
+      desc: "Клиент бронирует студию и время съёмки, фотограф подтверждает бронь автоматически.",
+      prefix: "PH",
+      services: [
+        { name: "Семейная фотосессия", meta: "90 мин · студия", price: "6 000 ₽" },
+        { name: "Портретная съёмка", meta: "60 мин · 2 образа", price: "4 500 ₽" },
+        { name: "Контент-съёмка для бренда", meta: "2 часа · 30 кадров", price: "8 000 ₽" }
+      ],
+      slots: [
+        { day: "Сегодня", time: "17:00" },
+        { day: "Завтра", time: "11:00" },
+        { day: "Завтра", time: "14:00", taken: true },
+        { day: "Ср", time: "10:30" },
+        { day: "Пт", time: "16:00" },
+        { day: "Вс", time: "12:00" }
+      ]
+    },
+    dental: {
+      kicker: "Стоматология «Дента» · Нижний Новгород",
+      name: "Приём стоматолога",
+      desc: "Пациент выбирает услугу и время, клиника получает запись и готовит карту приёма.",
+      prefix: "DN",
+      services: [
+        { name: "Консультация и план лечения", meta: "30 мин · врач", price: "1 200 ₽" },
+        { name: "Профессиональная гигиена", meta: "60 мин · ультразвук", price: "5 500 ₽" },
+        { name: "Лечение кариеса", meta: "90 мин · анестезия", price: "7 500 ₽" }
+      ],
+      slots: [
+        { day: "Сегодня", time: "19:00" },
+        { day: "Завтра", time: "10:00" },
+        { day: "Завтра", time: "16:30", taken: true },
+        { day: "Вт", time: "09:30" },
+        { day: "Чт", time: "12:00" },
+        { day: "Сб", time: "11:00" }
+      ]
+    },
+    tutor: {
+      kicker: "Учебный центр «Фокус» · Нижний Новгород",
+      name: "Подготовка к ЕГЭ и ОГЭ",
+      desc: "Родитель и ученик выбирают диагностику или занятие, преподаватель получает запись.",
+      prefix: "ED",
+      services: [
+        { name: "Диагностика уровня", meta: "40 мин · преподаватель", price: "бесплатно" },
+        { name: "Подготовка к ЕГЭ", meta: "60 мин · индивидуально", price: "2 800 ₽" },
+        { name: "Подготовка к ОГЭ", meta: "60 мин · индивидуально", price: "2 200 ₽" }
+      ],
+      slots: [
+        { day: "Сегодня", time: "18:30" },
+        { day: "Завтра", time: "15:00" },
+        { day: "Завтра", time: "17:00", taken: true },
+        { day: "Пн", time: "16:00" },
+        { day: "Ср", time: "18:00" },
+        { day: "Сб", time: "12:00" }
+      ]
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tabs = [].slice.call(document.querySelectorAll(".ob-tab"));
+  var state = { niche: "barber", service: 0, slot: null, booked: false };
+
+  function renderNiche(id) {
+    var data = NICHES[id];
+    if (!data) return;
+    state = { niche: id, service: 0, slot: null, booked: false };
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute("data-niche") === id;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+    $("ob-panel").setAttribute("aria-labelledby", "tab-" + id);
+    $("ob-kicker").textContent = data.kicker;
+    $("ob-name").textContent = data.name;
+    $("ob-desc").textContent = data.desc;
+    var free = data.slots.filter(function (s) { return !s.taken; }).length;
+    $("ob-badge").textContent = free + " свободных окон";
+    renderServices();
+    renderSlots();
+    hideConfirm();
+  }
+
+  function renderServices() {
+    var data = NICHES[state.niche];
+    var box = $("ob-services");
+    box.innerHTML = "";
+    data.services.forEach(function (svc, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ob-svc";
+      btn.setAttribute("aria-pressed", i === state.service ? "true" : "false");
+      btn.innerHTML = '<span class="ob-svc-name"><b></b><small></small></span><span class="ob-svc-price"></span>';
+      btn.querySelector("b").textContent = svc.name;
+      btn.querySelector("small").textContent = svc.meta;
+      btn.querySelector(".ob-svc-price").textContent = svc.price;
+      btn.addEventListener("click", function () {
+        state.service = i;
+        state.slot = null;
+        renderServices();
+        renderSlots();
+        hideConfirm();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderSlots() {
+    var data = NICHES[state.niche];
+    var box = $("ob-slots");
+    box.innerHTML = "";
+    data.slots.forEach(function (slot, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ob-slot";
+      btn.disabled = !!slot.taken;
+      btn.setAttribute("aria-pressed", state.slot === i ? "true" : "false");
+      btn.innerHTML = "<b></b><small></small>";
+      btn.querySelector("b").textContent = slot.time;
+      btn.querySelector("small").textContent = slot.day + (slot.taken ? " · занято" : "");
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        state.slot = i;
+        hideConfirm();
+        renderSlots();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function hideConfirm() {
+    var box = $("ob-confirm");
+    box.hidden = true;
+    box.innerHTML = "";
+    $("ob-book").textContent = "Записаться";
+    state.booked = false;
+  }
+
+  function randomCode(prefix) {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var out = "";
+    for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    return prefix + "-" + out;
+  }
+
+  $("ob-book").addEventListener("click", function () {
+    var box = $("ob-confirm");
+    if (state.booked) {
+      state.slot = null;
+      hideConfirm();
+      renderSlots();
+      return;
+    }
+    var data = NICHES[state.niche];
+    if (!data) return;
+    if (state.slot === null) {
+      box.hidden = false;
+      box.innerHTML = "<b>Выберите услугу и свободное время.</b>";
+      return;
+    }
+    var svc = data.services[state.service];
+    var slot = data.slots[state.slot];
+    var code = randomCode(data.prefix);
+    box.hidden = false;
+    box.innerHTML = "Запись подтверждена:<br><b></b> · <b></b><br>Услуга: <b></b><br>Код брони: <b></b><br>Уведомление владельцу отправлено (в демо — имитация).";
+    var bolds = box.querySelectorAll("b");
+    bolds[0].textContent = slot.day + " " + slot.time;
+    bolds[1].textContent = data.kicker.split(" · ")[0];
+    bolds[2].textContent = svc.name + " — " + svc.price;
+    bolds[3].textContent = code;
+    state.booked = true;
+    $("ob-book").textContent = "Записаться ещё";
+  });
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { renderNiche(tab.getAttribute("data-niche")); });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var next = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+      renderNiche(tabs[next].getAttribute("data-niche"));
+    });
+  });
+
+  renderNiche("barber");
 })();
 </script>
 </body>
