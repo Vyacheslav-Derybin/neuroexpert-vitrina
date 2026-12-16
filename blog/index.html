@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Блог: онлайн-запись, Telegram-боты, автоматизация</title>
-<meta name="description" content="Разборы по онлайн-записи, Telegram-ботам, аудиту сайта и автоматизации документов: простыми словами, с рабочими демо и примерами для малого бизнеса.">
+<title>Блог: проверенные новости ИИ и автоматизации, разборы Вячеслава Дерябина</title>
+<meta name="description" content="Ежедневный дайджест проверенных новостей ИИ и автоматизации со ссылками на первоисточники, практические разборы автоматизации бизнеса и ссылки на все каналы и портфолио.">
 <link rel="canonical" href="https://ai-deryabin.ru/blog/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Статьи об онлайн-записи, ботах и автоматизации">
-<meta property="og:description" content="Разборы простыми словами: что ломает заявки, что даёт автоматизация и как это выглядит в демо до оплаты.">
+<meta property="og:title" content="Дайджест дня: проверенные новости ИИ и автоматизации">
+<meta property="og:description" content="Главное за сутки со ссылками на первоисточники, разборы автоматизации бизнеса и подписка на ежедневный дайджест в Telegram.">
 <meta property="og:url" content="https://ai-deryabin.ru/blog/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Статьи Вячеслава Дерябина: онлайн-запись, боты, аудит, документы">
+<meta property="og:image:alt" content="Дайджест дня: проверенные новости ИИ и автоматизации, блог Вячеслава Дерябина">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Статьи об онлайн-записи, ботах и автоматизации">
-<meta name="twitter:description" content="Разборы простыми словами: что ломает заявки, что даёт автоматизация и как это выглядит в демо до оплаты.">
+<meta name="twitter:title" content="Дайджест дня: проверенные новости ИИ и автоматизации">
+<meta name="twitter:description" content="Главное за сутки со ссылками на первоисточники, разборы автоматизации и подписка на дайджест в Telegram.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og.jpg">
 <meta name="robots" content="index, follow, max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -27,44 +27,42 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Блог ai-deryabin.ru" href="/feed.xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261211a">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/blog/blog.css?v=20261216a">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261216b">
 <style>
-/* Hallmark / checked: 2026-12-11 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states */
+/* Hallmark · checked: 2026-12-16 · genre: editorial · surface: absolute · inline guard layer */
 html, body { overflow-x: clip; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-.in-title { font-size: calc(var(--fs-page-title) * .94); }
-.in-blog-intro { display: grid; gap: 16px; max-width: 72ch; margin-bottom: 28px; color: var(--ink-2); font-size: 15px; line-height: 1.65; }
-.in-blog-intro p { margin: 0; }
-.in-blog-intro ul { margin: 0; padding-left: 20px; }
-.in-blog-intro li { margin: 4px 0; }
-.in-blog-intro a { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 2px; }
-.fin-sec { padding-top: clamp(28px, 4vw, 52px); }
-@media (max-width: 1350px) { .fin-id-txt span { display: none; } }
-@media (max-width: 700px) { .in-hero .fin-chips { max-width: 300px; } }
 </style>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261211a">
-<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
-<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
 <script>
 document.documentElement.classList.add("js");
 setTimeout(function () {
   document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
 }, 3000);
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://ai-deryabin.ru/blog/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://ai-deryabin.ru/blog/"}]}</script>
+<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Блог: проверенные новости ИИ и автоматизации","description":"Ежедневный дайджест проверенных новостей ИИ и автоматизации со ссылками на первоисточники и практические разборы.","url":"https://ai-deryabin.ru/blog/","inLanguage":"ru-RU","dateModified":"2026-12-16","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenAI: корпоративный ИИ за год вырос больше чем вдвое, разрыв между компаниями увеличивается","url":"https://openai.com/index/enterprise-ai-in-2027"},{"@type":"ListItem","position":2,"name":"В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки","url":"https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"},{"@type":"ListItem","position":3,"name":"GitHub Copilot в облачных сессиях научился запускать приложения и работать с интерфейсом","url":"https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"},{"@type":"ListItem","position":4,"name":"Google показала, как Gemini 4 ускоряет научные исследования в Antigravity","url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"},{"@type":"ListItem","position":5,"name":"Google разобрала 60 млн ИИ-взаимодействий: доступ в интернет важнее спроса","url":"https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"},{"@type":"ListItem","position":6,"name":"Hugging Face выпустила Diffusers.js: генерация изображений, видео и музыки прямо в браузере","url":"https://huggingface.co/blog/diffusersjs"},{"@type":"ListItem","position":7,"name":"OpenAI показала Skydive: ChatGPT видит экран Mac и выполняет действия в реальном времени","url":"https://openai.com/index/meet-skydive"},{"@type":"ListItem","position":8,"name":"Cloudflare открыла общий доступ к Programmable Flow Protection для защиты UDP-трафика","url":"https://blog.cloudflare.com/programmable-flow-protection-ga/"}]}}</script><!--/JSONLD-->
 </head>
-<body>
+<body class="bl-page">
 
 <a class="skip" href="#main">К содержанию</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17.5h6"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1.4"/><path d="M5 11a8 8 0 0 1 8 8M5 6a13 13 0 0 1 13 13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
 </svg>
 
 <header class="fin-head" id="fin-head">
@@ -106,26 +104,40 @@ setTimeout(function () {
 <div class="wf-sheet">
 <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
-<section class="in-hero" aria-labelledby="blog-title">
-  <div class="fin-wrap in-hero-in">
-    <span class="fin-sec-num">Блог / 01</span>
-    <h1 class="in-title" id="blog-title">Статьи: как бизнес получает заявки без звонков</h1>
-    <p class="in-lead">Короткие разборы без жаргона: где теряются клиенты, что даёт автоматизация и как это выглядит в работе до оплаты.</p>
-    <ul class="fin-chips" aria-label="Темы блога">
-      <li>4 статьи</li>
-      <li>онлайн-запись</li>
-      <li>боты</li>
-      <li>аудит</li>
-      <li>документы</li>
-    </ul>
-    <div class="fin-contact-actions">
-      <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-      <a class="fin-contact-ghost" href="#posts">К разборам <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<section class="bl-hero" aria-labelledby="blog-title">
+  <div class="fin-wrap bl-hero-in">
+    <div class="bl-hero-copy">
+      <p class="bl-dateline"><time datetime="2026-12-16"><!--DATE_LABEL-->16 декабря 2026<!--/DATE_LABEL--></time><span>выпуск <!--ISSUE_TIME-->09:00 МСК<!--/ISSUE_TIME--></span></p>
+      <h1 class="bl-title" id="blog-title">Проверенные новости ИИ и автоматизации</h1>
+      <p class="bl-lead">Что изменилось за сутки, почему это важно для бизнеса и что делать. Только первоисточники, без слухов и пересказов.</p>
+      <div class="bl-hero-actions">
+        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot?start=digest" target="_blank" rel="noopener"><svg class="bl-icon" aria-hidden="true"><use href="#i-send"/></svg>Подписаться на дайджест</a>
+        <a class="fin-contact-ghost" href="#articles">Читать разборы <svg class="bl-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="bl-hero-facts" aria-label="Что внутри выпуска">
+        <li><b><!--ITEM_COUNT-->8<!--/ITEM_COUNT--> материалов</b><span>в выпуске: главное и лента</span></li>
+        <li><b><!--SOURCE_COUNT-->5<!--/SOURCE_COUNT--> источников</b><span>OpenAI, Google, GitHub, Cloudflare, Hugging Face</span></li>
+        <li><b>09:00 МСК</b><span>одно сообщение в Telegram</span></li>
+      </ul>
+    </div>
+    <div class="bl-hero-feature" aria-label="Главное сегодня">
+      <!--FEATURED--><article class="bl-featured">
+  <div class="bl-featured-top">
+    <span class="bl-featured-label">Главное сегодня</span>
+    <span>Опубликовано <time datetime="2026-12-15">15 декабря 2026</time></span>
+  </div>
+  <h2 class="bl-featured-title">OpenAI: корпоративный ИИ за год вырос больше чем вдвое, разрыв между компаниями увеличивается</h2>
+  <p class="bl-featured-what">OpenAI выпустила обзор Enterprise AI in 2027: использование ИИ в компаниях за 2026 год выросло более чем вдвое, а агенты вышли за пределы отдельных экспериментов и распространились по отраслям. В материале разобрано, чем работают передовые компании и как готовиться к «агентным» процессам в 2027 году.</p>
+  <p class="bl-featured-why"><span>Почему важно</span>Ручная обработка заявок, писем и документов становится заметным отставанием там, где конкуренты уже передали рутину агентам. Начинать разумно с одного процесса, у которого можно измерить срок и стоимость до и после.</p>
+  <div class="bl-featured-foot">
+    <a class="bl-featured-source" href="https://openai.com/index/enterprise-ai-in-2027" target="_blank" rel="noopener">Первоисточник: OpenAI <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+  </div>
+</article><!--/FEATURED-->
     </div>
   </div>
-
   <div class="fin-wrap">
-    <div class="fin-sheetline">
+    <div class="fin-sheetline bl-sheetline">
       <span>Лист 06 / Блог</span>
       <span>56.3269° N / 44.0959° E</span>
       <span>Нижний Новгород</span>
@@ -133,99 +145,288 @@ setTimeout(function () {
   </div>
 </section>
 
-<section class="fin-sec" id="posts" aria-labelledby="posts-title">
+<section class="bl-sec bl-feed-sec" id="digest" aria-labelledby="digest-title">
   <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="posts-title">Разборы по темам</h2>
-      <span class="fin-sec-num">01 / Разборы</span>
-      <p class="fin-sec-lead">От записи ночью до документов в таблицу, каждая тема с рабочим примером.</p>
+    <div class="bl-sec-head">
+      <div>
+        <p class="bl-sec-num">01 / Дайджест дня</p>
+        <h2 id="digest-title">Лента дайджеста</h2>
+      </div>
+      <p class="bl-sec-lead">Каждый материал проверен по первоисточнику: дата, ссылка и суть. Фильтруйте по теме или ищите по словам.</p>
     </div>
 
-    <div class="in-blog-intro">
-      <p>Это рабочие заметки по автоматизации малого бизнеса и стройки. Я инженер: 15 лет в строительстве, из них 10 инженером, поэтому пишу не про хайп, а про места, где заявки, сметы и прайсы теряются в рутине. Каждая тема: коротко, по делу и с примером, который можно потрогать до оплаты.</p>
-      <p>Блог будет полезен владельцам салонов, студий и автосервисов, у которых клиенты записываются через сообщения и звонки; мастерам и небольшим студиям, которым нужна запись без администратора; а также ПТО, сметчикам и снабженцам, которые каждый месяц сверяют сметы, собирают КС-2/КС-3 и сводят прайсы поставщиков вручную.</p>
-      <p>Что здесь:</p>
-      <ul>
-        <li>онлайн-запись: слоты, подтверждение и уведомление в Telegram; <a href="/blog/online-zapis/">клиент записывается ночью сам</a>;</li>
-        <li>Telegram-боты: сценарий диалога, границы автоматизации и запуск без сайта; <a href="/blog/telegram-bot-zapis/">бот для записи клиентов</a>;</li>
-        <li>аудит сайта: 12 проверок, которые влияют на заявки; <a href="/blog/audit-saita/">что смотреть в первую очередь</a>;</li>
-        <li>документы и Excel: перенос из PDF, DOCX и XLSX в таблицу и ручная проверка; <a href="/blog/excel-dokumenty/">документы в Excel</a>.</li>
-      </ul>
-      <p>Статьи не обещают рост в процентах и не продают волшебные кнопки. Наоборот: честно показываю, что автоматизация берёт на себя, а что остаётся за человеком, сколько стоит работа и где проходят границы задачи. <a href="/#prices">Цены и составы комплектов</a> лежат на главной, а <a href="/tools/">рабочие примеры</a> от парсера прайсов до сборки КС-2 и КС-3 собраны в инструментах.</p>
-      <p>Если узнали свою ситуацию, самый короткий следующий шаг: написать в Telegram и прислать пример: сайт, файл сметы или прайс. Сначала покажу демо под вашу нишу, потом зафиксируем цену и срок в договоре. Все контакты есть на <a href="/contacts/">странице контактов</a>.</p>
+    <div class="bl-toolbar" data-bl-toolbar>
+      <div class="bl-chips" role="group" aria-label="Темы дайджеста">
+        <!--FILTERS--><button class="bl-chip" type="button" data-filter="all" aria-pressed="true">Все <b>7</b></button>
+        <button class="bl-chip" type="button" data-filter="agents" aria-pressed="false">ИИ-агенты <b>2</b></button>
+        <button class="bl-chip" type="button" data-filter="business" aria-pressed="false">Бизнес и рынок <b>1</b></button>
+        <button class="bl-chip" type="button" data-filter="models" aria-pressed="false">Модели и исследования <b>1</b></button>
+        <button class="bl-chip" type="button" data-filter="tools" aria-pressed="false">Инструменты <b>2</b></button>
+        <button class="bl-chip" type="button" data-filter="infra" aria-pressed="false">Инфраструктура <b>1</b></button><!--/FILTERS-->
+      </div>
+      <label class="bl-search" for="bl-search">
+        <svg class="bl-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="bl-search" placeholder="Поиск по ленте" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <p class="bl-result" id="bl-result" role="status" aria-live="polite">Показано <!--FEED_COUNT-->7<!--/FEED_COUNT--> материалов</p>
+
+    <div class="bl-layout">
+      <div class="bl-feed" id="bl-feed">
+        <!--FEED--><article class="bl-story" data-category="tools" data-search="в github copilot добавили открытую модель kimi k3.1 pro для многошаговых задач разработки kimi k3.1 pro от moonshot ai стала доступна в github copilot; в business и enterprise модель выключена по умолчанию и требует разрешения администратора. moonshot ai выпустила kimi k3.1 pro в общий доступ в github copilot. модель размещена на fireworks ai, расход считается в ai credits по тарифам moonshot ai. она доступна в vs code, visual studio, copilot cli, облачном агенте, github mobile, jetbrains, xcode и eclipse; в copilot business и enterprise включена по умолчанию только после разрешения администратора. открытые модели становятся полноценной альтернативой проприетарным в повседневной разработке. для компаний это ещё и вопрос выбора: какую модель пускать в код и по какой цене считать расход. github changelog инструменты" id="item-github-kimi-k3-1-pro">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-15">15 декабря 2026</time>
+    <span class="bl-tag bl-tag-tools">Инструменты</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки</h3>
+    <p class="bl-story-what">Moonshot AI выпустила Kimi K3.1 Pro в общий доступ в GitHub Copilot. Модель размещена на Fireworks AI, расход считается в AI Credits по тарифам Moonshot AI. Она доступна в VS Code, Visual Studio, Copilot CLI, облачном агенте, GitHub Mobile, JetBrains, Xcode и Eclipse; в Copilot Business и Enterprise включена по умолчанию только после разрешения администратора.</p>
+    <p class="bl-story-why"><span class="bl-story-why-label">Почему важно</span>Открытые модели становятся полноценной альтернативой проприетарным в повседневной разработке. Для компаний это ещё и вопрос выбора: какую модель пускать в код и по какой цене считать расход.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/" target="_blank" rel="noopener">Первоисточник: GitHub Changelog <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story" data-category="agents" data-search="github copilot в облачных сессиях научился запускать приложения и работать с интерфейсом copilot в облачных сессиях получил computer use: запускает и отлаживает приложения в песочнице, работает с окнами и браузером, присылает скриншоты и видео. в облачных сессиях copilot появился computer use: агент запускает, тестирует и отлаживает приложения в облачной песочнице, взаимодействует с настольными программами и встроенным браузером. проверить поведение изменений можно по скриншотам и видео, которые присылает агент. агенты переходят от написания кода к проверке результата в реальной среде. это снижает долю ручных проверок, но требует заранее определить, к каким данным и окружениям агент получает доступ. github changelog ии-агенты" id="item-github-copilot-computer-use">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-15">15 декабря 2026</time>
+    <span class="bl-tag bl-tag-agents">ИИ-агенты</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">GitHub Copilot в облачных сессиях научился запускать приложения и работать с интерфейсом</h3>
+    <p class="bl-story-what">В облачных сессиях Copilot появился computer use: агент запускает, тестирует и отлаживает приложения в облачной песочнице, взаимодействует с настольными программами и встроенным браузером. Проверить поведение изменений можно по скриншотам и видео, которые присылает агент.</p>
+    <p class="bl-story-why"><span class="bl-story-why-label">Почему важно</span>Агенты переходят от написания кода к проверке результата в реальной среде. Это снижает долю ручных проверок, но требует заранее определить, к каким данным и окружениям агент получает доступ.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/" target="_blank" rel="noopener">Первоисточник: GitHub Changelog <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story bl-story-compact" data-category="models" data-search="google показала, как gemini 4 ускоряет научные исследования в antigravity gemini 4 в google antigravity ускоряет квантовые расчёты, симуляции и белковый дизайн; в бесплатном пилоте уже более 10 тысяч исследователей. google deepmind опубликовала кейсы использования gemini 4 в платформе antigravity: агентные рабочие процессы помогают в квантовых вычислениях, открытых симуляторах, предсказании структуры белков и дизайне ферментов. в бесплатном пилоте участвуют более 10 тысяч исследователей. показателен сам подход: модель работает не одна, а вместе с инструментами и проверкой результата. тот же принцип (агент, инструменты, контроль) применим к инженерным расчётам, сметам и работе с документами. google deepmind модели и исследования" id="item-google-gemini-4-science">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-15">15 декабря 2026</time>
+    <span class="bl-tag bl-tag-models">Модели и исследования</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">Google показала, как Gemini 4 ускоряет научные исследования в Antigravity</h3>
+    <p class="bl-story-what">Gemini 4 в Google Antigravity ускоряет квантовые расчёты, симуляции и белковый дизайн; в бесплатном пилоте уже более 10 тысяч исследователей.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/" target="_blank" rel="noopener">Первоисточник: Google DeepMind <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story bl-story-compact" data-category="business" data-search="google разобрала 60 млн ии-взаимодействий: доступ в интернет важнее спроса google проанализировала 60 млн обезличенных ии-взаимодействий из 151 страны: главный барьер распространения: доступ к интернету, а не спрос. отчёт ai &amp; economy atlas 2.0 построен на 60 млн обезличенных взаимодействий в приложении gemini, ai mode в поиске и gemini api. выборка охватывает 151 страну и более 1 500 регионов; это в четыре раза больше данных, чем в первой версии отчёта. ии распространяется неравномерно, а главным барьером google называет доступ к интернету, а не отсутствие спроса. для малого бизнеса вывод практичный: выигрывают не те, кто «внедряет ии», а те, кто встраивает его в конкретные ежедневные задачи. аудит процесса здесь важнее выбора модели. google бизнес и рынок" id="item-google-atlas-60m">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-15">15 декабря 2026</time>
+    <span class="bl-tag bl-tag-business">Бизнес и рынок</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">Google разобрала 60 млн ИИ-взаимодействий: доступ в интернет важнее спроса</h3>
+    <p class="bl-story-what">Google проанализировала 60 млн обезличенных ИИ-взаимодействий из 151 страны: главный барьер распространения: доступ к интернету, а не спрос.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/" target="_blank" rel="noopener">Первоисточник: Google <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story bl-story-compact" data-category="tools" data-search="hugging face выпустила diffusers.js: генерация изображений, видео и музыки прямо в браузере diffusers.js запускает восемь семейств диффузионных моделей локально в браузере через webgpu: изображения, видео и музыка без сервера и api-ключа. diffusers.js: javascript-библиотека, которая запускает диффузионные модели локально в браузере через webgpu, без сервера и api-ключа. поддерживаются восемь семейств моделей, включая flux.3 klein, qwen-image 2.1, wan 2.1 для видео и ace-step 1.5 для музыки; модели загружаются с hugging face hub в исходных форматах. локальный запуск снижает зависимость от облака и не отправляет промпты на сторонние серверы. для чувствительных визуальных задач это способ работать с данными на устройствах сотрудников, не покупая отдельную инфраструктуру. hugging face инструменты" id="item-hf-diffusers-js">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-15">15 декабря 2026</time>
+    <span class="bl-tag bl-tag-tools">Инструменты</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">Hugging Face выпустила Diffusers.js: генерация изображений, видео и музыки прямо в браузере</h3>
+    <p class="bl-story-what">Diffusers.js запускает восемь семейств диффузионных моделей локально в браузере через WebGPU: изображения, видео и музыка без сервера и API-ключа.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://huggingface.co/blog/diffusersjs" target="_blank" rel="noopener">Первоисточник: Hugging Face <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story bl-story-compact" data-category="agents" data-search="openai показала skydive: chatgpt видит экран mac и выполняет действия в реальном времени chatgpt получил режим skydive: видит экран mac и выполняет действия в реальном времени под контролем пользователя. skydive позволяет chatgpt видеть происходящее на экране mac и управлять компьютером по текстовым или голосовым инструкциям. пользователь может наблюдать за работой и поправлять её по ходу выполнения. это следующий шаг от ответов в чате к агентам, которые сами открывают программы, кликают и печатают. для бизнеса это ориентир: рутинные операции можно поручать агенту, но с понятным контролем человека и журналом действий. openai ии-агенты" id="item-openai-skydive">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-14">14 декабря 2026</time>
+    <span class="bl-tag bl-tag-agents">ИИ-агенты</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">OpenAI показала Skydive: ChatGPT видит экран Mac и выполняет действия в реальном времени</h3>
+    <p class="bl-story-what">ChatGPT получил режим Skydive: видит экран Mac и выполняет действия в реальном времени под контролем пользователя.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Первоисточник: OpenAI <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article>
+        <article class="bl-story bl-story-compact" data-category="infra" data-search="cloudflare открыла общий доступ к programmable flow protection для защиты udp-трафика cloudflare вывела programmable flow protection в общий доступ: фильтрация udp-трафика программируется на c и исполняется на сети провайдера. programmable flow protection стала общедоступной для клиентов magic transit. технология позволяет описать на c программу, которая по каждому пакету решает, пропустить udp-трафик или отбросить; код проверяется верификатором и исполняется на сети cloudflare до попадания трафика в инфраструктуру клиента. для нестандартных протоколов защита перестаёт быть только порогом по числу пакетов. если у бизнеса есть собственный сервис на udp, логику фильтрации теперь можно описать под свой протокол, а не подстраивать сервис под типовые правила. cloudflare blog инфраструктура" id="item-cloudflare-pfp-ga">
+  <div class="bl-story-side">
+    <time class="bl-story-date" datetime="2026-12-14">14 декабря 2026</time>
+    <span class="bl-tag bl-tag-infra">Инфраструктура</span>
+  </div>
+  <div class="bl-story-main">
+    <h3 class="bl-story-title">Cloudflare открыла общий доступ к Programmable Flow Protection для защиты UDP-трафика</h3>
+    <p class="bl-story-what">Cloudflare вывела Programmable Flow Protection в общий доступ: фильтрация UDP-трафика программируется на C и исполняется на сети провайдера.</p>
+    <div class="bl-story-foot">
+      <a class="bl-source" href="https://blog.cloudflare.com/programmable-flow-protection-ga/" target="_blank" rel="noopener">Первоисточник: Cloudflare Blog <svg class="bl-icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="bl-verified"><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Проверено 16 декабря 2026</span>
+    </div>
+  </div>
+</article><!--/FEED-->
+      </div>
+      <aside class="bl-aside" aria-label="Подписка на дайджест">
+        <section class="bl-sub" aria-labelledby="sub-title">
+          <p class="bl-sub-time">09:00 МСК</p>
+          <h2 id="sub-title">Дайджест дня в Telegram</h2>
+          <p>Одно короткое сообщение каждое утро: главные проверенные новости, ссылки на первоисточники и практический вывод для бизнеса.</p>
+          <ul class="bl-sub-list">
+            <li><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Одно сообщение в день</li>
+            <li><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Только первоисточники</li>
+            <li><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Отписка одной командой</li>
+          </ul>
+          <a class="bl-btn bl-btn-primary" href="https://t.me/neuroslide_pro_bot?start=digest" target="_blank" rel="noopener"><svg class="bl-icon" aria-hidden="true"><use href="#i-send"/></svg>Подписаться в Telegram</a>
+          <div class="bl-sub-links">
+            <a href="/assets/blog/digest-reminder.ics" download><svg class="bl-icon" aria-hidden="true"><use href="#i-cal"/></svg>Напоминание в календарь</a>
+            <a href="/feed.xml" type="application/rss+xml"><svg class="bl-icon" aria-hidden="true"><use href="#i-rss"/></svg>RSS-лента</a>
+          </div>
+          <p class="bl-sub-note">Подписка открывается в Telegram-ассистенте <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">@neuroslide_pro_bot</a>. Храним только chat id и имя; <a href="/privacy.html">политика</a>.</p>
+        </section>
+      </aside>
     </div>
 
-    <div class="fin-services">
-      <article class="fin-svc fin-reveal">
-        <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag">Онлайн-запись</span></div>
-        <h3>Клиент записывается ночью</h3>
-        <p>Как устроена онлайн-запись для фотостудии и салона и почему заявки теряются в сообщениях ВК.</p>
-        <div class="in-card-foot"><span class="in-state">статус: <b>опубликовано</b></span><a class="fin-go" href="/blog/online-zapis/">Читать разбор <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </article>
+    <section class="bl-rules bl-rules-strip" aria-labelledby="rules-title">
+      <h2 id="rules-title">Как проверяем</h2>
+      <ol>
+        <li><b>Первоисточник.</b> Ссылка ведёт на официальный анонс, документацию или отчёт автора.</li>
+        <li><b>Дата и факт.</b> Указываем дату публикации и сверяем формулировки с текстом источника.</li>
+        <li><b>Без рекламы.</b> Не выдаём предположения за факты и не обещаем рост в процентах.</li>
+      </ol>
+    </section>
+  </div>
+</section>
 
-      <article class="fin-svc fin-reveal">
-        <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="in-tag">Telegram-боты</span></div>
-        <h3>Бот, который принимает заявки</h3>
-        <p>Сценарий диалога, уведомления и запуск: что бот берёт на себя, а что лучше оставить человеку.</p>
-        <div class="in-card-foot"><span class="in-state">статус: <b>опубликовано</b></span><a class="fin-go" href="/blog/telegram-bot-zapis/">Читать разбор <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </article>
-
-      <article class="fin-svc fin-reveal">
-        <div class="fin-svc-top"><span class="fin-svc-num">03</span><span class="in-tag">Аудит сайта</span></div>
-        <h3>12 проверок, которые влияют на заявки</h3>
-        <p>Что смотреть в первую очередь и как читать отчёт, чтобы не утонуть в абстрактных баллах.</p>
-        <div class="in-card-foot"><span class="in-state">статус: <b>опубликовано</b></span><a class="fin-go" href="/blog/audit-saita/">Читать разбор <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </article>
-
-      <article class="fin-svc fin-reveal">
-        <div class="fin-svc-top"><span class="fin-svc-num">04</span><span class="in-tag">Документы и Excel</span></div>
-        <h3>Документы → таблица</h3>
-        <p>PDF, DOCX, XLSX: что автоматизируется, что остаётся ручным и где проходят границы.</p>
-        <div class="in-card-foot"><span class="in-state">статус: <b>опубликовано</b></span><a class="fin-go" href="/blog/excel-dokumenty/">Читать разбор <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </article>
+<section class="bl-sec" id="articles" aria-labelledby="articles-title">
+  <div class="fin-wrap">
+    <div class="bl-sec-head">
+      <div>
+        <p class="bl-sec-num">02 / Разборы</p>
+        <h2 id="articles-title">Разборы без жаргона</h2>
+      </div>
+      <p class="bl-sec-lead">Практические статьи о том, где бизнес теряет заявки и время и что из этого можно автоматизировать.</p>
+    </div>
+    <div class="bl-articles">
+      <!--ARTICLES--><article class="bl-article-card">
+  <div class="bl-article-top"><span class="bl-tag">Онлайн-запись</span><span class="bl-read">5 минут чтения</span></div>
+  <h3 class="bl-article-title"><a href="/blog/online-zapis/">Онлайн-запись для фотостудии и салона: клиент записывается ночью</a></h3>
+  <p class="bl-article-desc">Где теряются заявки в переписке, что даёт выбор свободного слота и подтверждение в Telegram и какие границы у автоматизации.</p>
+  <div class="bl-article-foot">
+    <a class="bl-article-link" href="/blog/online-zapis/">Читать разбор <svg class="bl-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bl-article-cta" href="/demo/ny-record/">Демо онлайн-записи</a>
+  </div>
+</article>
+      <article class="bl-article-card">
+  <div class="bl-article-top"><span class="bl-tag">Ассистенты</span><span class="bl-read">5 минут чтения</span></div>
+  <h3 class="bl-article-title"><a href="/blog/telegram-bot-zapis/">Telegram-ассистент для записи клиентов: сценарий, уведомления, запуск</a></h3>
+  <p class="bl-article-desc">Какие четыре повторяющихся шага снимает ассистент с владельца, как устроен сценарий диалога и где проходят границы автоматизации.</p>
+  <div class="bl-article-foot">
+    <a class="bl-article-link" href="/blog/telegram-bot-zapis/">Читать разбор <svg class="bl-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bl-article-cta" href="/tools/#agent-lineup">Демо для 5 ниш</a>
+  </div>
+</article>
+      <article class="bl-article-card">
+  <div class="bl-article-top"><span class="bl-tag">Аудит</span><span class="bl-read">6 минут чтения</span></div>
+  <h3 class="bl-article-title"><a href="/blog/audit-saita/">Аудит сайта для малого бизнеса: 12 проверок, которые влияют на заявки</a></h3>
+  <p class="bl-article-desc">Не оценка в баллах, а список конкретных вещей, которые мешают клиенту найти сайт и оставить заявку: от индексации до скорости.</p>
+  <div class="bl-article-foot">
+    <a class="bl-article-link" href="/blog/audit-saita/">Читать разбор <svg class="bl-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bl-article-cta" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">Бесплатный аудит</a>
+  </div>
+</article>
+      <article class="bl-article-card">
+  <div class="bl-article-top"><span class="bl-tag">Документы</span><span class="bl-read">5 минут чтения</span></div>
+  <h3 class="bl-article-title"><a href="/blog/excel-dokumenty/">Документы в Excel: выгрузка данных из PDF, DOCX и XLSX</a></h3>
+  <p class="bl-article-desc">Как получить из файла таблицу, с которой можно работать: что автоматизируется, где нужна проверка человека и как считать стоимость ошибки.</p>
+  <div class="bl-article-foot">
+    <a class="bl-article-link" href="/blog/excel-dokumenty/">Читать разбор <svg class="bl-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="bl-article-cta" href="/tools/ks23/">КС-2 / КС-3 и сметы</a>
+  </div>
+</article><!--/ARTICLES-->
     </div>
   </div>
 </section>
 
-<section class="fin-sec" id="demo" aria-labelledby="demo-title">
+<section class="bl-sec bl-channels-sec" id="channels" aria-labelledby="channels-title">
   <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="demo-title">Сначала демо, потом деньги</h2>
-      <span class="fin-sec-num">02 / Демо</span>
-      <p class="fin-sec-lead">По каждой теме можно посмотреть рабочий пример или собрать демо под вашу нишу бесплатно, до оплаты.</p>
+    <div class="bl-sec-head">
+      <div>
+        <p class="bl-sec-num">03 / Связь</p>
+        <h2 id="channels-title">Все каналы и портфолио</h2>
+      </div>
+      <p class="bl-sec-lead">Где посмотреть работы, задать вопрос и заказать демо. Только рабочие ссылки.</p>
     </div>
-    <div class="fin-contact-actions">
-      <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-      <a class="fin-contact-ghost" href="/tools/">Демо и инструменты <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="bl-channels">
+      <a class="bl-channel" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">
+        <span class="bl-channel-name">Telegram Вячеслава</span>
+        <span class="bl-channel-desc">Вопросы, задачи, согласование</span>
+        <span class="bl-channel-handle">@VyacheslavAiDeryabin</span>
+      </a>
+      <a class="bl-channel" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">
+        <span class="bl-channel-name">Telegram-ассистент</span>
+        <span class="bl-channel-desc">Демо, заявки, дайджест дня</span>
+        <span class="bl-channel-handle">@neuroslide_pro_bot</span>
+      </a>
+      <a class="bl-channel" href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">
+        <span class="bl-channel-name">GitHub</span>
+        <span class="bl-channel-desc">Код, проекты и открытые примеры</span>
+        <span class="bl-channel-handle">Vyacheslav-Derybin</span>
+      </a>
+      <a class="bl-channel" href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">
+        <span class="bl-channel-name">Kwork</span>
+        <span class="bl-channel-desc">Профиль исполнителя и история заказов</span>
+        <span class="bl-channel-handle">neuroexpertai</span>
+      </a>
+      <a class="bl-channel" href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">
+        <span class="bl-channel-name">FL.ru</span>
+        <span class="bl-channel-desc">Профиль исполнителя и отзывы</span>
+        <span class="bl-channel-handle">slava-derjbin</span>
+      </a>
+      <a class="bl-channel" href="mailto:neuroexpertv.d@gmail.com">
+        <span class="bl-channel-name">Почта</span>
+        <span class="bl-channel-desc">Документы, сметы, коммерческие запросы</span>
+        <span class="bl-channel-handle">neuroexpertv.d@gmail.com</span>
+      </a>
+      <a class="bl-channel" href="/portfolio/">
+        <span class="bl-channel-name">Портфолио</span>
+        <span class="bl-channel-desc">Кейсы, демо и результаты работ</span>
+        <span class="bl-channel-handle">ai-deryabin.ru/portfolio</span>
+      </a>
+      <a class="bl-channel" href="/tools/">
+        <span class="bl-channel-name">Инструменты</span>
+        <span class="bl-channel-desc">Онлайн-запись, парсеры, сметы, КС-2/КС-3</span>
+        <span class="bl-channel-handle">ai-deryabin.ru/tools</span>
+      </a>
     </div>
+  </div>
+</section>
+
+<section class="bl-sec bl-final" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="bl-cta">
+      <div class="bl-cta-copy">
+        <h2 id="start-title">Есть задача с заявками, документами или рутиной?</h2>
+        <p>Начнём с аудита и бесплатного демо. Опишите, как сейчас устроен процесс: покажу, где теряются заявки и время, и что изменится после автоматизации. Демо до оплаты, затем договор и сопровождение.</p>
+      </div>
+      <div class="bl-cta-actions">
+        <a class="bl-btn bl-btn-primary" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg class="bl-icon" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="bl-btn bl-btn-outline" href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Написать Вячеславу</a>
+        <a class="bl-cta-link" href="/#prices">Цены и комплекты</a>
+      </div>
+    </div>
+    <p class="bl-legal">Материалы дайджеста: краткие обзоры публичных анонсов со ссылками на первоисточники. Мы не публикуем непроверенные данные и не даём торговых рекомендаций. <a href="/privacy.html">Политика обработки данных</a> и <a href="/terms.html">условия</a>.</p>
   </div>
 </section>
 
 </div><!-- /wf-sheet -->
-
-<section class="fin-sec" id="start" aria-labelledby="start-title">
-  <div class="fin-wrap">
-    <div class="fin-contact fin-reveal">
-      <p class="fin-contact-kicker">Лист 06 / Блог / разборы и демо</p>
-      <h2 id="start-title">Есть задача с заявками или записью?</h2>
-      <p class="fin-contact-lead">Опишите, как сейчас приходят клиенты: покажу, где именно теряются заявки, и что изменится после автоматизации.</p>
-      <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-        <a class="fin-contact-ghost" href="/tools/">Смотреть демо</a>
-      </div>
-      <div class="fin-contact-links">
-        <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">@VyacheslavAiDeryabin</a>
-        <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
-        <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
-        <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
-        <a href="/contacts/">Контакты</a>
-        <a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="fin-legal">Точная стоимость: после просмотра задачи, ориентиры в <a href="/#prices">общем прайсе</a>. Персональные данные из файлов не публикуются и не передаются третьим лицам.</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="fin-foot">
@@ -236,6 +437,7 @@ setTimeout(function () {
       <a href="/portfolio/">Портфолио</a>
       <a href="/tools/">Инструменты</a>
       <a href="/blog/">Блог</a>
+      <a href="/feed.xml">RSS</a>
       <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
       <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
     </div>
@@ -244,5 +446,7 @@ setTimeout(function () {
 </footer>
 
 <script src="/assets/design/page.js?v=20261210a" defer></script>
+<script src="/assets/blog/blog.js?v=20261216a" defer></script>
+<script src="/assets/agent/agent.js?v=20261216b" defer></script>
 </body>
 </html>

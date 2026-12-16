@@ -491,7 +491,7 @@ body[data-screen="kp"] #appHead,body[data-screen="demo"] #kpHead,body[data-scree
 <section class="kp-sec reveal" id="proof" hidden>
 <h2 tabindex="-1">Пруф: меню на iPhone</h2>
 <p class="sub">Запись экрана: пункты в меню есть, страницы не открываются.</p>
-<video class="proof" controls playsinline preload="metadata" src="proof.mp4" onerror="this.closest('section').hidden=true"></video>
+<video class="proof" controls playsinline preload="none" data-src="proof.mp4" onerror="this.closest('section').hidden=true"></video>
 </section>
 
 <section class="kp-sec reveal" id="offer">
@@ -523,10 +523,10 @@ body[data-screen="kp"] #appHead,body[data-screen="demo"] #kpHead,body[data-scree
 <p>Ниже два входа: рабочий пример и моё портфолио. Если откликнется — позвоните или ответьте на письмо.</p>
 <div class="about-me"><b>Коротко о подходе.</b> Сначала показываю, как это работает на ваших кадрах и вашем сценарии. Потом называю точную смету. Если не подойдёт — ничего не должны.</div>
 <p>С наступающим! Пусть декабрь будет спокойным, а заказов — много.</p>
-<div class="sign">Вячеслав Дерябин · веб-разработчик<small>+7 904 047-63-83 · vyacheslav-derybin.github.io</small></div>
+<div class="sign">Вячеслав Дерябин · веб-разработчик<small>+7 904 047-63-83 · ai-deryabin.ru</small></div>
 <div class="final-cta">
 <a class="btn" href="#/demo" data-go="demo">Демо приложения →</a>
-<a class="btn ghost" href="https://vyacheslav-derybin.github.io/neuroexpert-vitrina/" target="_blank" rel="noopener noreferrer">Моё портфолио ↗</a>
+<a class="btn ghost" href="https://ai-deryabin.ru/" target="_blank" rel="noopener noreferrer">Моё портфолио ↗</a>
 </div>
 <p class="phone">Или просто позвоните: <a href="tel:+79040476383">+7 904 047-63-83</a></p>
 <p class="disclaim">Приложенный пример — демонстрационный концепт интерфейса, не официальный сайт детской фотостудии ГРАННАТ. Кадры в примере заменены авторскими иллюстрациями, фотографии клиентов не используются. Оплата имитируется.</p>
@@ -940,7 +940,7 @@ let seen=false;try{seen=sessionStorage.getItem('grannat_env')==='1'}catch(x){}
 if(seen)env.classList.add('done');else{env.querySelectorAll('.cards i').forEach((n,k)=>{n.style.backgroundImage=`url('${src(k)}')`});try{sessionStorage.setItem('grannat_env','1')}catch(x){}}
 document.querySelectorAll('[data-filter],[data-sort]').forEach(b=>{const on=b.dataset.filter===S.filter||b.dataset.sort===S.sort;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
 if(S.filter==='new')S.filter='all';seedOrders();applyToggles();if(S.unlocked||S.guest)revealApp(S.unlocked?'code':'guest',true);
-fetch('proof.mp4',{method:'HEAD'}).then(r=>{if(r.ok){const p=$('#proof');if(p)p.hidden=false}}).catch(()=>{});
+/* proof.mp4 ещё не добавлен: секция остаётся скрытой, лишний 404 не запрашиваем. */
 observe();route();
 try{if(sessionStorage.getItem('grannat_cookie')!=='1')$('#cookie').hidden=false}catch(x){$('#cookie').hidden=false}
 })();

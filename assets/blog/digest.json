@@ -1,0 +1,104 @@
+{
+  "updated": "2026-12-16",
+  "issue": "2026-12-16",
+  "dateLabel": "16 декабря 2026",
+  "issueTime": "09:00 МСК",
+  "items": [
+    {
+      "id": "openai-enterprise-ai-2027",
+      "category": "business",
+      "date": "2026-12-15",
+      "title": "OpenAI: корпоративный ИИ за год вырос больше чем вдвое, разрыв между компаниями увеличивается",
+      "summary": "Корпоративное использование ИИ за 2026 год выросло более чем вдвое, агенты распространились по отраслям; разрыв между передовыми и остальными компаниями растёт.",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/enterprise-ai-in-2027",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "github-kimi-k3-1-pro",
+      "category": "tools",
+      "date": "2026-12-15",
+      "title": "В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки",
+      "summary": "Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.",
+      "source": {
+        "name": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "github-copilot-computer-use",
+      "category": "agents",
+      "date": "2026-12-15",
+      "title": "GitHub Copilot в облачных сессиях научился запускать приложения и работать с интерфейсом",
+      "summary": "Copilot в облачных сессиях получил computer use: запускает и отлаживает приложения в песочнице, работает с окнами и браузером, присылает скриншоты и видео.",
+      "source": {
+        "name": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "google-gemini-4-science",
+      "category": "models",
+      "date": "2026-12-15",
+      "title": "Google показала, как Gemini 4 ускоряет научные исследования в Antigravity",
+      "summary": "Gemini 4 в Google Antigravity ускоряет квантовые расчёты, симуляции и белковый дизайн; в бесплатном пилоте уже более 10 тысяч исследователей.",
+      "source": {
+        "name": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "google-atlas-60m",
+      "category": "business",
+      "date": "2026-12-15",
+      "title": "Google разобрала 60 млн ИИ-взаимодействий: доступ в интернет важнее спроса",
+      "summary": "Google проанализировала 60 млн обезличенных ИИ-взаимодействий из 151 страны: главный барьер распространения: доступ к интернету, а не спрос.",
+      "source": {
+        "name": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "hf-diffusers-js",
+      "category": "tools",
+      "date": "2026-12-15",
+      "title": "Hugging Face выпустила Diffusers.js: генерация изображений, видео и музыки прямо в браузере",
+      "summary": "Diffusers.js запускает восемь семейств диффузионных моделей локально в браузере через WebGPU: изображения, видео и музыка без сервера и API-ключа.",
+      "source": {
+        "name": "Hugging Face",
+        "url": "https://huggingface.co/blog/diffusersjs",
+        "published": "2026-12-15"
+      }
+    },
+    {
+      "id": "openai-skydive",
+      "category": "agents",
+      "date": "2026-12-14",
+      "title": "OpenAI показала Skydive: ChatGPT видит экран Mac и выполняет действия в реальном времени",
+      "summary": "ChatGPT получил режим Skydive: видит экран Mac и выполняет действия в реальном времени под контролем пользователя.",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive",
+        "published": "2026-12-14"
+      }
+    },
+    {
+      "id": "cloudflare-pfp-ga",
+      "category": "infra",
+      "date": "2026-12-14",
+      "title": "Cloudflare открыла общий доступ к Programmable Flow Protection для защиты UDP-трафика",
+      "summary": "Cloudflare вывела Programmable Flow Protection в общий доступ: фильтрация UDP-трафика программируется на C и исполняется на сети провайдера.",
+      "source": {
+        "name": "Cloudflare Blog",
+        "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+        "published": "2026-12-14"
+      }
+    }
+  ]
+}

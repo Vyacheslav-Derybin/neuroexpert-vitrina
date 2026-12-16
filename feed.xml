@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Блог Вячеслава Дерябина: ИИ и автоматизация</title>
+    <link>https://ai-deryabin.ru/blog/</link>
+    <atom:link href="https://ai-deryabin.ru/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Проверенные новости ИИ и автоматизации со ссылками на первоисточники и практические разборы для бизнеса.</description>
+    <language>ru</language>
+    <lastBuildDate>Wed, 16 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <item>
+      <title>OpenAI: корпоративный ИИ за год вырос больше чем вдвое, разрыв между компаниями увеличивается</title>
+      <link>https://openai.com/index/enterprise-ai-in-2027</link>
+      <guid isPermaLink="true">https://openai.com/index/enterprise-ai-in-2027</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Бизнес и рынок</category>
+      <description>Корпоративное использование ИИ за 2026 год выросло более чем вдвое, агенты распространились по отраслям; разрыв между передовыми и остальными компаниями растёт. Первоисточник: OpenAI (https://openai.com/index/enterprise-ai-in-2027). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки</title>
+      <link>https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/</link>
+      <guid isPermaLink="true">https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Инструменты</category>
+      <description>Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора. Первоисточник: GitHub Changelog (https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>GitHub Copilot в облачных сессиях научился запускать приложения и работать с интерфейсом</title>
+      <link>https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/</link>
+      <guid isPermaLink="true">https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>ИИ-агенты</category>
+      <description>Copilot в облачных сессиях получил computer use: запускает и отлаживает приложения в песочнице, работает с окнами и браузером, присылает скриншоты и видео. Первоисточник: GitHub Changelog (https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>Google показала, как Gemini 4 ускоряет научные исследования в Antigravity</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/</link>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Модели и исследования</category>
+      <description>Gemini 4 в Google Antigravity ускоряет квантовые расчёты, симуляции и белковый дизайн; в бесплатном пилоте уже более 10 тысяч исследователей. Первоисточник: Google DeepMind (https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>Google разобрала 60 млн ИИ-взаимодействий: доступ в интернет важнее спроса</title>
+      <link>https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/</link>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Бизнес и рынок</category>
+      <description>Google проанализировала 60 млн обезличенных ИИ-взаимодействий из 151 страны: главный барьер распространения: доступ к интернету, а не спрос. Первоисточник: Google (https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>Hugging Face выпустила Diffusers.js: генерация изображений, видео и музыки прямо в браузере</title>
+      <link>https://huggingface.co/blog/diffusersjs</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/diffusersjs</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Инструменты</category>
+      <description>Diffusers.js запускает восемь семейств диффузионных моделей локально в браузере через WebGPU: изображения, видео и музыка без сервера и API-ключа. Первоисточник: Hugging Face (https://huggingface.co/blog/diffusersjs). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>OpenAI показала Skydive: ChatGPT видит экран Mac и выполняет действия в реальном времени</title>
+      <link>https://openai.com/index/meet-skydive</link>
+      <guid isPermaLink="true">https://openai.com/index/meet-skydive</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>ИИ-агенты</category>
+      <description>ChatGPT получил режим Skydive: видит экран Mac и выполняет действия в реальном времени под контролем пользователя. Первоисточник: OpenAI (https://openai.com/index/meet-skydive). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>Cloudflare открыла общий доступ к Programmable Flow Protection для защиты UDP-трафика</title>
+      <link>https://blog.cloudflare.com/programmable-flow-protection-ga/</link>
+      <guid isPermaLink="true">https://blog.cloudflare.com/programmable-flow-protection-ga/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Инфраструктура</category>
+      <description>Cloudflare вывела Programmable Flow Protection в общий доступ: фильтрация UDP-трафика программируется на C и исполняется на сети провайдера. Первоисточник: Cloudflare Blog (https://blog.cloudflare.com/programmable-flow-protection-ga/). Проверено 16 декабря 2026.</description>
+    </item>
+    <item>
+      <title>Онлайн-запись для фотостудии и салона: клиент записывается ночью</title>
+      <link>https://ai-deryabin.ru/blog/online-zapis/</link>
+      <guid isPermaLink="true">https://ai-deryabin.ru/blog/online-zapis/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Онлайн-запись</category>
+      <description>Где теряются заявки в переписке, что даёт выбор свободного слота и подтверждение в Telegram и какие границы у автоматизации.</description>
+    </item>
+    <item>
+      <title>Telegram-ассистент для записи клиентов: сценарий, уведомления, запуск</title>
+      <link>https://ai-deryabin.ru/blog/telegram-bot-zapis/</link>
+      <guid isPermaLink="true">https://ai-deryabin.ru/blog/telegram-bot-zapis/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Ассистенты</category>
+      <description>Какие четыре повторяющихся шага снимает ассистент с владельца, как устроен сценарий диалога и где проходят границы автоматизации.</description>
+    </item>
+    <item>
+      <title>Аудит сайта для малого бизнеса: 12 проверок, которые влияют на заявки</title>
+      <link>https://ai-deryabin.ru/blog/audit-saita/</link>
+      <guid isPermaLink="true">https://ai-deryabin.ru/blog/audit-saita/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Аудит</category>
+      <description>Не оценка в баллах, а список конкретных вещей, которые мешают клиенту найти сайт и оставить заявку: от индексации до скорости.</description>
+    </item>
+    <item>
+      <title>Документы в Excel: выгрузка данных из PDF, DOCX и XLSX</title>
+      <link>https://ai-deryabin.ru/blog/excel-dokumenty/</link>
+      <guid isPermaLink="true">https://ai-deryabin.ru/blog/excel-dokumenty/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Документы</category>
+      <description>Как получить из файла таблицу, с которой можно работать: что автоматизируется, где нужна проверка человека и как считать стоимость ошибки.</description>
+    </item>
+  </channel>
+</rss>
