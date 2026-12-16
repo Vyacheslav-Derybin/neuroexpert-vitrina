@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Парсер прайсов поставщиков: данные с сайтов в Excel</title>
-<meta name="description" content="Парсер прайсов поставщиков: собирает каталоги и прайсы с открытых сайтов в Excel или CSV с колонкой источника, без дублей. Демо до оплаты.">
+<title>Парсеры данных для бизнеса: 5 ниш с демо и выгрузкой CSV</title>
+<meta name="description" content="Парсеры данных для маркетплейсов, тендеров, прайс-листов поставщиков, контактов компаний и отзывов. 5 примеров с поиском, фильтрами, сортировкой и выгрузкой CSV. Демо до оплаты.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://ai-deryabin.ru/tools/parser/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Парсер прайсов поставщиков: данные с сайтов в Excel">
-<meta property="og:description" content="Каталоги и прайсы с открытых сайтов — в Excel или CSV с колонкой источника и без дублей.">
+<meta property="og:title" content="Парсеры данных для бизнеса: 5 ниш с демо и выгрузкой CSV">
+<meta property="og:description" content="Цены на маркетплейсах, тендеры, прайсы поставщиков, контакты компаний и отзывы — 5 примеров парсеров с живым фильтром и выгрузкой CSV.">
 <meta property="og:url" content="https://ai-deryabin.ru/tools/parser/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,9 +17,10 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Парсер прайсов поставщиков: данные с сайтов в Excel">
-<meta name="twitter:description" content="Каталоги и прайсы с открытых сайтов — в Excel или CSV с колонкой источника и без дублей.">
+<meta name="twitter:title" content="Парсеры данных для бизнеса: 5 ниш с демо и выгрузкой CSV">
+<meta name="twitter:description" content="Цены на маркетплейсах, тендеры, прайсы поставщиков, контакты компаний и отзывы — 5 примеров парсеров с живым фильтром и CSV.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og.jpg">
+<meta name="author" content="Вячеслав Дерябин">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#eff1f4">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,13 +29,44 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-/* Hallmark / checked: 2026-12-11 / genre: technical / surface: absolute
+/* Hallmark / checked: 2026-12-16 / genre: technical / surface: absolute
  * inline guard layer: focus ring, horizontal containment, press states */
 html, body { overflow-x: clip; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-/* панель инструмента в теме листа */
+
+/* Парсеры: переключатель ниш и демо-таблица в стиле витрины */
+.pr-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.pr-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 68px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid var(--frame-line);
+  border-radius: var(--r);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.pr-tab b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+.pr-tab small { font-family: var(--fm); font-size: 10.5px; color: var(--ink-3); line-height: 1.3; }
+.pr-tab:hover { border-color: var(--frame-strong); transform: translateY(-2px); }
+.pr-tab[aria-selected="true"] {
+  border-color: var(--frame-strong);
+  background: var(--panel);
+  box-shadow: var(--frame-aura);
+}
 .dm { border: var(--bw-frame) solid var(--frame); background: var(--panel); border-radius: var(--r); box-shadow: var(--frame-shadow), var(--shadow-m); }
 .dm-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 0; }
 .dm-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 10px; background: var(--frame-soft); color: var(--blue-deep); }
@@ -42,21 +74,20 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .fin-sec .dm-head h2 { margin: 0 0 4px; font-family: var(--fd); font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 .dm-sub { margin: 0; font-family: var(--fm); font-size: 11px; color: var(--ink-3); }
 .dm-head > div { min-width: 0; }
-@media (max-width: 560px) { .dm-head .dm-tag { display: none; } .fin-sec .dm-head h2 { font-size: 15px; } }
 .dm-tag { margin-left: auto; flex: none; display: inline-flex; padding: 4px 8px; font-family: var(--fm); font-size: 10.5px; font-weight: 600; color: var(--blue-deep); border: 1px solid var(--frame-line); border-radius: var(--r-pill); white-space: nowrap; }
 .dm-body { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
 .dm-body > p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
 .dbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .dq { flex: 1 1 190px; min-width: 0; padding: 12px 16px; background: var(--white); border: 1.5px solid var(--frame-line); border-radius: 999px; font-size: 15px; color: var(--ink); }
 .dq:focus { outline: 2px solid var(--frame-strong); outline-offset: 1px; }
-.dsel { padding: 12px; background: var(--white); border: 1.5px solid var(--frame-line); border-radius: 999px; font-size: 15px; color: var(--ink); }
+.dsel { padding: 12px; background: var(--white); border: 1.5px solid var(--frame-line); border-radius: 999px; font-size: 15px; color: var(--ink); max-width: 100%; }
 .dchips { display: flex; gap: 8px; flex-wrap: wrap; }
 .dchip { min-height: 30px; padding: 0 12px; border: 1.5px solid var(--frame-line); border-radius: 999px; background: var(--panel); font-family: var(--fm); font-size: 11.5px; color: var(--ink-2); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease); }
 .dchip:hover { border-color: var(--frame-strong); color: var(--ink); }
 .dchip.is-on { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
-.dtablewrap { max-height: 302px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--steel) transparent; border: 1px solid var(--frame-line); border-radius: 14px; background: var(--white); }
-.dgrid { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 0; }
-.dgrid th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 12px; font-family: var(--fm); font-weight: 500; font-size: 11px; color: var(--ink-3); background: color-mix(in srgb, var(--paper-2) 70%, var(--white)); border-bottom: 1px solid var(--frame-line); }
+.dtablewrap { max-height: 410px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--steel) transparent; border: 1px solid var(--frame-line); border-radius: 14px; background: var(--white); }
+.dgrid { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
+.dgrid th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 12px; font-family: var(--fm); font-weight: 500; font-size: 11px; color: var(--ink-3); background: color-mix(in srgb, var(--paper-2) 70%, var(--white)); border-bottom: 1px solid var(--frame-line); white-space: nowrap; }
 .dgrid td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .dgrid tbody tr:last-child td { border: 0; }
 .dgrid tbody tr:hover td { background: var(--paper-2); }
@@ -64,21 +95,36 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .dgrid .src { color: var(--ink-3); font-family: var(--fm); font-size: 11.5px; white-space: nowrap; }
 .dst { display: inline-block; font-family: var(--fm); font-size: 11px; font-weight: 600; line-height: 1.6; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .dst.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
-.dst.w { background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--amber-deep); }
+.dst.warn { background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--amber-deep); }
+.dst.bad { background: var(--danger-bg); color: var(--danger); }
 .dgrid mark { background: color-mix(in srgb, var(--blue) 20%, transparent); color: inherit; padding: 0 1px; }
-.sortable { cursor: pointer; }
+.sortable { cursor: pointer; user-select: none; }
+.sortable:hover, .sortable:focus-visible { color: var(--blue-deep); }
 .no-price { color: var(--amber-deep); }
 .dempty { padding: 24px 12px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
 .dfoot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); }
-.dfoot b { color: var(--ink); font-weight: 600; }
 .dfoot-act { display: flex; gap: 8px; flex-wrap: wrap; }
-.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 20px; border: 1.5px solid var(--frame); border-radius: 999px; background: var(--panel); color: var(--ink); font-weight: 600; font-size: 13.5px; box-shadow: var(--frame-shadow); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 20px; border: 1.5px solid var(--frame); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; font-size: 13.5px; box-shadow: var(--frame-shadow); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
 .b:hover { background: var(--blue-deep); border-color: var(--frame-strong); color: var(--white); }
 .b.pri { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
 .b.pri:hover { background: var(--blue); border-color: var(--blue); }
+.pr-note { margin: 0; padding-top: 12px; border-top: 1px dashed var(--frame-line); font-family: var(--fm); font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
+@media (max-width: 980px) {
+  .pr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pr-tabs { grid-template-columns: 1fr 1fr; }
+  .pr-tab { min-height: 60px; padding: 10px 12px; }
+  .dm-head .dm-tag { display: none; }
+  .fin-sec .dm-head h2 { font-size: 15px; }
+  .dm-head { padding: 16px 16px 0; }
+  .dm-body { padding: 14px 16px 16px; }
+  .dfoot-act { width: 100%; }
+  .dfoot-act .b { flex: 1; }
+}
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261211a">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
 <script>
@@ -138,60 +184,145 @@ setTimeout(function () {
 
 <section class="in-hero" aria-labelledby="parser-title">
   <div class="fin-wrap in-hero-in">
-    <span class="fin-sec-num">Парсер прайса / 02</span>
-    <h1 class="in-title" id="parser-title">Умный парсер прайса</h1>
-    <p class="in-lead">Строки из каталогов поставщиков: поиск по словам, категория, отсев дублей и позиций без цены. CSV собирается из того, что видно на экране.</p>
+    <span class="fin-sec-num">Парсеры данных / 02</span>
+    <h1 class="in-title" id="parser-title">Парсеры данных для бизнеса: 5 примеров</h1>
+    <p class="in-lead">Собираем нужные данные с открытых сайтов, каталогов и API: цены конкурентов на маркетплейсах, тендеры, прайс-листы поставщиков, контакты компаний и отзывы. Выберите нишу и попробуйте поиск, фильтры и выгрузку CSV.</p>
     <ul class="fin-chips" aria-label="Возможности">
+      <li>5 ниш</li>
       <li>тестовые данные</li>
-      <li>поиск по словам</li>
-      <li>дедупликация</li>
-      <li>CSV</li>
+      <li>поиск и фильтры</li>
+      <li>сортировка</li>
+      <li>выгрузка CSV</li>
     </ul>
     <div class="fin-contact-actions">
       <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-      <a class="fin-contact-ghost" href="#d-parser">К инструменту <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-contact-ghost" href="#demo">К демо <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 
   <div class="fin-wrap">
     <div class="fin-sheetline">
-      <span>Лист 04 / Инструменты / Парсер</span>
+      <span>Лист 04 / Инструменты / Парсеры</span>
       <span>56.3269° N / 44.0959° E</span>
       <span>Нижний Новгород</span>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" aria-label="Инструмент: парсер прайса">
+<section class="fin-sec" id="demo" aria-labelledby="demo-title">
   <div class="fin-wrap">
-<div class="dm fin-reveal" id="d-parser">
-<div class="dm-head">
-<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h7"/><circle cx="17" cy="16" r="3.2"/><path d="m19.4 18.4 2 2"/></svg></span>
-<div><h2>Живой фильтр прайса</h2><p class="dm-sub">Сбор, чистка, дедупликация, выгрузка</p></div>
-<span class="dm-tag">412 строк в демо</span>
-</div>
-<div class="dm-body">
-<p>Попробуйте: введите слово, выберите категорию, счётчик строк и CSV обновятся под выборку.</p>
-<div class="dbar">
-<input id="dq" class="dq" type="search" placeholder="Например: арматура, 12" aria-label="Поиск по строкам">
-<select id="dcat" class="dsel" aria-label="Категория"><option value="">Все категории</option><option>Арматура</option><option>Профнастил</option><option>Пиломатериалы</option><option>Блоки</option><option>Цемент и смеси</option><option>Сетка</option><option>Утеплитель</option><option>Кабель</option></select>
-</div>
-<div class="dchips">
-<button class="dchip is-on" type="button" data-flag="price" aria-pressed="true">только с ценой</button>
-<button class="dchip is-on" type="button" data-flag="dedupe" aria-pressed="true">убрать дубли</button>
-<button class="dchip" type="button" data-flag="suspect" aria-pressed="false">только спорные</button>
-</div>
-<div class="dtablewrap"><table class="dgrid">
-<thead><tr><th>Позиция</th><th>Категория</th><th class="num" id="dsortp" title="Сортировать по цене">Цена ↕</th><th>Источник</th><th>Статус</th></tr></thead>
-<tbody id="drows"></tbody>
-</table></div>
-<div class="dfoot"><span id="dcnt">Строк: 0 из 412</span><div class="dfoot-act"><button class="b sm pri" id="dcsv" type="button">Скачать CSV</button><button class="b sm" id="dreset" type="button">Сбросить</button></div></div>
-</div>
-</div>
+    <div class="fin-sec-head">
+      <h2 id="demo-title">5 парсеров: попробуйте в таблице</h2>
+      <span class="fin-sec-num">01 / Демо</span>
+      <p class="fin-sec-lead">Переключайте ниши: колонки, фильтры и примеры данных меняются. Это рабочее демо на тестовых данных: поиск, фильтры, сортировка и выгрузка CSV работают прямо в браузере.</p>
+    </div>
+
+    <div class="pr-tabs" id="pr-tabs" role="tablist" aria-label="Ниши парсеров"></div>
+
+    <div class="dm fin-reveal" id="d-parser">
+      <div class="dm-head">
+        <span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h7"/><circle cx="17" cy="16" r="3.2"/><path d="m19.4 18.4 2 2"/></svg></span>
+        <div>
+          <h2 id="pr-title">Мониторинг цен на маркетплейсах</h2>
+          <p class="dm-sub" id="pr-sub">Wildberries и Ozon: цены, рейтинг, отзывы, остатки конкурентов</p>
+        </div>
+        <span class="dm-tag" id="pr-badge">12 строк в демо</span>
+      </div>
+      <div class="dm-body">
+        <p id="pr-desc">Кому: селлеры и магазины. Сравнивайте цены и наличие конкурентов по категориям, выгружайте выборку в CSV.</p>
+        <div class="dbar">
+          <input id="dq" class="dq" type="search" placeholder="Например: куртка, термос" aria-label="Поиск по строкам">
+          <select id="dsel" class="dsel" aria-label="Фильтр по категории"></select>
+        </div>
+        <div class="dchips" id="dchips"></div>
+        <div class="dtablewrap"><table class="dgrid">
+          <thead id="dhead"></thead>
+          <tbody id="drows"></tbody>
+        </table></div>
+        <div class="dfoot">
+          <span id="dcnt">Строк: 0</span>
+          <div class="dfoot-act">
+            <button class="b sm pri" id="dcsv" type="button">Скачать CSV</button>
+            <button class="b sm" id="dreset" type="button">Сбросить</button>
+          </div>
+        </div>
+        <p class="pr-note">Демо: данные тестовые, реальный парсер собирает только открытые данные без персональных данных и с учётом правил источников. Формат, источники и расписание согласуем до запуска.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-</div><!-- /wf-sheet -->
+<section class="fin-sec" id="how" aria-labelledby="how-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="how-title">Как это работает</h2>
+      <span class="fin-sec-num">02 / Процесс</span>
+      <p class="fin-sec-lead">От открытых источников до готовой таблицы: собираем, чистим и отдаём в удобном формате.</p>
+    </div>
+
+    <ol class="fin-process">
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 01</span>
+        <h3>Собираем данные</h3>
+        <p>Открытые страницы, каталоги и API по вашим ключевым словам, городам и категориям.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 02</span>
+        <h3>Чистим и проверяем</h3>
+        <p>Убираем дубли и пустые строки, отмечаем спорные позиции и сохраняем источник.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 03</span>
+        <h3>Выгружаем</h3>
+        <p>Excel, CSV или Google Sheets: структура колонок под вашу задачу, без лишнего шума.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 04</span>
+        <h3>Запускаем по расписанию</h3>
+        <p>Парсер обновляет данные по графику и присылает отчёт или изменения в Telegram или на почту.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fin-sec" id="scope" aria-labelledby="scope-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="scope-title">Что входит в работу</h2>
+      <span class="fin-sec-num">03 / Состав</span>
+      <p class="fin-sec-lead">Сначала показываю выборку на вашей задаче, потом согласуем формат и регулярность.</p>
+    </div>
+
+    <div class="fin-verify in-stack-rows fin-reveal">
+      <div class="fin-price-row"><span><strong>Сбор данных.</strong> С открытых сайтов, каталогов и открытых API по вашим ключевым словам, регионам и категориям.</span><b>открытые источники</b></div>
+      <div class="fin-price-row"><span><strong>Чистка и дедупликация.</strong> Единые колонки, удаление дублей и пустых значений, отметка спорных цен и позиций.</span><b>Excel / CSV</b></div>
+      <div class="fin-price-row"><span><strong>Регулярный запуск.</strong> Обновление по расписанию, сравнение с прошлым прогоном, уведомления об изменениях.</span><b>Telegram / почта</b></div>
+      <div class="fin-price-row"><span><strong>Безопасность и правила.</strong> Только открытые данные, без персональных данных и обхода защит; состав и периодичность согласуем заранее.</span><b>аккуратно</b></div>
+      <p class="fin-verify-note">Демо выше — тестовые данные. В реальной работе источники и объём фиксируются до старта, чтобы не было сюрпризов по срокам и стоимости.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить задачу</a>
+        <a class="fin-contact-ghost" href="/tools/">Другие инструменты <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact fin-reveal">
+      <p class="fin-contact-kicker">Лист 04 / Инструменты / Парсеры данных</p>
+      <h2 id="start-title">Нужен парсер под вашу нишу — покажу пример до оплаты</h2>
+      <p class="fin-contact-lead">Опишите задачу: какие данные нужны и зачем. Соберу демо-выборку по вашей теме, покажу колонки, фильтры и формат выгрузки. Если задача не моя — скажу прямо.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-contact-ghost" href="/tools/">Другие демо <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="fin-legal">Примеры на странице — тестовые данные для демонстрации интерфейса. Сроки и стоимость зависят от источников и объёма, фиксируются до старта.</p>
+    </div>
+  </div>
+</section>
+
+</div>
 </main>
 
 <footer class="fin-foot">
@@ -202,129 +333,463 @@ setTimeout(function () {
       <a href="/portfolio/">Портфолио</a>
       <a href="/tools/">Инструменты</a>
       <a href="/blog/">Блог</a>
-      <a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
       <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
     </div>
-    <span class="fin-foot-meta"><span>Лист 04 / Инструменты / Парсер</span><span>56.3269° N / 44.0959° E</span></span>
+    <span class="fin-foot-meta"><span>Лист 04 / Инструменты / Парсеры</span><span>56.3269° N / 44.0959° E</span></span>
   </div>
 </footer>
 
+<script src="/assets/design/page.js?v=20261210a" defer></script>
 <script>
-(function(){
-  /* ---------- парсер прайса ---------- */
-  var data = [
-    {name:"Арматура А500С Ø12",cat:"Арматура",price:52000,unit:"т",src:"pricelist/arm-12",st:"ok"},
-    {name:"Арматура А500С Ø16",cat:"Арматура",price:51400,unit:"т",src:"pricelist/arm-16",st:"ok"},
-    {name:"Арматура А500С Ø12",cat:"Арматура",price:52400,unit:"т",src:"site2/arm-12",st:"dupe",note:"цена +0,8%"},
-    {name:"Профнастил С-21 0,5 мм",cat:"Профнастил",price:780,unit:"м²",src:"pricelist/prof-21",st:"ok"},
-    {name:"Профнастил НС-35 0,5 мм",cat:"Профнастил",price:910,unit:"м²",src:"pricelist/prof-35",st:"ok"},
-    {name:"Профнастил С-21 0,5 мм",cat:"Профнастил",price:780,unit:"м²",src:"site3/prof-21",st:"dupe"},
-    {name:"Доска обрезная 50×150",cat:"Пиломатериалы",price:14500,unit:"м³",src:"pricelist/doska",st:"ok"},
-    {name:"Брус 100×100",cat:"Пиломатериалы",price:null,unit:"м³",src:"pricelist/brus",st:"w",note:"цена по запросу"},
-    {name:"Пеноблок D500 600×300×200",cat:"Блоки",price:4900,unit:"м³",src:"pricelist/peno",st:"ok"},
-    {name:"Газоблок D400 600×250×300",cat:"Блоки",price:5350,unit:"м³",src:"site2/gaz-400",st:"ok"},
-    {name:"Цемент М500, 50 кг",cat:"Цемент и смеси",price:460,unit:"меш",src:"pricelist/cement",st:"ok"},
-    {name:"Цемент М500, 50 кг",cat:"Цемент и смеси",price:455,unit:"меш",src:"site4/cement",st:"dupe",note:"цена −1,1%"},
-    {name:"Сетка кладочная 50×50×3",cat:"Сетка",price:3200,unit:"лист",src:"pricelist/setka",st:"ok"},
-    {name:"Сетка сварная 100×100×4",cat:"Сетка",price:4100,unit:"лист",src:"site2/setka-100",st:"ok"},
-    {name:"Утеплитель минвата 100 мм",cat:"Утеплитель",price:null,unit:"м²",src:"pricelist/utep",st:"w",note:"цена по запросу"},
-    {name:"Кабель ВВГ 3×2,5",cat:"Кабель",price:98,unit:"м",src:"pricelist/vvg",st:"ok"}
-  ];
-  var tbody = document.getElementById("drows");
-  var q = document.getElementById("dq");
-  var cat = document.getElementById("dcat");
-  var cnt = document.getElementById("dcnt");
-  var sortAsc = null;
-  var flags = { price:true, dedupe:true, suspect:false };
+(function () {
+  "use strict";
 
-  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function money(p){ return p.toLocaleString("ru-RU") + " ₽"; }
-  function tokens(){
-    return q.value.toLowerCase().split(/[,\s]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+  var PARSERS = [
+    {
+      id: "marketplace",
+      tab: "Маркетплейсы",
+      tabSub: "WB и Ozon: цены",
+      title: "Мониторинг цен на маркетплейсах",
+      sub: "Wildberries и Ozon: цены, рейтинг, отзывы, остатки конкурентов",
+      desc: "Кому: селлеры и магазины. Сравнивайте цены и наличие конкурентов по категориям, выгружайте выборку в CSV.",
+      placeholder: "Например: куртка, термос",
+      columns: [
+        { key: "name", label: "Товар", type: "text" },
+        { key: "category", label: "Категория", type: "text" },
+        { key: "mp", label: "МП", type: "mono" },
+        { key: "price", label: "Цена", type: "price", sortable: true },
+        { key: "rating", label: "Рейтинг", type: "rating", sortable: true },
+        { key: "reviews", label: "Отзывы", type: "num", sortable: true },
+        { key: "status", label: "Наличие", type: "status" }
+      ],
+      searchKeys: ["name", "category", "mp", "status"],
+      filter: { key: "category", label: "Все категории", options: ["Одежда", "Дом", "Электроника", "Красота"] },
+      flags: [
+        { key: "instock", label: "только в наличии", default: false, pred: function (r) { return r.status !== "Нет"; } },
+        { key: "rate", label: "рейтинг 4.5+", default: false, pred: function (r) { return r.rating >= 4.5; } },
+        { key: "many", label: "отзывов 500+", default: false, pred: function (r) { return r.reviews >= 500; } }
+      ],
+      rows: [
+        { name: "Куртка зимняя оверсайз", category: "Одежда", mp: "WB", price: 5490, rating: 4.8, reviews: 1240, status: "В наличии", statusTone: "ok" },
+        { name: "Куртка зимняя оверсайз", category: "Одежда", mp: "Ozon", price: 5290, rating: 4.7, reviews: 860, status: "В наличии", statusTone: "ok" },
+        { name: "Термос 500 мл нержавейка", category: "Дом", mp: "WB", price: 1290, rating: 4.6, reviews: 3120, status: "Мало", statusTone: "warn" },
+        { name: "Термос 500 мл нержавейка", category: "Дом", mp: "Ozon", price: 1190, rating: 4.5, reviews: 2140, status: "В наличии", statusTone: "ok" },
+        { name: "Наушники TWS с шумоподавлением", category: "Электроника", mp: "WB", price: 3990, rating: 4.4, reviews: 540, status: "В наличии", statusTone: "ok" },
+        { name: "Наушники TWS с шумоподавлением", category: "Электроника", mp: "Ozon", price: 4290, rating: 4.3, reviews: 410, status: "Нет", statusTone: "bad" },
+        { name: "Крем для рук с пантенолом", category: "Красота", mp: "WB", price: 390, rating: 4.9, reviews: 2870, status: "В наличии", statusTone: "ok" },
+        { name: "Крем для рук с пантенолом", category: "Красота", mp: "Ozon", price: 410, rating: 4.8, reviews: 1650, status: "В наличии", statusTone: "ok" },
+        { name: "Толстовка флисовая", category: "Одежда", mp: "WB", price: 2790, rating: 4.5, reviews: 720, status: "Мало", statusTone: "warn" },
+        { name: "Толстовка флисовая", category: "Одежда", mp: "Ozon", price: 2650, rating: 4.6, reviews: 390, status: "В наличии", statusTone: "ok" },
+        { name: "Органайзер для кухни", category: "Дом", mp: "WB", price: 890, rating: 4.3, reviews: 145, status: "В наличии", statusTone: "ok" },
+        { name: "Органайзер для кухни", category: "Дом", mp: "Ozon", price: 990, rating: 4.2, reviews: 98, status: "В наличии", statusTone: "ok" }
+      ]
+    },
+    {
+      id: "tenders",
+      tab: "Тендеры",
+      tabSub: "госзакупки и НМЦК",
+      title: "Мониторинг тендеров и госзакупок",
+      sub: "Закупки по ключевым словам, региону, НМЦК и сроку подачи заявок",
+      desc: "Кому: поставщики, подрядчики и тендерные отделы. Отбирайте закупки по региону и бюджету, следите за дедлайнами.",
+      placeholder: "Например: ремонт, мебель, сайт",
+      columns: [
+        { key: "name", label: "Закупка", type: "text" },
+        { key: "customer", label: "Заказчик", type: "text" },
+        { key: "region", label: "Регион", type: "text" },
+        { key: "price", label: "НМЦК", type: "price", sortable: true },
+        { key: "deadline", label: "Дедлайн", type: "mono", sortable: true },
+        { key: "status", label: "Статус", type: "status" }
+      ],
+      searchKeys: ["name", "customer", "region", "status"],
+      filter: { key: "region", label: "Все регионы", options: ["Нижний Новгород", "Москва", "Татарстан", "Свердловская обл."] },
+      flags: [
+        { key: "actual", label: "только актуальные", default: true, pred: function (r) { return r.status !== "Завершён"; } },
+        { key: "budget", label: "НМЦК от 1 млн", default: false, pred: function (r) { return r.price >= 1000000; } }
+      ],
+      rows: [
+        { name: "Поставка офисной мебели для администрации", customer: "МБУ «Городской центр»", region: "Нижний Новгород", price: 1450000, deadline: "18.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Ремонт кровли школы № 12", customer: "МАОУ «Школа № 12»", region: "Нижний Новгород", price: 3200000, deadline: "20.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Разработка сайта и личного кабинета", customer: "ГБУ «Центр услуг»", region: "Москва", price: 890000, deadline: "17.12.2026", status: "Заканчивается", statusTone: "warn" },
+        { name: "Клининг помещений на 2027 год", customer: "АО «Технопарк»", region: "Татарстан", price: 2400000, deadline: "22.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Поставка серверного оборудования", customer: "ФГБОУ «Университет»", region: "Свердловская обл.", price: 7800000, deadline: "15.12.2026", status: "Завершён", statusTone: "bad" },
+        { name: "Благоустройство дворовой территории", customer: "Администрация района", region: "Нижний Новгород", price: 4100000, deadline: "25.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Оказание услуг охраны объекта", customer: "ГБУЗ «Поликлиника № 5»", region: "Москва", price: 1900000, deadline: "19.12.2026", status: "Заканчивается", statusTone: "warn" },
+        { name: "Поставка спецодежды и обуви", customer: "МУП «Горводоканал»", region: "Татарстан", price: 1250000, deadline: "21.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Разработка ПО для онлайн-записи", customer: "ГАУЗ «Стоматология»", region: "Свердловская обл.", price: 980000, deadline: "24.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Уборка снега и наледи", customer: "МКУ «Дороги города»", region: "Нижний Новгород", price: 2750000, deadline: "16.12.2026", status: "Заканчивается", statusTone: "warn" },
+        { name: "Монтаж уличного освещения", customer: "Администрация поселения", region: "Татарстан", price: 2150000, deadline: "26.12.2026", status: "Приём заявок", statusTone: "ok" },
+        { name: "Обслуживание медицинской техники", customer: "ГБУЗ «Больница № 3»", region: "Москва", price: 3400000, deadline: "14.12.2026", status: "Завершён", statusTone: "bad" }
+      ]
+    },
+    {
+      id: "pricelist",
+      tab: "Прайс-листы",
+      tabSub: "поставщики и стройка",
+      title: "Сбор прайс-листов поставщиков",
+      sub: "Стройматериалы, производство и снабжение: позиции, цены, дубли и спорные места",
+      desc: "Кому: снабжение, строительство и производство. Сводите прайсы поставщиков в одну таблицу, убирайте дубли и находите позиции без цены.",
+      placeholder: "Например: арматура, цемент",
+      columns: [
+        { key: "name", label: "Позиция", type: "text" },
+        { key: "cat", label: "Категория", type: "text" },
+        { key: "price", label: "Цена", type: "price", sortable: true },
+        { key: "unit", label: "Ед.", type: "mono" },
+        { key: "src", label: "Источник", type: "mono" },
+        { key: "status", label: "Статус", type: "status" }
+      ],
+      searchKeys: ["name", "cat", "src", "status"],
+      filter: { key: "cat", label: "Все категории", options: ["Арматура", "Профнастил", "Пиломатериалы", "Блоки", "Цемент и смеси", "Сетка", "Утеплитель", "Кабель"] },
+      flags: [
+        { key: "price", label: "только с ценой", default: true, pred: function (r) { return r.price !== null; } },
+        { key: "dedupe", label: "убрать дубли", default: true, pred: function (r) { return !r.dupe; } },
+        { key: "suspect", label: "только спорные", default: false, pred: function (r) { return r.statusTone !== "ok"; } }
+      ],
+      rows: [
+        { name: "Арматура А500С Ø12", cat: "Арматура", price: 52000, unit: "т", src: "pricelist/arm-12", status: "ок", statusTone: "ok" },
+        { name: "Арматура А500С Ø16", cat: "Арматура", price: 51400, unit: "т", src: "pricelist/arm-16", status: "ок", statusTone: "ok" },
+        { name: "Арматура А500С Ø12", cat: "Арматура", price: 52400, unit: "т", src: "site2/arm-12", status: "дубль · цена +0,8%", statusTone: "warn", dupe: true },
+        { name: "Профнастил С-21 0,5 мм", cat: "Профнастил", price: 780, unit: "м²", src: "pricelist/prof-21", status: "ок", statusTone: "ok" },
+        { name: "Профнастил НС-35 0,5 мм", cat: "Профнастил", price: 910, unit: "м²", src: "pricelist/prof-35", status: "ок", statusTone: "ok" },
+        { name: "Профнастил С-21 0,5 мм", cat: "Профнастил", price: 780, unit: "м²", src: "site3/prof-21", status: "дубль", statusTone: "warn", dupe: true },
+        { name: "Доска обрезная 50×150", cat: "Пиломатериалы", price: 14500, unit: "м³", src: "pricelist/doska", status: "ок", statusTone: "ok" },
+        { name: "Брус 100×100", cat: "Пиломатериалы", price: null, unit: "м³", src: "pricelist/brus", status: "цена по запросу", statusTone: "warn" },
+        { name: "Пеноблок D500 600×300×200", cat: "Блоки", price: 4900, unit: "м³", src: "pricelist/peno", status: "ок", statusTone: "ok" },
+        { name: "Газоблок D400 600×250×300", cat: "Блоки", price: 5350, unit: "м³", src: "site2/gaz-400", status: "ок", statusTone: "ok" },
+        { name: "Цемент М500, 50 кг", cat: "Цемент и смеси", price: 460, unit: "меш", src: "pricelist/cement", status: "ок", statusTone: "ok" },
+        { name: "Цемент М500, 50 кг", cat: "Цемент и смеси", price: 455, unit: "меш", src: "site4/cement", status: "дубль · цена −1,1%", statusTone: "warn", dupe: true },
+        { name: "Сетка кладочная 50×50×3", cat: "Сетка", price: 3200, unit: "лист", src: "pricelist/setka", status: "ок", statusTone: "ok" },
+        { name: "Сетка сварная 100×100×4", cat: "Сетка", price: 4100, unit: "лист", src: "site2/setka-100", status: "ок", statusTone: "ok" },
+        { name: "Утеплитель минвата 100 мм", cat: "Утеплитель", price: null, unit: "м²", src: "pricelist/utep", status: "цена по запросу", statusTone: "warn" },
+        { name: "Кабель ВВГ 3×2,5", cat: "Кабель", price: 98, unit: "м", src: "pricelist/vvg", status: "ок", statusTone: "ok" },
+        { name: "Кабель ВВГ 3×4", cat: "Кабель", price: 12, unit: "м", src: "site5/vvg-34", status: "проверить цену", statusTone: "warn" }
+      ]
+    },
+    {
+      id: "leads",
+      tab: "Контакты и лиды",
+      tabSub: "2ГИС и каталоги",
+      title: "Сбор контактов компаний и лидов",
+      sub: "2ГИС, каталоги и карты: название, город, рубрика, телефон, сайт и рейтинг",
+      desc: "Кому: отделы продаж и локальный бизнес. Собирайте список компаний по рубрике и городу, фильтруйте по наличию сайта и рейтингу.",
+      placeholder: "Например: барбершоп, Нижний",
+      columns: [
+        { key: "name", label: "Компания", type: "text" },
+        { key: "city", label: "Город", type: "text" },
+        { key: "rubric", label: "Рубрика", type: "text" },
+        { key: "phone", label: "Телефон", type: "mono" },
+        { key: "site", label: "Сайт", type: "mono" },
+        { key: "rating", label: "Рейтинг", type: "rating", sortable: true }
+      ],
+      searchKeys: ["name", "city", "rubric", "phone", "site"],
+      filter: { key: "rubric", label: "Все рубрики", options: ["Барбершоп", "Автосервис", "Фотостудия", "Стоматология", "Учебный центр"] },
+      flags: [
+        { key: "phone", label: "только с телефоном", default: false, pred: function (r) { return !!r.phone; } },
+        { key: "site", label: "только с сайтом", default: false, pred: function (r) { return !!r.site; } },
+        { key: "rate", label: "рейтинг 4.5+", default: false, pred: function (r) { return r.rating >= 4.5; } }
+      ],
+      rows: [
+        { name: "Барбершоп «Бритва»", city: "Нижний Новгород", rubric: "Барбершоп", phone: "+7 (999) 000-01-01", site: "britva-demo.ru", rating: 4.8 },
+        { name: "Барбершоп «Форма»", city: "Дзержинск", rubric: "Барбершоп", phone: "+7 (999) 000-01-02", site: "", rating: 4.5 },
+        { name: "Автосервис «Ось»", city: "Нижний Новгород", rubric: "Автосервис", phone: "+7 (999) 000-02-01", site: "os-service-demo.ru", rating: 4.7 },
+        { name: "Автосервис «Магистраль»", city: "Кстово", rubric: "Автосервис", phone: "+7 (999) 000-02-02", site: "", rating: 4.2 },
+        { name: "Фотостудия «Кадр»", city: "Нижний Новгород", rubric: "Фотостудия", phone: "+7 (999) 000-03-01", site: "kadr-studio-demo.ru", rating: 4.9 },
+        { name: "Фотостудия «Свет»", city: "Нижний Новгород", rubric: "Фотостудия", phone: "", site: "svet-photo-demo.ru", rating: 4.6 },
+        { name: "Стоматология «Дента»", city: "Нижний Новгород", rubric: "Стоматология", phone: "+7 (999) 000-04-01", site: "denta-demo.ru", rating: 4.8 },
+        { name: "Стоматология «Улыбка»", city: "Дзержинск", rubric: "Стоматология", phone: "+7 (999) 000-04-02", site: "", rating: 4.4 },
+        { name: "Учебный центр «Фокус»", city: "Нижний Новгород", rubric: "Учебный центр", phone: "+7 (999) 000-05-01", site: "focus-edu-demo.ru", rating: 4.9 },
+        { name: "Учебный центр «Старт»", city: "Кстово", rubric: "Учебный центр", phone: "+7 (999) 000-05-02", site: "", rating: 4.3 }
+      ]
+    },
+    {
+      id: "reviews",
+      tab: "Отзывы",
+      tabSub: "репутация и тональность",
+      title: "Мониторинг отзывов и репутации",
+      sub: "Яндекс.Карты, 2ГИС и отзовики: оценки, темы, тональность и динамика",
+      desc: "Кому: клиентский сервис, маркетинг и локальный бизнес. Следите за новыми отзывами, находите негатив и повторяющиеся темы.",
+      placeholder: "Например: сроки, стоматология, очередь",
+      columns: [
+        { key: "company", label: "Компания", type: "text" },
+        { key: "source", label: "Источник", type: "mono" },
+        { key: "rating", label: "Оценка", type: "num", sortable: true },
+        { key: "date", label: "Дата", type: "mono", sortable: true },
+        { key: "topic", label: "Тема", type: "text" },
+        { key: "sentiment", label: "Тональность", type: "status" }
+      ],
+      searchKeys: ["company", "source", "topic", "text", "sentiment"],
+      filter: { key: "source", label: "Все источники", options: ["Яндекс.Карты", "2ГИС", "Отзовик"] },
+      flags: [
+        { key: "negative", label: "только негатив", default: false, pred: function (r) { return r.sentimentTone === "bad"; } },
+        { key: "high", label: "оценка 4+", default: false, pred: function (r) { return r.rating >= 4; } },
+        { key: "december", label: "декабрь 2026", default: false, pred: function (r) { return r.date.indexOf(".12.") >= 0; } }
+      ],
+      rows: [
+        { company: "Барбершоп «Бритва»", source: "Яндекс.Карты", rating: 5, date: "14.12.2026", topic: "Мастер и атмосфера", text: "Отличная стрижка, записался онлайн за минуту, мастер внимательный.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Барбершоп «Бритва»", source: "2ГИС", rating: 4, date: "11.12.2026", topic: "Ожидание", text: "Всё понравилось, но пришлось подождать 10 минут.", sentiment: "Нейтральный", sentimentTone: "warn" },
+        { company: "Автосервис «Ось»", source: "Яндекс.Карты", rating: 5, date: "13.12.2026", topic: "Шиномонтаж", text: "Сделали быстро, показали старые детали, цена совпала с сайтом.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Автосервис «Ось»", source: "Отзовик", rating: 2, date: "10.12.2026", topic: "Сроки ремонта", text: "Ремонт затянули на два дня, не предупредили заранее.", sentiment: "Негативный", sentimentTone: "bad" },
+        { company: "Фотостудия «Кадр»", source: "Яндекс.Карты", rating: 5, date: "12.12.2026", topic: "Семейная съёмка", text: "Очень уютная студия, фотографии получились живыми, спасибо!", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Фотостудия «Кадр»", source: "2ГИС", rating: 5, date: "09.12.2026", topic: "Бронь студии", text: "Забронировала время онлайн, всё подтвердили сразу.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Стоматология «Дента»", source: "Яндекс.Карты", rating: 4, date: "14.12.2026", topic: "Гигиена", text: "Чисто, аккуратно, администратор помогла с записью.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Стоматология «Дента»", source: "Отзовик", rating: 1, date: "07.12.2026", topic: "Очередь", text: "Приём начался с задержкой почти на час, никто не предупредил.", sentiment: "Негативный", sentimentTone: "bad" },
+        { company: "Учебный центр «Фокус»", source: "Яндекс.Карты", rating: 5, date: "13.12.2026", topic: "Подготовка к ЕГЭ", text: "Преподаватель объясняет понятно, сын стал увереннее решать задачи.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Учебный центр «Фокус»", source: "2ГИС", rating: 3, date: "08.12.2026", topic: "Расписание", text: "Хорошие занятия, но неудобно, что переносы только через чат.", sentiment: "Нейтральный", sentimentTone: "warn" },
+        { company: "Барбершоп «Бритва»", source: "Отзовик", rating: 5, date: "05.12.2026", topic: "Цена", text: "Стрижка и борода по цене с сайта, без доплат.", sentiment: "Позитивный", sentimentTone: "ok" },
+        { company: "Автосервис «Ось»", source: "2ГИС", rating: 4, date: "06.12.2026", topic: "Диагностика", text: "Диагностику сделали за 40 минут, объяснили, что менять.", sentiment: "Позитивный", sentimentTone: "ok" }
+      ]
+    }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tabsBox = $("pr-tabs");
+  var qEl = $("dq");
+  var selEl = $("dsel");
+  var chipsEl = $("dchips");
+  var headEl = $("dhead");
+  var rowsEl = $("drows");
+  var cntEl = $("dcnt");
+  var state = {};
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function hl(text, tk){
+  function fmtPrice(v) {
+    return Number(v).toLocaleString("ru-RU") + " ₽";
+  }
+  function tokens() {
+    return qEl.value.toLowerCase().split(/[,\s]+/).map(function (t) { return t.trim(); }).filter(Boolean);
+  }
+  function hl(text, tk) {
     if (!tk.length) return esc(text);
     var out = esc(text);
-    tk.forEach(function(t){
-      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "gi");
+    tk.forEach(function (t) {
+      var re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
       out = out.replace(re, "<mark>$1</mark>");
     });
     return out;
   }
-  function visible(){
-    var tk = tokens(), seen = {}, out = [];
-    data.forEach(function(r){
-      var key = r.name.toLowerCase();
-      if (cat.value && r.cat !== cat.value) return;
-      if (tk.length && !tk.every(function(t){ return r.name.toLowerCase().indexOf(t) >= 0 || r.cat.toLowerCase().indexOf(t) >= 0; })) return;
-      if (flags.price && r.price === null) return;
-      if (flags.suspect && r.st === "ok") return;
-      var dupe = !!seen[key];
-      seen[key] = true;
-      if (flags.dedupe && dupe) { seen._hidden = (seen._hidden || 0) + 1; return; }
-      out.push({ row:r, dupe:dupe });
+  function current() { return PARSERS.filter(function (p) { return p.id === state.niche; })[0]; }
+
+  function buildTabs() {
+    tabsBox.innerHTML = "";
+    PARSERS.forEach(function (p, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pr-tab";
+      btn.setAttribute("role", "tab");
+      btn.id = "pr-tab-" + p.id;
+      btn.setAttribute("aria-controls", "d-parser");
+      btn.setAttribute("data-niche", p.id);
+      btn.innerHTML = "<b></b><small></small>";
+      btn.querySelector("b").textContent = p.tab;
+      btn.querySelector("small").textContent = p.tabSub;
+      btn.addEventListener("click", function () { switchNiche(p.id); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var next = (i + (e.key === "ArrowRight" ? 1 : -1) + PARSERS.length) % PARSERS.length;
+        tabsBox.children[next].focus();
+        switchNiche(PARSERS[next].id);
+      });
+      tabsBox.appendChild(btn);
     });
-    if (sortAsc !== null) out.sort(function(a,b){
-      var x = a.row.price === null ? Infinity : a.row.price, y = b.row.price === null ? Infinity : b.row.price;
-      return sortAsc ? x - y : y - x;
+  }
+
+  function switchNiche(id) {
+    var p = PARSERS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    var flags = {};
+    p.flags.forEach(function (f) { flags[f.key] = !!f.default; });
+    state = { niche: id, filterVal: "", sortKey: null, sortDir: 0, flags: flags };
+    [].slice.call(tabsBox.children).forEach(function (tab) {
+      var on = tab.getAttribute("data-niche") === id;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
     });
-    out.hidden = seen._hidden || 0;
+    $("pr-title").textContent = p.title;
+    $("pr-sub").textContent = p.sub;
+    $("pr-desc").textContent = p.desc;
+    $("pr-badge").textContent = p.rows.length + " строк в демо";
+    qEl.value = "";
+    qEl.placeholder = p.placeholder;
+    selEl.innerHTML = "";
+    var all = document.createElement("option");
+    all.value = "";
+    all.textContent = p.filter.label;
+    selEl.appendChild(all);
+    p.filter.options.forEach(function (opt) {
+      var o = document.createElement("option");
+      o.value = opt;
+      o.textContent = opt;
+      selEl.appendChild(o);
+    });
+    selEl.value = "";
+    renderChips(p);
+    renderHead(p);
+    renderTable(p);
+  }
+
+  function renderChips(p) {
+    chipsEl.innerHTML = "";
+    p.flags.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dchip" + (state.flags[f.key] ? " is-on" : "");
+      b.setAttribute("aria-pressed", state.flags[f.key] ? "true" : "false");
+      b.textContent = f.label;
+      b.addEventListener("click", function () {
+        state.flags[f.key] = !state.flags[f.key];
+        b.classList.toggle("is-on", state.flags[f.key]);
+        b.setAttribute("aria-pressed", state.flags[f.key] ? "true" : "false");
+        renderTable(p);
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function renderHead(p) {
+    var tr = document.createElement("tr");
+    p.columns.forEach(function (col) {
+      var th = document.createElement("th");
+      if (col.type === "num" || col.type === "price" || col.type === "rating") th.className = "num";
+      if (col.sortable) {
+        th.classList.add("sortable");
+        th.tabIndex = 0;
+        th.setAttribute("role", "button");
+        th.setAttribute("aria-label", "Сортировать по колонке " + col.label);
+        th.dataset.key = col.key;
+        var arrow = state.sortKey === col.key ? (state.sortDir === 1 ? " ↑" : " ↓") : " ↕";
+        th.textContent = col.label + arrow;
+        th.addEventListener("click", function () { toggleSort(p, col.key); });
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSort(p, col.key); }
+        });
+      } else {
+        th.textContent = col.label;
+      }
+      tr.appendChild(th);
+    });
+    headEl.innerHTML = "";
+    headEl.appendChild(tr);
+  }
+
+  function toggleSort(p, key) {
+    if (state.sortKey !== key) { state.sortKey = key; state.sortDir = 1; }
+    else if (state.sortDir === 1) { state.sortDir = -1; }
+    else { state.sortKey = null; state.sortDir = 0; }
+    renderHead(p);
+    renderTable(p);
+  }
+
+  function visibleRows(p) {
+    var tk = tokens();
+    var out = p.rows.filter(function (r) {
+      if (state.filterVal && r[p.filter.key] !== state.filterVal) return false;
+      if (tk.length) {
+        var hay = p.searchKeys.map(function (k) { return String(r[k] == null ? "" : r[k]).toLowerCase(); }).join(" ");
+        if (!tk.every(function (t) { return hay.indexOf(t) >= 0; })) return false;
+      }
+      for (var i = 0; i < p.flags.length; i++) {
+        var f = p.flags[i];
+        if (state.flags[f.key] && !f.pred(r)) return false;
+      }
+      return true;
+    });
+    if (state.sortKey) {
+      var key = state.sortKey;
+      var col = p.columns.filter(function (c) { return c.key === key; })[0];
+      var numeric = col && (col.type === "num" || col.type === "price" || col.type === "rating");
+      out.sort(function (a, b) {
+        var x = a[key], y = b[key];
+        if (numeric) {
+          x = (x === null || x === "" || typeof x === "undefined") ? Infinity : Number(x);
+          y = (y === null || y === "" || typeof y === "undefined") ? Infinity : Number(y);
+          return (x - y) * state.sortDir;
+        }
+        return String(x).localeCompare(String(y), "ru") * state.sortDir;
+      });
+    }
     return out;
   }
-  function render(){
-    var rows = visible(), tk = tokens(), html = "";
-    rows.forEach(function(item){
-      var r = item.row;
-      var price = r.price === null ? '<span class="num no-price">по запросу</span>' : '<span class="num">' + money(r.price) + " / " + r.unit + "</span>";
-      var st = r.st === "ok" ? '<span class="dst ok">ок</span>' : r.st === "dupe" ? '<span class="dst w">дубль' + (r.note ? " · " + r.note : "") + "</span>" : '<span class="dst w">' + (r.note || "спорное") + "</span>";
-      html += "<tr><td>" + hl(r.name, tk) + "</td><td>" + esc(r.cat) + "</td><td>" + price + '</td><td class="src">' + esc(r.src) + "</td><td>" + st + "</td></tr>";
-    });
-    if (!rows.length) html = '<tr><td colspan="5"><div class="dempty">Ничего не найдено. Снимите фильтры или измените запрос.</div></td></tr>';
-    tbody.innerHTML = html;
-    cnt.textContent = "Строк: " + rows.length + " из 412 · дублей скрыто: " + rows.hidden;
+
+  function cellHtml(p, col, row, tk) {
+    var v = row[col.key];
+    if (col.type === "price") {
+      if (v === null || v === "") return '<span class="num no-price">нет цены</span>';
+      return '<span class="num">' + esc(fmtPrice(v)) + "</span>";
+    }
+    if (col.type === "rating") {
+      return '<span class="num">' + (v === null || v === "" ? "—" : Number(v).toFixed(1)) + "</span>";
+    }
+    if (col.type === "num") {
+      return '<span class="num">' + esc(v == null ? "—" : Number(v).toLocaleString("ru-RU")) + "</span>";
+    }
+    if (col.type === "status") {
+      var tone = row[col.key + "Tone"] || "ok";
+      return '<span class="dst ' + esc(tone) + '">' + esc(v) + "</span>";
+    }
+    if (col.type === "mono") {
+      return '<span class="src">' + esc(v === "" || v == null ? "—" : v) + "</span>";
+    }
+    return hl(v == null ? "" : v, tk);
   }
-  document.querySelectorAll(".dchip").forEach(function(b){
-    b.addEventListener("click", function(){
-      var k = b.dataset.flag;
-      flags[k] = !flags[k];
-      b.classList.toggle("is-on", flags[k]);
-      b.setAttribute("aria-pressed", flags[k] ? "true" : "false");
-      render();
-    });
-  });
-  q.addEventListener("input", render);
-  cat.addEventListener("change", render);
-  document.getElementById("dsortp").addEventListener("click", function(){
-    sortAsc = sortAsc === null ? true : (sortAsc ? false : null);
-    this.textContent = "Цена " + (sortAsc === null ? "↕" : sortAsc ? "↑" : "↓");
-    render();
-  });
-  document.getElementById("dreset").addEventListener("click", function(){
-    q.value = ""; cat.value = ""; flags = { price:true, dedupe:true, suspect:false }; sortAsc = null;
-    document.querySelectorAll(".dchip").forEach(function(b){ var on = flags[b.dataset.flag]; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-    document.getElementById("dsortp").textContent = "Цена ↕";
-    render();
-  });
-  document.getElementById("dcsv").addEventListener("click", function(){
-    var rows = visible();
-    var lines = ["позиция;категория;цена;ед.;источник;статус"];
-    rows.forEach(function(item){
-      var r = item.row;
-      lines.push([r.name, r.cat, r.price === null ? "" : r.price, r.unit, r.src, r.st === "ok" ? "ок" : r.st === "dupe" ? "дубль" : (r.note || "спорное")].join(";"));
-    });
-    download("prices.csv", lines.join("\r\n"));
-  });
-  function download(name, text){
-    var blob = new Blob(["\ufeff" + text], { type:"text/csv;charset=utf-8" });
+
+  function renderTable(p) {
+    var rows = visibleRows(p);
+    var tk = tokens();
+    if (!rows.length) {
+      rowsEl.innerHTML = '<tr><td colspan="' + p.columns.length + '"><div class="dempty">Ничего не найдено. Снимите фильтры или измените запрос.</div></td></tr>';
+    } else {
+      var html = "";
+      rows.forEach(function (r) {
+        html += "<tr>";
+        p.columns.forEach(function (c) { html += "<td>" + cellHtml(p, c, r, tk) + "</td>"; });
+        html += "</tr>";
+      });
+      rowsEl.innerHTML = html;
+    }
+    var hidden = p.rows.length - rows.length;
+    cntEl.textContent = "Строк: " + rows.length + " из " + p.rows.length + (hidden ? " · скрыто фильтрами: " + hidden : "");
+  }
+
+  function csvCell(v) {
+    var s = v == null ? "" : String(v);
+    if (/[;"\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function download(name, text) {
+    var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = name;
     a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
-  render();
+
+  qEl.addEventListener("input", function () { renderTable(current()); });
+  selEl.addEventListener("change", function () { state.filterVal = selEl.value; renderTable(current()); });
+  $("dreset").addEventListener("click", function () { switchNiche(state.niche); });
+  $("dcsv").addEventListener("click", function () {
+    var p = current();
+    if (!p) return;
+    var rows = visibleRows(p);
+    var lines = [p.columns.map(function (c) { return csvCell(c.label); }).join(";")];
+    rows.forEach(function (r) {
+      lines.push(p.columns.map(function (c) {
+        var v = r[c.key];
+        if (c.type === "price") return v == null ? "" : String(v).replace(".", ",");
+        if (c.type === "rating") return v == null ? "" : Number(v).toFixed(1).replace(".", ",");
+        return csvCell(v);
+      }).join(";"));
+    });
+    download("parser-" + p.id + ".csv", lines.join("\r\n"));
+  });
+
+  buildTabs();
+  switchNiche("marketplace");
 })();
 </script>
-<script src="/assets/design/page.js?v=20261210a" defer></script>
 </body>
 </html>
