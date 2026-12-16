@@ -3,29 +3,264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>КС-2 / КС-3 — приложение переехало</title>
-<meta name="description" content="Приложение КС-2 / КС-3 переехало на новую страницу: светлый интерфейс и личный кабинет.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://ai-deryabin.ru/demo/ks/">
-<meta http-equiv="refresh" content="0; url=/demo/ks/">
+<title>КС-2 / КС-3: полный комплект — приложение для проверки сметы и документов</title>
+<meta name="description" content="Приложение проверяет смету и собирает готовый комплект КС-2, КС-3, письмо и реестр по образцам заказчика. Данные обрабатываются локально на устройстве. 7 дней бесплатно, потом 1 490 ₽ в месяц.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="КС-2 / КС-3: полный комплект">
+<meta property="og:description" content="Смета файлом или фото акта: проверка, КС-2, КС-3, письмо и реестр в ZIP. Всё локально на устройстве. 7 дней бесплатно, потом 1 490 ₽ в месяц.">
+<meta property="og:url" content="https://ai-deryabin.ru/tools/ks23/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/case-ks23.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="КС-2 / КС-3: полный комплект — приложение для проверки сметы">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="КС-2 / КС-3: полный комплект">
+<meta name="twitter:description" content="Смета файлом или фото акта: проверка, КС-2, КС-3, письмо и реестр в ZIP. Всё локально на устройстве.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/case-ks23.jpg">
+<link rel="canonical" href="https://ai-deryabin.ru/tools/ks23/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eff1f4">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-  :root { color-scheme: light; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-         background: #f5f7f9; color: #17212b; }
-  main { max-width: 520px; text-align: center; }
-  h1 { margin: 0 0 12px; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; letter-spacing: -.02em; }
-  p { margin: 0 0 20px; color: #4a5968; }
-  a { color: #0b5fff; font-weight: 600; }
+/* Hallmark / checked: 2026-12-16 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.ks-live { background: #eef1f4; }
+.ks-live iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
+<script>
+document.documentElement.classList.add("js");
+setTimeout(function () {
+  document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
+}, 3000);
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"КС-2 / КС-3: полный комплект","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11, веб-браузер","inLanguage":"ru-RU","url":"https://ai-deryabin.ru/tools/ks23/","description":"Приложение для проверки сметы и подготовки КС-2, КС-3, письма и реестра документов: печать A4, всё локально на устройстве.","offers":{"@type":"Offer","price":"1490","priceCurrency":"RUB","priceSpecification":{"@type":"UnitPriceSpecification","price":"1490","priceCurrency":"RUB","billingDuration":"P1M"},"availability":"https://schema.org/InStock","url":"https://ai-deryabin.ru/tools/ks23/downloads/"},"provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Инструменты","item":"https://ai-deryabin.ru/tools/"},{"@type":"ListItem","position":3,"name":"КС-2 / КС-3: полный комплект","item":"https://ai-deryabin.ru/tools/ks23/"}]}</script>
 </head>
 <body>
-<main>
-  <h1>КС-2 / КС-3 теперь в новом приложении</h1>
-  <p>Старая версия закрыта. Открываем светлую страницу с личным кабинетом…</p>
-  <p><a href="/demo/ks/">Открыть приложение КС-2 / КС-3</a></p>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
+      <span class="fin-mark" aria-hidden="true">AI</span>
+      <span class="fin-domain">ai-deryabin.ru</span>
+    </a>
+
+    <nav class="fin-nav" id="site-nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/" aria-current="page">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+
+    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
+      <span class="fin-id-txt">
+        <strong>Вячеслав Дерябин</strong>
+        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
+      </span>
+      <img src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
+    </a>
+
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
+  </div>
+
+  <div class="fin-mnav" id="fin-mnav" hidden>
+    <a href="/">Главная <span>01</span></a>
+    <a href="/portfolio/">Портфолио <span>02</span></a>
+    <a href="/tools/" aria-current="page">Инструменты <span>03</span></a>
+    <a href="/blog/">Блог <span>04</span></a>
+    <a href="/#contacts">Контакты <span>05</span></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wf-sheet">
+<div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+<section class="in-hero" aria-labelledby="ks-title">
+  <div class="fin-wrap in-hero-in">
+    <span class="fin-sec-num">Инструмент / КС-2 и КС-3</span>
+    <h1 class="in-title" id="ks-title">КС-2 / КС-3: полный комплект</h1>
+    <p class="in-lead">Приложение проверяет смету и собирает готовый комплект КС-2, КС-3, письма и реестра по образцам заказчика. Смета файлом или фото акта — дальше всё локально на устройстве, файлы никуда не уходят.</p>
+    <ul class="fin-chips" aria-label="Коротко">
+      <li>OCR фото и Excel</li>
+      <li>печать A4</li>
+      <li>ZIP-комплект</li>
+      <li>7 дней бесплатно</li>
+    </ul>
+    <div class="fin-contact-actions">
+      <a class="fin-contact-btn" href="/demo/ks/cabinet/">Личный кабинет <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-contact-ghost" href="/tools/ks23/downloads/">Скачать для Windows <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <div class="fin-wrap">
+    <div class="fin-sheetline">
+      <span>Лист 06 / КС-2 / КС-3: полный комплект</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="about" aria-labelledby="about-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="about-title">Что делает приложение</h2>
+      <span class="fin-sec-num">01 / Возможности</span>
+      <p class="fin-sec-lead">Один короткий путь от сметы или фото акта до готовых документов. Работает в браузере и отдельным приложением для Windows.</p>
+    </div>
+
+    <div class="fin-verify in-stack-rows fin-reveal">
+      <div class="fin-price-row"><span><strong>Загрузка сметы и актов.</strong> Excel, CSV, TXT или фото акта: приложение само находит колонки и разбирает таблицу. Распознавание и расчёты идут на вашем устройстве.</span><b>OCR / Excel</b></div>
+      <div class="fin-price-row"><span><strong>Проверка данных.</strong> Полнота позиций, арифметика, итоги, лимиты договора. Ошибки и предупреждения видно до сборки документов.</span><b>6 проверок</b></div>
+      <div class="fin-price-row"><span><strong>Готовый комплект.</strong> КС-2, КС-3, письмо и реестр собираются в один ZIP по образцам заказчика: таблицы и печать A4.</span><b>ZIP / XLSX / PDF</b></div>
+      <div class="fin-price-row"><span><strong>Данные на устройстве.</strong> Файлы не отправляются на сервер. Личный кабинет хранит проекты зашифрованными на устройстве, вход по ключу из 12 слов — без почты и пароля.</span><b>локально</b></div>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="/demo/ks/cabinet/">Личный кабинет <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fin-contact-ghost" href="/demo/ks/">Открыть приложение <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="screens" aria-labelledby="screens-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="screens-title">Экран запуска и личный кабинет</h2>
+      <span class="fin-sec-num">02 / Интерфейс</span>
+      <p class="fin-sec-lead">Светлый экран с живым фоном на весь экран и понятный вход в личный кабинет. Вся работа с объектами — в одном месте.</p>
+    </div>
+
+    <div class="fin-services">
+      <article class="fin-svc fin-reveal">
+        <figure class="in-thumb ks-live"><iframe src="/demo/ks/hero/kc_hero_demo.html" title="Экран запуска КС-2 / КС-3: полный комплект — тот же, что в установленном приложении" loading="lazy"></iframe></figure>
+        <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="in-tag">Экран запуска</span></div>
+        <h3>Тот же экран, что в приложении</h3>
+        <p>Светлый живой фон на весь экран и кнопка «Личный кабинет» — один в один с установленным приложением для Windows. Нажмите на экран, чтобы открыть кабинет.</p>
+        <div class="in-card-foot"><span class="in-state">статус: <b>работает</b></span><a class="fin-go" href="/demo/ks/">Открыть приложение <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="fin-svc fin-reveal">
+        <figure class="in-thumb"><img src="/assets/shots-02/ks.webp?v=1" alt="Личный кабинет КС-2 / КС-3: проекты, сметы и акты" loading="lazy" width="1280" height="800"></figure>
+        <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="in-tag">Личный кабинет</span></div>
+        <h3>Объекты и документы</h3>
+        <p>Проекты, сметы, акты и закрытия периодов хранятся зашифрованными на устройстве. Ключ из 12 слов — только у вас.</p>
+        <div class="in-card-foot"><span class="in-state">вход: <b>по ключу</b></span><a class="fin-go" href="/demo/ks/cabinet/">Личный кабинет <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="how" aria-labelledby="how-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="how-title">Три шага до комплекта</h2>
+      <span class="fin-sec-num">03 / Как работает</span>
+      <p class="fin-sec-lead">Без ручной сборки таблиц и переноса цифр. После проверки документы готовы к печати.</p>
+    </div>
+
+    <ol class="fin-process">
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 01</span>
+        <h3>Загрузите смету или акт</h3>
+        <p>Перетащите Excel, CSV, TXT или сфотографируйте бумажный акт. Приложение найдёт колонки и позиции.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 02</span>
+        <h3>Проверьте расчёты</h3>
+        <p>Сверьте суммы, итоги и замечания проверки. Поправьте позиции прямо в таблице, если нужно.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 03</span>
+        <h3>Скачайте комплект</h3>
+        <p>КС-2, КС-3, письмо и реестр соберутся в ZIP по образцам заказчика. Печать A4 и передача заказчику.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fin-sec" id="prices" aria-labelledby="prices-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="prices-title">Стоимость</h2>
+      <span class="fin-sec-num">04 / Стоимость</span>
+      <p class="fin-sec-lead">7 дней бесплатно, потом 1 490 ₽ в месяц. Без автосписаний и скрытых платежей.</p>
+    </div>
+
+    <div class="fin-prices">
+      <div class="fin-price-col fin-reveal">
+        <h3>Подписка</h3>
+        <div class="fin-price-row"><span>Пробный период: полный доступ на 7 дней</span><b>0 ₽</b></div>
+        <div class="fin-price-row"><span>Приложение после пробного периода</span><b>1 490 ₽/мес</b></div>
+        <p class="fin-price-note">Оплата после запуска. Данные и ключ хранятся у вас, доступ можно закрыть в любой момент.</p>
+      </div>
+      <div class="fin-price-col fin-reveal">
+        <h3>Что входит</h3>
+        <div class="fin-price-row"><span>Проверка сметы, сборка КС-2, КС-3, письма и реестра</span><b>включено</b></div>
+        <div class="fin-price-row"><span>Excel, CSV и фото актов (OCR), печать A4</span><b>включено</b></div>
+        <div class="fin-price-row"><span>Веб-версия и установщик для Windows 10/11</span><b>включено</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact fin-reveal">
+      <p class="fin-contact-kicker">Лист 06 / КС-2 / КС-3: полный комплект</p>
+      <h2 id="start-title">Проверьте первую смету бесплатно</h2>
+      <p class="fin-contact-lead">Откройте приложение в браузере или скачайте установщик для Windows. 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="/demo/ks/cabinet/">Личный кабинет <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fin-contact-ghost" href="/tools/ks23/downloads/">Скачать для Windows</a>
+      </div>
+      <p class="fin-legal">Веб-версия: <a href="/demo/ks/">/demo/ks/</a>. Установка для Windows: <a href="/tools/ks23/downloads/">страница установки</a>. Данные из ваших документов не публикуются и не передаются третьим лицам.</p>
+    </div>
+  </div>
+</section>
+
+</div>
 </main>
-<script>location.replace("/demo/ks/");</script>
+
+<footer class="fin-foot">
+  <div class="fin-wrap fin-foot-in">
+    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
+    <div class="fin-foot-links">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <span class="fin-foot-meta"><span>Лист 06 / КС-2 / КС-3: полный комплект</span><span>56.3269° N / 44.0959° E</span></span>
+  </div>
+</footer>
+
+<script src="/assets/design/page.js?v=20261210a" defer></script>
 </body>
 </html>

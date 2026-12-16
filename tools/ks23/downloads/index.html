@@ -3,102 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Скачать приложение КС-2 / КС-3 для Windows</title>
-<meta name="description" content="Десктоп-версия приложения КС-2 и КС-3: смета файлом или фото акта, готовый комплект документов для печати. Установщик для Windows x64.">
+<title>Установка КС-2 / КС-3: полный комплект для Windows</title>
+<meta name="description" content="Установка приложения КС-2 / КС-3: полный комплект для Windows 10/11 x64. Установщик 0.2.1, 125,8 МБ, 7 дней бесплатно, потом 1 490 ₽ в месяц.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#10182a">
+<link rel="canonical" href="https://ai-deryabin.ru/tools/ks23/downloads/">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eff1f4">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-/* Hallmark · checked: 2026-12-09 · genre: technical · theme: custom
- * surface: absolute (deep #10182a) · posture: restrained
- * floor: 0 FAIL · built: downloads page for ks23 app */
-:root{
-  --deep:#10182a;--dark:#1a2331;--mid:#263447;--light:#2e3f55;--surface:#374d67;
-  --cyan:#00d4ff;--cyan-l:#67e8f9;--cyan-d:#00b8d4;
-  --text:#f0f8ff;--text2:#94a3b8;--muted:oklch(.62 .035 252);--green:#46d59a;
-  --card:rgb(255 255 255/.05);--line:rgb(255 255 255/.10);--line2:rgb(255 255 255/.20);
-  --disp:"Unbounded","Arial Black",sans-serif;--body:"Onest","Segoe UI",sans-serif;--mono:"IBM Plex Mono","Consolas",monospace;
-  --glow1:rgb(0 212 255/.10);--glow2:rgb(0 184 212/.08);
-  --cyan-a04:rgb(0 212 255/.4);--cyan-a06:rgb(0 212 255/.06);
-}
-*{box-sizing:border-box}
-html,body{overflow-x:clip}
-html{scroll-behavior:auto}
-body{
-  margin:0;min-height:100vh;color:var(--text);background:var(--deep);
-  font-family:var(--body);font-size:16px;line-height:1.6;
-  background-image:
-    radial-gradient(900px 480px at 85% -10%, var(--glow1), transparent 60%),
-    radial-gradient(700px 420px at -10% 110%, var(--glow2), transparent 60%);
-}
-a{color:var(--cyan);text-decoration:none}
-a:hover{color:var(--cyan-l)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.wrap{max-width:880px;margin:0 auto;padding:32px 24px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:40px}
-.mark{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-size:15px;letter-spacing:.02em;color:var(--text)}
-.mark i{width:36px;height:36px;border:1px solid var(--cyan-a04);border-radius:10px;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--cyan-a06)}
-.back{font-family:var(--mono);font-size:13px;color:var(--text2)}
-.back:hover{color:var(--cyan)}
-h1{font-family:var(--disp);font-weight:600;font-size:clamp(24px,4.4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-.lead{color:var(--text2);max-width:60ch;margin:0 0 32px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
-.card h2{font-family:var(--disp);font-size:17px;font-weight:600;margin:0 0 8px;text-wrap:balance}
-.card .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:16px}
-.card .req{font-size:14px;color:var(--text2);margin:0 0 20px}
-.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:12px;font-weight:500;font-size:15px;color:var(--deep);background:var(--cyan);border:1px solid var(--cyan);transition:transform .2s var(--ease,cubic-bezier(.2,.7,.2,1)),background-color .2s}
-.btn:hover{background:var(--cyan-l);border-color:var(--cyan-l);color:var(--deep)}
-.btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.size{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.note{margin-top:24px;padding:16px 16px 16px 32px;position:relative;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--text2)}
-.note::before{content:"";position:absolute;left:16px;top:18px;width:8px;height:8px;border-radius:2px;background:var(--cyan)}
-.note b{color:var(--text);font-weight:500}
-.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:520px){
-  .wrap{padding:24px 16px 48px}
-  .top{margin-bottom:28px}
-  .btn{width:100%;justify-content:center}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-}
+/* Hallmark / checked: 2026-12-16 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.ks-hash { overflow-wrap: anywhere; font-family: var(--fm); font-size: 12px; }
 </style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
+<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
+<script>
+document.documentElement.classList.add("js");
+setTimeout(function () {
+  document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
+}, 3000);
+</script>
 </head>
 <body>
-<main class="wrap">
 
-  <div class="top">
-    <span class="mark"><i>КС</i>КС-2 / КС-3, комплект за 5 минут</span>
-    <a class="back" href="/demo/ks/">← Открыть приложение</a>
+<a class="skip" href="#main">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
+      <span class="fin-mark" aria-hidden="true">AI</span>
+      <span class="fin-domain">ai-deryabin.ru</span>
+    </a>
+
+    <nav class="fin-nav" id="site-nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/" aria-current="page">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#contacts">Контакты</a>
+    </nav>
+
+    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
+      <span class="fin-id-txt">
+        <strong>Вячеслав Дерябин</strong>
+        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
+      </span>
+      <img src="/assets/portrait.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
+    </a>
+
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
   </div>
 
-  <h1>Приложение для Windows</h1>
-  <p class="lead">Та же работа, что в браузере: загрузите смету файлом или сфотографируйте акт, приложение проверит полноту данных, пересчитает суммы и соберёт КС-2, КС-3, письмо и реестр для печати. Данные никуда не отправляются.</p>
+  <div class="fin-mnav" id="fin-mnav" hidden>
+    <a href="/">Главная <span>01</span></a>
+    <a href="/portfolio/">Портфолио <span>02</span></a>
+    <a href="/tools/" aria-current="page">Инструменты <span>03</span></a>
+    <a href="/blog/">Блог <span>04</span></a>
+    <a href="/#contacts">Контакты <span>05</span></a>
+  </div>
+</header>
 
-  <div class="card">
-    <h2>Установщик для Windows</h2>
-    <div class="meta">x64, версия 0.2.1, без цифровой подписи</div>
-    <p class="req">Windows 10 / 11 · работает без интернета после установки</p>
-    <div class="row">
-      <a class="btn" href="/downloads/KS-Avtomatizaciya-Setup-0.2.1.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 20h14"/></svg>Скачать .exe</a>
-      <span class="size">125,8 МБ, контрольная сумма: dce980eda32f0e62c44ff66118893e5c2b8af11bd07f5b48d21245162dde9152</span>
+<main id="main">
+<div class="wf-sheet">
+<div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+<section class="in-hero" aria-labelledby="install-title">
+  <div class="fin-wrap in-hero-in">
+    <span class="fin-sec-num">Установка / Windows</span>
+    <h1 class="in-title" id="install-title">Установка КС-2 / КС-3: полный комплект</h1>
+    <p class="in-lead">Установщик для Windows 10/11 x64. После установки приложение работает локально: сметы, акты и готовые документы остаются на вашем компьютере.</p>
+    <ul class="fin-chips" aria-label="Коротко">
+      <li>Windows 10 / 11</li>
+      <li>версия 0.2.1</li>
+      <li>125,8 МБ</li>
+      <li>7 дней бесплатно</li>
+    </ul>
+    <div class="fin-contact-actions">
+      <a class="fin-contact-btn" href="/downloads/KS-Avtomatizaciya-Setup-0.2.1.exe" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 20h14"/></svg>Скачать .exe</a>
+      <a class="fin-contact-ghost" href="/demo/ks/">Открыть приложение <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 
-  <p class="note"><b>Как это работает:</b> установите приложение, задайте парольную фразу для ключа из 12 слов и работайте локально: данные не уходят в сеть. Первые 7 дней бесплатно, без карты. После пробного периода документы остаются доступны для просмотра и выгрузки; редактирование включает лицензионный ключ: 1 490 ₽ в месяц на один компьютер. Купить или продлить: <a href="https://t.me/VyacheslavAiDeryabin">Telegram</a>.</p>
-
-  <div class="foot">
-    <span>КС-2 / КС-3 · приложение</span>
-    <span>ai-deryabin.ru/tools/ks23/downloads</span>
+  <div class="fin-wrap">
+    <div class="fin-sheetline">
+      <span>Лист 06 / Установка КС-2 / КС-3</span>
+      <span>56.3269° N / 44.0959° E</span>
+      <span>Нижний Новгород</span>
+    </div>
   </div>
+</section>
 
+<section class="fin-sec" id="install" aria-labelledby="file-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="file-title">Установщик для Windows</h2>
+      <span class="fin-sec-num">01 / Файл</span>
+      <p class="fin-sec-lead">Один файл установки для Windows 10/11 x64. После установки приложение работает без интернета.</p>
+    </div>
+
+    <div class="fin-verify in-stack-rows fin-reveal">
+      <div class="fin-price-row"><span><strong>Установщик КС-2 / КС-3: полный комплект.</strong> Версия 0.2.1, Windows x64. Скачайте .exe и запустите установку.</span><b>125,8 МБ</b></div>
+      <div class="fin-price-row"><span><strong>Требования.</strong> Windows 10 или Windows 11, место на диске для приложения и документов. Подходит обычный офисный компьютер.</span><b>Windows 10/11</b></div>
+      <div class="fin-price-row"><span><strong>Запуск и ключ.</strong> После установки введите ключ из 12 слов. 7 дней бесплатно, после пробного периода приложение продолжает работать по подписке 1 490 ₽ в месяц.</span><b>7 дней / 1 490 ₽</b></div>
+      <p class="fin-verify-note">Контрольная сумма SHA-256: <span class="ks-hash">dce980eda32f0e62c44ff66118893e5c2b8af11bd07f5b48d21245162dde9152</span></p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="/downloads/KS-Avtomatizaciya-Setup-0.2.1.exe" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 20h14"/></svg>Скачать .exe</a>
+        <a class="fin-contact-ghost" href="/tools/ks23/">Описание приложения <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin-sec" id="steps" aria-labelledby="steps-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="steps-title">Как установить</h2>
+      <span class="fin-sec-num">02 / Шаги</span>
+      <p class="fin-sec-lead">Установка занимает пару минут. Данные из документов не уходят на сервер.</p>
+    </div>
+
+    <ol class="fin-process">
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 01</span>
+        <h3>Скачайте установщик</h3>
+        <p>Нажмите «Скачать .exe» и сохраните файл на компьютер.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 02</span>
+        <h3>Установите приложение</h3>
+        <p>Запустите установщик и следуйте шагам мастера установки Windows.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 03</span>
+        <h3>Введите ключ</h3>
+        <p>При первом запуске введите ключ из 12 слов. Пробный период — 7 дней бесплатно.</p>
+      </li>
+      <li class="fin-step fin-reveal">
+        <span class="fin-step-num">Шаг 04</span>
+        <h3>Начните работу</h3>
+        <p>Загрузите смету или фото акта и получите готовый комплект КС-2, КС-3, письма и реестра.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fin-sec" id="start" aria-labelledby="start-title">
+  <div class="fin-wrap">
+    <div class="fin-contact fin-reveal">
+      <p class="fin-contact-kicker">Лист 06 / Установка КС-2 / КС-3</p>
+      <h2 id="start-title">Можно начать без установки</h2>
+      <p class="fin-contact-lead">Откройте приложение в браузере или скачайте версию для Windows. 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
+      <div class="fin-contact-actions">
+        <a class="fin-contact-btn" href="/demo/ks/cabinet/">Личный кабинет <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="fin-contact-ghost" href="/tools/ks23/">К описанию приложения</a>
+      </div>
+      <p class="fin-legal">Поддержка: <a href="https://t.me/VyacheslavAiDeryabin" target="_blank" rel="noopener">Telegram</a>. Страница установки: ai-deryabin.ru/tools/ks23/downloads.</p>
+    </div>
+  </div>
+</section>
+
+</div>
 </main>
+
+<footer class="fin-foot">
+  <div class="fin-wrap fin-foot-in">
+    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
+    <div class="fin-foot-links">
+      <a href="/">Главная</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
+      <a href="https://github.com/Vyacheslav-Deryabin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <span class="fin-foot-meta"><span>Лист 06 / Установка КС-2 / КС-3</span><span>56.3269° N / 44.0959° E</span></span>
+  </div>
+</footer>
+
+<script src="/assets/design/page.js?v=20261210a" defer></script>
 </body>
 </html>
