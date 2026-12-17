@@ -6,7 +6,7 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {'assets', 'portfolio', 'tools', 'demo', 'voice', 'blog', 'ai', 'stroyka', 'contacts', 'otzyv'}
-FILES = {'index.html', 'favicon.ico', 'privacy.html', 'terms.html', '404.html'}
+FILES = {'index.html', 'favicon.ico', 'privacy.html', 'terms.html', '404.html', 'feed.xml', 'robots.txt', 'sitemap.xml'}
 
 
 class Preview(SimpleHTTPRequestHandler):

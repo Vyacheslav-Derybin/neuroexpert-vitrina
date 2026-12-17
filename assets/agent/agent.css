@@ -4,11 +4,11 @@
  * floor: tokens only, overflow-x clip, focus-visible, reduced-motion, no transition: all */
 
 :root {
-  --agw-w: 432px;
-  --agw-h: min(716px, calc(100dvh - 32px));
+  --agw-w: 452px;
+  --agw-h: min(740px, calc(100dvh - 32px));
   --agw-z: 80;
-  --agw-face: 46px;
-  --agw-face-s: 24px;
+  --agw-face: 48px;
+  --agw-face-s: 30px;
   --agw-border: var(--frame);
   --agw-border-strong: var(--frame-strong);
   --agw-ink: var(--ink);
@@ -20,6 +20,7 @@
   --agw-on-accent: var(--white);
   --agw-surface: var(--panel);
   --agw-surface-2: var(--paper-2);
+  --agw-bubble: color-mix(in srgb, var(--agw-surface) 88%, var(--agw-ink) 12%);
   --agw-field: var(--white);
   --agw-soft: var(--blue-soft);
   --agw-grid: var(--grid);
@@ -59,8 +60,8 @@
   display: flex;
   justify-content: flex-end;
   font-family: var(--ff);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--agw-ink);
   pointer-events: none;
 }
@@ -139,7 +140,7 @@
 
 .agw-launch-name {
   font-family: var(--fd);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--ls-title);
@@ -147,10 +148,10 @@
 }
 
 .agw-launch-sub {
-  font-family: var(--fm);
-  font-size: 10.5px;
+  font-family: var(--ff);
+  font-size: 12.5px;
   line-height: 1.3;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
   white-space: nowrap;
 }
 
@@ -236,7 +237,7 @@
 .agw-title {
   margin: 0;
   font-family: var(--fd);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--ls-title);
@@ -246,17 +247,17 @@
 
 .agw-role {
   margin: 4px 0 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--agw-ink-3);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--agw-ink-2);
 }
 
 .agw-close {
   flex: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid transparent;
   border-radius: var(--r-s);
   background: transparent;
@@ -288,10 +289,11 @@
   padding: 0 var(--agw-pad-x) var(--sp-2);
   border-bottom: 1px solid var(--agw-line);
   background: var(--agw-surface);
-  font-family: var(--fm);
-  font-size: 10.5px;
+  font-family: var(--ff);
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.3;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -328,11 +330,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--agw-pad) var(--agw-pad-x);
-  background-color: var(--agw-surface);
-  background-image: linear-gradient(var(--agw-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--agw-grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: -1px -1px;
+  background: var(--agw-surface);
   scrollbar-width: thin;
   scrollbar-color: var(--agw-line-2) transparent;
 }
@@ -340,7 +338,7 @@
 .agw-view {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-4);
   min-height: 100%;
 }
 
@@ -348,17 +346,17 @@
 
 .agw-hello {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--agw-ink);
 }
 
 .agw-label {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: var(--fw-semibold);
   line-height: 1.3;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
 }
 
 .agw-tasks {
@@ -374,7 +372,7 @@
   justify-content: space-between;
   gap: var(--sp-3);
   width: 100%;
-  padding: var(--sp-3) var(--sp-2);
+  padding: var(--sp-4) var(--sp-2);
   border: 0;
   border-bottom: 1px solid var(--agw-line);
   border-radius: 0;
@@ -398,16 +396,16 @@
 }
 
 .agw-task-title {
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: var(--fw-medium);
   line-height: 1.3;
   color: var(--agw-ink);
 }
 
 .agw-task-sub {
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--agw-ink-3);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--agw-ink-2);
 }
 
 .agw-task-side {
@@ -418,8 +416,9 @@
 }
 
 .agw-task-price {
-  font-family: var(--fm);
-  font-size: 11.5px;
+  font-family: var(--ff);
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--agw-accent-deep);
   white-space: nowrap;
@@ -444,9 +443,9 @@
 .agw-hint {
   margin: var(--sp-1) 0 0;
   padding-top: 0;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--agw-ink-3);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--agw-ink-2);
 }
 
 .agw-facts {
@@ -462,9 +461,9 @@
 .agw-facts li {
   position: relative;
   padding-left: 16px;
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--agw-ink-3);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--agw-ink-2);
 }
 
 .agw-facts li::before {
@@ -500,12 +499,12 @@
 .agw-msg--user {
   align-self: flex-end;
   max-width: 86%;
-  padding: 8px 12px;
-  border-radius: 16px 16px 6px 16px;
+  padding: 12px 16px;
+  border-radius: 18px 18px 6px 18px;
   background: var(--agw-accent);
   color: var(--agw-on-accent);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
   box-shadow: var(--shadow-s);
 }
@@ -513,14 +512,14 @@
 .agw-msg--agent {
   display: grid;
   grid-template-columns: var(--agw-face-s) minmax(0, 1fr);
-  column-gap: var(--sp-2);
+  column-gap: var(--sp-3);
   align-items: start;
 }
 
 .agw-msg-face {
   width: var(--agw-face-s);
   height: var(--agw-face-s);
-  border-radius: 8px;
+  border-radius: 10px;
   object-fit: cover;
   object-position: center;
   border: 1px solid var(--agw-line-2);
@@ -528,19 +527,24 @@
 
 .agw-msg-body {
   min-width: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--agw-line-2);
+  border-radius: 16px 16px 16px 6px;
+  background: var(--agw-bubble);
 }
 
 .agw-msg-who {
   margin: 1px 0 4px;
-  font-family: var(--fm);
-  font-size: 10.5px;
+  font-family: var(--ff);
+  font-size: 12.5px;
+  font-weight: 600;
   line-height: 1.3;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
 }
 
 .agw-msg-text {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--agw-ink);
   white-space: pre-wrap;
@@ -553,8 +557,8 @@
   margin-top: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
   border: 1px solid var(--agw-line-2);
-  border-radius: var(--r);
-  background: var(--agw-surface-2);
+  border-radius: 14px;
+  background: var(--agw-surface);
 }
 
 .agw-slip-head {
@@ -565,14 +569,15 @@
 }
 
 .agw-slip-tag {
-  font-family: var(--fm);
-  font-size: 10px;
+  font-family: var(--ff);
+  font-size: 12px;
+  font-weight: 650;
   line-height: 1.3;
   color: var(--agw-accent-deep);
 }
 
 .agw-slip-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: var(--fw-semibold);
   line-height: 1.35;
   color: var(--agw-ink);
@@ -581,7 +586,7 @@
 .agw-slip-price {
   margin: var(--sp-1) 0 var(--sp-2);
   font-family: var(--fd);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: var(--ls-title);
@@ -600,8 +605,8 @@
 .agw-slip-list li {
   position: relative;
   padding-left: 12px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--agw-ink-2);
 }
 
@@ -618,10 +623,10 @@
 
 .agw-slip-note {
   margin: var(--sp-2) 0 0;
-  font-family: var(--fm);
-  font-size: 10.5px;
+  font-family: var(--ff);
+  font-size: 13px;
   line-height: 1.45;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
 }
 
 .agw-chips {
@@ -632,13 +637,14 @@
 }
 
 .agw-chip {
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 12px 16px;
   border: 1px solid var(--agw-line-2);
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   background: var(--agw-surface);
   color: var(--agw-ink);
-  font-size: 12.5px;
-  line-height: 1.3;
+  font-size: 14px;
+  line-height: 1.35;
   text-align: left;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
@@ -659,10 +665,10 @@
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  font-family: var(--fm);
-  font-size: 10.5px;
+  font-family: var(--ff);
+  font-size: 13px;
   line-height: 1.3;
-  color: var(--agw-ink-3);
+  color: var(--agw-ink-2);
 }
 
 .agw-bars {
@@ -708,7 +714,7 @@
   border: 1px solid var(--agw-danger);
   border-radius: var(--r);
   background: var(--agw-danger-bg);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--agw-ink);
 }
@@ -727,23 +733,23 @@
 .agw-input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 44px;
+  min-height: 52px;
   max-height: 116px;
   margin: 0;
-  padding: 12px;
-  border: 1px solid var(--agw-line-2);
-  border-radius: var(--r);
+  padding: 12px 16px;
+  border: 1.5px solid var(--agw-line-2);
+  border-radius: 14px;
   background: var(--agw-field);
   color: var(--agw-ink);
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.45;
   resize: none;
   overflow-y: auto;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .agw-input::placeholder {
-  color: var(--agw-ink-4);
+  color: var(--agw-ink-3);
 }
 
 .agw-input:focus-visible {
@@ -756,11 +762,11 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 0;
-  border-radius: var(--r);
+  border-radius: 14px;
   background: var(--agw-accent);
   color: var(--agw-on-accent);
   cursor: pointer;
@@ -781,8 +787,8 @@
 }
 
 .agw-send svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
@@ -797,26 +803,28 @@
   gap: var(--sp-3);
   padding: 0 var(--agw-pad-x) var(--sp-3);
   background: var(--agw-surface);
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--agw-ink-3);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--agw-ink-2);
 }
 
 .agw-note {
-  white-space: nowrap;
+  color: var(--agw-ink);
+  white-space: normal;
 }
 
 .agw-note a {
-  color: var(--agw-ink-3);
+  color: var(--agw-ink);
 }
 
 .agw-lead-link {
   flex: none;
+  min-height: 36px;
   padding: 2px 0;
   border: 0;
   background: transparent;
   color: var(--agw-accent-deep);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: var(--fw-semibold);
   cursor: pointer;
   text-decoration: underline;
@@ -841,13 +849,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 4px 0 0;
   margin: 0 0 4px -4px;
   border: 0;
   background: transparent;
   color: var(--agw-ink-2);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: var(--fw-medium);
   line-height: 1.3;
   cursor: pointer;
@@ -871,7 +879,7 @@
 .agw-lead-title {
   margin: 0;
   font-family: var(--fd);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--ls-title);
@@ -879,7 +887,7 @@
 
 .agw-lead-sub {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--agw-ink-2);
 }
@@ -893,8 +901,8 @@
 .agw-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: var(--fw-medium);
   line-height: 1.3;
   color: var(--agw-ink-2);
@@ -903,20 +911,20 @@
 .agw-field input,
 .agw-field textarea {
   width: 100%;
-  min-height: 42px;
-  padding: 12px;
-  border: 1px solid var(--agw-line-2);
-  border-radius: var(--r-s);
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--agw-line-2);
+  border-radius: 12px;
   background: var(--agw-field);
   color: var(--agw-ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: var(--fw-book);
   line-height: 1.4;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .agw-field textarea {
-  min-height: 84px;
+  min-height: 96px;
   max-height: 160px;
   resize: none;
 }
@@ -932,8 +940,8 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--agw-ink-2);
   cursor: pointer;
 }
@@ -942,8 +950,8 @@
   flex: none;
   display: grid;
   place-content: center;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   margin: 1px 0 0;
   border: 1.5px solid var(--agw-line-3);
   border-radius: 5px;
@@ -956,8 +964,8 @@
 
 .agw-consent input[type="checkbox"]::before {
   content: "";
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   transform: scale(0);
   background: var(--agw-check) center / 12px 12px no-repeat;
   transition: transform var(--dur-fast) var(--ease);
@@ -991,7 +999,7 @@
   border-radius: var(--r-s);
   background: var(--agw-danger-bg);
   color: var(--agw-danger);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -1001,13 +1009,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-height: 46px;
+  min-height: 52px;
   padding: 12px 16px;
   border: 1px solid transparent;
-  border-radius: var(--r);
+  border-radius: 14px;
   background: var(--agw-accent);
   color: var(--agw-on-accent);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: var(--fw-semibold);
   line-height: 1.3;
   text-align: center;
@@ -1076,7 +1084,7 @@
 .agw-done-title {
   margin: 0;
   font-family: var(--fd);
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--ls-title);
@@ -1084,7 +1092,7 @@
 
 .agw-done-text {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--agw-ink-2);
 }
@@ -1092,7 +1100,7 @@
 .agw-done-id {
   margin: 0;
   font-family: var(--fm);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.4;
   color: var(--agw-ink-3);
 }
@@ -1123,8 +1131,20 @@
   }
 
   .agw-launch-face {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .agw-launch-name {
+    font-size: 15px;
+  }
+
+  .agw-title {
+    font-size: 19px;
+  }
+
+  .agw-role {
+    font-size: 14px;
   }
 
   .agw-launch-sub {
@@ -1136,7 +1156,8 @@
   }
 
   .agw-foot {
-    font-size: 11.5px;
+    flex-wrap: wrap;
+    font-size: 13px;
   }
 
   .agw-facts {
@@ -1146,6 +1167,21 @@
   .agw-task {
     padding-top: var(--sp-4);
     padding-bottom: var(--sp-4);
+  }
+
+  .agw-task-title {
+    font-size: 17px;
+  }
+
+  .agw-task-sub,
+  .agw-task-price {
+    font-size: 14px;
+  }
+
+  .agw-msg--user,
+  .agw-msg-text,
+  .agw-hello {
+    font-size: 16px;
   }
 
   .fin-hero .fin-carousel .fin-ctrl {
@@ -1219,7 +1255,7 @@
 @media (max-width: 380px) {
   .agw-route {
     gap: 4px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .agw-route span + span::before {
     width: 8px;

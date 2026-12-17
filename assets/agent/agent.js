@@ -28,6 +28,12 @@
         "Вячеслав получил заявку и свяжется с вами по указанному контакту. Можно продолжить разговор или написать ему в Telegram.",
       tasks: [
         {
+          title: "Бесплатный аудит и демо",
+          sub: "разберём процесс и покажем результат",
+          price: "бесплатно",
+          ask: "Хочу бесплатный аудит процесса и демо: как это проходит и что нужно от меня?",
+        },
+        {
           title: "Интерфейс онлайн-записи",
           sub: "клиент записывается сам",
           price: "от 35 000 ₽",
@@ -389,6 +395,12 @@
     });
     ui.close.addEventListener("click", close);
     ui.panel.addEventListener("keydown", onPanelKeydown);
+    document.addEventListener("keydown", function (e) {
+      if (state.open && e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+    });
     ui.leadOpen.addEventListener("click", openLead);
     ui.leadBack.addEventListener("click", function () {
       showView(state.leadReturnView === "chat" && state.messages.length ? "chat" : state.messages.length ? "chat" : "home");
@@ -523,11 +535,6 @@
   }
 
   function onPanelKeydown(e) {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      close();
-      return;
-    }
     if (e.key !== "Tab") return;
     var list = focusables();
     if (!list.length) return;
@@ -554,6 +561,13 @@
     ui.foot.hidden = !chatMode;
     updateRoute();
     scrollBottom(true);
+    if (state.open && document.activeElement && ui.panel.contains(document.activeElement) && document.activeElement.offsetParent === null) {
+      try {
+        ui.panel.focus({ preventScroll: true });
+      } catch (_) {
+        ui.panel.focus();
+      }
+    }
   }
 
   function updateRoute() {
