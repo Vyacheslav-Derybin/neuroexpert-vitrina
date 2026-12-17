@@ -20,7 +20,7 @@
   --agw-on-accent: var(--white);
   --agw-surface: var(--panel);
   --agw-surface-2: var(--paper-2);
-  --agw-bubble: color-mix(in srgb, var(--agw-surface) 88%, var(--agw-ink) 12%);
+  --agw-bubble: color-mix(in srgb, var(--agw-surface) 82%, var(--agw-ink) 18%);
   --agw-field: var(--white);
   --agw-soft: var(--blue-soft);
   --agw-grid: var(--grid);
