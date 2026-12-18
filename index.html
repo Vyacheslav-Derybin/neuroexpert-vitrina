@@ -103,28 +103,47 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .fin-portrait video {
   filter: saturate(0.96) contrast(1.02);
 }
+.fin-portrait-media {
+  position: relative;
+}
 .fin-portrait-sound {
   position: absolute;
-  right: 22px;
-  bottom: 58px;
+  right: 10px;
+  bottom: 10px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 8px 13px;
-  border: 1px solid var(--frame, #cbd5e1);
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.75);
   border-radius: 999px;
-  background: rgba(255,255,255,.94);
+  background: rgba(255,255,255,.92);
   color: #0b111e;
-  font: 600 11.5px/1 var(--fm, Consolas, monospace);
-  letter-spacing: .01em;
   cursor: pointer;
-  box-shadow: 0 8px 20px -12px rgba(11,17,30,.3);
+  box-shadow: 0 8px 20px -12px rgba(11,17,30,.35);
   backdrop-filter: blur(6px);
+  transition: background .15s ease, border-color .15s ease;
 }
 .fin-portrait-sound:hover { background: #fff; border-color: #0b111e; }
 .fin-portrait-sound:focus-visible { outline: 2px solid #0b111e; outline-offset: 2px; }
+.fin-portrait-subs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--frame-soft, rgba(148,163,184,.35));
+  border-radius: 10px;
+  background: rgba(255,255,255,.72);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-align: center;
+  color: #0b111e;
+}
 @media (max-width: 860px) {
   .fin-about { grid-template-columns: minmax(0, 1fr); }
   .fin-portrait { max-width: 340px; margin-inline: auto; }
@@ -749,13 +768,15 @@ document.documentElement.classList.add("fin-js");
 
     <div class="fin-about">
       <figure class="fin-portrait">
-        <video autoplay muted loop playsinline preload="metadata" poster="/assets/avatar-main-poster.jpg" width="1080" height="1440" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар">
-          <source src="/assets/avatar-main-sound.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук видео-аватара">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-          <span>Включить звук</span>
-        </button>
+        <div class="fin-portrait-media">
+          <video autoplay muted loop playsinline preload="metadata" poster="/assets/avatar-main-poster.jpg" width="1080" height="1440" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар">
+            <source src="/assets/avatar-main-sound.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук видео-аватара" title="Включить звук">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg>
+          </button>
+        </div>
+        <div class="fin-portrait-subs" data-avatar-subs aria-label="Субтитры видео-аватара">Привет! Я цифровой ассистент Вячеслава.</div>
         <figcaption><span>В. Дерябин</span><span>НН / 2026</span></figcaption>
       </figure>
 
@@ -917,15 +938,32 @@ document.documentElement.classList.add("fin-js");
   var f=document.querySelector(".fin-portrait"); if(!f) return;
   var v=f.querySelector("video"); if(!v) return;
   var btn=f.querySelector("[data-avatar-sound]");
+  var sub=f.querySelector("[data-avatar-subs]");
   var mq=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
+  var cues=[
+    {s:0,e:2.85,t:"Привет! Я цифровой ассистент Вячеслава."},
+    {s:2.85,e:4.85,t:"Выберите задачу справа —"},
+    {s:4.85,e:6.8,t:"за минуту соберу понятный план,"},
+    {s:6.8,e:10.2,t:"бюджет и покажу живое демо ещё до оплаты."}
+  ];
   function setLabel(on){
     if(!btn) return;
     btn.setAttribute("aria-pressed", on?"true":"false");
     btn.setAttribute("aria-label", on?"Выключить звук видео-аватара":"Включить звук видео-аватара");
-    var s=btn.querySelector("span"); if(s) s.textContent=on?"Выключить звук":"Включить звук";
-    var w=btn.querySelectorAll(".snd-waves"); for(var i=0;i<w.length;i++) w[i].style.opacity=on?"1":"0.25";
+    btn.setAttribute("title", on?"Выключить звук":"Включить звук");
+    var w=btn.querySelectorAll(".snd-waves"); for(var i=0;i<w.length;i++) w[i].style.display=on?"":"none";
+    var o=btn.querySelectorAll(".snd-off"); for(var j=0;j<o.length;j++) o[j].style.display=on?"none":"";
+  }
+  function syncSub(){
+    if(!sub) return;
+    var t=v.currentTime, text=cues[cues.length-1].t;
+    for(var i=0;i<cues.length;i++){ if(t>=cues[i].s && t<cues[i].e){ text=cues[i].t; break; } }
+    if(sub.textContent!==text) sub.textContent=text;
   }
   setLabel(false);
+  syncSub();
+  v.addEventListener("timeupdate", syncSub);
+  v.addEventListener("seeked", syncSub);
   if(mq&&mq.matches){
     v.autoplay=false; v.pause();
   } else {
