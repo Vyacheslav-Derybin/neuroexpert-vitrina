@@ -63,7 +63,7 @@ const FOOTER = `<footer class="fin-foot">
       <a href="/blog/">Блог</a>
       <a href="/feed.xml">RSS</a>
       <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
     </div>
     <span class="fin-foot-meta"><span>Лист 06 / Блог</span><span>56.3269° N / 44.0959° E</span></span>
   </div>
@@ -78,12 +78,12 @@ const SUBSCRIBE = `<section class="bl-sub bl-art-sub" aria-labelledby="art-sub-t
           <li><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Только первоисточники</li>
           <li><svg class="bl-icon" aria-hidden="true"><use href="#i-check"/></svg>Отписка одной командой</li>
         </ul>
-        <a class="bl-btn bl-btn-primary" href="https://t.me/neuroslide_pro_bot?start=digest" target="_blank" rel="noopener"><svg class="bl-icon" aria-hidden="true"><use href="#i-send"/></svg>Подписаться в Telegram</a>
+        <a class="bl-btn bl-btn-primary" href="https://t.me/ai_deryabin_bot?start=digest" target="_blank" rel="noopener"><svg class="bl-icon" aria-hidden="true"><use href="#i-send"/></svg>Подписаться в Telegram</a>
         <div class="bl-sub-links">
           <a href="/assets/blog/digest-reminder.ics" download><svg class="bl-icon" aria-hidden="true"><use href="#i-cal"/></svg>Напоминание в календарь</a>
           <a href="/feed.xml" type="application/rss+xml"><svg class="bl-icon" aria-hidden="true"><use href="#i-rss"/></svg>RSS-лента</a>
         </div>
-        <p class="bl-sub-note">Подписка открывается в Telegram-ассистенте <a href="https://t.me/neuroslide_pro_bot" target="_blank" rel="noopener">@neuroslide_pro_bot</a>. <a href="/privacy.html">Политика</a>.</p>
+        <p class="bl-sub-note">Подписка открывается в Telegram-ассистенте <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">@ai_deryabin_bot</a>. <a href="/privacy.html">Политика</a>.</p>
       </section>`;
 
 let changed = 0;

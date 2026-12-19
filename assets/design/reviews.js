@@ -13,7 +13,7 @@
   const statusEl = root.querySelector("[data-review-status]");
   const stars = root.querySelector("[data-review-stars]");
   const copyBtn = root.querySelector("[data-review-copy]");
-  const TG = "https://t.me/VyacheslavAiDeryabin";
+  const TG = "https://t.me/Deryabin_ai";
   const PAGE = "ai-deryabin.ru/#reviews";
 
   const clean = (value) => String(value || "").replace(/\s+/g, " ").trim();

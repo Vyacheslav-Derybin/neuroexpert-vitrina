@@ -4,8 +4,8 @@
 (function () {
   "use strict";
 
-  var PHOTO = "/assets/agent/agent-avatar-160.webp?v=20261216b";
-  var TG_OWNER = "https://t.me/VyacheslavAiDeryabin";
+  var PHOTO = "/assets/agent/agent-avatar-20261219-160.webp";
+  var TG_OWNER = "https://t.me/Deryabin_ai";
   var API_CHAT = "/api/chat";
   var API_LEAD = "/api/lead";
 
@@ -915,7 +915,7 @@
         ui.leadSubmit.disabled = false;
         ui.leadSubmit.textContent = "Отправить заявку";
         if (result.status === 429) {
-          showLeadError("Слишком много заявок подряд. Напишите Вячеславу напрямую в Telegram: @VyacheslavAiDeryabin.");
+          showLeadError("Слишком много заявок подряд. Напишите Вячеславу напрямую в Telegram: @Deryabin_ai.");
         } else if (result.status === 400) {
           var err = result.data && result.data.error;
           showLeadError(
@@ -926,13 +926,13 @@
               : "Проверьте имя: слишком короткое."
           );
         } else {
-          showLeadError("Не получилось отправить заявку. Попробуйте ещё раз или напишите Вячеславу в Telegram: @VyacheslavAiDeryabin.");
+          showLeadError("Не получилось отправить заявку. Попробуйте ещё раз или напишите Вячеславу в Telegram: @Deryabin_ai.");
         }
       })
       .catch(function () {
         ui.leadSubmit.disabled = false;
         ui.leadSubmit.textContent = "Отправить заявку";
-        showLeadError("Нет связи. Попробуйте ещё раз или напишите Вячеславу в Telegram: @VyacheslavAiDeryabin.");
+        showLeadError("Нет связи. Попробуйте ещё раз или напишите Вячеславу в Telegram: @Deryabin_ai.");
       });
   }
 
