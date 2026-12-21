@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сервис-Кабинет / Онлайн-запись и ИИ-секретарь 24/7</title>
+<meta name="description" content="Демо-прототип кабинета онлайн-записи и ИИ-секретаря для сервисного бизнеса: сетка слотов специалистов, живой диалог с автобронью, сценарии напоминаний и журнал записей.">
+<style>
+/* Hallmark · genre: nocturnal-utility · idea: Deep pine-slate service booking console with live AI secretary chat that reserves real master slots and recalculates revenue · posture: crisp · nav: dark-utility-bar · footer: console-statusline · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · nocturnal pine-slate (#0c1517 / #122024) paired with single high-contrast emerald CTA (#18b884 / #041d15); zero neon glows, strict 4px spacing scale, token-only colors, reduced-motion guard, real two-pane booking + AI slot reservation */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-mono-500-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./assets/fonts/onest-300700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/unbounded-400800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c1517;
+  --surface: #122024;
+  --surface-2: #182a2f;
+  --surface-3: #1f353b;
+  --ink: #edf4f2;
+  --ink-2: #b9ceca;
+  --muted: #8aa5a0;
+  --line: #233a40;
+  --line-strong: #34535c;
+
+  --acc: #18b884;
+  --acc-hover: #24cc95;
+  --acc-active: #129a6e;
+  --acc-ink: #041d15;
+  --acc-soft: #0f3027;
+  --acc-soft-bd: #1f664f;
+  --acc-soft-fg: #7be8c2;
+
+  --busy-bg: #172734;
+  --busy-bd: #314d63;
+  --busy-fg: #b4d0e8;
+
+  --warn-bg: #2c2412;
+  --warn-bd: #69521e;
+  --warn-fg: #f0ca7b;
+
+  --err-bg: #331819;
+  --err-bd: #6e3134;
+  --err-fg: #f5a6a6;
+
+  --chat-client: #1b2f35;
+  --chat-ai: #102b24;
+  --backdrop: rgba(6, 12, 14, 0.72);
+  --shadow-lg: 0 28px 60px -20px rgba(4, 9, 11, 0.72);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --font-display: "Unbounded", "Onest", sans-serif;
+  --font-body: "Onest", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--ink);
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.48;
+  caret-color: var(--acc);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--acc);
+  color: var(--acc-ink);
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background-color: var(--acc-soft);
+  border: 1px solid var(--acc-soft-bd);
+  color: var(--acc-soft-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px;
+}
+
+.nav-tab {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  background-color: var(--surface-2);
+}
+
+.nav-tab.is-active {
+  background-color: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-pill {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+  min-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--acc-soft);
+  color: var(--acc-soft-fg);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.niche-select {
+  min-height: 36px;
+  max-width: 280px;
+  padding: 0 28px 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.niche-select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Single Primary CTA recipe */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--acc);
+  background-color: var(--acc);
+  color: var(--acc-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--acc-hover);
+  border-color: var(--acc-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--acc-active);
+}
+
+.btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-sec:hover {
+  background-color: var(--surface-3);
+  border-color: var(--ink-2);
+}
+
+.btn-sec-sm {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--err-bd);
+  background-color: var(--err-bg);
+  color: var(--err-fg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  border-color: var(--err-fg);
+}
+
+/* Main */
+.main {
+  flex: 1 0 auto;
+  padding: 12px 0 20px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kpi-card {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card.is-ai {
+  border-color: var(--acc-soft-bd);
+  background-color: var(--acc-soft);
+  color: var(--ink);
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-card.is-ai .kpi-label {
+  color: var(--acc-soft-fg);
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Views */
+.view-pane {
+  display: none;
+}
+
+.view-pane.is-active {
+  display: block;
+}
+
+/* Split workspace: Schedule + AI Secretary */
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.panel {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.panel-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panel-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.day-switch {
+  display: inline-flex;
+  gap: 4px;
+  background-color: var(--bg);
+  padding: 4px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+}
+
+.day-btn {
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: none;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day-btn.is-active {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+.legend-row {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid transparent;
+}
+
+.sw-free {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+}
+
+.sw-ai {
+  background-color: var(--acc-soft);
+  border-color: var(--acc-soft-bd);
+}
+
+.sw-busy {
+  background-color: var(--busy-bg);
+  border-color: var(--busy-bd);
+}
+
+/* Schedule Grid */
+.sched-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 620px;
+}
+
+.sched-table th {
+  padding: 12px 8px;
+  text-align: left;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.sched-table th:first-child {
+  width: 76px;
+  text-align: center;
+}
+
+.sched-table th:last-child,
+.sched-table td:last-child {
+  border-right: none;
+}
+
+.master-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.master-role {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.sched-table td {
+  padding: 4px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: stretch;
+}
+
+.time-cell {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background-color: var(--bg);
+}
+
+.slot-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.slot-btn:hover {
+  border-color: var(--acc);
+  background-color: var(--surface-2);
+}
+
+.slot-btn.is-free {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--muted);
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.slot-btn.is-free:hover {
+  border-style: solid;
+  border-color: var(--acc);
+  color: var(--acc-soft-fg);
+}
+
+.slot-btn.is-busy {
+  background-color: var(--busy-bg);
+  border-color: var(--busy-bd);
+}
+
+.slot-btn.is-ai {
+  background-color: var(--acc-soft);
+  border-color: var(--acc-soft-bd);
+}
+
+.slot-btn.is-just-booked {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+}
+
+.slot-client {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.slot-tag.tag-ai {
+  background-color: var(--acc);
+  color: var(--acc-ink);
+}
+
+.slot-tag.tag-adm {
+  background-color: var(--surface-3);
+  color: var(--busy-fg);
+}
+
+.slot-srv {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-price {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--acc-soft-fg);
+}
+
+.slot-btn.is-busy .slot-price {
+  color: var(--busy-fg);
+}
+
+/* AI Secretary Pane */
+.ai-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
+  background-color: var(--acc-soft);
+  border: 1px solid var(--acc-soft-bd);
+  color: var(--acc-soft-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--acc);
+}
+
+.chat-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface-2);
+  overflow-x: auto;
+}
+
+.chat-tab {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chat-tab.is-active {
+  border-color: var(--acc-soft-bd);
+  background-color: var(--acc-soft);
+  color: var(--acc-soft-fg);
+  font-weight: 600;
+}
+
+.chat-feed {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 204px;
+  max-height: 236px;
+  overflow-y: auto;
+  background-color: var(--bg);
+}
+
+.msg {
+  max-width: 92%;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  line-height: 1.44;
+  border: 1px solid var(--line);
+}
+
+.msg-client {
+  align-self: flex-start;
+  background-color: var(--chat-client);
+}
+
+.msg-ai {
+  align-self: flex-end;
+  background-color: var(--chat-ai);
+  border-color: var(--acc-soft-bd);
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.extract-card {
+  margin: 0 12px 12px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--acc-soft-bd);
+  background-color: var(--acc-soft);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extract-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc-soft-fg);
+}
+
+.extract-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12px;
+}
+
+.extract-k {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.extract-v {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chat-composer {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composer-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+/* Scenarios View */
+.scen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.scen-card {
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scen-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scen-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.scen-desc {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--acc-soft-fg);
+  cursor: pointer;
+}
+
+.toggle-wrap input {
+  accent-color: var(--acc);
+  width: 16px;
+  height: 16px;
+}
+
+.scen-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Bookings List View */
+.list-toolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip.is-active {
+  background-color: var(--acc-soft);
+  border-color: var(--acc-soft-bd);
+  color: var(--acc-soft-fg);
+  font-weight: 600;
+}
+
+.tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 12px;
+  background-color: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.data-table th.r,
+.data-table td.r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.st-ai {
+  background-color: var(--acc-soft);
+  border-color: var(--acc-soft-bd);
+  color: var(--acc-soft-fg);
+}
+
+.st-adm {
+  background-color: var(--busy-bg);
+  border-color: var(--busy-bd);
+  color: var(--busy-fg);
+}
+
+.st-warn {
+  background-color: var(--warn-bg);
+  border-color: var(--warn-bd);
+  color: var(--warn-fg);
+}
+
+/* Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: var(--backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 200ms ease;
+}
+
+.drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  padding: 16px 20px;
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.drawer-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.drawer-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.info-box {
+  padding: 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.info-k {
+  color: var(--muted);
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 60;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-3);
+  color: var(--ink);
+  border: 1px solid var(--acc);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.statusline {
+  background-color: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.statusline-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-item {
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.status-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+@media (max-width: 1080px) {
+  .workspace-split {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scen-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .niche-select {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding-inline: 12px;
+  }
+  .nav-tabs {
+    width: 100%;
+  }
+  .nav-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 4px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .topbar-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kpi-val {
+    font-size: 17px;
+  }
+  .composer-row {
+    flex-direction: column;
+  }
+  .status-item {
+    padding-right: 0;
+    border-right: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <rect x="3" y="4" width="18" height="17" rx="2"/>
+          <path d="M8 2v4M16 2v4M3 10h18"/>
+          <path d="M9 15l2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Сервис-Кабинет</span>
+        <span class="brand-sub">Онлайн-запись и ИИ-секретарь 24/7</span>
+      </span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Разделы кабинета">
+      <button type="button" class="nav-tab is-active" data-view="schedule">
+        Расписание и ИИ <span class="nav-pill" id="nav-ai-count">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="scenarios">
+        Сценарии ИИ
+      </button>
+      <button type="button" class="nav-tab" data-view="records">
+        Журнал записей
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <select class="niche-select" id="niche-select" aria-label="Выбор филиала и ниши"></select>
+      <button type="button" class="btn-primary" id="btn-new-booking">Новая запись</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="wrap">
+    <section class="kpi-grid" id="kpi-grid" aria-label="Сводные показатели дня"></section>
+
+    <!-- VIEW 1: SCHEDULE + AI SECRETARY -->
+    <section class="view-pane is-active" id="view-schedule">
+      <div class="workspace-split">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title" id="sched-title">Сетка специалистов</h1>
+              <p class="panel-sub" id="sched-sub">Свободное окно для новой записи, занятое для карточки визита</p>
+            </div>
+            <div class="day-switch">
+              <button type="button" class="day-btn is-active" data-day="today">Сегодня, 21 дек</button>
+              <button type="button" class="day-btn" data-day="tomorrow">Завтра, 22 дек</button>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-items">
+              <span class="legend-item"><span class="swatch sw-ai"></span>Записал ИИ-секретарь</span>
+              <span class="legend-item"><span class="swatch sw-busy"></span>Администратор</span>
+              <span class="legend-item"><span class="swatch sw-free"></span>Свободное окно</span>
+            </div>
+            <span class="num" id="slot-free-summary">Свободно: 0</span>
+          </div>
+
+          <div class="sched-wrap">
+            <table class="sched-table" id="sched-table"></table>
+          </div>
+        </div>
+
+        <div class="panel ai-pane">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">ИИ-секретарь 24/7</h2>
+              <p class="panel-sub">Отвечает в Telegram, чате и виджете и сам бронирует слот</p>
+            </div>
+            <span class="ai-status-pill"><span class="ai-dot"></span>Активен</span>
+          </div>
+
+          <div class="chat-tabs" id="chat-tabs"></div>
+          <div class="chat-feed" id="chat-feed"></div>
+          <div id="extract-slot"></div>
+
+          <div class="chat-composer">
+            <div class="composer-row">
+              <input type="text" class="chat-input" id="chat-input" placeholder="Сымитировать фразу клиента (напр.: на 15:00)…" aria-label="Сообщение клиента">
+              <button type="button" class="btn-sec" id="btn-send-client">Отправить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: AI SCENARIOS -->
+    <section class="view-pane" id="view-scenarios">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Сценарии ИИ-секретаря и автонапоминаний</h2>
+            <p class="panel-sub">Автоматизация приёма заявок, снижения неявок и дозагрузки пустых окон</p>
+          </div>
+          <button type="button" class="btn-sec" id="btn-back-sched">Вернуться к расписанию</button>
+        </div>
+        <div class="scen-grid" id="scen-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BOOKINGS REGISTRY -->
+    <section class="view-pane" id="view-records">
+      <div class="panel">
+        <div class="list-toolbar">
+          <div class="chips" id="rec-chips"></div>
+          <span class="num" id="rec-sum-label">Итого: 0 ₽</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Клиент</th>
+                <th>Услуга</th>
+                <th>Специалист</th>
+                <th>Источник</th>
+                <th>Напоминание</th>
+                <th class="r">Сумма</th>
+              </tr>
+            </thead>
+            <tbody id="rec-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="statusline">
+  <div class="wrap statusline-inner">
+    <div class="status-group">
+      <span class="status-item">Демо-прототип кабинета онлайн-записи и ИИ-секретаря</span>
+      <span class="status-item">Данные вымышленные</span>
+      <span class="status-item">Интеграция: Telegram, виджет сайта, CRM</span>
+    </div>
+    <div class="status-group">
+      <span class="status-item num">ai-deryabin.ru</span>
+      <span class="status-item">Экспонат #04</span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Карточка записи">
+  <div class="drawer-head">
+    <div>
+      <h2 class="drawer-title" id="dr-title">Карточка записи</h2>
+      <div class="drawer-sub" id="dr-sub">Параметры слота</div>
+    </div>
+    <button type="button" class="drawer-close" id="dr-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="drawer-body" id="dr-body"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const TIMES = ["10:00", "12:00", "14:00", "16:00", "18:00"];
+
+  const NICHES = [
+    {
+      id: "dental",
+      name: "Стоматология «Дента-Практик» (демо)",
+      address: "ул. Мира, 24 (демо)",
+      masters: [
+        { id: "m1", name: "Др. Соколова А.", role: "Терапевт и гигиена" },
+        { id: "m2", name: "Др. Волков И.", role: "Ортопед-хирург" },
+        { id: "m3", name: "Др. Орлова Е.", role: "Ортодонт" }
+      ],
+      services: [
+        { name: "Профгигиена AirFlow", price: 5900 },
+        { name: "Лечение кариеса", price: 7800 },
+        { name: "Консультация + КТ-снимок", price: 3200 },
+        { name: "Коррекция элайнеров", price: 6400 }
+      ],
+      bookings: [
+        { id: 1, day: "today", masterId: "m1", time: "10:00", client: "Андрей П.", service: "Профгигиена AirFlow", price: 5900, source: "ai", remind: "Отправлено в TG" },
+        { id: 2, day: "today", masterId: "m1", time: "12:00", client: "Мария Л.", service: "Лечение кариеса", price: 7800, source: "adm", remind: "Подтверждено" },
+        { id: 3, day: "today", masterId: "m1", time: "14:00", client: "Сергей К.", service: "Консультация + КТ-снимок", price: 3200, source: "ai", remind: "За 2 часа (авто)" },
+        { id: 4, day: "today", masterId: "m2", time: "10:00", client: "Игорь Т.", service: "Лечение кариеса", price: 7800, source: "adm", remind: "Подтверждено" },
+        { id: 5, day: "today", masterId: "m2", time: "14:00", client: "Наталья В.", service: "Консультация + КТ-снимок", price: 3200, source: "ai", remind: "За 2 часа (авто)" },
+        { id: 6, day: "today", masterId: "m2", time: "16:00", client: "Дмитрий С.", service: "Лечение кариеса", price: 7800, source: "ai", remind: "За 2 часа (авто)" },
+        { id: 7, day: "today", masterId: "m3", time: "10:00", client: "Ольга Н.", service: "Коррекция элайнеров", price: 6400, source: "ai", remind: "Отправлено в TG" },
+        { id: 8, day: "today", masterId: "m3", time: "12:00", client: "Виктор Б.", service: "Консультация + КТ-снимок", price: 3200, source: "adm", remind: "Подтверждено" },
+        { id: 9, day: "today", masterId: "m3", time: "16:00", client: "Анна Р.", service: "Коррекция элайнеров", price: 6400, source: "ai", remind: "За 2 часа (авто)" },
+        { id: 10, day: "tomorrow", masterId: "m1", time: "10:00", client: "Павел Г.", service: "Профгигиена AirFlow", price: 5900, source: "ai", remind: "Запланировано" },
+        { id: 11, day: "tomorrow", masterId: "m2", time: "12:00", client: "Ксения Д.", service: "Лечение кариеса", price: 7800, source: "ai", remind: "Запланировано" }
+      ],
+      chats: [
+        {
+          id: "c1",
+          client: "Елена К.",
+          channel: "Telegram",
+          status: "pending",
+          target: { day: "today", masterId: "m1", time: "16:00", service: "Профгигиена AirFlow", price: 5900 },
+          messages: [
+            { who: "client", at: "16:51", text: "Добрый вечер! Можно сегодня попасть на чистку AirFlow после 15:30?" },
+            { who: "ai", at: "16:51", text: "Здравствуйте, Елена! У др. Соколовой есть свободное окно сегодня в 16:00. Профгигиена AirFlow стоит 5 900 ₽, длительность 50 мин. Забронировать для вас?" },
+            { who: "client", at: "16:52", text: "Да, отлично, записывайте на 16:00!" }
+          ]
+        },
+        {
+          id: "c2",
+          client: "Артём Ж.",
+          channel: "Виджет",
+          status: "pending",
+          target: { day: "today", masterId: "m2", time: "18:00", service: "Консультация + КТ-снимок", price: 3200 },
+          messages: [
+            { who: "client", at: "16:44", text: "Подскажите, есть ли сегодня вечернее окно на консультацию ортопеда?" },
+            { who: "ai", at: "16:44", text: "Артём, здравствуйте! Сегодня свободно окно в 18:00 у др. Волкова (консультация + КТ — 3 200 ₽). Подтвердить запись?" },
+            { who: "client", at: "16:45", text: "Да, удобно в 18:00." }
+          ]
+        }
+      ],
+      scenarios: [
+        { id: "s1", title: "Мгновенная запись 24/7", desc: "ИИ подбирает свободного специалиста, проверяет длительность услуги и сразу ставит бронь в расписание.", active: true, stat: "Ср. ответ: 8 сек" },
+        { id: "s2", title: "Напоминание за 2 часа с подтверждением", desc: "Автосообщение в Telegram с кнопками «Приду» / «Перенести». При отмене окно сразу открывается.", active: true, stat: "Подтверждено: 92%" },
+        { id: "s3", title: "Лист ожидания на отменённые окна", desc: "Если клиент перенёс визит, ИИ предлагает освободившееся время ближайшим клиентам из листа ожидания.", active: true, stat: "Закрыто окон: 4" },
+        { id: "s4", title: "Перевод сложных случаев на администратора", desc: "При нестандартном вопросе или жалобе ИИ собирает контекст и передаёт диалог оператору с краткой сводкой.", active: false, stat: "Эскалаций: 6%" }
+      ]
+    },
+    {
+      id: "detailing",
+      name: "Детейлинг и сервис «Гараж-Про» (демо)",
+      address: "пр. Индустриальный, 8 (демо)",
+      masters: [
+        { id: "m1", name: "Бокс 1 · Максим", role: "Полировка и керамика" },
+        { id: "m2", name: "Бокс 2 · Руслан", role: "Химчистка салона" },
+        { id: "m3", name: "Бокс 3 · Денис", role: "Оклейка плёнкой" }
+      ],
+      services: [
+        { name: "Детейлинг-мойка + кварц", price: 4800 },
+        { name: "Химчистка салона", price: 11500 },
+        { name: "Полировка фар и защита", price: 6200 },
+        { name: "Оклейка зон риска", price: 18900 }
+      ],
+      bookings: [
+        { id: 201, day: "today", masterId: "m1", time: "10:00", client: "Николай В.", service: "Детейлинг-мойка + кварц", price: 4800, source: "ai", remind: "Отправлено в TG" },
+        { id: 202, day: "today", masterId: "m2", time: "12:00", client: "Олег М.", service: "Химчистка салона", price: 11500, source: "ai", remind: "За 2 часа (авто)" },
+        { id: 203, day: "today", masterId: "m3", time: "14:00", client: "Тимур А.", service: "Оклейка зон риска", price: 18900, source: "adm", remind: "Подтверждено" },
+        { id: 204, day: "today", masterId: "m1", time: "14:00", client: "Светлана К.", service: "Полировка фар и защита", price: 6200, source: "ai", remind: "За 2 часа (авто)" }
+      ],
+      chats: [
+        {
+          id: "c10",
+          client: "Роман Д.",
+          channel: "Telegram",
+          status: "pending",
+          target: { day: "today", masterId: "m1", time: "16:00", service: "Детейлинг-мойка + кварц", price: 4800 },
+          messages: [
+            { who: "client", at: "15:10", text: "Привет! Возьмёте кроссовер сегодня в 16:00 на мойку с кварцем?" },
+            { who: "ai", at: "15:10", text: "Роман, добрый день! Бокс 1 (Максим) свободен в 16:00. Детейлинг-мойка + кварц — 4 800 ₽. Закрепляем слот?" },
+            { who: "client", at: "15:11", text: "Да, буду к 16:00." }
+          ]
+        }
+      ],
+      scenarios: [
+        { id: "s1", title: "Подбор бокса по габаритам авто", desc: "ИИ уточняет кузов (седан/кроссовер), рассчитывает время и цену и бронирует нужный бокс.", active: true, stat: "Ср. ответ: 7 сек" },
+        { id: "s2", title: "Фотоотчёт готовности авто", desc: "После закрытия заказа система автоматически отправляет уведомление о готовности машины.", active: true, stat: "Доставлено: 100%" }
+      ]
+    }
+  ];
+
+  const state = {
+    niches: JSON.parse(JSON.stringify(NICHES)),
+    nicheId: NICHES[0].id,
+    view: "schedule",
+    day: "today",
+    chatId: NICHES[0].chats[0].id,
+    recFilter: "all",
+    justBookedId: null,
+    drawerMode: null, // null | "view" | "create"
+    drawerBookingId: null,
+    drawerSlot: null,
+    nextId: 500
+  };
+
+  const fmtRub = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+
+  function getNiche() {
+    return state.niches.find((n) => n.id === state.nicheId) || state.niches[0];
+  }
+
+  function getMasterName(niche, masterId) {
+    const m = niche.masters.find((x) => x.id === masterId);
+    return m ? m.name : masterId;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("is-show"), 2600);
+  }
+
+  function renderNicheSelect() {
+    const sel = document.getElementById("niche-select");
+    sel.innerHTML = state.niches
+      .map((n) => `<option value="${n.id}"${n.id === state.nicheId ? " selected" : ""}>${n.name}</option>`)
+      .join("");
+  }
+
+  function renderKPI(niche) {
+    const dayBookings = niche.bookings.filter((b) => b.day === state.day);
+    const totalSlots = niche.masters.length * TIMES.length;
+    const aiCount = dayBookings.filter((b) => b.source === "ai").length;
+    const rev = dayBookings.reduce((s, b) => s + b.price, 0);
+    const loadPct = Math.round((dayBookings.length / totalSlots) * 100);
+    const aiShare = dayBookings.length ? Math.round((aiCount / dayBookings.length) * 100) : 0;
+
+    document.getElementById("nav-ai-count").textContent = String(aiCount);
+
+    document.getElementById("kpi-grid").innerHTML = `
+      <div class="kpi-card">
+        <span class="kpi-label">Записей на смену <span class="tab-num">${loadPct}%</span></span>
+        <span class="kpi-val">${dayBookings.length} из ${totalSlots}</span>
+        <span class="kpi-sub">Свободных окон: ${totalSlots - dayBookings.length}</span>
+      </div>
+      <div class="kpi-card is-ai">
+        <span class="kpi-label">Записал ИИ-секретарь</span>
+        <span class="kpi-val">${aiCount} записей</span>
+        <span class="kpi-sub">${aiShare}% всех броней без участия админа</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Прогноз выручки дня</span>
+        <span class="kpi-val">${fmtRub(rev)}</span>
+        <span class="kpi-sub">Средний чек: ${dayBookings.length ? fmtRub(rev / dayBookings.length) : "0 ₽"}</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Реакция ИИ в каналах</span>
+        <span class="kpi-val">8 сек</span>
+        <span class="kpi-sub">Работает 24/7 без пропущенных заявок</span>
+      </div>
+    `;
+  }
+
+  function renderSchedule(niche) {
+    document.getElementById("sched-title").textContent = "Расписание специалистов";
+    const dayBookings = niche.bookings.filter((b) => b.day === state.day);
+    const totalSlots = niche.masters.length * TIMES.length;
+    document.getElementById("slot-free-summary").textContent = `Свободно: ${totalSlots - dayBookings.length} из ${totalSlots}`;
+
+    document.querySelectorAll(".day-btn").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-day") === state.day);
+    });
+
+    const headCols = `<th>Время</th>` + niche.masters.map((m) => `
+      <th>
+        <div class="master-name">${m.name}</div>
+        <div class="master-role">${m.role}</div>
+      </th>
+    `).join("");
+
+    const bodyRows = TIMES.map((t) => {
+      const cells = niche.masters.map((m) => {
+        const bk = dayBookings.find((b) => b.masterId === m.id && b.time === t);
+        if (!bk) {
+          return `
+            <td>
+              <button type="button" class="slot-btn is-free" data-free-master="${m.id}" data-free-time="${t}">
+                + Свободно (${t})
+              </button>
+            </td>
+          `;
+        }
+        const isAi = bk.source === "ai";
+        const justCls = bk.id === state.justBookedId ? " is-just-booked" : "";
+        return `
+          <td>
+            <button type="button" class="slot-btn ${isAi ? "is-ai" : "is-busy"}${justCls}" data-booking-id="${bk.id}">
+              <div class="slot-top">
+                <span class="slot-client">${bk.client}</span>
+                <span class="slot-tag ${isAi ? "tag-ai" : "tag-adm"}">${isAi ? "ИИ" : "Адм"}</span>
+              </div>
+              <div class="slot-srv">${bk.service}</div>
+              <div class="slot-price">${fmtRub(bk.price)}</div>
+            </button>
+          </td>
+        `;
+      }).join("");
+      return `<tr><td class="time-cell">${t}</td>${cells}</tr>`;
+    }).join("");
+
+    const tbl = document.getElementById("sched-table");
+    tbl.innerHTML = `<thead><tr>${headCols}</tr></thead><tbody>${bodyRows}</tbody>`;
+
+    tbl.querySelectorAll("[data-free-master]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openCreateDrawer(btn.getAttribute("data-free-master"), btn.getAttribute("data-free-time"));
+      });
+    });
+
+    tbl.querySelectorAll("[data-booking-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openViewDrawer(Number(btn.getAttribute("data-booking-id")));
+      });
+    });
+  }
+
+  function renderChat(niche) {
+    const activeChat = niche.chats.find((c) => c.id === state.chatId) || niche.chats[0];
+    state.chatId = activeChat.id;
+
+    const tabs = document.getElementById("chat-tabs");
+    tabs.innerHTML = niche.chats.map((c) => `
+      <button type="button" class="chat-tab${c.id === activeChat.id ? " is-active" : ""}" data-chat-id="${c.id}">
+        ${c.client} (${c.channel})${c.status === "booked" ? " ✓" : ""}
+      </button>
+    `).join("");
+
+    tabs.querySelectorAll("[data-chat-id]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.chatId = b.getAttribute("data-chat-id");
+        renderChat(niche);
+      });
+    });
+
+    const feed = document.getElementById("chat-feed");
+    feed.innerHTML = activeChat.messages.map((m) => `
+      <div class="msg ${m.who === "ai" ? "msg-ai" : "msg-client"}">
+        <div class="msg-meta">
+          <strong>${m.who === "ai" ? "ИИ-секретарь" : activeChat.client}</strong>
+          <span class="num">${m.at}</span>
+        </div>
+        <div>${m.text}</div>
+      </div>
+    `).join("");
+    feed.scrollTop = feed.scrollHeight;
+
+    const slotBox = document.getElementById("extract-slot");
+    const tgt = activeChat.target;
+    if (activeChat.status === "booked") {
+      slotBox.innerHTML = `
+        <div class="extract-card">
+          <div class="extract-head">
+            <span>Слот забронирован ИИ-секретарём</span>
+            <span class="num">${tgt.time}</span>
+          </div>
+          <div class="extract-grid">
+            <div><div class="extract-k">Специалист</div><div class="extract-v">${getMasterName(niche, tgt.masterId)}</div></div>
+            <div><div class="extract-k">Услуга и чек</div><div class="extract-v">${tgt.service} (${fmtRub(tgt.price)})</div></div>
+          </div>
+        </div>
+      `;
+    } else {
+      slotBox.innerHTML = `
+        <div class="extract-card">
+          <div class="extract-head">
+            <span>ИИ распознал запрос на запись</span>
+            <span class="num">${tgt.time}</span>
+          </div>
+          <div class="extract-grid">
+            <div><div class="extract-k">Специалист</div><div class="extract-v">${getMasterName(niche, tgt.masterId)}</div></div>
+            <div><div class="extract-k">Услуга и сумма</div><div class="extract-v">${tgt.service} (${fmtRub(tgt.price)})</div></div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-ai-confirm">Подтвердить и занять слот через ИИ</button>
+        </div>
+      `;
+      document.getElementById("btn-ai-confirm").addEventListener("click", () => confirmAiBooking(activeChat.id));
+    }
+  }
+
+  function confirmAiBooking(chatId) {
+    const niche = getNiche();
+    const chat = niche.chats.find((c) => c.id === chatId);
+    if (!chat || chat.status === "booked") return;
+
+    const tgt = chat.target;
+    const exists = niche.bookings.find((b) => b.day === tgt.day && b.masterId === tgt.masterId && b.time === tgt.time);
+    let bookedId;
+    if (!exists) {
+      bookedId = state.nextId++;
+      niche.bookings.push({
+        id: bookedId,
+        day: tgt.day,
+        masterId: tgt.masterId,
+        time: tgt.time,
+        client: chat.client,
+        service: tgt.service,
+        price: tgt.price,
+        source: "ai",
+        remind: "За 2 часа (авто)"
+      });
+    } else {
+      bookedId = exists.id;
+    }
+
+    chat.status = "booked";
+    chat.messages.push({
+      who: "ai",
+      at: "16:52",
+      text: `Готово! Записала вас к ${getMasterName(niche, tgt.masterId)} сегодня в ${tgt.time} (${tgt.service}, ${fmtRub(tgt.price)}). Напомню за 2 часа до визита.`
+    });
+
+    state.day = tgt.day;
+    state.justBookedId = bookedId;
+    renderAll();
+    showToast(`ИИ-секретарь занял слот ${tgt.time} для ${chat.client} (+${fmtRub(tgt.price)})`);
+  }
+
+  function handleClientMessage() {
+    const inp = document.getElementById("chat-input");
+    const txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = "";
+
+    const niche = getNiche();
+    const chat = niche.chats.find((c) => c.id === state.chatId) || niche.chats[0];
+    chat.messages.push({ who: "client", at: "16:53", text: txt });
+
+    const freeSlot = findFirstFreeSlot(niche, state.day);
+    if (freeSlot) {
+      chat.messages.push({
+        who: "ai",
+        at: "16:53",
+        text: `Проверила расписание: ближайший свободный слот — ${freeSlot.time} у ${getMasterName(niche, freeSlot.masterId)}. Могу закрепить его одним нажатием.`
+      });
+    } else {
+      chat.messages.push({
+        who: "ai",
+        at: "16:53",
+        text: "На сегодня все окна заняты — могу записать на завтра с 10:00 или добавить в лист ожидания."
+      });
+    }
+    renderChat(niche);
+  }
+
+  function findFirstFreeSlot(niche, day) {
+    for (const t of TIMES) {
+      for (const m of niche.masters) {
+        if (!niche.bookings.some((b) => b.day === day && b.masterId === m.id && b.time === t)) {
+          return { masterId: m.id, time: t };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderScenarios(niche) {
+    const grid = document.getElementById("scen-grid");
+    grid.innerHTML = niche.scenarios.map((s) => `
+      <div class="scen-card">
+        <div class="scen-top">
+          <h3 class="scen-title">${s.title}</h3>
+          <label class="toggle-wrap">
+            <input type="checkbox" data-scen-id="${s.id}"${s.active ? " checked" : ""}>
+            <span>${s.active ? "Вкл" : "Выкл"}</span>
+          </label>
+        </div>
+        <p class="scen-desc">${s.desc}</p>
+        <div class="scen-meta">
+          <span>Автопилот ИИ-секретаря</span>
+          <strong class="num">${s.stat}</strong>
+        </div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("[data-scen-id]").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const s = niche.scenarios.find((x) => x.id === chk.getAttribute("data-scen-id"));
+        if (!s) return;
+        s.active = chk.checked;
+        renderScenarios(niche);
+        showToast(`Сценарий «${s.title}» ${s.active ? "включён" : "приостановлен"}`);
+      });
+    });
+  }
+
+  function renderRecords(niche) {
+    const all = niche.bookings.filter((b) => b.day === state.day);
+    const filtered = all.filter((b) => state.recFilter === "all" || b.source === state.recFilter);
+
+    const chips = document.getElementById("rec-chips");
+    chips.innerHTML = [
+      ["all", `Все записи (${all.length})`],
+      ["ai", `Записал ИИ (${all.filter((b) => b.source === "ai").length})`],
+      ["adm", `Администратор (${all.filter((b) => b.source === "adm").length})`]
+    ].map(([k, l]) => `
+      <button type="button" class="chip${state.recFilter === k ? " is-active" : ""}" data-rec-filter="${k}">${l}</button>
+    `).join("");
+
+    chips.querySelectorAll("[data-rec-filter]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.recFilter = b.getAttribute("data-rec-filter");
+        renderRecords(niche);
+      });
+    });
+
+    const totalSum = filtered.reduce((s, b) => s + b.price, 0);
+    document.getElementById("rec-sum-label").textContent = `Сумма выборки: ${fmtRub(totalSum)}`;
+
+    document.getElementById("rec-tbody").innerHTML = filtered.map((b) => `
+      <tr>
+        <td class="num">${b.time}</td>
+        <td><strong>${b.client}</strong></td>
+        <td>${b.service}</td>
+        <td>${getMasterName(niche, b.masterId)}</td>
+        <td><span class="st-badge ${b.source === "ai" ? "st-ai" : "st-adm"}">${b.source === "ai" ? "ИИ-секретарь" : "Администратор"}</span></td>
+        <td><span class="st-badge st-warn">${b.remind}</span></td>
+        <td class="r num"><strong>${fmtRub(b.price)}</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  function openCreateDrawer(masterId, time) {
+    const niche = getNiche();
+    const fallback = findFirstFreeSlot(niche, state.day) || { masterId: niche.masters[0].id, time: TIMES[0] };
+    state.drawerMode = "create";
+    state.drawerSlot = { masterId: masterId || fallback.masterId, time: time || fallback.time };
+    renderDrawer();
+  }
+
+  function openViewDrawer(bookingId) {
+    state.drawerMode = "view";
+    state.drawerBookingId = bookingId;
+    renderDrawer();
+  }
+
+  function closeDrawer() {
+    state.drawerMode = null;
+    state.drawerBookingId = null;
+    state.drawerSlot = null;
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    const bd = document.getElementById("drawer-backdrop");
+    const dr = document.getElementById("drawer");
+    if (!state.drawerMode) {
+      bd.classList.remove("is-open");
+      dr.classList.remove("is-open");
+      return;
+    }
+
+    const niche = getNiche();
+    const body = document.getElementById("dr-body");
+
+    if (state.drawerMode === "create") {
+      document.getElementById("dr-title").textContent = "Новая запись в расписание";
+      document.getElementById("dr-sub").textContent = `${state.day === "today" ? "Сегодня, 21 дек" : "Завтра, 22 дек"}`;
+      body.innerHTML = `
+        <div class="field">
+          <label for="f-client">Имя клиента</label>
+          <input type="text" id="f-client" value="Ирина М.">
+        </div>
+        <div class="field">
+          <label for="f-master">Специалист</label>
+          <select id="f-master">
+            ${niche.masters.map((m) => `<option value="${m.id}"${m.id === state.drawerSlot.masterId ? " selected" : ""}>${m.name} (${m.role})</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-time">Время слота</label>
+          <select id="f-time">
+            ${TIMES.map((t) => `<option value="${t}"${t === state.drawerSlot.time ? " selected" : ""}>${t}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-service">Услуга</label>
+          <select id="f-service">
+            ${niche.services.map((s, idx) => `<option value="${idx}">${s.name} — ${fmtRub(s.price)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn-primary" id="btn-save-new">Создать запись</button>
+          <button type="button" class="btn-sec" id="btn-cancel-new">Отмена</button>
+        </div>
+      `;
+      document.getElementById("btn-cancel-new").addEventListener("click", closeDrawer);
+      document.getElementById("btn-save-new").addEventListener("click", () => {
+        const client = document.getElementById("f-client").value.trim() || "Клиент";
+        const masterId = document.getElementById("f-master").value;
+        const time = document.getElementById("f-time").value;
+        const srv = niche.services[Number(document.getElementById("f-service").value)] || niche.services[0];
+        const exists = niche.bookings.find((b) => b.day === state.day && b.masterId === masterId && b.time === time);
+        if (exists) {
+          showToast(`Слот ${time} уже занят — выберите другое время`);
+          return;
+        }
+        const newId = state.nextId++;
+        niche.bookings.push({
+          id: newId,
+          day: state.day,
+          masterId,
+          time,
+          client,
+          service: srv.name,
+          price: srv.price,
+          source: "adm",
+          remind: "За 2 часа (авто)"
+        });
+        state.justBookedId = newId;
+        closeDrawer();
+        renderAll();
+        showToast(`Запись для ${client} на ${time} создана`);
+      });
+    } else {
+      const bk = niche.bookings.find((b) => b.id === state.drawerBookingId);
+      if (!bk) return;
+      document.getElementById("dr-title").textContent = bk.client;
+      document.getElementById("dr-sub").textContent = `${bk.time} / ${getMasterName(niche, bk.masterId)}`;
+      body.innerHTML = `
+        <div class="info-box">
+          <div class="info-row"><span class="info-k">Услуга</span><strong>${bk.service}</strong></div>
+          <div class="info-row"><span class="info-k">Сумма</span><strong class="num">${fmtRub(bk.price)}</strong></div>
+          <div class="info-row"><span class="info-k">Источник записи</span><span>${bk.source === "ai" ? "ИИ-секретарь 24/7" : "Администратор"}</span></div>
+          <div class="info-row"><span class="info-k">Автонапоминание</span><span>${bk.remind}</span></div>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn-primary" id="btn-ping-remind">Отправить напоминание в TG</button>
+          <button type="button" class="btn-danger" id="btn-del-booking">Отменить запись</button>
+        </div>
+      `;
+      document.getElementById("btn-ping-remind").addEventListener("click", () => {
+        bk.remind = "Отправлено сейчас";
+        renderAll();
+        renderDrawer();
+        showToast(`Напоминание отправлено клиенту ${bk.client}`);
+      });
+      document.getElementById("btn-del-booking").addEventListener("click", () => {
+        niche.bookings = niche.bookings.filter((b) => b.id !== bk.id);
+        closeDrawer();
+        renderAll();
+        showToast(`Запись ${bk.client} (${bk.time}) отменена, окно открыто`);
+      });
+    }
+
+    bd.classList.add("is-open");
+    dr.classList.add("is-open");
+  }
+
+  function switchView(v) {
+    state.view = v;
+    document.querySelectorAll(".nav-tab").forEach((t) => {
+      t.classList.toggle("is-active", t.getAttribute("data-view") === v);
+    });
+    document.querySelectorAll(".view-pane").forEach((p) => {
+      p.classList.toggle("is-active", p.id === "view-" + v);
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    const niche = getNiche();
+    renderNicheSelect();
+    renderKPI(niche);
+    renderSchedule(niche);
+    renderChat(niche);
+    renderScenarios(niche);
+    renderRecords(niche);
+  }
+
+  document.getElementById("niche-select").addEventListener("change", (e) => {
+    state.nicheId = e.target.value;
+    state.day = "today";
+    state.justBookedId = null;
+    state.chatId = getNiche().chats[0].id;
+    closeDrawer();
+    renderAll();
+    showToast(`Переключено: ${getNiche().name}`);
+  });
+
+  document.querySelectorAll(".nav-tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      closeDrawer();
+      switchView(t.getAttribute("data-view"));
+    });
+  });
+
+  document.querySelectorAll(".day-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.day = b.getAttribute("data-day");
+      renderAll();
+    });
+  });
+
+  document.getElementById("btn-new-booking").addEventListener("click", () => openCreateDrawer());
+  document.getElementById("btn-back-sched").addEventListener("click", () => switchView("schedule"));
+  document.getElementById("btn-send-client").addEventListener("click", handleClientMessage);
+  document.getElementById("chat-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleClientMessage();
+  });
+
+  document.getElementById("dr-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.drawerMode) closeDrawer();
+  });
+
+  window.__booking = {
+    selectNiche: (id) => {
+      state.nicheId = id;
+      state.day = "today";
+      state.chatId = getNiche().chats[0].id;
+      closeDrawer();
+      renderAll();
+    },
+    switchView,
+    confirmAiBooking,
+    openViewDrawer,
+    closeDrawer
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
