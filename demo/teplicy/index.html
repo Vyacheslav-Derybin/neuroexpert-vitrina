@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТеплицаПро — Каталог теплиц от производителя (Демо)</title>
+  <meta name="description" content="Демо-прототип сайта-каталога и интернет-магазина теплиц с калькулятором комплектации, корзиной и панелью управления." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #efede6;
+      --text: #18231d;
+      --muted: #5a665f;
+      --border: #dfddd3;
+      --primary: #1f4d3a;
+      --primary-hover: #173a2b;
+      --primary-soft: #e6efe9;
+      --accent: #c86d3b;
+      --accent-hover: #b25c2d;
+      --danger: #b43c32;
+      --shadow-sm: 0 2px 8px rgba(24, 35, 29, 0.05);
+      --shadow-md: 0 12px 32px rgba(24, 35, 29, 0.08);
+      --shadow-lg: 0 24px 64px rgba(15, 25, 20, 0.18);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --container: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', 'Inter', sans-serif;
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo Top Bar */
+    .demo-bar {
+      background: #14201a;
+      color: #e9eee9;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .demo-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c8d6cd;
+    }
+    .demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #5fd194;
+      box-shadow: 0 0 0 4px rgba(95, 209, 148, 0.2);
+    }
+    .demo-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5cf;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .mode-btn.active {
+      background: #ffffff;
+      color: #14201a;
+    }
+    .admin-launch-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(200, 109, 59, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+    }
+    .admin-launch-btn:hover { background: var(--accent-hover); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .brand small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #36433c;
+    }
+    .nav a:hover { color: var(--primary); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-link {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: #d7e6dc; }
+    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
+    .btn-danger { background: #f8e5e3; color: var(--danger); }
+    .btn-danger:hover { background: #f0d0cd; }
+    .cart-btn { position: relative; }
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 500px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      background: #17271f;
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-content {
+      padding: 54px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(125deg, #16281f 0%, #1d3c2d 65%, #224433 100%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #d9ece0;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: #d2ddd6;
+      max-width: 520px;
+      margin: 0 0 30px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-stat span {
+      font-size: 12px;
+      color: #c2d1c7;
+    }
+    .hero-media {
+      position: relative;
+      min-height: 360px;
+      background: #233c30;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-float {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      padding: 16px 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-float small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .hero-float strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .hero-float-price {
+      text-align: right;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Section Header */
+    .section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .section h2 { font-size: clamp(24px, 3vw, 34px); }
+    .section-desc { color: var(--muted); font-size: 15px; max-width: 560px; margin-top: 6px; }
+
+    /* Categories Strip */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all .18s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .cat-tile.active { border-color: var(--primary); background: var(--primary-soft); }
+    .cat-tile svg { width: 42px; height: 28px; color: var(--primary); }
+    .cat-tile strong { font-size: 14px; display: block; color: var(--text); }
+    .cat-tile span { font-size: 12px; color: var(--muted); }
+
+    /* Catalog Toolbar & Filters */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: sticky;
+      top: 90px;
+    }
+    .filters-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .filters-head h3 { font-size: 16px; }
+    .reset-link {
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .filter-group {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #efede6;
+    }
+    .filter-group:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .filter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .range-input { width: 100%; accent-color: var(--primary); }
+    .select-input, .text-input, .textarea-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .select-input:focus, .text-input:focus, .textarea-input:focus { border-color: var(--primary); }
+    .textarea-input { resize: vertical; min-height: 76px; }
+
+    .catalog-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-box input { padding-left: 38px; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .sort-wrap { display: flex; align-items: center; gap: 10px; }
+    .catalog-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+    /* Product Cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5cd;
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #eceae3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.94);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .badge-hit { background: var(--accent); color: #fff; }
+    .badge-new { background: var(--primary); color: #fff; }
+    .badge-pro { background: #1e2d3b; color: #fff; }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--primary); }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .specs-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .specs-mini div { display: flex; flex-direction: column; }
+    .specs-mini span { color: var(--muted); font-size: 11px; }
+    .specs-mini strong { font-weight: 600; color: var(--text); }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price {
+      font-family: 'Manrope', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .old-price { font-size: 13px; color: #8c958f; text-decoration: line-through; }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .catalog-note {
+      margin-top: 20px;
+      background: var(--primary-soft);
+      border: 1px dashed #9fc0ac;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #214031;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    /* Benefits & Steps */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .benefit-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .benefit-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .benefit-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Split About Banner */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-media img { width: 100%; height: 100%; object-fit: cover; min-height: 290px; }
+    .about-body { padding: 38px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .about-body h2 { margin-bottom: 14px; }
+    .about-body p { color: var(--muted); margin: 0 0 22px; }
+    .steps-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .step-item {
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .step-item strong { display: block; color: var(--primary); margin-bottom: 2px; }
+
+    /* Footer */
+    .footer {
+      background: #14201a;
+      color: #d6dfd8;
+      margin-top: 40px;
+      padding: 46px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer h4 { color: #fff; font-size: 14px; margin-bottom: 14px; }
+    .footer p, .footer li { font-size: 13px; color: #b5c3b9; margin: 0 0 8px; list-style: none; }
+    .footer ul { padding: 0; margin: 0; }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #8fa195;
+    }
+
+    /* Modals & Drawers */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 24, 19, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .backdrop.open { display: flex; }
+    .backdrop.drawer-mode { justify-content: flex-end; padding: 0; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-sm { max-width: 490px; }
+    .modal-xl { max-width: 1060px; }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px 0 0;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .modal-close:hover { background: var(--surface-soft); }
+    .modal-head {
+      padding: 22px 26px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 22px 26px 26px; }
+
+    /* Product Detail Layout */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 28px;
+      padding: 24px 28px 28px;
+      clear: both;
+    }
+    .pd-media img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #eceae3;
+      margin-bottom: 16px;
+    }
+    .pd-specs {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .pd-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      border-bottom: 1px solid #f0eee7;
+    }
+    .pd-spec-row:last-child { border-bottom: 0; }
+    .pd-spec-row span { color: var(--muted); }
+    .pd-spec-row strong { text-align: right; }
+    .pd-option-block { margin-bottom: 16px; }
+    .pd-option-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: block; }
+    .addon-list { display: grid; gap: 7px; }
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .addon-item:hover { border-color: var(--primary); }
+    .addon-item input { accent-color: var(--primary); margin-right: 6px; }
+    .pd-total-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .pd-total-price {
+      font-family: 'Manrope', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Cart Drawer */
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding: 18px 22px;
+      background: var(--bg);
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #efede6;
+    }
+    .cart-item img {
+      width: 72px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #eceae3;
+    }
+    .cart-item-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .cart-item-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-ctrl button {
+      border: 0;
+      background: #fff;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty-ctrl span { width: 28px; text-align: center; font-size: 13px; font-weight: 600; }
+
+    /* Admin Panel */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 26px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 0;
+      background: none;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .admin-table th, .admin-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #efede6;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .admin-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .price-inline {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12px; font-weight: 600; color: var(--text); }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #14201a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid #5fd194;
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-content { padding: 38px 30px; }
+      .hero-media { min-height: 290px; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .filters-panel { position: static; }
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-card { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .pd-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav, .phone-link { display: none; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .steps-mini { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .header-inner { height: 62px; }
+      .demo-bar-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Demo Bar -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <div class="demo-tag">
+        <span class="demo-dot"></span>
+        <span>Демо-прототип от <strong>ai-deryabin.ru</strong> — переключите режим, чтобы сравнить 2 варианта:</span>
+      </div>
+      <div class="demo-controls">
+        <div class="mode-switch" role="group" aria-label="Режим работы сайта">
+          <button class="mode-btn active" data-mode="catalog">Вариант 1: Каталог</button>
+          <button class="mode-btn" data-mode="shop">Вариант 2: Интернет-магазин</button>
+        </div>
+        <button class="admin-launch-btn" id="openAdminBtn">⚙ Админ-панель (цены и товары)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20V11a9 9 0 0 1 18 0v9"/>
+            <path d="M3 20h18"/><path d="M9 20V5.2"/><path d="M15 20V5.2"/><path d="M3.5 13h17"/>
+          </svg>
+        </span>
+        <span>
+          <span id="siteBrandText">ТеплицаПро</span>
+          <small id="siteCityText">Собственное производство · Доставка по РФ</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a href="#categories">Категории</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#about">Производство</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+78005553535" class="phone-link" id="headerPhone">8 (800) 555-35-35</a>
+        <button class="btn btn-primary btn-sm" id="headerLeadBtn">Заявка на расчёт</button>
+        <button class="btn btn-accent btn-sm cart-btn" id="openCartBtn" style="display:none;">
+          Корзина <span class="cart-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Cover -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-badge" id="heroBadge">50+ моделей в наличии · Сезон 2026–2027</span>
+            <h1 id="heroTitle">Надёжные теплицы из усиленного поликарбоната от завода</h1>
+            <p class="hero-sub" id="heroSub">Подберите форму каркаса, шаг дуг и толщину поликарбоната под ваш регион. Полные характеристики, актуальные цены, доставка и сборка под ключ за 1 день.</p>
+            <div class="hero-ctas">
+              <a href="#catalog" class="btn btn-accent">Перейти в каталог</a>
+              <button class="btn btn-outline" id="heroConsultBtn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">Подобрать теплицу</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>50+</strong>
+                <span>моделей и размеров</span>
+              </div>
+              <div class="hero-stat">
+                <strong>до 450 кг/м²</strong>
+                <span>снеговая нагрузка</span>
+              </div>
+              <div class="hero-stat">
+                <strong>15 лет</strong>
+                <span>гарантия на каркас</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="https://images.unsplash.com/photo-1679169609024-9ea54303de06?fm=jpg&q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Светлая теплица с растениями"
+              onerror="handleImgError(this, 'gable', 'ТеплицаПро — производство')"
+            />
+            <div class="hero-float">
+              <div>
+                <small>Хит продаж сезона</small>
+                <strong>Кремлёвская Люкс 3×4 м · Оцинкованная труба</strong>
+              </div>
+              <div class="hero-float-price" id="heroHitPrice">от 41 900 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories" style="padding-top:20px;padding-bottom:24px;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:18px;">
+          <div>
+            <div class="eyebrow">Выбор по конструкции</div>
+            <h2>Формы каркаса</h2>
+          </div>
+        </div>
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Main Catalog -->
+    <section class="section" id="catalog" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Ассортимент</div>
+            <h2>Каталог теплиц</h2>
+            <p class="section-desc">Кликните на любую карточку, чтобы открыть страницу модели со всеми характеристиками, выбором длины, толщины поликарбоната и расчётом цены.</p>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Filters -->
+          <aside class="filters-panel" aria-label="Фильтры каталога">
+            <div class="filters-head">
+              <h3>Подбор по параметрам</h3>
+              <button class="reset-link" id="resetFiltersBtn">Сбросить</button>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label"><span>Форма каркаса</span></div>
+              <div class="chips" id="filterCategory"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label"><span>Ширина</span></div>
+              <div class="chips" id="filterWidth"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label"><span>Профиль трубы</span></div>
+              <div class="chips" id="filterTube"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label"><span>Снеговая нагрузка</span></div>
+              <select class="select-input" id="filterSnow">
+                <option value="0">Любая нагрузка</option>
+                <option value="200">от 200 кг/м² (Средняя полоса)</option>
+                <option value="300">от 300 кг/м² (Снежные зимы)</option>
+                <option value="400">от 400 кг/м² (Усиленные / Север)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label">
+                <span>Цена до</span>
+                <strong id="maxPriceValue">200 000 ₽</strong>
+              </div>
+              <input type="range" class="range-input" id="filterPrice" min="10000" max="200000" step="2000" value="200000" />
+            </div>
+          </aside>
+
+          <!-- Results -->
+          <div>
+            <div class="catalog-topbar">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="text" class="text-input" id="searchInput" placeholder="Поиск по названию, трубе или описанию..." />
+              </div>
+              <div class="sort-wrap">
+                <span class="catalog-count" id="catalogCount">Показано: 0</span>
+                <select class="select-input" id="sortSelect" style="width:auto;min-width:190px;">
+                  <option value="popular">Сначала популярные</option>
+                  <option value="priceAsc">Сначала дешевле</option>
+                  <option value="priceDesc">Сначала дороже</option>
+                  <option value="snowDesc">По снеговой нагрузке</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+            <div class="catalog-note">
+              <span>В демо загружены <strong>12 типовых моделей</strong> из всех категорий. На готовом сайте сюда за 1 минуту импортируются все <strong>50+ позиций</strong> из вашего Excel/CSV-файла с фото и спецификациями.</span>
+              <button class="btn btn-soft btn-sm" id="openAdminFromNoteBtn">Попробовать добавить товар +</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Инженерный стандарт</div>
+            <h2>Почему покупают напрямую у завода</h2>
+          </div>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Горячее цинкование</h3>
+            <p>Замкнутая квадратная труба с цинковым покрытием снаружи и внутри — без ржавчины до 15 лет.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></svg>
+            </div>
+            <h3>Защита от снега</h3>
+            <p>Усиленный шаг дуг 0,65 м и двойные арки выдерживают пиковые снеговые нагрузки без демонтажа на зиму.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+            </div>
+            <h3>Поликарбонат с УФ-слоем</h3>
+            <p>Первичное сырьё 4, 6 или 8 мм с маркировкой стороны защиты от ультрафиолета и гарантией 10 лет.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </div>
+            <h3>Сборка за 1 выезд</h3>
+            <p>Штатные монтажные бригады привозят теплицу, ставят на брус или сваи и сдают по акту в день доставки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Steps -->
+    <section class="section" id="about" style="padding-top:16px;">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-media">
+            <img
+              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80"
+              alt="Садовые работы и подготовка грядок"
+              onerror="handleImgError(this, 'arch', 'Производство и монтаж')"
+            />
+          </div>
+          <div class="about-body">
+            <div class="eyebrow">О компании и процессе</div>
+            <h2>Как проходит заказ теплицы</h2>
+            <p id="aboutText">Здесь размещается живой блок о вашем производстве, сертификатах, фото со склада и примерах установленных теплиц. Весь текст меняется в админ-панели без участия программиста.</p>
+            <div class="steps-mini">
+              <div class="step-item"><strong>01. Подбор модели</strong>Фильтры или консультация по размеру участка и снеговому району.</div>
+              <div class="step-item"><strong>02. Фиксация сметы</strong>Точная цена за каркас, поликарбонат, фундамент и монтаж без доплат.</div>
+              <div class="step-item"><strong>03. Доставка</strong>Бережная перевозка собственным транспортом в удобный день.</div>
+              <div class="step-item"><strong>04. Сборка и гарантия</strong>Установка за 3–5 часов, проверка дверей/форточек и паспорт изделия.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footerBrand">ТеплицаПро</h4>
+          <p>Каталог усиленных теплиц, парников и комплектующих для частных участков и фермерских хозяйств.</p>
+        </div>
+        <div>
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="#catalog" onclick="setCategory('Арочные')">Арочные теплицы</a></li>
+            <li><a href="#catalog" onclick="setCategory('Каплевидные')">Каплевидные</a></li>
+            <li><a href="#catalog" onclick="setCategory('Прямостенные')">Прямостенные</a></li>
+            <li><a href="#catalog" onclick="setCategory('Двускатные')">Двускатные и оранжереи</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Покупателям</h4>
+          <ul>
+            <li>Доставка и монтаж</li>
+            <li>Оплата и рассрочка</li>
+            <li>Гарантия на каркас</li>
+            <li>Сертификаты поликарбоната</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <p><strong style="color:#fff;" id="footerPhone">8 (800) 555-35-35</strong></p>
+          <p id="footerAddress">Пн–Вс: 09:00–20:00</p>
+          <p>info@teplitsa-demo.ru</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Демо-концепт каталога теплиц</span>
+        <span>Собрано для показа заказчику · <strong>ai-deryabin.ru</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="backdrop" id="productBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+      <button class="modal-close" data-close="productBackdrop" aria-label="Закрыть">×</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Lead Request Modal -->
+  <div class="backdrop" id="leadBackdrop" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Оставить заявку</h3>
+        <button class="modal-close" style="position:static;margin:0;float:none;" data-close="leadBackdrop">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="leadContext" style="margin:0 0 16px;font-size:13px;color:var(--muted);">Менеджер перезвонит, уточнит доставку и закрепит стоимость.</p>
+        <form id="leadForm" style="display:grid;gap:12px;">
+          <div class="form-field">
+            <label for="leadName">Ваше имя</label>
+            <input class="text-input" id="leadName" required placeholder="Например, Алексей" />
+          </div>
+          <div class="form-field">
+            <label for="leadPhone">Телефон</label>
+            <input class="text-input" id="leadPhone" required placeholder="+7 (999) 000-00-00" />
+          </div>
+          <div class="form-field">
+            <label for="leadCity">Населённый пункт и комментарий</label>
+            <textarea class="textarea-input" id="leadCity" placeholder="Укажите город/СНТ и нужен ли монтаж"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop drawer-mode" id="cartBackdrop" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Корзина заказа</h3>
+        <button class="modal-close" style="position:static;margin:0;float:none;" data-close="cartBackdrop">×</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="backdrop" id="adminBackdrop" aria-hidden="true">
+    <div class="modal modal-xl" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <h3>Админ-панель (демо управления сайтом)</h3>
+          <small style="color:var(--muted);">Меняйте цены, добавляйте или удаляйте теплицы, правьте тексты — изменения сразу отобразятся на сайте.</small>
+        </div>
+        <button class="modal-close" style="position:static;margin:0;float:none;" data-close="adminBackdrop">×</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="list">Товары и цены</button>
+        <button class="tab-btn" data-tab="editor" id="adminEditorTabBtn">+ Добавить / Редактировать</button>
+        <button class="tab-btn" data-tab="texts">Тексты обложки и контакты</button>
+      </div>
+
+      <div class="modal-body" id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'teplitsa_demo_v1';
+
+    const DEFAULT_SETTINGS = {
+      brand: 'ТеплицаПро',
+      city: 'Собственное производство · Доставка по РФ',
+      phone: '8 (800) 555-35-35',
+      hours: 'Пн–Вс: 09:00–20:00',
+      heroBadge: '50+ моделей в наличии · Сезон 2026–2027',
+      heroTitle: 'Надёжные теплицы из усиленного поликарбоната от завода',
+      heroSub: 'Подберите форму каркаса, шаг дуг и толщину поликарбоната под ваш регион. Полные характеристики, актуальные цены, доставка и сборка под ключ за 1 день.',
+      aboutText: 'Здесь размещается живой блок о вашем производстве, сертификатах, фото со склада и примерах установленных теплиц. Весь текст меняется в админ-панели без участия программиста.'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 't1',
+        name: 'Дачница Классик',
+        category: 'Арочные',
+        shape: 'arch',
+        basePrice: 24900,
+        oldPrice: 27900,
+        width: 3,
+        height: 2.1,
+        tube: '20×20',
+        arcStep: '1 м',
+        snowLoad: 180,
+        doors: '2 двери, 2 форточки',
+        warranty: '7 лет',
+        badge: '',
+        popular: 88,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1770982698770-dab9826de7a0?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Практичная базовая теплица для умеренного климата. Цельносварные торцы упрощают самостоятельную сборку за выходные.'
+      },
+      {
+        id: 't2',
+        name: 'Урожайная Усиленная',
+        category: 'Арочные',
+        shape: 'arch',
+        basePrice: 32500,
+        oldPrice: 36000,
+        width: 3,
+        height: 2.1,
+        tube: '25×25',
+        arcStep: '0.65 м',
+        snowLoad: 310,
+        doors: '2 двери, 2 форточки',
+        warranty: '10 лет',
+        badge: 'Хит',
+        popular: 99,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1793622325445-29c75b25248e?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Оптимальное соотношение цены и прочности. Учащённый шаг дуг 0,65 м уверенно держит мокрый снег.'
+      },
+      {
+        id: 't3',
+        name: 'Кремлёвская Люкс',
+        category: 'Арочные',
+        shape: 'arch',
+        basePrice: 41900,
+        oldPrice: 46500,
+        width: 3,
+        height: 2.15,
+        tube: '40×20',
+        arcStep: '0.65 м',
+        snowLoad: 420,
+        doors: '2 двери, 2 форточки + доп.',
+        warranty: '15 лет',
+        badge: 'Хит',
+        popular: 100,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1783587354405-27a22c2ba7e4?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Двойная оцинкованная арка на ребре и 7 продольных стрингеров. Флагманская модель для снежных регионов.'
+      },
+      {
+        id: 't4',
+        name: 'Капля Север',
+        category: 'Каплевидные',
+        shape: 'drop',
+        basePrice: 36800,
+        oldPrice: 0,
+        width: 3,
+        height: 2.25,
+        tube: '25×25',
+        arcStep: '0.65 м',
+        snowLoad: 440,
+        doors: '2 двери, 2 форточки',
+        warranty: '12 лет',
+        badge: 'Усиленная',
+        popular: 94,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.pexels.com/photos/7141101/pexels-photo-7141101.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        description: 'Стрельчатая форма ската сама сбрасывает снег — сугробы не задерживаются на крыше даже в суровую зиму.'
+      },
+      {
+        id: 't5',
+        name: 'Стрелка Макси',
+        category: 'Каплевидные',
+        shape: 'drop',
+        basePrice: 44200,
+        oldPrice: 48000,
+        width: 2.5,
+        height: 2.2,
+        tube: '40×20',
+        arcStep: '0.65 м',
+        snowLoad: 450,
+        doors: '2 двери, 2 форточки',
+        warranty: '15 лет',
+        badge: 'Новинка',
+        popular: 82,
+        lengths: [4, 6, 8],
+        image: 'https://images.unsplash.com/photo-1794645698982-d745155afb88?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Компактная по ширине для узких участков, но высокая внутри — удобно подвязывать индетерминантные томаты.'
+      },
+      {
+        id: 't6',
+        name: 'Усадьба Про',
+        category: 'Прямостенные',
+        shape: 'straight',
+        basePrice: 46500,
+        oldPrice: 51000,
+        width: 3,
+        height: 2.25,
+        tube: '40×20',
+        arcStep: '0.65 м',
+        snowLoad: 380,
+        doors: '2 двери, 2 форточки',
+        warranty: '15 лет',
+        badge: 'Хит',
+        popular: 96,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1555436875-8e9f172a9022?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Прямые боковые стены дают максимум полезного объёма у краёв грядок. Удобно работать в полный рост по всей площади.'
+      },
+      {
+        id: 't7',
+        name: 'Агродом Премиум',
+        category: 'Прямостенные',
+        shape: 'straight',
+        basePrice: 68900,
+        oldPrice: 0,
+        width: 4,
+        height: 2.5,
+        tube: '40×20',
+        arcStep: '0.65 м',
+        snowLoad: 400,
+        doors: '2 широкие двери, 4 форточки',
+        warranty: '15 лет',
+        badge: 'Про',
+        popular: 79,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1652189892876-4fd468d01c21?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Ширина 4 метра вмещает 3 полноценные грядки и два широких прохода для садовой тачки.'
+      },
+      {
+        id: 't8',
+        name: 'Митлайдер Эко',
+        category: 'Митлайдер',
+        shape: 'mitlaider',
+        basePrice: 49900,
+        oldPrice: 54000,
+        width: 3,
+        height: 2.4,
+        tube: '25×25',
+        arcStep: '0.65 м',
+        snowLoad: 320,
+        doors: '2 двери, верхний ряд фрамуг',
+        warranty: '12 лет',
+        badge: 'Новинка',
+        popular: 86,
+        lengths: [4, 6, 8, 10],
+        image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1000&q=80',
+        description: 'Двухуровневая крыша с коньковым проветриванием без сквозняков — идеальный микроклимат для огурцов и перца.'
+      },
+      {
+        id: 't9',
+        name: 'Домик Сканди',
+        category: 'Двускатные',
+        shape: 'gable',
+        basePrice: 58000,
+        oldPrice: 0,
+        width: 3,
+        height: 2.55,
+        tube: '40×20',
+        arcStep: '0.65 м',
+        snowLoad: 410,
+        doors: '2 двери-купе, 2 форточки',
+        warranty: '15 лет',
+        badge: '',
+        popular: 89,
+        lengths: [4, 6, 8],
+        image: 'https://images.pexels.com/photos/19516025/pexels-photo-19516025.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        description: 'Аккуратный архитектурный силуэт для современных участков. Снег скатывается по прямым скатам крыши.'
+      },
+      {
+        id: 't10',
+        name: 'Оранжерея Стекло',
+        category: 'Двускатные',
+        shape: 'gable',
+        basePrice: 129000,
+        oldPrice: 139000,
+        width: 3,
+        height: 2.7,
+        tube: '40×20',
+        arcStep: '0.75 м',
+        snowLoad: 360,
+        doors: 'Распашная дверь, 4 фрамуги',
+        warranty: '15 лет',
+        badge: 'Про',
+        popular: 75,
+        lengths: [4, 6, 8],
+        image: 'https://images.unsplash.com/photo-1679169609024-9ea54303de06?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Премиальный алюминиево-стальной каркас с закалённым стеклом 4 мм и порошковой покраской в цвет RAL.'
+      },
+      {
+        id: 't11',
+        name: 'Агротуннель Фарм',
+        category: 'Фермерские',
+        shape: 'farm',
+        basePrice: 185000,
+        oldPrice: 0,
+        width: 6,
+        height: 3.1,
+        tube: '40×20',
+        arcStep: '1 м',
+        snowLoad: 350,
+        doors: 'Ворота 2,2 м + калитка',
+        warranty: '15 лет',
+        badge: 'Про',
+        popular: 72,
+        lengths: [8, 10],
+        image: 'https://images.unsplash.com/photo-1566218246241-934ad8b38ea6?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Промышленный комплекс для выращивания зелени, клубники и рассады на продажу. Возможен въезд мотоблока.'
+      },
+      {
+        id: 't12',
+        name: 'Парник Хлебница',
+        category: 'Парники',
+        shape: 'mini',
+        basePrice: 8900,
+        oldPrice: 10500,
+        width: 1.2,
+        height: 0.9,
+        tube: '20×20',
+        arcStep: '0.65 м',
+        snowLoad: 150,
+        doors: 'Откидная крышка с 2 сторон',
+        warranty: '5 лет',
+        badge: 'Новинка',
+        popular: 84,
+        lengths: [2, 4],
+        image: 'https://images.unsplash.com/photo-1776409061170-5c4bb26cdbab?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        description: 'Компактный парник для рассады, редиса и зелени. Откидные створки открывают удобный доступ к грядке.'
+      }
+    ];
+
+    const CATEGORY_META = [
+      { id: 'Арочные', desc: 'Классика' },
+      { id: 'Каплевидные', desc: 'Сброс снега' },
+      { id: 'Прямостенные', desc: 'Макс. объём' },
+      { id: 'Митлайдер', desc: 'Проветривание' },
+      { id: 'Двускатные', desc: 'Домик / Стекло' },
+      { id: 'Парники', desc: 'Мини и ферма' }
+    ];
+
+    const ADDONS = [
+      { id: 'autovent', name: 'Автомат проветривания (термопривод)', price: 2900 },
+      { id: 'drip', name: 'Капельный полив на грядки', price: 3400 },
+      { id: 'beds', name: 'Оцинкованные грядки (комплект)', price: 6800 },
+      { id: 'mount', name: 'Доставка и монтаж под ключ', price: 8500 }
+    ];
+
+    const POLY_OPTIONS = [
+      { value: 4, label: '4 мм Стандарт', mult: 1.0 },
+      { value: 6, label: '6 мм Усиленный', mult: 1.22 },
+      { value: 8, label: '8 мм Премиум', mult: 1.45 }
+    ];
+
+    // Architectural SVG icons for category tiles & image fallback
+    function getShapeSvgPath(shape) {
+      switch (shape) {
+        case 'drop': return '<path d="M4 22V14C4 9 9 5 16 2c7 3 12 7 12 12v8"/><path d="M4 22h24M16 2v20M4 15h24"/>';
+        case 'straight': return '<path d="M4 22V10C4 6 9 3 16 3s12 3 12 7v12"/><path d="M4 22h24M11 22V5M21 22V5M4 13h24"/>';
+        case 'mitlaider': return '<path d="M4 22V11l12-7v3l12-1v16"/><path d="M4 22h24M16 4v18M4 13h24"/>';
+        case 'gable': return '<path d="M4 22V11L16 3l12 8v11"/><path d="M4 22h24M11 22V6.3M21 22V6.3M4 13h24"/>';
+        case 'farm': return '<path d="M2 22V13a14 10 0 0 1 28 0v9"/><path d="M2 22h28M9 22V6M16 22V3M23 22V6"/>';
+        case 'mini': return '<path d="M5 22v-5a11 10 0 0 1 22 0v5"/><path d="M5 22h22M16 7v15"/>';
+        default: return '<path d="M4 22v-9a12 10 0 0 1 24 0v9"/><path d="M4 22h24M11 22V5.5M21 22V5.5M4 14h24"/>';
+      }
+    }
+
+    window.handleImgError = function (img, shape, label) {
+      img.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8efe9"/><stop offset="100%" stop-color="#d2dfd5"/></linearGradient></defs>
+        <rect width="600" height="450" fill="url(#g)"/>
+        <g transform="translate(180,105) scale(7.5)" fill="none" stroke="#1f4d3a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">${getShapeSvgPath(shape)}</g>
+        <text x="300" y="340" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#1f4d3a">${esc(label || 'Теплица')}</text>
+        <text x="300" y="370" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#4f6458">Схема каркаса · Замените фото на своё</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtPrice(num) {
+      return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.products) && parsed.settings) {
+            return {
+              products: parsed.products,
+              settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+              cart: Array.isArray(parsed.cart) ? parsed.cart : []
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        products: structuredClone(DEFAULT_PRODUCTS),
+        settings: { ...DEFAULT_SETTINGS },
+        cart: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          products: state.products,
+          settings: state.settings,
+          cart: state.cart
+        }));
+      } catch (e) {}
+    }
+
+    const persisted = loadState();
+    const state = {
+      mode: 'catalog', // 'catalog' | 'shop'
+      products: persisted.products,
+      settings: persisted.settings,
+      cart: persisted.cart,
+      filters: {
+        category: 'Все',
+        width: 'all',
+        tube: 'all',
+        snow: 0,
+        maxPrice: 200000,
+        search: '',
+        sort: 'popular'
+      },
+      adminTab: 'list',
+      editingId: null,
+      activeProduct: null,
+      pdConfig: { length: 4, poly: 4, addons: [] }
+    };
+
+    function calcPrice(product, length, polyValue, addonIds = []) {
+      const minLen = Math.min(...(product.lengths || [4]));
+      const stepFactor = 1 + (length - minLen) * 0.16;
+      const polyObj = POLY_OPTIONS.find(p => p.value === polyValue) || POLY_OPTIONS[0];
+      const base = Math.round((product.basePrice * stepFactor * polyObj.mult) / 100) * 100;
+      const addonsSum = addonIds.reduce((sum, id) => {
+        const found = ADDONS.find(a => a.id === id);
+        return sum + (found ? found.price : 0);
+      }, 0);
+      return base + addonsSum;
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3200);
+    }
+
+    // UI Rendering
+    function renderTexts() {
+      const s = state.settings;
+      document.getElementById('siteBrandText').textContent = s.brand;
+      document.getElementById('siteCityText').textContent = s.city;
+      document.getElementById('footerBrand').textContent = s.brand;
+      document.getElementById('headerPhone').textContent = s.phone;
+      document.getElementById('headerPhone').href = 'tel:' + s.phone.replace(/[^+\d]/g, '');
+      document.getElementById('footerPhone').textContent = s.phone;
+      document.getElementById('footerAddress').textContent = s.hours;
+      document.getElementById('heroBadge').textContent = s.heroBadge;
+      document.getElementById('heroTitle').textContent = s.heroTitle;
+      document.getElementById('heroSub').textContent = s.heroSub;
+      document.getElementById('aboutText').textContent = s.aboutText;
+      const hit = state.products.find(p => p.id === 't3') || state.products[0];
+      document.getElementById('heroHitPrice').textContent = hit ? 'от ' + fmtPrice(hit.basePrice) : '';
+    }
+
+    function renderMode() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+      const cartBtn = document.getElementById('openCartBtn');
+      const leadBtn = document.getElementById('headerLeadBtn');
+      if (state.mode === 'shop') {
+        cartBtn.style.display = 'inline-flex';
+        leadBtn.style.display = 'none';
+      } else {
+        cartBtn.style.display = 'none';
+        leadBtn.style.display = 'inline-flex';
+      }
+      updateCartBadge();
+      renderProducts();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      const shapeMap = {
+        'Арочные': 'arch', 'Каплевидные': 'drop', 'Прямостенные': 'straight',
+        'Митлайдер': 'mitlaider', 'Двускатные': 'gable', 'Парники': 'mini'
+      };
+      grid.innerHTML = CATEGORY_META.map(c => {
+        const count = c.id === 'Парники'
+          ? state.products.filter(p => p.category === 'Парники' || p.category === 'Фермерские').length
+          : state.products.filter(p => p.category === c.id).length;
+        const active = state.filters.category === c.id ? 'active' : '';
+        return `
+          <button class="cat-tile ${active}" onclick="window.setCategory('${esc(c.id)}')">
+            <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${getShapeSvgPath(shapeMap[c.id])}</svg>
+            <div>
+              <strong>${esc(c.id)}</strong>
+              <span>${esc(c.desc)} · ${count} мод.</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderFilterChips() {
+      const cats = ['Все', ...new Set(state.products.map(p => p.category))];
+      document.getElementById('filterCategory').innerHTML = cats.map(c =>
+        `<button class="chip ${state.filters.category === c ? 'active' : ''}" onclick="window.setCategory('${esc(c)}')">${esc(c)}</button>`
+      ).join('');
+
+      const widths = [
+        { v: 'all', l: 'Любая' }, { v: '1.2', l: '1,2 м' }, { v: '2.5', l: '2,5 м' },
+        { v: '3', l: '3 м' }, { v: '4', l: '4 м' }, { v: '6', l: '6 м' }
+      ];
+      document.getElementById('filterWidth').innerHTML = widths.map(w =>
+        `<button class="chip ${state.filters.width === w.v ? 'active' : ''}" onclick="window.setWidth('${w.v}')">${w.l}</button>`
+      ).join('');
+
+      const tubes = [
+        { v: 'all', l: 'Любой' }, { v: '20×20', l: '20×20' }, { v: '25×25', l: '25×25' }, { v: '40×20', l: '40×20' }
+      ];
+      document.getElementById('filterTube').innerHTML = tubes.map(t =>
+        `<button class="chip ${state.filters.tube === t.v ? 'active' : ''}" onclick="window.setTube('${t.v}')">${t.l}</button>`
+      ).join('');
+    }
+
+    function getFilteredProducts() {
+      const f = state.filters;
+      const q = f.search.trim().toLowerCase();
+      let list = state.products.filter(p => {
+        if (f.category !== 'Все' && p.category !== f.category) return false;
+        if (f.width !== 'all' && String(p.width) !== f.width) return false;
+        if (f.tube !== 'all' && p.tube !== f.tube) return false;
+        if (f.snow > 0 && p.snowLoad < f.snow) return false;
+        if (p.basePrice > f.maxPrice) return false;
+        if (q && !(p.name + ' ' + p.category + ' ' + p.tube + ' ' + p.description).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (f.sort === 'priceAsc') list.sort((a, b) => a.basePrice - b.basePrice);
+      else if (f.sort === 'priceDesc') list.sort((a, b) => b.basePrice - a.basePrice);
+      else if (f.sort === 'snowDesc') list.sort((a, b) => b.snowLoad - a.snowLoad);
+      else list.sort((a, b) => (b.popular || 0) - (a.popular || 0));
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      document.getElementById('catalogCount').textContent = `Показано: ${list.length} из ${state.products.length}`;
+      const grid = document.getElementById('productsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">
+          <h3>Под эти фильтры моделей не нашлось</h3>
+          <p style="color:var(--muted);margin:8px 0 18px;">Попробуйте ослабить параметры или сбросить фильтры.</p>
+          <button class="btn btn-primary btn-sm" onclick="window.resetFilters()">Сбросить фильтры</button>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const badgeCls = p.badge === 'Хит' ? 'badge-hit' : p.badge === 'Новинка' ? 'badge-new' : p.badge === 'Про' ? 'badge-pro' : '';
+        const minLen = Math.min(...(p.lengths || [4]));
+        const actionBtn = state.mode === 'shop'
+          ? `<button class="btn btn-accent btn-sm" onclick="window.quickAddToCart('${esc(p.id)}')">В корзину</button>`
+          : `<button class="btn btn-primary btn-sm" onclick="window.openLeadFor('${esc(p.id)}')">Заявка</button>`;
+        return `
+          <article class="card">
+            <div class="card-media" onclick="window.openProduct('${esc(p.id)}')">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="handleImgError(this, '${esc(p.shape || 'arch')}', '${esc(p.name)}')" />
+              <div class="badges">
+                ${p.badge ? `<span class="badge ${badgeCls}">${esc(p.badge)}</span>` : '<span></span>'}
+                <span class="badge">${p.snowLoad} кг/м²</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${esc(p.category)}</div>
+              <h3 class="card-title" onclick="window.openProduct('${esc(p.id)}')">${esc(p.name)}</h3>
+              <p class="card-desc">${esc(p.description)}</p>
+              <div class="specs-mini">
+                <div><span>Размер от</span><strong>${p.width}×${minLen} м</strong></div>
+                <div><span>Каркас</span><strong>Труба ${esc(p.tube)}</strong></div>
+                <div><span>Шаг дуг</span><strong>${esc(p.arcStep)}</strong></div>
+                <div><span>Гарантия</span><strong>${esc(p.warranty)}</strong></div>
+              </div>
+              <div class="card-footer">
+                <div class="price-row">
+                  <div class="price"><small>от </small>${fmtPrice(p.basePrice)}</div>
+                  ${p.oldPrice > p.basePrice ? `<span class="old-price">${fmtPrice(p.oldPrice)}</span>` : ''}
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-outline btn-sm" onclick="window.openProduct('${esc(p.id)}')">Подробнее</button>
+                  ${actionBtn}
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // Filter Actions
+    window.setCategory = function (cat) {
+      state.filters.category = cat;
+      renderCategories();
+      renderFilterChips();
+      renderProducts();
+    };
+    window.setWidth = function (w) { state.filters.width = w; renderFilterChips(); renderProducts(); };
+    window.setTube = function (t) { state.filters.tube = t; renderFilterChips(); renderProducts(); };
+    window.resetFilters = function () {
+      state.filters = { category: 'Все', width: 'all', tube: 'all', snow: 0, maxPrice: 200000, search: '', sort: 'popular' };
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterSnow').value = '0';
+      document.getElementById('filterPrice').value = '200000';
+      document.getElementById('maxPriceValue').textContent = '200 000 ₽';
+      document.getElementById('sortSelect').value = 'popular';
+      renderCategories(); renderFilterChips(); renderProducts();
+    };
+
+    // Modals helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    }
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.backdrop').forEach(bd => {
+      bd.addEventListener('click', e => { if (e.target === bd) closeModal(bd.id); });
+    });
+
+    // Product Detail Modal
+    window.openProduct = function (id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      state.activeProduct = p;
+      const lengths = p.lengths?.length ? p.lengths : [4, 6, 8];
+      state.pdConfig = { length: lengths[0], poly: 4, addons: [] };
+      renderProductModal();
+      openModal('productBackdrop');
+    };
+
+    function renderProductModal() {
+      const p = state.activeProduct;
+      if (!p) return;
+      const c = state.pdConfig;
+      const lengths = p.lengths?.length ? p.lengths : [4, 6, 8];
+      const total = calcPrice(p, c.length, c.poly, c.addons);
+      const area = (p.width * c.length).toFixed(1).replace('.0', '');
+      const ctaLabel = state.mode === 'shop' ? 'Добавить в корзину' : 'Оставить заявку на эту модель';
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="pd-grid">
+          <div class="pd-media">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="handleImgError(this, '${esc(p.shape || 'arch')}', '${esc(p.name)}')" />
+            <div class="pd-specs">
+              <div class="pd-spec-row"><span>Ширина × Длина</span><strong>${p.width} × ${c.length} м (${area} м²)</strong></div>
+              <div class="pd-spec-row"><span>Высота</span><strong>${p.height} м</strong></div>
+              <div class="pd-spec-row"><span>Каркас</span><strong>Оцинкованная труба ${esc(p.tube)} мм</strong></div>
+              <div class="pd-spec-row"><span>Шаг дуг</span><strong>${esc(p.arcStep)}</strong></div>
+              <div class="pd-spec-row"><span>Снеговая нагрузка</span><strong>до ${p.snowLoad} кг/м²</strong></div>
+              <div class="pd-spec-row"><span>Комплектация дверей</span><strong>${esc(p.doors)}</strong></div>
+              <div class="pd-spec-row"><span>Гарантия</span><strong>${esc(p.warranty)}</strong></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">${esc(p.category)}</div>
+            <h2 id="pdTitle" style="margin-bottom:10px;">${esc(p.name)}</h2>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 18px;">${esc(p.description)}</p>
+
+            <div class="pd-option-block">
+              <span class="pd-option-label">Выберите длину</span>
+              <div class="chips">
+                ${lengths.map(len => `<button class="chip ${c.length === len ? 'active' : ''}" onclick="window.setPdLength(${len})">${len} м</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="pd-option-block">
+              <span class="pd-option-label">Толщина поликарбоната</span>
+              <div class="chips">
+                ${POLY_OPTIONS.map(po => `<button class="chip ${c.poly === po.value ? 'active' : ''}" onclick="window.setPdPoly(${po.value})">${po.label}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="pd-option-block">
+              <span class="pd-option-label">Дополнительные опции</span>
+              <div class="addon-list">
+                ${ADDONS.map(a => `
+                  <label class="addon-item">
+                    <span><input type="checkbox" ${c.addons.includes(a.id) ? 'checked' : ''} onchange="window.togglePdAddon('${a.id}')"/>${esc(a.name)}</span>
+                    <strong>+${fmtPrice(a.price)}</strong>
+                  </label>`).join('')}
+              </div>
+            </div>
+
+            <div class="pd-total-box">
+              <div>
+                <div style="font-size:12px;color:var(--muted);">Итоговая стоимость комплекта</div>
+                <div class="pd-total-price">${fmtPrice(total)}</div>
+              </div>
+              <button class="btn ${state.mode === 'shop' ? 'btn-accent' : 'btn-primary'}" onclick="window.submitPdAction()">${ctaLabel}</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    window.setPdLength = len => { state.pdConfig.length = len; renderProductModal(); };
+    window.setPdPoly = val => { state.pdConfig.poly = val; renderProductModal(); };
+    window.togglePdAddon = id => {
+      const idx = state.pdConfig.addons.indexOf(id);
+      if (idx >= 0) state.pdConfig.addons.splice(idx, 1);
+      else state.pdConfig.addons.push(id);
+      renderProductModal();
+    };
+    window.submitPdAction = () => {
+      const p = state.activeProduct;
+      const c = state.pdConfig;
+      const unitPrice = calcPrice(p, c.length, c.poly, c.addons);
+      const addonsText = c.addons.map(id => ADDONS.find(a => a.id === id)?.name).filter(Boolean);
+      if (state.mode === 'shop') {
+        addToCart({
+          key: `${p.id}_${c.length}_${c.poly}_${c.addons.slice().sort().join('-')}`,
+          productId: p.id,
+          name: p.name,
+          image: p.image,
+          shape: p.shape,
+          meta: `${p.width}×${c.length} м · ${c.poly} мм` + (addonsText.length ? ` · +${addonsText.length} опц.` : ''),
+          price: unitPrice,
+          qty: 1
+        });
+        closeModal('productBackdrop');
+        openCart();
+      } else {
+        closeModal('productBackdrop');
+        openLeadModal(`Модель: ${p.name}, ${p.width}×${c.length} м, поликарбонат ${c.poly} мм — ${fmtPrice(unitPrice)}` + (addonsText.length ? ` (${addonsText.join(', ')})` : ''));
+      }
+    };
+
+    // Lead Modal
+    function openLeadModal(contextText) {
+      document.getElementById('leadContext').textContent = contextText || 'Менеджер перезвонит, уточнит доставку и закрепит стоимость.';
+      openModal('leadBackdrop');
+    }
+    window.openLeadFor = id => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const minLen = Math.min(...(p.lengths || [4]));
+      openLeadModal(`Заявка на «${p.name}» (${p.width}×${minLen} м, от ${fmtPrice(p.basePrice)}).`);
+    };
+    document.getElementById('headerLeadBtn').addEventListener('click', () => openLeadModal());
+    document.getElementById('heroConsultBtn').addEventListener('click', () => openLeadModal('Подберём теплицу по размеру участка, культуре и снеговому району.'));
+    document.getElementById('leadForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      closeModal('leadBackdrop');
+      e.target.reset();
+      showToast(`Спасибо, ${name}! Заявка отправлена (в боевой версии улетит в Telegram и CRM).`);
+    });
+
+    // Cart Logic
+    function addToCart(item) {
+      const existing = state.cart.find(c => c.key === item.key);
+      if (existing) existing.qty += 1;
+      else state.cart.push(item);
+      saveState();
+      updateCartBadge();
+      showToast(`Добавлено в корзину: ${item.name}`);
+    }
+    window.quickAddToCart = id => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const minLen = Math.min(...(p.lengths || [4]));
+      addToCart({
+        key: `${p.id}_${minLen}_4_`,
+        productId: p.id,
+        name: p.name,
+        image: p.image,
+        shape: p.shape,
+        meta: `${p.width}×${minLen} м · 4 мм Стандарт`,
+        price: p.basePrice,
+        qty: 1
+      });
+    };
+    function updateCartBadge() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+    }
+    function openCart() { renderCart(); openModal('cartBackdrop'); }
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    window.changeCartQty = (idx, delta) => {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState(); updateCartBadge(); renderCart();
+    };
+    function renderCart() {
+      const body = document.getElementById('cartBody');
+      const foot = document.getElementById('cartFoot');
+      if (!state.cart.length) {
+        body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--muted);">
+          <p style="font-size:15px;font-weight:600;color:var(--text);">Корзина пока пуста</p>
+          <p style="font-size:13px;">Добавьте теплицы из каталога, чтобы проверить сценарий интернет-магазина.</p>
+        </div>`;
+        foot.innerHTML = `<button class="btn btn-outline" style="width:100%;" data-close="cartBackdrop" onclick="document.getElementById('cartBackdrop').classList.remove('open')">Перейти к каталогу</button>`;
+        return;
+      }
+      const sum = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      body.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${esc(item.image)}" alt="${esc(item.name)}" onerror="handleImgError(this, '${esc(item.shape || 'arch')}', '${esc(item.name)}')" />
+          <div>
+            <div class="cart-item-title">${esc(item.name)}</div>
+            <div class="cart-item-meta">${esc(item.meta)}</div>
+            <div class="qty-row">
+              <div class="qty-ctrl">
+                <button onclick="window.changeCartQty(${idx}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="window.changeCartQty(${idx}, 1)">+</button>
+              </div>
+              <strong>${fmtPrice(item.price * item.qty)}</strong>
+            </div>
+          </div>
+        </div>`).join('') + `
+        <div style="margin-top:18px;display:grid;gap:10px;">
+          <div class="form-field"><label>Имя получателя</label><input class="text-input" id="orderName" placeholder="Иван Петров" /></div>
+          <div class="form-field"><label>Телефон для доставки</label><input class="text-input" id="orderPhone" placeholder="+7 (999) 000-00-00" /></div>
+          <div class="form-field"><label>Способ получения</label>
+            <select class="select-input" id="orderDelivery">
+              <option value="0">Самовывоз со склада (0 ₽)</option>
+              <option value="3500">Доставка до участка (+3 500 ₽)</option>
+            </select>
+          </div>
+        </div>`;
+      foot.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+          <span style="color:var(--muted);font-size:14px;">Итого к оплате</span>
+          <strong id="cartTotalVal" style="font-family:Manrope,sans-serif;font-size:22px;color:var(--primary);">${fmtPrice(sum)}</strong>
+        </div>
+        <button class="btn btn-accent" style="width:100%;" id="checkoutBtn">Оформить заказ</button>
+        <p style="font-size:11px;color:var(--muted);margin:8px 0 0;text-align:center;">В боевой версии подключается онлайн-оплата (ЮKassa / Т-Банк / СБП)</p>`;
+      const delSel = document.getElementById('orderDelivery');
+      delSel.addEventListener('change', () => {
+        document.getElementById('cartTotalVal').textContent = fmtPrice(sum + Number(delSel.value));
+      });
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const ordNum = Math.floor(1000 + Math.random() * 9000);
+        state.cart = [];
+        saveState(); updateCartBadge(); closeModal('cartBackdrop');
+        showToast(`Заказ №${ordNum} оформлен! В боевой версии заказ сохраняется в админке и CRM.`);
+      });
+    }
+
+    // Admin Panel
+    function openAdmin(tab = 'list') {
+      state.adminTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      renderAdminBody();
+      openModal('adminBackdrop');
+    }
+    document.getElementById('openAdminBtn').addEventListener('click', () => openAdmin('list'));
+    document.getElementById('openAdminFromNoteBtn').addEventListener('click', () => { state.editingId = null; openAdmin('editor'); });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab === 'editor' && state.adminTab !== 'editor') state.editingId = null;
+        openAdmin(btn.dataset.tab);
+      });
+    });
+
+    function renderAdminBody() {
+      const body = document.getElementById('adminBody');
+      if (state.adminTab === 'list') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+            <div style="font-size:13px;color:var(--muted);">Всего моделей: <strong>${state.products.length}</strong>. Меняйте цену прямо в строке — каталог обновится мгновенно.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="window.exportCatalogJson()">Экспорт JSON</button>
+              <button class="btn btn-outline btn-sm" onclick="window.resetDemoData()">Сбросить демо</button>
+              <button class="btn btn-primary btn-sm" onclick="window.startNewProduct()">+ Добавить теплицу</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Название</th><th>Категория</th><th>Труба</th><th>Цена от, ₽</th><th>Действия</th></tr></thead>
+              <tbody>
+                ${state.products.map(p => `
+                  <tr>
+                    <td><strong>${esc(p.name)}</strong><br><small style="color:var(--muted);">${p.width} м · до ${p.snowLoad} кг/м²</small></td>
+                    <td>${esc(p.category)}</td>
+                    <td>${esc(p.tube)}</td>
+                    <td><input type="number" class="price-inline" value="${p.basePrice}" step="500" min="1000" onchange="window.updatePriceInline('${esc(p.id)}', this.value)" /></td>
+                    <td style="white-space:nowrap;">
+                      <button class="btn btn-outline btn-sm" onclick="window.editProduct('${esc(p.id)}')">Изменить</button>
+                      <button class="btn btn-danger btn-sm" onclick="window.deleteProduct('${esc(p.id)}')">Удалить</button>
+                    </td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      } else if (state.adminTab === 'editor') {
+        const p = state.editingId ? state.products.find(x => x.id === state.editingId) : null;
+        body.innerHTML = `
+          <form id="adminProductForm" class="form-grid">
+            <div class="form-field"><label>Название модели *</label><input class="text-input" name="name" required value="${esc(p?.name || '')}" placeholder="Например, Урал Усиленная" /></div>
+            <div class="form-field"><label>Категория *</label>
+              <select class="select-input" name="category">
+                ${['Арочные','Каплевидные','Прямостенные','Митлайдер','Двускатные','Фермерские','Парники'].map(c =>
+                  `<option value="${c}" ${(p?.category || 'Арочные') === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field"><label>Базовая цена (₽) *</label><input type="number" class="text-input" name="basePrice" required min="1000" value="${p?.basePrice || 34900}" /></div>
+            <div class="form-field"><label>Старая цена (₽, необязательно)</label><input type="number" class="text-input" name="oldPrice" min="0" value="${p?.oldPrice || 0}" /></div>
+            <div class="form-field"><label>Ширина (м)</label><input type="number" step="0.1" class="text-input" name="width" value="${p?.width || 3}" /></div>
+            <div class="form-field"><label>Высота (м)</label><input type="number" step="0.05" class="text-input" name="height" value="${p?.height || 2.1}" /></div>
+            <div class="form-field"><label>Профиль трубы</label>
+              <select class="select-input" name="tube">
+                ${['20×20','25×25','40×20'].map(t => `<option value="${t}" ${(p?.tube || '25×25') === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field"><label>Шаг дуг</label><input class="text-input" name="arcStep" value="${esc(p?.arcStep || '0.65 м')}" /></div>
+            <div class="form-field"><label>Снеговая нагрузка (кг/м²)</label><input type="number" class="text-input" name="snowLoad" value="${p?.snowLoad || 300}" /></div>
+            <div class="form-field"><label>Бейдж</label>
+              <select class="select-input" name="badge">
+                ${['','Хит','Новинка','Усиленная','Про'].map(b => `<option value="${b}" ${(p?.badge || '') === b ? 'selected' : ''}>${b || 'Без бейджа'}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field full"><label>URL фотографии (можно оставить пустым — появится чертёж каркаса)</label><input class="text-input" name="image" value="${esc(p?.image || '')}" placeholder="https://..." /></div>
+            <div class="form-field full"><label>Описание теплицы</label><textarea class="textarea-input" name="description" placeholder="Кратко о преимуществах каркаса и поликарбоната">${esc(p?.description || '')}</textarea></div>
+            <div class="form-field full" style="flex-direction:row;justify-content:flex-end;gap:10px;">
+              <button type="button" class="btn btn-outline" onclick="openAdmin('list')">Отмена</button>
+              <button type="submit" class="btn btn-primary">${p ? 'Сохранить изменения' : 'Добавить в каталог'}</button>
+            </div>
+          </form>`;
+        document.getElementById('adminProductForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const cat = fd.get('category');
+          const shapeByCat = { 'Арочные':'arch','Каплевидные':'drop','Прямостенные':'straight','Митлайдер':'mitlaider','Двускатные':'gable','Фермерские':'farm','Парники':'mini' };
+          const obj = {
+            id: p ? p.id : 'custom_' + Date.now(),
+            name: fd.get('name').trim(),
+            category: cat,
+            shape: shapeByCat[cat] || 'arch',
+            basePrice: Number(fd.get('basePrice')) || 0,
+            oldPrice: Number(fd.get('oldPrice')) || 0,
+            width: Number(fd.get('width')) || 3,
+            height: Number(fd.get('height')) || 2.1,
+            tube: fd.get('tube'),
+            arcStep: fd.get('arcStep').trim() || '0.65 м',
+            snowLoad: Number(fd.get('snowLoad')) || 250,
+            doors: p?.doors || '2 двери, 2 форточки',
+            warranty: p?.warranty || '10 лет',
+            badge: fd.get('badge'),
+            popular: p?.popular || 95,
+            lengths: p?.lengths || [4, 6, 8, 10],
+            image: fd.get('image').trim() || 'invalid-fallback',
+            description: fd.get('description').trim() || 'Новая модель теплицы, добавленная через админ-панель.'
+          };
+          if (p) {
+            const idx = state.products.findIndex(x => x.id === p.id);
+            state.products[idx] = obj;
+            showToast(`Обновлено: «${obj.name}»`);
+          } else {
+            state.products.unshift(obj);
+            showToast(`Добавлена новая теплица: «${obj.name}»`);
+          }
+          state.editingId = null;
+          saveState(); renderCategories(); renderFilterChips(); renderProducts(); renderTexts(); openAdmin('list');
+        });
+      } else {
+        const s = state.settings;
+        body.innerHTML = `
+          <form id="adminTextsForm" class="form-grid">
+            <div class="form-field"><label>Название бренда</label><input class="text-input" name="brand" value="${esc(s.brand)}" /></div>
+            <div class="form-field"><label>Подпись в шапке</label><input class="text-input" name="city" value="${esc(s.city)}" /></div>
+            <div class="form-field"><label>Телефон</label><input class="text-input" name="phone" value="${esc(s.phone)}" /></div>
+            <div class="form-field"><label>Режим работы</label><input class="text-input" name="hours" value="${esc(s.hours)}" /></div>
+            <div class="form-field full"><label>Бейдж на обложке</label><input class="text-input" name="heroBadge" value="${esc(s.heroBadge)}" /></div>
+            <div class="form-field full"><label>Главный заголовок (H1)</label><input class="text-input" name="heroTitle" value="${esc(s.heroTitle)}" /></div>
+            <div class="form-field full"><label>Подзаголовок обложки</label><textarea class="textarea-input" name="heroSub">${esc(s.heroSub)}</textarea></div>
+            <div class="form-field full"><label>Текст блока «О компании и процессе»</label><textarea class="textarea-input" name="aboutText">${esc(s.aboutText)}</textarea></div>
+            <div class="form-field full" style="flex-direction:row;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Сохранить тексты на сайте</button>
+            </div>
+          </form>`;
+        document.getElementById('adminTextsForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.settings = Object.fromEntries(fd.entries());
+          saveState(); renderTexts();
+          showToast('Тексты обложки и контакты обновлены!');
+        });
+      }
+    }
+
+    window.updatePriceInline = (id, val) => {
+      const p = state.products.find(x => x.id === id);
+      const num = Math.max(1000, Number(val) || 0);
+      if (p) {
+        p.basePrice = num;
+        saveState(); renderProducts(); renderTexts();
+        showToast(`Цена «${p.name}» изменена на ${fmtPrice(num)}`);
+      }
+    };
+    window.deleteProduct = id => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      state.products = state.products.filter(x => x.id !== id);
+      saveState(); renderCategories(); renderFilterChips(); renderProducts(); renderAdminBody();
+      showToast(`Удалено: «${p.name}»`);
+    };
+    window.editProduct = id => { state.editingId = id; openAdmin('editor'); };
+    window.startNewProduct = () => { state.editingId = null; openAdmin('editor'); };
+    window.exportCatalogJson = () => {
+      const blob = new Blob([JSON.stringify(state.products, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catalog-teplicy.json';
+      a.click();
+      showToast('Выгружен файл catalog-teplicy.json');
+    };
+    window.resetDemoData = () => {
+      state.products = structuredClone(DEFAULT_PRODUCTS);
+      state.settings = { ...DEFAULT_SETTINGS };
+      state.cart = [];
+      saveState(); renderTexts(); renderCategories(); renderFilterChips(); renderProducts(); updateCartBadge(); renderAdminBody();
+      showToast('Демо-данные восстановлены');
+    };
+
+    // Event bindings
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        renderMode();
+        showToast(state.mode === 'shop' ? 'Режим «Интернет-магазин»: доступна корзина и оформление заказа' : 'Режим «Каталог»: заявки напрямую с карточек');
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.filters.search = e.target.value; renderProducts();
+    });
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.filters.sort = e.target.value; renderProducts();
+    });
+    document.getElementById('filterSnow').addEventListener('change', e => {
+      state.filters.snow = Number(e.target.value); renderProducts();
+    });
+    document.getElementById('filterPrice').addEventListener('input', e => {
+      state.filters.maxPrice = Number(e.target.value);
+      document.getElementById('maxPriceValue').textContent = fmtPrice(state.filters.maxPrice);
+      renderProducts();
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', window.resetFilters);
+
+    // Init
+    renderTexts();
+    renderCategories();
+    renderFilterChips();
+    renderMode();
+  </script>
+</body>
+</html>
