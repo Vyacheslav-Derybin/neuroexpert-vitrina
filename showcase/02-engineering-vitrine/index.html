@@ -25,350 +25,306 @@
 <meta name="twitter:image:alt" content="Инженерная витрина: кейсы и конструктор пилота — демо-прототип">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Инженерная витрина: кейсы и конструктор пилота","description":"Демо-витрина: 6 кейсов автоматизации, конструктор состава пилота со сроком и бриф для отправки в Telegram.","url":"https://ai-deryabin.ru/showcase/02-engineering-vitrine/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-02-engineering-vitrine.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Инженерная витрина: кейсы и конструктор пилота","item":"https://ai-deryabin.ru/showcase/02-engineering-vitrine/"}]}</script>
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
+<link rel="stylesheet" href="/assets/design/components.css">
+<link rel="stylesheet" href="/assets/design/panel-glass.css">
 <link rel="icon" href="data:,">
 <style>
-/* Hallmark · genre: engineering-vitrine · idea: static case grid, transparent pilot constructor and brief sender · posture: crisp · nav: light-topbar · footer: statusline */
-@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{
-  color-scheme:light;
-  --bg:#f5f4f0;--surface:#ffffff;--surface-alt:#efede7;
-  --ink:#1c1f1d;--ink-2:#404743;--muted:#616964;
-  --line:#e1ddd3;--line-strong:#c2bcae;
-  --acc:#8a4a12;--acc-hover:#6f3a0c;--acc-soft:#f7eee2;--acc-bd:#e3c9a6;--on-acc:#ffffff;
-  --ok-bg:#e8f2e6;--ok-fg:#1f5a34;--ok-bd:#b8d8bf;
-  --warn-bg:#f8eedb;--warn-fg:#7a4a09;--warn-bd:#e6cc9c;
-  --scrim:rgba(28,31,29,.48);--shadow:0 12px 32px rgba(28,31,29,.24);--on-dark:#ffffff;
-  --font-display:"Unbounded","Onest",sans-serif;
-  --font-body:"Onest","Segoe UI",sans-serif;
-  --font-mono:"IBM Plex Mono",Consolas,monospace;
-}
-html{overflow-x:clip;scroll-behavior:smooth}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body)}
-h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0;padding:0}
-h1,h2{font-family:var(--font-display);font-weight:600;text-wrap:balance}
-h1{font-size:32px;line-height:1.2}
-h2{font-size:21px;line-height:1.25}
-h3{font-size:15px;font-weight:600;line-height:1.35}
-ul,ol{list-style:none}
-a{color:var(--acc)}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease}
-.btn:hover{background:var(--surface-alt);border-color:var(--line-strong)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:disabled:hover{background:var(--surface)}
-.btn-acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.btn-acc:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
-.btn-outline-acc{background:var(--surface);border-color:var(--acc-bd);color:var(--acc)}
-.btn-outline-acc:hover{background:var(--acc-soft);border-color:var(--acc)}
-.btn-quiet{border-color:transparent;background:transparent;padding:0 10px}
-.btn-quiet:hover{background:var(--surface-alt)}
-
-.topbar{position:sticky;top:0;z-index:20;height:60px;background:var(--surface);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1280px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px}
-.back{display:inline-flex;align-items:center;min-height:40px;padding:0 8px 0 0;font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
-.back:hover{color:var(--acc)}
-.brand{font-size:13px;font-weight:600;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
-.spacer{flex:1}
-
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
-.hero{padding-top:28px;padding-bottom:8px}
-.hero-status{font-size:12px;color:var(--muted);margin-bottom:8px}
-.hero h1{max-width:760px}
-.lead{margin-top:10px;max-width:680px;font-size:15px;color:var(--ink-2);line-height:1.5}
-.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-.hero-note{font-size:12px;color:var(--muted)}
-.niche-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chips-label{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
-.niche-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;text-align:left}
-.niche-chip:hover{border-color:var(--line-strong);background:var(--surface-alt)}
-.niche-chip[aria-pressed="true"]{border-color:var(--acc);background:var(--surface);color:var(--acc);font-weight:600}
-
-.section{padding-top:28px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px}
-.sec-head p{font-size:13px;color:var(--muted);max-width:560px;line-height:1.45}
-.cases-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.case-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.case-media{background:var(--surface-alt);border-bottom:1px solid var(--line)}
-.case-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.case-body{display:flex;flex-direction:column;flex:1;padding:14px;gap:6px}
-.case-meta{font-size:12px;color:var(--muted);line-height:1.35}
-.case-title{font-size:15px}
-.case-desc{font-size:13px;color:var(--ink-2);line-height:1.45;flex:1}
-.case-body .btn{width:100%;min-height:44px;margin-top:6px}
-
-.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"flow modules" "summary modules";gap:16px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.cfg-flow{grid-area:flow}
-.cfg-summary{grid-area:summary}
-.cfg-modules{grid-area:modules}
-.cfg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.cfg-head h3{font-family:var(--font-display);font-size:17px;font-weight:600}
-.cfg-code{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-.flow-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.flow-step{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-alt);min-width:0}
-.flow-s{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-.flow-t{display:block;font-size:13px;font-weight:600;margin-top:4px;line-height:1.3}
-.flow-d{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
-.sum-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
-.sum-line:first-child{padding-top:0}
-.sum-line strong{font-family:var(--font-mono);font-size:14px;font-weight:500}
-.sum-formula{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--acc-soft);border:1px solid var(--acc-bd);font-size:13px;line-height:1.45}
-.outputs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
-.outputs li{position:relative;padding-left:16px;font-size:12px;color:var(--ink-2);line-height:1.4}
-.outputs li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.niche-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.niche-tab{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;text-align:left}
-.niche-tab:hover{background:var(--surface-alt);border-color:var(--line-strong)}
-.niche-tab[aria-selected="true"]{border-color:var(--acc-bd);background:var(--acc-soft);color:var(--acc);font-weight:600}
-.modules-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
-.module-list{display:flex;flex-direction:column;gap:8px}
-.module{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;transition:background .15s ease,border-color .15s ease}
-.module:hover{background:var(--surface-alt);border-color:var(--line-strong)}
-.module:has(input:checked){border-color:var(--acc-bd);background:var(--acc-soft)}
-.module:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-.module input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.module-box{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center}
-.module input:checked + .module-box{background:var(--acc);border-color:var(--acc)}
-.module input:checked + .module-box::after{content:"";width:10px;height:6px;border-left:2px solid var(--on-acc);border-bottom:2px solid var(--on-acc);transform:rotate(-45deg);margin-top:-2px}
-.module-text{min-width:0}
-.module-name{display:block;font-size:13px;font-weight:600;line-height:1.35}
-.module-days{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
-.module-out{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.35}
-.cfg-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-.cfg-hint{font-size:12px;color:var(--muted)}
-
-.brief-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.brief-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
-.brief-chips{display:flex;gap:8px;flex-wrap:wrap}
-.brief-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;text-align:left}
-.brief-chip:hover{border-color:var(--line-strong);background:var(--surface-alt)}
-.brief-chip[aria-pressed="true"]{border-color:var(--acc-bd);background:var(--acc-soft);color:var(--acc);font-weight:600}
-.brief-input{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-size:13px}
-.brief-input::placeholder{color:var(--muted)}
-.brief-result{display:flex;flex-direction:column;gap:10px;min-width:0}
-.brief-preview{min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);font-size:13px;line-height:1.5;white-space:pre-line;word-break:break-word}
-.brief-actions{display:flex;gap:8px;flex-wrap:wrap}
-.brief-note{font-size:12px;color:var(--muted);line-height:1.4}
-
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.step-num{display:block;font-family:var(--font-mono);font-size:12px;color:var(--acc);margin-bottom:6px}
-.step h3{font-size:14px}
-.step p{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.4}
-
-.statusline{max-width:1280px;margin:0 auto;padding:32px 24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12px;color:var(--muted)}
-
-.modal-backdrop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--scrim)}
-.modal{width:100%;max-width:920px;max-height:92vh;overflow-y:auto;background:var(--surface);border-radius:12px;box-shadow:var(--shadow)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
-.modal-meta{font-size:12px;color:var(--muted)}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
-.icon-btn:hover{background:var(--surface-alt);border-color:var(--line-strong)}
-.modal-body{padding:16px;display:flex;flex-direction:column;gap:12px}
-.modal-body img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt)}
-.modal-block h3{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px}
-.modal-block p{font-size:13px;line-height:1.5;color:var(--ink-2)}
-.modal-cta{display:flex;justify-content:flex-start;padding-top:4px}
-
-.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,8px);max-width:min(92vw,560px);padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--on-dark);font-size:13px;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease;box-shadow:var(--shadow)}
-.toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-#constructor,#cases,#brief,#process{scroll-margin-top:72px}
-
-@media (max-width:1000px){
-  .brand{display:none}
-  .cases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cfg{grid-template-columns:1fr;grid-template-areas:"flow" "summary" "modules"}
-  .brief-box{grid-template-columns:1fr}
-  .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:640px){
-  html{scroll-behavior:auto}
-  .topbar-in{padding:0 12px;gap:6px}
-  .wrap{padding:0 12px}
-  .hero{padding-top:16px;padding-bottom:4px}
-  .hero-status,.hero-note{display:none}
-  h1{font-size:24px}
-  h2{font-size:18px}
-  .lead{font-size:14px}
-  .btn-reset-text{display:none}
-  .topbar .btn-quiet{width:40px;padding:0}
-  .topbar .btn-outline-acc{padding:0 10px;font-size:12px}
-  .back{font-size:12px;padding-right:2px}
-  .cases-grid{grid-template-columns:1fr}
-  .niche-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;margin-top:12px}
-  .chips-label{display:none}
-  .niche-chip{flex:0 0 auto;white-space:nowrap}
-  .flow-list{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:8px}
-  .step{padding:12px}
-  .modal-backdrop{padding:0;align-items:stretch}
-  .modal{max-width:none;max-height:none;height:100%;border-radius:0}
-  .statusline{padding:24px 12px 22px}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
+/* Hallmark · genre: modern-minimal · panel: engineering-vitrine · concept: clean-panel-ai-dialog · anchor: orange-arc */
+html { overflow-x: clip; }
+body { overflow-x: clip; margin: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pg-page .btn:active { transform: translateY(0) scale(.99); background: var(--accent-soft); }
+.pg-page .btn:disabled,
+.pg-page .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; background: var(--bg); color: var(--ink-muted); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pg-page *,
+  .pg-page *::before,
+  .pg-page *::after { animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; }
 }
 </style>
 </head>
-<body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="back" href="/showcase/">← Все прототипы</a>
-    <span class="brand">Инженерная витрина</span>
-    <span class="spacer"></span>
-    <button class="btn btn-quiet" type="button" id="btn-reset" aria-label="Сбросить демо" title="Сбросить демо">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      <span class="btn-reset-text">Сбросить демо</span>
-    </button>
-    <a class="btn btn-outline-acc" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a>
+<body class="pg-page">
+<div class="bg-living" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<div id="page-shell">
+<header class="pg-top">
+  <div class="wrap pg-top__in">
+    <a class="pg-brand" href="/" aria-label="Дерябин, на главную">
+      <span class="topbar__cube" aria-hidden="true"></span>
+      <span class="pg-brand__name">Дерябин</span>
+      <span class="pg-brand__tag">прототип 02</span>
+    </a>
+    <a class="pg-crumb" href="/showcase/">← Все прототипы</a>
+    <div class="pg-top__actions">
+      <a class="btn btn--ghost btn--sm pg-top__tg" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn--dark btn--sm" href="/try/">Хочу так же</a>
+    </div>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="hero-status">Демо-прототип · данные вымышленные, 6 кейсов, 4 ниши</p>
-    <h1 id="hero-title">ИИ-автоматизация для бизнеса</h1>
-    <p class="lead">Рабочие интерфейсы для заявок, документов, каталогов и данных. Выберите задачу, соберите состав пилота и отправьте бриф: срок и модули видны сразу.</p>
-    <div class="hero-actions">
-      <a class="btn btn-acc" href="#constructor" id="hero-cta">Собрать контур</a>
-      <span class="hero-note">Кейсы ниже, конструктор и бриф на этой странице</span>
-    </div>
-    <div class="niche-chips" role="group" aria-label="Что автоматизируем: выберите нишу">
-      <span class="chips-label">Что автоматизируем:</span>
-      <button class="niche-chip" type="button" data-niche-chip="service" aria-pressed="true">Сервис и онлайн-запись</button>
-      <button class="niche-chip" type="button" data-niche-chip="build" aria-pressed="false">Стройка и акты КС-2/КС-3</button>
-      <button class="niche-chip" type="button" data-niche-chip="b2b" aria-pressed="false">Оптовый каталог и заказы</button>
-      <button class="niche-chip" type="button" data-niche-chip="ai" aria-pressed="false">Данные и ИИ-секретарь</button>
-    </div>
-  </section>
-
-  <section class="section wrap" id="cases" aria-labelledby="cases-title">
-    <div class="sec-head">
-      <h2 id="cases-title">Кейсы: что уже собрано</h2>
-      <p>6 примеров с рабочими экранами. Откройте разбор: задача, что умеет решение и состав работ.</p>
-    </div>
-    <div class="cases-grid" id="cases-grid"></div>
-  </section>
-
-  <section class="section wrap" id="constructor" aria-labelledby="cfg-section-title">
-    <div class="sec-head">
-      <h2 id="cfg-section-title">Соберите контур пилота</h2>
-      <p>Выберите нишу и модули. Срок считается открыто: база плюс выбранные модули.</p>
-    </div>
-    <div class="cfg">
-      <div class="panel cfg-flow">
-        <div class="cfg-head">
-          <h3 id="cfg-niche-title">Сервис и онлайн-запись</h3>
-          <span class="cfg-code" id="cfg-niche-code">Схема A-01 / Демо-расчёт</span>
-        </div>
-        <ol class="flow-list" id="cfg-flow"></ol>
+<main class="pg-main" id="main">
+  <div class="wrap">
+    <div class="pg-hero">
+      <div class="pg-hero__copy">
+        <p class="pg-lead-in">02 · конструктор пилота</p>
+        <h1 class="pg-title">Инженерная витрина</h1>
+        <p class="pg-lead">Выберите нишу и модули: срок и стоимость пилота пересчитываются кодом сразу. Бриф, кейсы и подбор состава вызываются через ИИ или меню команд.</p>
       </div>
-
-      <div class="panel cfg-summary">
-        <div class="sum-line"><span>Модулей выбрано: <strong id="cfg-count">3</strong></span><span>Срок пилота: <strong id="cfg-days">7 дн.</strong></span></div>
-        <p class="sum-formula" id="cfg-formula">База 3 дн. + модули 4 дн. = 7 дн.</p>
-        <ul class="outputs" id="cfg-outputs"></ul>
-      </div>
-
-      <div class="panel cfg-modules">
-        <div class="niche-tabs" role="tablist" aria-label="Ниша конструктора">
-          <button class="niche-tab" type="button" role="tab" id="cfg-tab-service" aria-selected="true" data-niche-tab="service">Сервис и онлайн-запись</button>
-          <button class="niche-tab" type="button" role="tab" id="cfg-tab-build" aria-selected="false" data-niche-tab="build" tabindex="-1">Стройка и акты КС-2/КС-3</button>
-          <button class="niche-tab" type="button" role="tab" id="cfg-tab-b2b" aria-selected="false" data-niche-tab="b2b" tabindex="-1">Оптовый каталог и заказы</button>
-          <button class="niche-tab" type="button" role="tab" id="cfg-tab-ai" aria-selected="false" data-niche-tab="ai" tabindex="-1">Данные и ИИ-секретарь</button>
-        </div>
-        <p class="modules-title" id="modules-title">Подключаемые модули контура</p>
-        <div class="module-list" id="module-list" role="group" aria-labelledby="modules-title"></div>
-        <div class="cfg-actions">
-          <button class="btn" id="apply-to-brief" type="button">Перенести состав в бриф</button>
-          <span class="cfg-hint" id="cfg-hint"></span>
-        </div>
+      <div class="pg-hero__side">
+        <p class="pg-stamp"><span>демо</span><span>данные вымышленные</span><span>4 ниши, 6 кейсов</span></p>
       </div>
     </div>
-  </section>
 
-  <section class="section wrap" id="brief" aria-labelledby="brief-title">
-    <div class="sec-head">
-      <h2 id="brief-title">Бриф для отправки</h2>
-      <p>Проверьте текст, укажите отрасль и отправьте в Telegram или скопируйте.</p>
-    </div>
-    <div class="brief-box">
-      <div class="panel">
-        <div class="brief-chips" role="group" aria-label="Тип задачи">
-          <button class="brief-chip" type="button" aria-pressed="true" data-brief-topic="Админ-панель и учёт заявок">Админ-панель и заявки</button>
-          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Онлайн-запись и ИИ-секретарь">Онлайн-запись + ИИ</button>
-          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Автоматизация документов и реестров">Документы и таблицы</button>
-          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Интеграция по API и дашборд руководителя">Интеграции и дашборд</button>
+    <section class="panel-clean pg-panel" aria-labelledby="panel-title">
+      <div class="panel-clean__head">
+        <div class="panel-clean__title">
+          <h2 class="panel-clean__name" id="panel-title">Конструктор пилота</h2>
+          <p class="panel-clean__sub" id="panel-sub">Ниша → модули → срок → цена. Один рабочий холст; остальные команды доступны через ИИ и меню.</p>
         </div>
-        <label class="brief-label" for="brief-industry">Отрасль или короткое описание процесса</label>
-        <input class="brief-input" id="brief-industry" type="text" autocomplete="off" placeholder="Например: автосервис, стройка, опт, клиника">
-      </div>
-      <div class="panel brief-result">
-        <p class="brief-preview" id="brief-preview" aria-live="polite"></p>
-        <div class="brief-actions">
-          <button class="btn" id="copy-brief" type="button">Скопировать бриф</button>
-          <a class="btn btn-acc" id="send-brief" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Отправить бриф в Telegram</a>
+        <div class="panel-clean__tools">
+          <button class="btn btn--dark btn--sm" type="button" id="open-ai-btn" data-open-ai aria-controls="ai-dialog" aria-expanded="false">Спросить ИИ</button>
+          <div class="menu-popover pg-menu" id="cmd-popover">
+            <button class="btn btn--glass btn--sm menu-popover__trigger" type="button" id="cmd-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="cmd-menu">Команды <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="menu-popover__menu" id="cmd-menu" role="menu" aria-label="Команды конструктора пилота" hidden>
+              <span class="menu-popover__label" role="presentation">Пилот</span>
+              <button class="menu-popover__item" type="button" role="menuitem" data-cmd="recommend"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8z"/></svg>Рекомендованный состав</button>
+              <button class="menu-popover__item" type="button" role="menuitem" data-cmd="calc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0M8 18h2M12 18h2"/></svg>Посчитать пилот</button>
+              <button class="menu-popover__item" type="button" role="menuitem" data-cmd="brief"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h4"/></svg>Собрать бриф</button>
+              <div class="menu-popover__sep" role="separator"></div>
+              <span class="menu-popover__label" role="presentation">Материалы</span>
+              <button class="menu-popover__item" type="button" role="menuitem" data-cmd="cases"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg>Показать кейсы<span class="menu-popover__badge">6</span></button>
+              <button class="menu-popover__item menu-popover__item--accent" type="button" role="menuitem" data-cmd="ask-ai"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><rect x="8" y="8" width="8" height="8" rx="2.5"/></svg>Спросить ИИ</button>
+              <a class="menu-popover__item" role="menuitem" href="/try/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Все демо на /try/</a>
+              <div class="menu-popover__sep" role="separator"></div>
+              <button class="menu-popover__item" type="button" role="menuitem" data-cmd="reset-demo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>Сбросить демо</button>
+            </div>
+          </div>
         </div>
-        <p class="brief-note">Кнопка открывает чат Telegram с готовым черновиком. Отправляет сообщение только человек.</p>
       </div>
-    </div>
-  </section>
 
-  <section class="section wrap" id="process" aria-labelledby="process-title">
-    <div class="sec-head">
-      <h2 id="process-title">Как работаем</h2>
-      <p>Пять шагов от разбора процесса до поддержки, без разрыва между прототипом и запуском.</p>
-    </div>
-    <ol class="steps">
-      <li class="step"><h3>1. Аудит процесса</h3><p>Фиксируем, где теряются заявки и сколько времени занимает ручной ввод.</p></li>
-      <li class="step"><h3>2. Прототип и демо</h3><p>Показываем рабочий экран на ваших примерах документов или заявок.</p></li>
-      <li class="step"><h3>3. Внедрение</h3><p>Собираем интерфейс, панель, связки по API и ИИ-модули в единый контур.</p></li>
-      <li class="step"><h3>4. Обучение команды</h3><p>Проводим короткий разбор с сотрудниками и передаём регламенты.</p></li>
-      <li class="step"><h3>5. Поддержка</h3><p>Контролируем интеграции, дорабатываем отчёты и подключаем новые сценарии.</p></li>
-    </ol>
-  </section>
+      <div class="panel-clean__metrics pg-metrics" id="metrics" aria-label="Ключевые метрики пилота">
+        <div class="panel-clean__metric pg-metric" data-metric="days">
+          <span class="panel-clean__metric-value" id="m-days">7 дн.</span>
+          <span class="panel-clean__metric-label">срок пилота</span>
+        </div>
+        <div class="panel-clean__metric pg-metric" data-metric="price">
+          <span class="panel-clean__metric-value" id="m-price">57 000 ₽</span>
+          <span class="panel-clean__metric-label">стоимость пилота</span>
+        </div>
+        <div class="panel-clean__metric pg-metric" data-metric="modules">
+          <span class="panel-clean__metric-value" id="m-modules">3</span>
+          <span class="panel-clean__metric-label">модулей в контуре</span>
+        </div>
+        <div class="panel-clean__metric pg-metric" data-metric="cases">
+          <span class="panel-clean__metric-value" id="m-cases">6</span>
+          <span class="panel-clean__metric-label">кейсов в базе</span>
+        </div>
+      </div>
+
+      <div class="panel-clean__canvas pg-canvas ev-canvas">
+        <div class="pg-toolbar">
+          <div class="pg-chips ev-niches" id="niche-chips" role="group" aria-label="Ниша пилота"></div>
+        </div>
+
+        <ol class="ev-flow" id="cfg-flow" aria-label="Этапы контура"></ol>
+
+        <div class="ev-grid">
+          <div class="ev-modules-col">
+            <div class="ev-niche-head">
+              <h3 class="ev-niche-title" id="cfg-niche-title">Сервис и онлайн-запись</h3>
+              <span class="ev-niche-code" id="cfg-niche-code">Схема A-01</span>
+            </div>
+            <div class="ev-modules" id="module-list" role="group" aria-label="Модули пилота"></div>
+            <p class="pg-hint" id="cfg-hint"></p>
+          </div>
+
+          <aside class="ev-summary" id="ev-summary" aria-labelledby="ev-summary-title">
+            <div class="ev-summary__head">
+              <h3 id="ev-summary-title">Смета пилота</h3>
+              <span class="ev-calc-time" id="ev-calc-time">рассчитано кодом</span>
+            </div>
+            <div class="ev-summary__big">
+              <div>
+                <span class="ev-summary__label">Срок</span>
+                <strong class="ev-summary__val" id="cfg-days">7 дн.</strong>
+              </div>
+              <div>
+                <span class="ev-summary__label">Стоимость</span>
+                <strong class="ev-summary__val" id="cfg-price">57 000 ₽</strong>
+              </div>
+            </div>
+            <div class="ev-breakdown">
+              <div class="ev-line"><span>База</span><span id="sum-base-days">3 дн.</span><span id="sum-base-money">25 000 ₽</span></div>
+              <div class="ev-line"><span>Модули (<span id="cfg-count">3</span>)</span><span id="sum-mod-days">4 дн.</span><span id="sum-mod-money">32 000 ₽</span></div>
+            </div>
+            <p class="ev-formula" id="cfg-formula">Срок: база 3 дн. + модули 4 дн. = 7 дн.</p>
+            <p class="ev-formula" id="cfg-price-formula">Цена: 25 000 ₽ + 4 дн. × 8 000 ₽ = 57 000 ₽</p>
+            <div class="ev-summary__actions">
+              <button class="btn btn--dark btn--sm" type="button" id="open-brief">Собрать бриф</button>
+              <button class="btn btn--glass btn--sm" type="button" id="ev-calc-btn">Посчитать пилот</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="panel-clean__foot">
+        <span id="panel-status" role="status">Модулей: 3, срок: 7 дн., стоимость: 57 000 ₽</span>
+        <span class="pg-foot-links">
+          <span>Цена = база 25 000 ₽ + дни модулей × 8 000 ₽</span>
+          <a href="/try/">Все демо</a>
+        </span>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer class="statusline">
-  <span>Демо-прототип · данные вымышленные, 6 кейсов, 4 ниши</span>
-  <span>Инженерная витрина ai-deryabin.ru</span>
+<footer class="pg-footer">
+  <div class="wrap pg-footer__in">
+    <span class="pg-footer__meta"><span>Демо-прототип</span><span>данные вымышленные</span><span>6 кейсов, 4 ниши</span></span>
+    <span class="pg-footer__links"><span>ai-deryabin.ru</span></span>
+  </div>
 </footer>
 
-<div class="modal-backdrop" id="case-modal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-head">
-      <span class="modal-meta" id="modal-meta"></span>
-      <button type="button" class="icon-btn" id="modal-close" aria-label="Закрыть разбор кейса">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+<div class="pg-ai-wrap" id="ai-wrap" hidden>
+  <section class="ai-dialog" id="ai-dialog" role="dialog" aria-labelledby="ai-name">
+    <header class="ai-dialog__head">
+      <span class="ai-dialog__avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="7" width="14" height="12" rx="4"/><path d="M12 3v4"/><path d="M9 13h.01M15 13h.01"/><path class="is-accent" d="M9 16c1.6 1.2 4.4 1.2 6 0"/></svg>
+      </span>
+      <span class="ai-dialog__id">
+        <h2 class="ai-dialog__name" id="ai-name">ИИ-ассистент конструктора</h2>
+        <span class="ai-dialog__status">на связи · расчёт кодом</span>
+      </span>
+      <button class="ai-dialog__close" type="button" id="ai-close" aria-label="Закрыть диалог">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
+    </header>
+    <div class="ai-dialog__log" id="ai-log" role="log" aria-live="polite" aria-label="Сообщения диалога"></div>
+    <div class="ai-dialog__badges">
+      <span class="badge badge--accent">расчёт кодом</span>
+      <span class="ai-dialog__hint">срок и цена из формулы, без выдумок</span>
     </div>
-    <div class="modal-body">
-      <img id="modal-img" src="./assets/shots/nyrecord.webp" alt="Превью интерфейса кейса" width="1280" height="800">
-      <h2 id="modal-title"></h2>
-      <div class="modal-block"><h3>Задача</h3><p id="modal-pain"></p></div>
-      <div class="modal-block"><h3>Что умеет решение</h3><p id="modal-solution"></p></div>
-      <div class="modal-block"><h3>Состав</h3><p id="modal-stack"></p></div>
-      <div class="modal-cta"><a class="btn btn-acc" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить похожую задачу</a></div>
+    <div class="ai-dialog__quick" role="group" aria-label="Быстрые подсказки">
+      <button class="chip" type="button" data-ai-quick="Подбери модули под нишу">Подбери модули</button>
+      <button class="chip" type="button" data-ai-quick="Посчитай пилот">Посчитай пилот</button>
+      <button class="chip" type="button" data-ai-quick="Собери бриф">Собери бриф</button>
+      <button class="chip" type="button" data-ai-quick="Покажи кейсы">Покажи кейсы</button>
     </div>
-  </div>
+    <form class="ai-dialog__form" id="ai-form" novalidate>
+      <label class="sr-only" for="ai-input">Сообщение ИИ-ассистенту</label>
+      <input class="field" id="ai-input" name="message" type="text" autocomplete="off" placeholder="Например: подбери модули под стройку">
+      <button class="btn btn--dark ai-dialog__send" type="submit" aria-label="Отправить сообщение">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </form>
+  </section>
+</div>
+<button class="ai-fab" type="button" id="ai-fab" aria-controls="ai-dialog" aria-expanded="false" aria-label="Открыть ИИ-ассистента">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+  <span class="ai-fab__label">ИИ-ассистент</span>
+</button>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pg-backdrop" id="brief-backdrop" hidden>
+  <aside class="pg-drawer pg-drawer--wide" id="brief-drawer" role="dialog" aria-modal="true" aria-labelledby="brief-title" tabindex="-1">
+    <header class="pg-drawer__head">
+      <div>
+        <span class="pg-lead-in">бриф</span>
+        <h2 id="brief-title">Бриф для отправки</h2>
+      </div>
+      <button class="pg-icon-btn" type="button" id="brief-close" aria-label="Закрыть бриф">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="pg-drawer__body">
+      <div class="ev-brief">
+        <div class="ev-topics" id="brief-topics" role="group" aria-label="Тип задачи">
+          <button class="chip" type="button" data-brief-topic="Админ-панель и учёт заявок" aria-pressed="false">Админ-панель и заявки</button>
+          <button class="chip" type="button" data-brief-topic="Онлайн-запись и ИИ-секретарь" aria-pressed="false">Онлайн-запись + ИИ</button>
+          <button class="chip" type="button" data-brief-topic="Автоматизация документов и реестров" aria-pressed="false">Документы и таблицы</button>
+          <button class="chip" type="button" data-brief-topic="Интеграция по API и дашборд руководителя" aria-pressed="false">Интеграции и дашборд</button>
+        </div>
+        <div class="ev-field">
+          <label class="field-label" for="brief-industry">Отрасль или короткое описание процесса</label>
+          <input class="field" id="brief-industry" type="text" autocomplete="off" placeholder="Например: автосервис, стройка, опт, клиника">
+        </div>
+        <p class="ev-brief-preview" id="brief-preview" aria-live="polite"></p>
+        <div class="pg-actions">
+          <button class="btn btn--glass btn--sm" id="copy-brief" type="button">Скопировать бриф</button>
+          <a class="btn btn--dark btn--sm" id="send-brief" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Отправить в Telegram</a>
+        </div>
+        <p class="pg-hint">Кнопка открывает чат Telegram с готовым черновиком. Отправляет сообщение только человек.</p>
+        <div class="pg-cta">
+          <p>Нужен такой же контур под ваш процесс?</p>
+          <div class="pg-actions">
+            <a class="btn btn--dark btn--sm" href="/try/">Хочу так же</a>
+            <a class="btn btn--glass btn--sm" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="pg-backdrop" id="cases-backdrop" hidden>
+  <aside class="pg-drawer pg-drawer--wide" id="cases-drawer" role="dialog" aria-modal="true" aria-labelledby="cases-title" tabindex="-1">
+    <header class="pg-drawer__head">
+      <div>
+        <span class="pg-lead-in">кейсы</span>
+        <h2 id="cases-title">Кейсы: что уже собрано</h2>
+      </div>
+      <button class="pg-icon-btn" type="button" id="cases-close" aria-label="Закрыть кейсы">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="pg-drawer__body">
+      <div class="ev-cases" id="cases-list"></div>
+      <div class="ev-case-detail" id="case-detail" hidden>
+        <div>
+          <button class="btn btn--glass btn--sm" type="button" id="case-back">Назад к кейсам</button>
+        </div>
+        <p class="ev-case__meta" id="case-meta"></p>
+        <h3 id="case-title">Разбор кейса</h3>
+        <img id="case-img" src="./assets/shots/nyrecord.webp" alt="Превью интерфейса кейса" width="1280" height="800">
+        <div class="ev-case-block">
+          <h4>Задача</h4>
+          <p id="case-pain"></p>
+        </div>
+        <div class="ev-case-block">
+          <h4>Что умеет решение</h4>
+          <p id="case-solution"></p>
+        </div>
+        <div class="ev-case-block">
+          <h4>Состав</h4>
+          <p id="case-stack"></p>
+        </div>
+        <div class="pg-actions">
+          <a class="btn btn--dark btn--sm" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить похожую задачу</a>
+          <a class="btn btn--glass btn--sm" href="/try/">Хочу так же</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="pg-toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
+  "use strict";
+
+  const BASE_PRICE = 25000;
+  const DAY_PRICE = 8000;
+  const NICHE_ORDER = ["service", "build", "b2b", "ai"];
+  const NICHE_LABEL = {
+    service: "Сервис и запись",
+    build: "Стройка и КС",
+    b2b: "Опт и каталог",
+    ai: "Данные и ИИ"
+  };
   const CASES = [
     {
       meta: "01 / Заявки и запись / Демо-пример",
@@ -425,7 +381,6 @@ button,input{font:inherit;color:inherit}
       stack: "Поиск по внутренним документам, черновики ответов, ролевой доступ, аудит действий."
     }
   ];
-
   const NICHES = {
     service: {
       title: "Сервис и онлайн-запись",
@@ -496,16 +451,69 @@ button,input{font:inherit;color:inherit}
       ]
     }
   };
-
   const TOPIC_DEFAULT = "Админ-панель и учёт заявок";
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fmtRub = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+  const norm = (s) => String(s).toLowerCase().replace(/ё/g, "е");
+
+  const pageShell = $("#page-shell");
+  const metrics = $("#metrics");
+  const nicheChips = $("#niche-chips");
+  const cfgFlow = $("#cfg-flow");
+  const cfgNicheTitle = $("#cfg-niche-title");
+  const cfgNicheCode = $("#cfg-niche-code");
+  const moduleList = $("#module-list");
+  const cfgHint = $("#cfg-hint");
+  const cfgCount = $("#cfg-count");
+  const cfgDays = $("#cfg-days");
+  const cfgPrice = $("#cfg-price");
+  const cfgFormula = $("#cfg-formula");
+  const cfgPriceFormula = $("#cfg-price-formula");
+  const sumBaseDays = $("#sum-base-days");
+  const sumBaseMoney = $("#sum-base-money");
+  const sumModDays = $("#sum-mod-days");
+  const sumModMoney = $("#sum-mod-money");
+  const evSummary = $("#ev-summary");
+  const evCalcTime = $("#ev-calc-time");
+  const panelStatus = $("#panel-status");
+  const toastEl = $("#toast");
+  const briefBackdrop = $("#brief-backdrop");
+  const briefDrawer = $("#brief-drawer");
+  const briefClose = $("#brief-close");
+  const briefTopics = $("#brief-topics");
+  const briefIndustry = $("#brief-industry");
+  const briefPreview = $("#brief-preview");
+  const copyBrief = $("#copy-brief");
+  const sendBrief = $("#send-brief");
+  const casesBackdrop = $("#cases-backdrop");
+  const casesDrawer = $("#cases-drawer");
+  const casesClose = $("#cases-close");
+  const casesList = $("#cases-list");
+  const caseDetail = $("#case-detail");
+  const caseBack = $("#case-back");
+  const casesTitle = $("#cases-title");
+  const aiWrap = $("#ai-wrap");
+  const aiDialog = $("#ai-dialog");
+  const aiLog = $("#ai-log");
+  const aiForm = $("#ai-form");
+  const aiInput = $("#ai-input");
+  const aiClose = $("#ai-close");
+  const aiFab = $("#ai-fab");
+  const openAiBtn = $("#open-ai-btn");
+  const cmdTrigger = $("#cmd-trigger");
+  const cmdMenu = $("#cmd-menu");
+  const cmdPopover = $("#cmd-popover");
 
   function defaultChecks() {
     const result = {};
-    for (const [key, niche] of Object.entries(NICHES)) {
+    Object.keys(NICHES).forEach((key) => {
       result[key] = {};
-      for (const m of niche.modules) result[key][m.id] = m.on;
-    }
+      NICHES[key].modules.forEach((m) => { result[key][m.id] = m.on; });
+    });
     return result;
   }
 
@@ -516,117 +524,158 @@ button,input{font:inherit;color:inherit}
     topic: TOPIC_DEFAULT,
     industry: "",
     applied: null,
-    modalIndex: null,
-    modalOpener: null
+    calcClock: 19 * 60 + 20,
+    lastCaseIndex: 0
   };
 
-  const $ = (id) => document.getElementById(id);
   let toastTimer = null;
-  function showToast(msg) {
-    const el = $("toast");
-    el.textContent = msg;
-    el.classList.add("is-show");
+  let copyTimer = null;
+  let flashTimer = null;
+  let aiOpener = null;
+  let modal = null;
+  let caseReturnIndex = 0;
+
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("is-on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 3000);
   }
 
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function pulseMetric(key) {
+    const metric = metrics.querySelector('[data-metric="' + key + '"]');
+    if (!metric) return;
+    metric.classList.remove("is-updated");
+    void metric.offsetWidth;
+    metric.classList.add("is-updated");
+    setTimeout(() => metric.classList.remove("is-updated"), 340);
   }
 
-  function renderCases() {
-    const grid = $("cases-grid");
-    grid.innerHTML = CASES.map((c, i) => `
-      <article class="case-card">
-        <figure class="case-media">
-          <img src="${c.img}" alt="${esc(c.alt)}" width="1280" height="800" loading="lazy">
-        </figure>
-        <div class="case-body">
-          <p class="case-meta">${c.meta}</p>
-          <h3 class="case-title">${c.title}</h3>
-          <p class="case-desc">${c.solution}</p>
-          <button type="button" class="btn case-open" data-case="${i}" aria-haspopup="dialog">Открыть разбор</button>
-        </div>
-      </article>
-    `).join("");
-    grid.querySelectorAll(".case-open").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(Number(btn.getAttribute("data-case")), btn));
-    });
+  function setMetricValue(key, id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.textContent !== text) {
+      el.textContent = text;
+      pulseMetric(key);
+    }
   }
 
-  function selectedModules(nicheKey) {
-    const niche = NICHES[nicheKey];
-    return niche.modules.filter((m) => state.checks[nicheKey][m.id]);
+  function selectedModules(key) {
+    const niche = NICHES[key];
+    return niche.modules.filter((m) => state.checks[key][m.id]);
   }
 
-  function renderNicheMeta() {
-    const niche = NICHES[state.niche];
-    $("cfg-niche-title").textContent = niche.title;
-    $("cfg-niche-code").textContent = niche.code;
-    $("cfg-flow").innerHTML = niche.flow.map((f) => `
-      <li class="flow-step">
-        <span class="flow-s">${f.s}</span>
-        <span class="flow-t">${f.t}</span>
-        <span class="flow-d">${f.d}</span>
-      </li>
-    `).join("");
-    document.querySelectorAll("[data-niche-chip]").forEach((b) => {
-      b.setAttribute("aria-pressed", b.getAttribute("data-niche-chip") === state.niche ? "true" : "false");
-    });
-    document.querySelectorAll("[data-niche-tab]").forEach((b) => {
-      const on = b.getAttribute("data-niche-tab") === state.niche;
-      b.setAttribute("aria-selected", on ? "true" : "false");
-      b.tabIndex = on ? 0 : -1;
-    });
+  function calcNiche(key) {
+    const k = key || state.niche;
+    const niche = NICHES[k];
+    const chosen = selectedModules(k);
+    const modDays = chosen.reduce((sum, m) => sum + m.days, 0);
+    const totalDays = niche.baseDays + modDays;
+    const price = BASE_PRICE + modDays * DAY_PRICE;
+    return {
+      key: k,
+      niche: niche,
+      chosen: chosen,
+      modDays: modDays,
+      totalDays: totalDays,
+      modMoney: modDays * DAY_PRICE,
+      price: price
+    };
   }
 
-  function renderModules() {
-    const niche = NICHES[state.niche];
-    const list = $("module-list");
-    list.innerHTML = niche.modules.map((m) => {
-      const checked = state.checks[state.niche][m.id];
-      return `
-        <label class="module">
-          <input type="checkbox" data-module="${m.id}"${checked ? " checked" : ""}>
-          <span class="module-box" aria-hidden="true"></span>
-          <span class="module-text">
-            <span class="module-name">${m.name} <span class="module-days">(+${m.days} дн.)</span></span>
-            <span class="module-out">${m.out}</span>
-          </span>
-        </label>`;
+  function plural(n, one, few, many) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+
+  function renderNiches() {
+    nicheChips.innerHTML = NICHE_ORDER.map((key) => {
+      const on = state.niche === key;
+      return '<button class="chip" type="button" data-niche="' + key + '" aria-pressed="' + on + '">' + NICHE_LABEL[key] + '</button>';
     }).join("");
-    list.querySelectorAll("input[data-module]").forEach((input) => {
-      input.addEventListener("change", () => {
-        state.checks[state.niche][input.getAttribute("data-module")] = input.checked;
-        renderSummary();
-      });
-    });
+  }
+
+  function renderFlow(calc) {
+    cfgFlow.innerHTML = calc.niche.flow.map((f) =>
+      '<li><span class="ev-flow__s">' + esc(f.s) + '</span><span class="ev-flow__t">' + esc(f.t) + '</span><span class="ev-flow__d">' + esc(f.d) + '</span></li>'
+    ).join("");
+  }
+
+  function renderModules(calc) {
+    moduleList.innerHTML = calc.niche.modules.map((m) => {
+      const on = !!state.checks[state.niche][m.id];
+      return '<button class="ev-module" type="button" data-module="' + m.id + '" aria-pressed="' + on + '">' +
+        '<span class="ev-module__box" aria-hidden="true"><svg class="ev-module__tick" viewBox="0 0 24 24" focusable="false"><path d="m5 12 5 5 9-10"/></svg></span>' +
+        '<span class="ev-module__text"><span class="ev-module__name">' + esc(m.name) + '</span><span class="ev-module__out">' + esc(m.out) + '</span></span>' +
+        '<span class="ev-module__days">+' + m.days + ' дн.</span>' +
+        '</button>';
+    }).join("");
   }
 
   function renderSummary() {
-    const niche = NICHES[state.niche];
-    const chosen = selectedModules(state.niche);
-    const modDays = chosen.reduce((s, m) => s + m.days, 0);
-    const total = niche.baseDays + modDays;
-    $("cfg-count").textContent = String(chosen.length);
-    $("cfg-days").textContent = `${total} дн.`;
-    $("cfg-formula").textContent = `Срок: база ${niche.baseDays} дн. + модули ${modDays} дн. = ${total} дн.`;
-    $("cfg-outputs").innerHTML = chosen.length
-      ? chosen.map((m) => `<li>${m.out}</li>`).join("")
-      : `<li>Модули не выбраны: отметьте нужные пункты или перенесите готовый состав.</li>`;
-    $("apply-to-brief").disabled = chosen.length === 0;
-    $("cfg-hint").textContent = chosen.length ? "" : "Выберите хотя бы один модуль для расчёта состава пилота.";
+    const calc = calcNiche(state.niche);
+    cfgNicheTitle.textContent = calc.niche.title;
+    cfgNicheCode.textContent = calc.niche.code;
+    cfgCount.textContent = String(calc.chosen.length);
+    cfgDays.textContent = calc.totalDays + " дн.";
+    cfgPrice.textContent = fmtRub(calc.price);
+    sumBaseDays.textContent = calc.niche.baseDays + " дн.";
+    sumBaseMoney.textContent = fmtRub(BASE_PRICE);
+    sumModDays.textContent = calc.modDays + " дн.";
+    sumModMoney.textContent = fmtRub(calc.modMoney);
+    cfgFormula.textContent = "Срок: база " + calc.niche.baseDays + " дн. + модули " + calc.modDays + " дн. = " + calc.totalDays + " дн.";
+    cfgPriceFormula.textContent = "Цена: " + fmtRub(BASE_PRICE) + " + " + calc.modDays + " дн. × " + fmtRub(DAY_PRICE) + " = " + fmtRub(calc.price);
+    const openBriefBtn = $("#open-brief");
+    openBriefBtn.disabled = calc.chosen.length === 0;
+    cfgHint.textContent = calc.chosen.length === 0 ? "Выберите хотя бы один модуль, чтобы собрать бриф." : "";
+    setMetricValue("days", "m-days", calc.totalDays + " дн.");
+    setMetricValue("price", "m-price", fmtRub(calc.price));
+    setMetricValue("modules", "m-modules", String(calc.chosen.length));
+    setMetricValue("cases", "m-cases", String(CASES.length));
+    panelStatus.textContent = "Модулей: " + calc.chosen.length + ", срок: " + calc.totalDays + " дн., стоимость: " + fmtRub(calc.price);
   }
 
-  function selectNiche(key, opts = {}) {
+  function renderAll() {
+    const calc = calcNiche(state.niche);
+    renderNiches();
+    renderFlow(calc);
+    renderModules(calc);
+    renderSummary();
+  }
+
+  function selectNiche(key, focusChip) {
     if (!NICHES[key]) return;
     state.niche = key;
-    renderNicheMeta();
-    renderModules();
-    renderSummary();
-    if (opts.scroll) {
-      $("constructor").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    renderAll();
+    if (focusChip) {
+      const chip = nicheChips.querySelector('[data-niche="' + key + '"]');
+      if (chip) chip.focus({ preventScroll: true });
     }
+  }
+
+  function formatCalcTime() {
+    state.calcClock = (state.calcClock + 1) % 1440;
+    const hh = String(Math.floor(state.calcClock / 60)).padStart(2, "0");
+    const mm = String(state.calcClock % 60).padStart(2, "0");
+    return hh + ":" + mm;
+  }
+
+  function runCalc(opts = {}) {
+    const calc = calcNiche(state.niche);
+    const stamp = formatCalcTime();
+    evCalcTime.textContent = "рассчитано кодом, " + stamp;
+    renderSummary();
+    ["days", "price", "modules"].forEach(pulseMetric);
+    evSummary.classList.remove("is-flash");
+    void evSummary.offsetWidth;
+    evSummary.classList.add("is-flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => evSummary.classList.remove("is-flash"), 520);
+    if (!opts.fromAi) toast("Пилот рассчитан: " + calc.totalDays + " дн., " + fmtRub(calc.price));
+    return calc;
   }
 
   function briefText() {
@@ -634,28 +683,29 @@ button,input{font:inherit;color:inherit}
     if (state.briefMode === "constructor" && state.applied) {
       const a = state.applied;
       const parts = [
-        `Задача: ${a.title}.`,
-        `Модули (${a.count}): ${a.names.join("; ")}.`,
-        `Срок: ${a.days} дн.`
+        "Задача: " + a.title + ".",
+        "Модули (" + a.count + "): " + a.names.join("; ") + ".",
+        "Срок: " + a.days + " дн.",
+        "Ориентир стоимости: " + fmtRub(a.price) + "."
       ];
-      if (ind) parts.push(`Отрасль: ${ind}.`);
+      if (ind) parts.push("Отрасль: " + ind + ".");
       return parts.join(" ");
     }
     const parts = [
-      `Задача: ${state.topic}.`,
+      "Задача: " + state.topic + ".",
       "Нужен аудит текущего процесса и демонстрация прототипа на рабочих данных."
     ];
-    if (ind) parts.push(`Отрасль: ${ind}.`);
+    if (ind) parts.push("Отрасль: " + ind + ".");
     return parts.join(" ");
   }
 
   function renderBrief() {
     const text = briefText();
-    $("brief-preview").textContent = text;
-    $("send-brief").href = `https://t.me/Deryabin_ai?text=${encodeURIComponent(text)}`;
-    document.querySelectorAll("[data-brief-topic]").forEach((chip) => {
+    briefPreview.textContent = text;
+    sendBrief.href = "https://t.me/Deryabin_ai?text=" + encodeURIComponent(text);
+    $$("[data-brief-topic]").forEach((chip) => {
       const active = state.briefMode === "topic" && chip.getAttribute("data-brief-topic") === state.topic;
-      chip.setAttribute("aria-pressed", active ? "true" : "false");
+      chip.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -665,9 +715,7 @@ button,input{font:inherit;color:inherit}
         await navigator.clipboard.writeText(text);
         return true;
       }
-    } catch (e) {
-      // fallback below
-    }
+    } catch (e) {}
     try {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -684,145 +732,420 @@ button,input{font:inherit;color:inherit}
     }
   }
 
-  function resetDemo() {
+  function applyToBrief(opener) {
+    const calc = calcNiche(state.niche);
+    if (!calc.chosen.length) {
+      toast("Выберите хотя бы один модуль");
+      return false;
+    }
+    state.briefMode = "constructor";
+    state.applied = {
+      niche: state.niche,
+      title: calc.niche.title,
+      names: calc.chosen.map((m) => m.name),
+      count: calc.chosen.length,
+      days: calc.totalDays,
+      price: calc.price
+    };
+    renderBrief();
+    openModal(briefBackdrop, opener, briefClose, briefDrawer);
+    return true;
+  }
+
+  function renderCases() {
+    casesList.innerHTML = CASES.map((c, i) =>
+      '<button type="button" class="ev-case" data-case="' + i + '" aria-label="Открыть разбор кейса: ' + esc(c.title) + '">' +
+      '<img src="' + c.img + '" alt="' + esc(c.alt) + '" width="1280" height="800" loading="lazy">' +
+      '<span class="ev-case__body"><span class="ev-case__meta">' + esc(c.meta) + '</span><span class="ev-case__title">' + esc(c.title) + '</span></span>' +
+      '</button>'
+    ).join("");
+  }
+
+  function showCaseDetail(index) {
+    const idx = Math.max(0, Math.min(CASES.length - 1, Number(index) || 0));
+    const c = CASES[idx];
+    state.lastCaseIndex = idx;
+    caseReturnIndex = idx;
+    casesTitle.textContent = "Разбор кейса";
+    casesList.hidden = true;
+    caseDetail.hidden = false;
+    $("#case-meta").textContent = c.meta;
+    $("#case-title").textContent = c.title;
+    const img = $("#case-img");
+    img.src = c.img;
+    img.alt = c.alt;
+    $("#case-pain").textContent = c.pain;
+    $("#case-solution").textContent = c.solution;
+    $("#case-stack").textContent = c.stack;
+    caseBack.focus({ preventScroll: true });
+  }
+
+  function showCasesList() {
+    casesTitle.textContent = "Кейсы: что уже собрано";
+    caseDetail.hidden = true;
+    casesList.hidden = false;
+    const btn = casesList.querySelector('[data-case="' + state.lastCaseIndex + '"]');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function openCases(index, opener) {
+    if (!aiWrap.hidden) closeAi(false);
+    showCasesList();
+    if (index != null && index >= 0 && index < CASES.length) showCaseDetail(index);
+    openModal(casesBackdrop, opener, index != null ? caseBack : casesClose, casesDrawer);
+  }
+
+  function openModal(backdrop, opener, focusEl, drawer) {
+    if (modal && modal.backdrop !== backdrop) closeModal(false);
+    if (modal && modal.backdrop === backdrop) {
+      if (focusEl) focusEl.focus({ preventScroll: true });
+      return;
+    }
+    modal = { backdrop: backdrop, opener: opener || null, drawer: drawer };
+    backdrop.hidden = false;
+    pageShell.inert = true;
+    document.body.style.overflow = "hidden";
+    if (focusEl) focusEl.focus({ preventScroll: true });
+  }
+
+  function closeModal(returnFocus = true) {
+    if (!modal) return;
+    const m = modal;
+    m.backdrop.hidden = true;
+    pageShell.inert = false;
+    document.body.style.overflow = "";
+    modal = null;
+    if (returnFocus) {
+      const target = m.opener && document.contains(m.opener) ? m.opener : cmdTrigger;
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function resetDemo(keepAi) {
     state.niche = "service";
     state.checks = defaultChecks();
     state.briefMode = "topic";
     state.topic = TOPIC_DEFAULT;
     state.industry = "";
     state.applied = null;
-    $("brief-industry").value = "";
-    $("copy-brief").textContent = "Скопировать бриф";
+    state.calcClock = 19 * 60 + 20;
+    evCalcTime.textContent = "рассчитано кодом";
+    briefIndustry.value = "";
+    copyBrief.textContent = "Скопировать бриф";
     closeModal(false);
-    selectNiche("service");
+    if (!keepAi) closeAi(false);
+    renderAll();
     renderBrief();
     window.scrollTo({ top: 0, behavior: "auto" });
-    showToast("Демо сброшено к исходным данным");
+    toast("Демо сброшено к исходным данным");
   }
 
-  function openModal(idx, opener) {
-    const item = CASES[idx] || CASES[0];
-    state.modalIndex = idx;
-    state.modalOpener = opener || null;
-    $("modal-meta").textContent = item.meta;
-    $("modal-title").textContent = item.title;
-    $("modal-img").src = item.img;
-    $("modal-img").alt = item.alt;
-    $("modal-pain").textContent = item.pain;
-    $("modal-solution").textContent = item.solution;
-    $("modal-stack").textContent = item.stack;
-    $("case-modal").hidden = false;
-    document.querySelector(".topbar").inert = true;
-    $("main").inert = true;
-    document.querySelector(".statusline").inert = true;
-    document.body.style.overflow = "hidden";
-    $("modal-close").focus({ preventScroll: true });
+  /* ---------- ИИ-диалог ---------- */
+
+  function appendMsg(role, text, meta) {
+    const msg = document.createElement("div");
+    msg.className = "ai-dialog__msg ai-dialog__msg--" + role;
+    const bubble = document.createElement("span");
+    bubble.className = "ai-dialog__bubble";
+    bubble.textContent = text;
+    const caption = document.createElement("span");
+    caption.className = "ai-dialog__meta";
+    caption.textContent = meta;
+    msg.appendChild(bubble);
+    msg.appendChild(caption);
+    aiLog.appendChild(msg);
+    aiLog.scrollTop = aiLog.scrollHeight;
+  }
+  function appendAi(text) { appendMsg("ai", text, "ИИ-ассистент · расчёт кодом"); }
+
+  function setAiExpanded(open) {
+    [aiFab, openAiBtn].forEach((b) => b.setAttribute("aria-expanded", String(open)));
+  }
+  function openAi(opener) {
+    if (!aiWrap.hidden) { aiInput.focus({ preventScroll: true }); return; }
+    aiOpener = opener || aiFab;
+    aiWrap.hidden = false;
+    setAiExpanded(true);
+    aiInput.focus({ preventScroll: true });
+  }
+  function closeAi(returnFocus = true) {
+    if (aiWrap.hidden) return;
+    aiWrap.hidden = true;
+    setAiExpanded(false);
+    if (returnFocus) {
+      const target = aiOpener && document.contains(aiOpener) ? aiOpener : aiFab;
+      if (target) target.focus({ preventScroll: true });
+    }
+    aiOpener = null;
   }
 
-  function closeModal(returnFocus = true) {
-    const modal = $("case-modal");
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.querySelector(".topbar").inert = false;
-    $("main").inert = false;
-    document.querySelector(".statusline").inert = false;
-    document.body.style.overflow = "";
-    const opener = state.modalOpener;
-    state.modalIndex = null;
-    state.modalOpener = null;
-    if (returnFocus && opener && document.contains(opener)) opener.focus();
+  function detectNiche(low) {
+    if (/стройк|кс-?2|кс-?3|акт|смет|пто/.test(low)) return "build";
+    if (/опт|каталог|b2b|склад|заказ/.test(low)) return "b2b";
+    if (/данн|парсер|секретар|регламент|база знаний|ии-поиск/.test(low)) return "ai";
+    if (/сервис|запис|барбер|клиник|автосервис/.test(low)) return "service";
+    return null;
   }
 
-  document.querySelectorAll("[data-niche-chip]").forEach((btn) => {
-    btn.addEventListener("click", () => selectNiche(btn.getAttribute("data-niche-chip"), { scroll: true }));
-  });
-  document.querySelectorAll("[data-niche-tab]").forEach((tab, i, tabs) => {
-    tab.addEventListener("click", () => selectNiche(tab.getAttribute("data-niche-tab")));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-      selectNiche(next.getAttribute("data-niche-tab"));
-      next.focus();
-    });
-  });
+  function calcSentence(calc) {
+    return "Ниша «" + calc.niche.title + "»: " + calc.chosen.length + " " + plural(calc.chosen.length, "модуль", "модуля", "модулей") +
+      " (" + calc.chosen.map((m) => m.name).join("; ") + "). Срок: база " + calc.niche.baseDays + " дн. + модули " + calc.modDays + " дн. = " + calc.totalDays + " дн. Стоимость: " + fmtRub(BASE_PRICE) + " + " + calc.modDays + " дн. × " + fmtRub(DAY_PRICE) + " = " + fmtRub(calc.price) + ".";
+  }
 
-  $("apply-to-brief").addEventListener("click", () => {
-    const niche = NICHES[state.niche];
-    const chosen = selectedModules(state.niche);
-    if (!chosen.length) {
-      showToast("Выберите хотя бы один модуль");
+  function runAiCommand(text) {
+    const q = text.trim();
+    if (!q) return;
+    appendMsg("user", q, "вы · сейчас");
+    const low = norm(q);
+
+    if (/подбер|модул|ниш/.test(low)) {
+      const explicit = detectNiche(low);
+      let key = explicit;
+      if (!key) {
+        const idx = NICHE_ORDER.indexOf(state.niche);
+        key = NICHE_ORDER[(idx + 1) % NICHE_ORDER.length];
+      }
+      state.niche = key;
+      const niche = NICHES[key];
+      niche.modules.forEach((m) => { state.checks[key][m.id] = m.on; });
+      renderAll();
+      const calc = calcNiche(key);
+      let reply = calcSentence(calc);
+      if (key === "build" && calc.totalDays === 9 && calc.price === 65000) {
+        reply += " Это совпадает с бюджетом 65 000 ₽ и сроком 9 дн. заявки #408 в панели 01.";
+      }
+      appendAi(reply);
       return;
     }
-    const days = niche.baseDays + chosen.reduce((s, m) => s + m.days, 0);
-    state.briefMode = "constructor";
-    state.applied = { niche: state.niche, title: niche.title, names: chosen.map((m) => m.name), count: chosen.length, days };
-    renderBrief();
-    $("brief").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
-    showToast("Состав перенесён в бриф");
+    if (/посчита|смет|стоимост|сколько|цен/.test(low)) {
+      const calc = runCalc({ fromAi: true });
+      appendAi("Пилот рассчитан кодом: «" + calc.niche.title + "», " + calc.chosen.length + " " + plural(calc.chosen.length, "модуль", "модуля", "модулей") + ". Срок: база " + calc.niche.baseDays + " дн. + модули " + calc.modDays + " дн. = " + calc.totalDays + " дн. Стоимость: " + fmtRub(BASE_PRICE) + " + " + calc.modDays + " дн. × " + fmtRub(DAY_PRICE) + " = " + fmtRub(calc.price) + ". Смета и метрики обновлены.");
+      return;
+    }
+    if (/бриф|отправ/.test(low)) {
+      const calc = calcNiche(state.niche);
+      if (!calc.chosen.length) {
+        appendAi("В контуре не выбрано ни одного модуля. Включите модуль или попросите «Подбери модули под нишу», затем соберу бриф.");
+        return;
+      }
+      appendAi("Собрал бриф по пилоту «" + calc.niche.title + "»: " + calc.chosen.length + " " + plural(calc.chosen.length, "модуль", "модуля", "модулей") + ", " + calc.totalDays + " дн., " + fmtRub(calc.price) + ". Открыл форму: укажите отрасль и отправьте в Telegram.");
+      const opener = aiOpener || openAiBtn;
+      closeAi(false);
+      applyToBrief(opener);
+      return;
+    }
+    if (/кейс|пример|покажи/.test(low)) {
+      const m = low.match(/кейс\s*(\d+)/);
+      if (m) {
+        const n = Number(m[1]);
+        if (n < 1 || n > CASES.length) {
+          appendAi("Кейса с номером " + n + " нет. В базе " + CASES.length + " кейсов, номера с 1 по " + CASES.length + ".");
+          return;
+        }
+        const c = CASES[n - 1];
+        appendAi("Открываю кейс " + n + ": «" + c.title + "». " + c.solution);
+        const opener = aiOpener || openAiBtn;
+        closeAi(false);
+        openCases(n - 1, opener);
+        return;
+      }
+      appendAi("В базе " + CASES.length + " кейсов: онлайн-запись, кабинет КС-2/КС-3, портал «Арсенал», парсеры, аудит сайта и локальный ИИ-контур. Открыл список.");
+      const opener = aiOpener || openAiBtn;
+      closeAi(false);
+      openCases(null, opener);
+      return;
+    }
+    if (/сброс[а-яё]*\s*демо|сначала/.test(low)) {
+      resetDemo(true);
+      aiWrap.hidden = false;
+      setAiExpanded(true);
+      appendAi("Демо сброшено к исходным данным: ниша «Сервис и онлайн-запись», 3 модуля, 7 дн., 57 000 ₽.");
+      return;
+    }
+    appendAi("Не понял запрос. Доступные команды: «Подбери модули под нишу», «Посчитай пилот», «Собери бриф», «Покажи кейсы», «Открой кейс 2», «Сбрось демо».");
+  }
+
+  /* ---------- Меню команд ---------- */
+
+  function menuItems() { return $$("#cmd-menu [role='menuitem']"); }
+  function openMenu() {
+    cmdMenu.hidden = false;
+    cmdTrigger.setAttribute("aria-expanded", "true");
+    const items = menuItems();
+    if (items.length) items[0].focus({ preventScroll: true });
+  }
+  function closeMenu(returnFocus) {
+    if (cmdMenu.hidden) return;
+    cmdMenu.hidden = true;
+    cmdTrigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) cmdTrigger.focus({ preventScroll: true });
+  }
+
+  function runMenuCmd(cmd) {
+    if (cmd === "recommend") {
+      const niche = NICHES[state.niche];
+      niche.modules.forEach((m) => { state.checks[state.niche][m.id] = m.on; });
+      renderAll();
+      const calc = calcNiche(state.niche);
+      toast("Рекомендованный состав: " + calc.chosen.length + " модуля, " + calc.totalDays + " дн., " + fmtRub(calc.price));
+      return;
+    }
+    if (cmd === "calc") { runCalc(); return; }
+    if (cmd === "brief") { applyToBrief(cmdTrigger); return; }
+    if (cmd === "cases") { openCases(null, cmdTrigger); return; }
+    if (cmd === "reset-demo") { resetDemo(); cmdTrigger.focus({ preventScroll: true }); return; }
+  }
+
+  /* ---------- Слушатели ---------- */
+
+  cmdTrigger.addEventListener("click", () => {
+    if (cmdMenu.hidden) openMenu();
+    else closeMenu(false);
   });
 
-  document.querySelectorAll("[data-brief-topic]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.briefMode = "topic";
-      state.topic = chip.getAttribute("data-brief-topic");
-      renderBrief();
+  cmdMenu.addEventListener("keydown", (e) => {
+    const items = menuItems();
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); items[(idx + 1 + items.length) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === "Tab") { closeMenu(false); }
+  });
+
+  menuItems().forEach((item) => {
+    item.addEventListener("click", () => {
+      if (item.tagName === "A") { closeMenu(false); return; }
+      const cmd = item.getAttribute("data-cmd");
+      if (cmd === "ask-ai") { closeMenu(false); openAi(openAiBtn); return; }
+      closeMenu(true);
+      runMenuCmd(cmd);
     });
   });
 
-  $("brief-industry").addEventListener("input", (e) => {
+  document.addEventListener("click", (e) => {
+    if (!cmdMenu.hidden && !cmdPopover.contains(e.target)) closeMenu(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!cmdMenu.hidden) { e.preventDefault(); closeMenu(true); return; }
+      if (modal) { e.preventDefault(); closeModal(true); return; }
+      if (!aiWrap.hidden) { e.preventDefault(); closeAi(true); }
+    }
+    if (e.key === "Tab" && modal && modal.drawer) {
+      const focusables = Array.from(modal.drawer.querySelectorAll("button, input, select, textarea, a[href], [tabindex]:not([tabindex='-1'])"))
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  nicheChips.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-niche]");
+    if (!btn) return;
+    selectNiche(btn.getAttribute("data-niche"));
+  });
+
+  nicheChips.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const current = NICHE_ORDER.indexOf(state.niche);
+    let next = current;
+    if (e.key === "ArrowRight") next = (current + 1) % NICHE_ORDER.length;
+    else if (e.key === "ArrowLeft") next = (current - 1 + NICHE_ORDER.length) % NICHE_ORDER.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = NICHE_ORDER.length - 1;
+    selectNiche(NICHE_ORDER[next], true);
+  });
+
+  moduleList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-module]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-module");
+    state.checks[state.niche][id] = !state.checks[state.niche][id];
+    renderSummary();
+    const fresh = moduleList.querySelector('[data-module="' + id + '"]');
+    const on = !!state.checks[state.niche][id];
+    // Обновляем состояние кнопки без полной перерисовки, чтобы сохранить фокус.
+    btn.setAttribute("aria-pressed", String(on));
+    if (fresh) fresh.focus({ preventScroll: true });
+  });
+
+  $("#open-brief").addEventListener("click", () => applyToBrief($("#open-brief")));
+  $("#ev-calc-btn").addEventListener("click", () => runCalc());
+
+  briefClose.addEventListener("click", () => closeModal(true));
+  briefBackdrop.addEventListener("click", (e) => { if (e.target === briefBackdrop) closeModal(true); });
+  briefTopics.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-brief-topic]");
+    if (!chip) return;
+    state.briefMode = "topic";
+    state.topic = chip.getAttribute("data-brief-topic");
+    renderBrief();
+  });
+  briefIndustry.addEventListener("input", (e) => {
     state.industry = e.target.value;
     renderBrief();
   });
-
-  $("copy-brief").addEventListener("click", async () => {
-    const btn = $("copy-brief");
-    const ok = await copyText($("brief-preview").textContent);
+  copyBrief.addEventListener("click", async () => {
+    const ok = await copyText(briefPreview.textContent);
     if (ok) {
-      btn.textContent = "Скопировано";
-      showToast("Бриф скопирован в буфер обмена");
+      copyBrief.textContent = "Скопировано";
+      toast("Бриф скопирован в буфер обмена");
       clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => { btn.textContent = "Скопировать бриф"; }, 2000);
+      copyTimer = setTimeout(() => { copyBrief.textContent = "Скопировать бриф"; }, 2000);
     } else {
-      btn.textContent = "Не удалось скопировать";
-      showToast("Не удалось скопировать автоматически: выделите текст брифа");
+      copyBrief.textContent = "Не удалось скопировать";
+      toast("Не удалось скопировать автоматически: выделите текст брифа");
       clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => { btn.textContent = "Скопировать бриф"; }, 2400);
+      copyTimer = setTimeout(() => { copyBrief.textContent = "Скопировать бриф"; }, 2400);
     }
   });
-  let copyTimer = null;
 
-  $("btn-reset").addEventListener("click", resetDemo);
-  $("modal-close").addEventListener("click", () => closeModal(true));
-  $("case-modal").addEventListener("click", (e) => {
-    if (e.target === $("case-modal")) closeModal(true);
+  casesClose.addEventListener("click", () => { showCasesList(); closeModal(true); });
+  casesBackdrop.addEventListener("click", (e) => { if (e.target === casesBackdrop) { showCasesList(); closeModal(true); } });
+  casesList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-case]");
+    if (!btn) return;
+    const idx = Number(btn.getAttribute("data-case"));
+    caseReturnIndex = idx;
+    showCaseDetail(idx);
   });
-  document.addEventListener("keydown", (e) => {
-    if (state.modalIndex == null) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      closeModal(true);
-      return;
-    }
-    if (e.key === "Tab") {
-      const modal = document.querySelector("#case-modal .modal");
-      const items = [...modal.querySelectorAll("button, a[href], input")].filter((el) => !el.disabled && el.offsetParent !== null);
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
+  caseBack.addEventListener("click", () => {
+    state.lastCaseIndex = caseReturnIndex;
+    showCasesList();
+  });
+
+  aiFab.addEventListener("click", () => { if (aiWrap.hidden) openAi(aiFab); else closeAi(true); });
+  openAiBtn.addEventListener("click", () => openAi(openAiBtn));
+  aiClose.addEventListener("click", () => closeAi(true));
+  aiDialog.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); closeAi(true); }
+  });
+  aiForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = aiInput.value.trim();
+    if (!text) { aiInput.focus(); return; }
+    aiInput.value = "";
+    runAiCommand(text);
+    if (!aiWrap.hidden) aiInput.focus({ preventScroll: true });
+  });
+  $$("[data-ai-quick]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runAiCommand(chip.getAttribute("data-ai-quick"));
+      if (!aiWrap.hidden) aiInput.focus({ preventScroll: true });
+    });
   });
 
   renderCases();
-  selectNiche("service");
+  renderAll();
   renderBrief();
+  appendAi("Я понимаю запрос и вызываю функции конструктора: подбор модулей под нишу, расчёт пилота, сборка брифа, кейсы. Срок и цену считает код.");
 })();
 </script>
 </body>
