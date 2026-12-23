@@ -7,3 +7,7 @@ Thumbs.db
 # wrangler: локальное состояние и кэш, в репозиторий не нужно
 .wrangler/
 
+
+# python caches
+__pycache__/
+*.pyc
