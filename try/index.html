@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверить демо и прототипы: песочница тестирования автоматизации</title>
+<meta name="description" content="Песочница ai-deryabin.ru: 11 живых демо и прототипов автоматизации. Откройте продукт, нажмите сценарии и закажите пилот под свой процесс.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f8fa">
+<link rel="canonical" href="https://ai-deryabin.ru/try/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Проверить демо и прототипы: песочница тестирования автоматизации">
+<meta property="og:description" content="11 живых демо и прототипов: заявки, КС-2/КС-3, онлайн-запись, KPI, парсеры, смета и аудит ссылки. Нажимайте и проверяйте.">
+<meta property="og:url" content="https://ai-deryabin.ru/try/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-tools.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Песочница тестирования: 11 живых демо и прототипов автоматизации">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Проверить демо и прототипы: песочница тестирования автоматизации">
+<meta name="twitter:description" content="11 живых демо и прототипов автоматизации: откройте продукт, нажмите сценарии и закажите пилот.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-tools.jpg">
+<meta name="twitter:image:alt" content="Песочница тестирования: 11 живых демо и прототипов автоматизации">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
+<link rel="stylesheet" href="/assets/design/components.css">
+<style>
+/* Hallmark · checked: 2026-12-23 · genre: modern-minimal · theme: white glass
+ * surface: absolute (white studio, glass panels, ceramic cards)
+ * posture: restrained · nav: pill-nav in topbar · footer: single row with legal links
+ * hero: split copy with sandbox composition panel
+ * cards: ceramic product cards with live screenshots and inline UI fragments */
+
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+html, body { background: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+a:active, button:active { filter: brightness(.92); }
+button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+.try-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.try-head { padding-top: var(--sp-2); }
+
+/* Герой */
+.try-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: var(--sp-8);
+  align-items: center;
+  padding-block: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px);
+}
+.try-hero__copy { display: grid; justify-items: start; gap: var(--sp-5); min-width: 0; }
+.try-hero__note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.try-hero__note::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.try-hero__title { max-width: 20ch; text-wrap: balance; }
+.try-hero__lead { max-width: 54ch; }
+.try-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.try-hero__actions .btn { white-space: nowrap; }
+
+.try-panel { display: grid; gap: var(--sp-4); padding: clamp(20px, 2.5vw, 32px); align-content: start; }
+.try-panel__live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+.try-panel__led {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 4px var(--success-soft);
+}
+.try-panel__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); }
+.try-panel__title {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-22);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-title);
+  color: var(--ink);
+}
+.try-panel__total { display: grid; justify-items: end; margin: 0; line-height: 1; }
+.try-panel__total b {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-32);
+  line-height: 1;
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.try-panel__total span { margin-top: var(--sp-1); font-size: var(--fs-12); line-height: 1.2; color: var(--ink-muted); }
+.try-panel__list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--edge); }
+.try-panel__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-3);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.try-panel__list li + li { border-top: 1px solid var(--edge); }
+.try-panel__list b {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.try-panel__foot { margin: 0; font-size: var(--fs-12); line-height: 1.45; color: var(--ink-muted); }
+
+/* Каталог и фильтры */
+.try-catalog { padding-block: var(--sp-2) var(--section-y); }
+.try-catalog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+  margin-bottom: var(--sp-5);
+}
+.try-catalog__intro { display: grid; gap: var(--sp-2); min-width: 0; }
+.try-section-title { text-wrap: balance; }
+.try-catalog__hint { max-width: 56ch; }
+.try-count {
+  margin: 0;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-13);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.try-filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.try-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+
+/* Карточки продуктов */
+.try-card { height: 100%; padding: clamp(16px, 2vw, 24px); }
+.try-card[hidden] { display: none; }
+.try-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-16);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.try-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.try-card__no,
+.try-card__type {
+  position: absolute;
+  top: var(--sp-3);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  line-height: 1.2;
+  box-shadow: var(--shadow-soft);
+}
+.try-card__no { left: var(--sp-3); }
+.try-card__type { right: var(--sp-3); color: var(--ink-2); }
+.try-card__body { display: flex; flex-direction: column; gap: var(--sp-3); flex: 1 1 auto; min-width: 0; }
+.try-card__kind {
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+}
+.try-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.try-card__mark {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+.try-card__mark .try-card__no,
+.try-card__mark .try-card__type {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+.try-card__mark .try-card__no { color: var(--ink); font-weight: 500; }
+.try-card__mark .try-card__type::before { content: "/"; margin-inline: var(--sp-2); color: var(--ink-3); }
+.try-card__title {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-22);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-title);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.try-card__desc { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--ink-2); }
+.try-card__steps { display: grid; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--edge); }
+.try-card__steps-head {
+  margin: 0;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.try-card__list { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.try-card__list li { position: relative; padding-left: 20px; font-size: var(--fs-14); line-height: 1.45; color: var(--ink-2); }
+.try-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.try-card__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-1); }
+.try-card__actions .btn { white-space: nowrap; }
+
+/* Живые фрагменты для инструментов и демо */
+.try-frag {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-3);
+  background:
+    radial-gradient(240px 160px at 86% 8%, var(--accent-soft) 0%, transparent 72%),
+    linear-gradient(160deg, var(--ceramic-hi) 0%, var(--ceramic) 100%);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-12);
+  line-height: 1.3;
+}
+.try-frag__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 24px; }
+.try-frag__name { font-family: var(--ff-mono); font-size: var(--fs-12); font-weight: 500; color: var(--ink-2); }
+.try-frag__icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.try-frag__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 20px;
+  color: var(--ink-muted);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+}
+.try-rule { flex: 1 1 auto; height: 1px; background: var(--edge); }
+
+.try-frag__paper,
+.try-table,
+.try-sheet {
+  display: grid;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-12);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.try-frag__paper { gap: var(--sp-2); }
+.try-line { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); min-height: 20px; }
+.try-line__label { font-size: var(--fs-12); color: var(--ink-2); white-space: nowrap; }
+.try-line__bar,
+.try-cell-bar { height: 8px; width: var(--w, 60%); border-radius: var(--r-pill); background: var(--edge); }
+.try-line__bar--accent,
+.try-cell-bar--accent { background: var(--accent); }
+.try-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-pill);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.try-pill--ok { background: var(--success-soft); color: var(--success-ink); }
+.try-pill--wait { background: var(--accent-soft); color: var(--accent-ink); }
+
+.try-table { gap: var(--sp-1); }
+.try-table__head,
+.try-table__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 20px;
+}
+.try-table__head { color: var(--ink-muted); font-family: var(--ff-mono); font-size: var(--fs-12); }
+.try-table__row .try-pill { min-width: 36px; }
+
+.try-sheet { gap: var(--sp-1); }
+.try-sheet__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 20px;
+  padding-inline: var(--sp-1);
+  border-radius: var(--r-8);
+}
+.try-sheet__row--head { color: var(--ink-muted); font-family: var(--ff-mono); font-size: var(--fs-12); }
+.try-sheet__row--edit { background: var(--accent-soft); }
+.try-sheet__row--total { color: var(--ink); font-weight: var(--fw-semibold); }
+
+.try-slots { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.try-slot {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-12);
+  line-height: 1.2;
+}
+.try-slot--active { background: var(--ink); border-color: var(--ink); color: var(--ink-inverse); }
+.try-times { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.try-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-12);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-12);
+  line-height: 1;
+}
+.try-time--active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+
+.try-audit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
+.try-audit__score {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-16);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.try-audit__grade {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-40);
+  line-height: 1;
+  letter-spacing: var(--ls-title);
+  color: var(--accent-ink);
+}
+.try-audit__label { font-size: var(--fs-12); line-height: 1.2; color: var(--ink-muted); }
+.try-audit__list { display: grid; gap: var(--sp-2); min-width: 0; }
+.try-audit__row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-12);
+  color: var(--ink-2);
+}
+.try-meter { display: block; height: 8px; overflow: hidden; border-radius: var(--r-pill); background: var(--edge); }
+.try-meter i { display: block; width: var(--w, 60%); height: 100%; border-radius: inherit; background: var(--accent); }
+
+/* Как тестировать */
+.try-how-sec,
+.try-cta { padding-block: 0 var(--section-y); }
+.try-how { display: grid; gap: clamp(20px, 3vw, 32px); padding: clamp(20px, 3vw, 40px); }
+.try-how__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+}
+.try-how__head .muted { max-width: 48ch; }
+.try-how__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.try-step { display: grid; align-content: start; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--edge); }
+.try-step__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.try-step__title {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-19);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-title);
+  color: var(--ink);
+}
+.try-step__text { margin: 0; font-size: var(--fs-14); line-height: var(--lh-body); color: var(--ink-2); }
+
+/* Финальный призыв */
+.try-cta__box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+.try-cta__copy { display: grid; justify-items: start; gap: var(--sp-4); min-width: 0; }
+.try-cta__copy .lead { max-width: 52ch; }
+.try-cta__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3); }
+.try-cta__actions .btn { white-space: nowrap; }
+
+/* Подвал */
+.try-foot { border-top: 1px solid var(--edge); padding-block: var(--sp-8) var(--sp-10); }
+.try-foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+}
+.try-foot__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-13);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.try-foot__dot { color: var(--ink-3); }
+.try-foot__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.try-foot__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: var(--sp-1);
+  font-size: var(--fs-13);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+.try-foot__nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.try-foot__sep { color: var(--ink-3); }
+
+/* Адаптив */
+@media (max-width: 960px) {
+  .try-hero { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .try-panel { max-width: 560px; }
+  .try-cta__box { grid-template-columns: minmax(0, 1fr); }
+  .try-cta__actions { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .try-hero { padding-block: var(--sp-8) var(--sp-6); }
+  .try-grid { grid-template-columns: minmax(0, 1fr); }
+  .try-how__list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .try-hero { padding-block: var(--sp-6) var(--sp-5); }
+  .try-hero__actions,
+  .try-cta__actions { width: 100%; }
+  .try-hero__actions .btn,
+  .try-cta__actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .try-foot__nav a { transition: none; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Проверить демо и прототипы: песочница тестирования автоматизации","description":"Песочница ai-deryabin.ru: 11 живых демо и прототипов автоматизации. Откройте продукт, нажмите сценарии и закажите пилот под свой процесс.","url":"https://ai-deryabin.ru/try/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-tools.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"mainEntity":{"@type":"ItemList","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"name":"Пульт заявок","url":"https://ai-deryabin.ru/showcase/01-orders-hub/","description":"Очередь заявок из Telegram, сайта, почты и площадок: фильтры, скоринг, канбан и карточка заказа с КП."},{"@type":"ListItem","position":2,"name":"Инженерная витрина B2B","url":"https://ai-deryabin.ru/showcase/02-engineering-vitrine/","description":"Витрина направлений с 3D-кольцом, кейсами и конструктором пилота: выберите нишу, модули и срок."},{"@type":"ListItem","position":3,"name":"ПТО-Контроль КС-2/КС-3","url":"https://ai-deryabin.ru/showcase/03-stroyka-ks-panel/","description":"Сверка сметы и актов КС-2/КС-3: расхождения подсвечиваются, пересчёт правок, справка КС-3 и протокол А4."},{"@type":"ListItem","position":4,"name":"Онлайн-запись и ИИ-секретарь","url":"https://ai-deryabin.ru/showcase/04-service-booking-ai/","description":"Сетка слотов специалистов, чат ИИ-секретаря с бронью окна, пересчёт загрузки, выручки и напоминаний."},{"@type":"ListItem","position":5,"name":"Пульт директора: KPI","url":"https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/","description":"Выручка и чистая маржа, живой график, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг."},{"@type":"ListItem","position":6,"name":"Панель снабженца","url":"https://ai-deryabin.ru/showcase/06-procurement-panel/","description":"Заявки из 1С, КП поставщиков, сверка комплектации, итог с дозакупкой и черновик выбора для Google Sheets."},{"@type":"ListItem","position":7,"name":"КС-2 / КС-3","url":"https://ai-deryabin.ru/tools/ks23/","description":"Смета файлом или фото акта: проверка, готовый комплект КС-2, КС-3, письма и реестра, всё локально."},{"@type":"ListItem","position":8,"name":"Парсеры данных","url":"https://ai-deryabin.ru/tools/parser/","description":"5 ниш на тестовых данных: маркетплейсы, тендеры, прайсы, контакты и отзывы с поиском, фильтрами и выгрузкой CSV."},{"@type":"ListItem","position":9,"name":"Смета в Excel","url":"https://ai-deryabin.ru/tools/smeta/","description":"Документ разобран по колонкам: правьте объёмы, строки и итог пересчитываются на ходу, спорные позиции помечаются."},{"@type":"ListItem","position":10,"name":"Онлайн-запись: 5 ниш","url":"https://ai-deryabin.ru/demo/ny-record/","description":"Живой виджет записи для барбершопа, автосервиса, фотостудии, стоматологии и учебного центра: услуга, время, подтверждение."},{"@type":"ListItem","position":11,"name":"Аудит ссылки за 60 секунд","url":"https://ai-deryabin.ru/app/?start=audit","description":"Ссылка на сайт, Telegram-канал или бота: оценка, главные дыры и план из 3 шагов. Демо бесплатно."}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Демо и прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Песочница","item":"https://ai-deryabin.ru/try/"}]}</script>
+</head>
+<body>
+<div class="bg-living" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<svg class="try-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+
+<header class="try-head">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="topbar__logo" href="/" aria-label="ДЕРЯБИН, на главную"><span class="topbar__cube" aria-hidden="true"></span>Дерябин</a>
+      <nav class="topbar__nav" aria-label="Разделы сайта">
+        <div class="pill-nav">
+          <a href="/">Главная</a>
+          <a href="/showcase/">Решения</a>
+          <a class="is-active" href="/try/" aria-current="page">Демо</a>
+          <a href="/portfolio/">Кейсы</a>
+          <a href="/blog/">Блог</a>
+          <a href="/contacts/">Контакты</a>
+        </div>
+      </nav>
+      <div class="topbar__actions">
+        <a class="cta-top" href="/app/?start=audit">Аудит за 60 секунд</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="try-hero wrap" aria-labelledby="try-title">
+    <div class="try-hero__copy">
+      <p class="try-hero__note">Песочница: 11 продуктов без регистрации</p>
+      <h1 class="h-display try-hero__title" id="try-title">Проверьте сами: живые демо и прототипы</h1>
+      <p class="lead try-hero__lead">11 продуктов, которые можно открыть и нажать. Данные демонстрационные, регистрация не нужна.</p>
+      <div class="try-hero__actions">
+        <a class="btn btn--dark btn--lg" href="/app/?start=audit">Аудит ссылки за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn--glass btn--lg" href="/showcase/">Все решения</a>
+      </div>
+    </div>
+
+    <aside class="try-panel glass" aria-label="Состав песочницы">
+      <p class="try-panel__live"><span class="try-panel__led" aria-hidden="true"></span>Песочница открыта</p>
+      <div class="try-panel__head">
+        <h2 class="try-panel__title">Что внутри</h2>
+        <p class="try-panel__total"><b>11</b><span>продуктов</span></p>
+      </div>
+      <ul class="try-panel__list">
+        <li><span>Заявки и продажи</span><b>2</b></li>
+        <li><span>Документы и стройка</span><b>4</b></li>
+        <li><span>Онлайн-запись</span><b>2</b></li>
+        <li><span>Данные и ИИ</span><b>2</b></li>
+        <li><span>Аудит</span><b>1</b></li>
+      </ul>
+      <p class="try-panel__foot">Данные тестовые, аккаунты не нужны</p>
+    </aside>
+  </section>
+
+  <section class="try-catalog" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="try-catalog__head">
+        <div class="try-catalog__intro">
+          <h2 class="h-section try-section-title" id="products-title">Продукты песочницы</h2>
+          <p class="muted try-catalog__hint">Выберите направление: карточки отфильтруются, счётчик обновится.</p>
+        </div>
+        <p class="try-count" id="try-count" role="status" aria-live="polite" aria-atomic="true">Показано 11 из 11</p>
+      </div>
+
+      <div class="try-filters" role="group" aria-label="Фильтр продуктов по направлению">
+        <button type="button" class="chip try-filter" data-filter="all" aria-pressed="true" aria-controls="try-grid">Все <span class="chip__count">11</span></button>
+        <button type="button" class="chip try-filter" data-filter="sales" aria-pressed="false" aria-controls="try-grid">Заявки и продажи <span class="chip__count">2</span></button>
+        <button type="button" class="chip try-filter" data-filter="docs" aria-pressed="false" aria-controls="try-grid">Документы и стройка <span class="chip__count">4</span></button>
+        <button type="button" class="chip try-filter" data-filter="booking" aria-pressed="false" aria-controls="try-grid">Онлайн-запись <span class="chip__count">2</span></button>
+        <button type="button" class="chip try-filter" data-filter="data" aria-pressed="false" aria-controls="try-grid">Данные и ИИ <span class="chip__count">2</span></button>
+        <button type="button" class="chip try-filter" data-filter="audit" aria-pressed="false" aria-controls="try-grid">Аудит <span class="chip__count">1</span></button>
+      </div>
+
+      <div class="try-grid" id="try-grid">
+        <article class="card-commerce ceramic card-lift try-card" data-category="sales">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/01-orders-hub-480.webp" alt="Пульт заявок: очередь обращений, канбан-воронка и карточка заказа" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">01</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Заявки и продажи</p>
+            <h3 class="try-card__title">Пульт заявок</h3>
+            <p class="try-card__desc">Очередь заявок из Telegram, сайта, почты и площадок: фильтры, скоринг, канбан и карточка заказа с КП.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Отфильтруйте заявки по источнику и статусу.</li>
+                <li>Откройте карточку заказа со скорингом и КП.</li>
+                <li>Проведите заявку по канбан-воронке.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/01-orders-hub/" aria-label="Открыть продукт «Пульт заявок»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="sales">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/02-engineering-vitrine-480.webp" alt="Инженерная витрина B2B: 3D-кольцо направлений, кейсы и конструктор пилота" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">02</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Заявки и продажи</p>
+            <h3 class="try-card__title">Инженерная витрина B2B</h3>
+            <p class="try-card__desc">Витрина направлений с 3D-кольцом, кейсами и конструктором пилота: выберите нишу, модули и срок.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Прокрутите 3D-кольцо направлений и откройте кейс.</li>
+                <li>Выберите нишу, модули и срок пилота.</li>
+                <li>Посмотрите расчёт в конструкторе.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/02-engineering-vitrine/" aria-label="Открыть продукт «Инженерная витрина B2B»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="docs">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/03-stroyka-ks-panel-480.webp" alt="ПТО-Контроль: сверка сметы и акта КС-2, расхождения и протокол" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">03</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Документы и стройка</p>
+            <h3 class="try-card__title">ПТО-Контроль КС-2/КС-3</h3>
+            <p class="try-card__desc">Сверка сметы и актов КС-2/КС-3: расхождения подсвечиваются, пересчёт правок, справка КС-3 и протокол А4.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Откройте строку с расхождением в акте.</li>
+                <li>Поправьте объём и посмотрите пересчёт.</li>
+                <li>Сформируйте справку КС-3 и протокол А4.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/03-stroyka-ks-panel/" aria-label="Открыть продукт «ПТО-Контроль КС-2/КС-3»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="booking">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/04-service-booking-ai-480.webp" alt="Онлайн-запись и ИИ-секретарь: сетка слотов и чат с бронью" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">04</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Онлайн-запись</p>
+            <h3 class="try-card__title">Онлайн-запись и ИИ-секретарь</h3>
+            <p class="try-card__desc">Сетка слотов специалистов, чат ИИ-секретаря с бронью окна, пересчёт загрузки, выручки и напоминаний.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Выберите специалиста и свободный слот.</li>
+                <li>Забронируйте окно через чат с ИИ-секретарём.</li>
+                <li>Проверьте пересчёт загрузки и выручки.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/04-service-booking-ai/" aria-label="Открыть продукт «Онлайн-запись и ИИ-секретарь»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="data">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/05-executive-kpi-dashboard-480.webp" alt="Пульт директора: выручка, маржа, график и юнит-экономика" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">05</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Данные и ИИ</p>
+            <h3 class="try-card__title">Пульт директора: KPI</h3>
+            <p class="try-card__desc">Выручка и чистая маржа, живой график, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Переключите период и сравните выручку и маржу.</li>
+                <li>Нажмите на график и откройте каналы.</li>
+                <li>Прочитайте утренний ИИ-брифинг и статус коннекторов.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/05-executive-kpi-dashboard/" aria-label="Открыть продукт «Пульт директора: KPI»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="docs">
+          <div class="try-card__media">
+            <img src="/assets/showcase/shots/06-procurement-panel-480.webp" alt="Панель снабженца: заявки из 1С, сравнение КП и черновик выбора" width="480" height="300" loading="lazy" decoding="async">
+            <span class="try-card__no">06</span>
+            <span class="try-card__type">прототип</span>
+          </div>
+          <div class="try-card__body">
+            <p class="try-card__kind">Документы и стройка</p>
+            <h3 class="try-card__title">Панель снабженца</h3>
+            <p class="try-card__desc">Заявки из 1С, КП поставщиков, сверка комплектации, итог с дозакупкой и черновик выбора для Google Sheets.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Откройте заявку из 1С и список КП.</li>
+                <li>Сравните комплектацию и найдите отличия позиций.</li>
+                <li>Посмотрите итог с дозакупкой и черновик выбора.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/showcase/06-procurement-panel/" aria-label="Открыть продукт «Панель снабженца»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="docs">
+          <div class="try-card__media">
+            <div class="try-frag try-frag--ks" aria-hidden="true">
+              <div class="try-frag__bar">
+                <span class="try-frag__name">КС-2 / КС-3</span>
+                <svg class="try-frag__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"></use></svg>
+              </div>
+              <div class="try-frag__paper">
+                <div class="try-line"><span class="try-line__label">Смета</span><span class="try-line__bar" style="--w: 84%"></span><span class="try-pill try-pill--ok">ок</span></div>
+                <div class="try-line"><span class="try-line__label">КС-2</span><span class="try-line__bar" style="--w: 66%"></span><span class="try-pill try-pill--ok">ок</span></div>
+                <div class="try-line"><span class="try-line__label">КС-3</span><span class="try-line__bar try-line__bar--accent" style="--w: 52%"></span><span class="try-pill try-pill--wait">НДС</span></div>
+              </div>
+              <div class="try-frag__foot"><span>ZIP · печать A4</span><span class="try-rule"></span></div>
+            </div>
+          </div>
+          <div class="try-card__body">
+            <div class="try-card__top">
+              <p class="try-card__kind">Документы и стройка</p>
+              <p class="try-card__mark"><span class="try-card__no">07</span><span class="try-card__type">инструмент</span></p>
+            </div>
+            <h3 class="try-card__title">КС-2 / КС-3</h3>
+            <p class="try-card__desc">Смета файлом или фото акта: проверка, готовый комплект КС-2, КС-3, письма и реестра, всё локально.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Откройте страницу приложения и состав комплекта.</li>
+                <li>Попробуйте веб-демо на своей смете.</li>
+                <li>Проверьте тарифы и установку для Windows.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/tools/ks23/" aria-label="Открыть продукт «КС-2 / КС-3»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="data">
+          <div class="try-card__media">
+            <div class="try-frag try-frag--parser" aria-hidden="true">
+              <div class="try-frag__bar">
+                <span class="try-frag__name">5 ниш</span>
+                <svg class="try-frag__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-table"></use></svg>
+              </div>
+              <div class="try-table">
+                <div class="try-table__head"><span>Ниша</span><span>Цена</span><span>Наличие</span></div>
+                <div class="try-table__row"><span class="try-cell-bar" style="--w: 78%"></span><span class="try-cell-bar" style="--w: 52%"></span><span class="try-pill try-pill--ok">да</span></div>
+                <div class="try-table__row"><span class="try-cell-bar" style="--w: 64%"></span><span class="try-cell-bar try-cell-bar--accent" style="--w: 44%"></span><span class="try-pill try-pill--ok">да</span></div>
+                <div class="try-table__row"><span class="try-cell-bar" style="--w: 84%"></span><span class="try-cell-bar" style="--w: 60%"></span><span class="try-pill try-pill--wait">мало</span></div>
+              </div>
+              <div class="try-frag__foot"><span class="try-pill try-pill--ok">CSV</span><span class="try-rule"></span></div>
+            </div>
+          </div>
+          <div class="try-card__body">
+            <div class="try-card__top">
+              <p class="try-card__kind">Данные и ИИ</p>
+              <p class="try-card__mark"><span class="try-card__no">08</span><span class="try-card__type">инструмент</span></p>
+            </div>
+            <h3 class="try-card__title">Парсеры данных</h3>
+            <p class="try-card__desc">5 ниш на тестовых данных: маркетплейсы, тендеры, прайсы, контакты и отзывы с поиском, фильтрами и выгрузкой CSV.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Выберите нишу и введите запрос в поиске.</li>
+                <li>Отфильтруйте и отсортируйте таблицу.</li>
+                <li>Скачайте выборку в CSV.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/tools/parser/" aria-label="Открыть продукт «Парсеры данных»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="docs">
+          <div class="try-card__media">
+            <div class="try-frag try-frag--smeta" aria-hidden="true">
+              <div class="try-frag__bar">
+                <span class="try-frag__name">Смета</span>
+                <svg class="try-frag__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sheet"></use></svg>
+              </div>
+              <div class="try-sheet">
+                <div class="try-sheet__row try-sheet__row--head"><span>Работа</span><span>Объём</span><span>Сумма</span></div>
+                <div class="try-sheet__row"><span class="try-cell-bar" style="--w: 80%"></span><span class="try-cell-bar" style="--w: 48%"></span><span class="try-cell-bar" style="--w: 62%"></span></div>
+                <div class="try-sheet__row try-sheet__row--edit"><span class="try-cell-bar" style="--w: 64%"></span><span class="try-cell-bar try-cell-bar--accent" style="--w: 42%"></span><span class="try-cell-bar" style="--w: 70%"></span></div>
+                <div class="try-sheet__row try-sheet__row--total"><span>Итого</span><span></span><span class="try-cell-bar try-cell-bar--accent" style="--w: 76%"></span></div>
+              </div>
+              <div class="try-frag__foot"><span>пересчёт на ходу</span><span class="try-rule"></span></div>
+            </div>
+          </div>
+          <div class="try-card__body">
+            <div class="try-card__top">
+              <p class="try-card__kind">Документы и стройка</p>
+              <p class="try-card__mark"><span class="try-card__no">09</span><span class="try-card__type">инструмент</span></p>
+            </div>
+            <h3 class="try-card__title">Смета в Excel</h3>
+            <p class="try-card__desc">Документ разобран по колонкам: правьте объёмы, строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Раскройте таблицу и измените объём в строке.</li>
+                <li>Проверьте пересчёт суммы и итога.</li>
+                <li>Скачайте проверенную таблицу в CSV.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/tools/smeta/" aria-label="Открыть продукт «Смета в Excel»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="booking">
+          <div class="try-card__media">
+            <div class="try-frag try-frag--booking" aria-hidden="true">
+              <div class="try-frag__bar">
+                <span class="try-frag__name">5 ниш</span>
+                <svg class="try-frag__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"></use></svg>
+              </div>
+              <div class="try-slots">
+                <span class="try-slot">Барбершоп</span>
+                <span class="try-slot">Автосервис</span>
+                <span class="try-slot">Фотостудия</span>
+                <span class="try-slot">Стоматология</span>
+                <span class="try-slot try-slot--active">Учебный центр</span>
+              </div>
+              <div class="try-times">
+                <span class="try-time">10:00</span>
+                <span class="try-time">12:30</span>
+                <span class="try-time try-time--active">15:00</span>
+              </div>
+              <div class="try-frag__foot"><span>код брони и Telegram</span><span class="try-rule"></span></div>
+            </div>
+          </div>
+          <div class="try-card__body">
+            <div class="try-card__top">
+              <p class="try-card__kind">Онлайн-запись</p>
+              <p class="try-card__mark"><span class="try-card__no">10</span><span class="try-card__type">демо</span></p>
+            </div>
+            <h3 class="try-card__title">Онлайн-запись: 5 ниш</h3>
+            <p class="try-card__desc">Живой виджет записи для барбершопа, автосервиса, фотостудии, стоматологии и учебного центра: услуга, время, подтверждение.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Выберите нишу и услугу в виджете.</li>
+                <li>Выберите свободное время и запишитесь.</li>
+                <li>Получите код брони и уведомление в Telegram.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/demo/ny-record/" aria-label="Открыть продукт «Онлайн-запись: 5 ниш»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-commerce ceramic card-lift try-card" data-category="audit">
+          <div class="try-card__media">
+            <div class="try-frag try-frag--audit" aria-hidden="true">
+              <div class="try-frag__bar">
+                <span class="try-frag__name">оценка и план</span>
+                <svg class="try-frag__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+              </div>
+              <div class="try-audit">
+                <div class="try-audit__score">
+                  <span class="try-audit__grade">A</span>
+                  <span class="try-audit__label">оценка</span>
+                </div>
+                <div class="try-audit__list">
+                  <div class="try-audit__row"><span>Скорость</span><span class="try-meter"><i style="--w: 92%"></i></span></div>
+                  <div class="try-audit__row"><span>SEO</span><span class="try-meter"><i style="--w: 84%"></i></span></div>
+                  <div class="try-audit__row"><span>Заявки</span><span class="try-meter"><i style="--w: 64%"></i></span></div>
+                </div>
+              </div>
+              <div class="try-frag__foot"><span>план из 3 шагов</span><span class="try-rule"></span></div>
+            </div>
+          </div>
+          <div class="try-card__body">
+            <div class="try-card__top">
+              <p class="try-card__kind">Аудит</p>
+              <p class="try-card__mark"><span class="try-card__no">11</span><span class="try-card__type">аудит</span></p>
+            </div>
+            <h3 class="try-card__title">Аудит ссылки за 60 секунд</h3>
+            <p class="try-card__desc">Ссылка на сайт, Telegram-канал или бота: оценка, главные дыры и план из 3 шагов. Демо бесплатно.</p>
+            <div class="try-card__steps">
+              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <ul class="try-card__list">
+                <li>Вставьте ссылку на сайт, канал или бота.</li>
+                <li>Посмотрите оценку и главные дыры.</li>
+                <li>Заберите план из 3 шагов.</li>
+              </ul>
+            </div>
+            <div class="try-card__actions">
+              <a class="btn btn--dark btn--sm" href="/app/?start=audit" aria-label="Открыть продукт «Аудит ссылки за 60 секунд»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn--ghost btn--sm" href="/contacts/">Хочу такой же пилот</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="try-how-sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="glass try-how">
+        <div class="try-how__head">
+          <h2 class="h-section try-section-title" id="how-title">Как тестировать</h2>
+          <p class="muted">Три шага от первого клика до пилота на ваших данных.</p>
+        </div>
+        <ol class="try-how__list">
+          <li class="try-step">
+            <span class="try-step__no" aria-hidden="true">01</span>
+            <h3 class="try-step__title">Откройте продукт</h3>
+            <p class="try-step__text">Нажмите «Открыть» в карточке: демо и инструменты работают без регистрации.</p>
+          </li>
+          <li class="try-step">
+            <span class="try-step__no" aria-hidden="true">02</span>
+            <h3 class="try-step__title">Нажмите сценарии</h3>
+            <p class="try-step__text">Пройдите три пункта из карточки: фильтры, расчёты, документы и чат отвечают сразу.</p>
+          </li>
+          <li class="try-step">
+            <span class="try-step__no" aria-hidden="true">03</span>
+            <h3 class="try-step__title">Оставьте задачу на пилот</h3>
+            <p class="try-step__text">Напишите, какой процесс автоматизировать: соберу пилот на фрагменте ваших данных.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="try-cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="glass try-cta__box">
+        <div class="try-cta__copy">
+          <h2 class="h-section try-section-title" id="cta-title">Хочу такой же пилот под свой процесс</h2>
+          <p class="lead">Опишите задачу: подскажу, какой продукт автоматизировать первым, и соберу пилот на фрагменте ваших данных.</p>
+        </div>
+        <div class="try-cta__actions">
+          <a class="btn btn--dark btn--lg" href="/contacts/">Хочу такой же пилот <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--glass btn--lg" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="try-foot">
+  <div class="wrap try-foot__in">
+    <p class="try-foot__copy">© 2026 Вячеслав Дерябин <span class="try-foot__dot" aria-hidden="true">·</span> ai-deryabin.ru</p>
+    <nav class="try-foot__nav" aria-label="Документы и связь">
+      <a href="/privacy.html">Политика</a>
+      <span class="try-foot__sep" aria-hidden="true">·</span>
+      <a href="/dogovor/">Договор</a>
+      <span class="try-foot__sep" aria-hidden="true">·</span>
+      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const chips = Array.from(document.querySelectorAll(".try-filter"));
+  const cards = Array.from(document.querySelectorAll(".try-card"));
+  const grid = document.getElementById("try-grid");
+  const count = document.getElementById("try-count");
+  if (!chips.length || !cards.length || !grid || !count) return;
+
+  const applyFilter = (value) => {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = value === "all" || card.dataset.category === value;
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    chips.forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.filter === value));
+    });
+    count.textContent = "Показано " + shown + " из " + cards.length;
+  };
+
+  chips.forEach((chip, index) => {
+    chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+    chip.addEventListener("keydown", (event) => {
+      let target = -1;
+      const last = chips.length - 1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") target = index === last ? 0 : index + 1;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") target = index === 0 ? last : index - 1;
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = last;
+      if (target >= 0) {
+        event.preventDefault();
+        chips[target].focus();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

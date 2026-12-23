@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f8fa">
+<title>Дизайн-система «Белое стекло» — ai-deryabin.ru</title>
+<meta name="description" content="Живой стайлгайд дизайн-системы витрины ai-deryabin.ru: токены, компоненты, плиты 01–05 и пример стеклянной карточки с графиком.">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
+<link rel="stylesheet" href="/assets/design/components.css">
+<style>
+  .ds-page {
+    background:
+      radial-gradient(900px 480px at 18% 8%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(760px 520px at 86% 24%, #fffaf5 0%, rgba(255, 250, 245, 0) 70%),
+      linear-gradient(180deg, var(--bg-studio) 0%, var(--bg) 62%, #eceef1 100%);
+    background-attachment: fixed;
+  }
+
+  .ds-header { padding-top: var(--sp-4); }
+
+  .ds-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding-block: clamp(24px, 4vw, 56px) clamp(32px, 5vw, 64px);
+  }
+
+  .ds-hero__copy { display: grid; gap: var(--sp-5); justify-items: start; }
+  .ds-hero__copy .lead { max-width: 52ch; }
+  .ds-hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+  .ds-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    margin: 0; padding: 0; list-style: none;
+    font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted);
+  }
+  .ds-meta li { display: inline-flex; align-items: center; gap: 8px; }
+  .ds-meta li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  .ds-hero__panel { display: grid; gap: var(--sp-5); padding: clamp(20px, 2.6vw, 32px); }
+  .ds-mats { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+  .ds-mat {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); align-items: center;
+    padding: var(--sp-3); border-radius: var(--r-16);
+    border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .5);
+  }
+  .ds-mat__swatch {
+    width: 52px; height: 52px; border-radius: var(--r-12);
+    border: 1px solid var(--edge); display: grid; place-items: center;
+  }
+  .ds-mat__swatch--glass {
+    border: 1.5px solid var(--glass-line);
+    background: linear-gradient(155deg, rgba(255, 255, 255, .92), rgba(232, 238, 247, .55));
+    box-shadow: var(--shadow-soft), var(--shadow-inset-glass);
+  }
+  .ds-mat__swatch--ceramic {
+    border: 1px solid rgba(33, 52, 84, .08);
+    background: linear-gradient(160deg, var(--ceramic-hi), var(--ceramic));
+    box-shadow: var(--shadow-ceramic);
+  }
+  .ds-mat__swatch--accent { background: var(--surface); }
+  .ds-mat__swatch--accent::before {
+    content: ""; width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-hi), var(--accent) 55%, var(--accent-lo));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  .ds-mat__name {
+    display: block; font-family: var(--ff-display); font-weight: 800;
+    font-size: var(--fs-15); letter-spacing: var(--ls-snug); color: var(--ink);
+  }
+  .ds-mat__text { margin: 2px 0 0; font-size: var(--fs-13); line-height: 1.45; color: var(--ink-muted); }
+
+  .ds-head { display: grid; gap: var(--sp-3); max-width: 760px; margin-bottom: clamp(20px, 3vw, 32px); }
+  .ds-head .lead { max-width: 62ch; }
+  .ds-subhead {
+    margin: var(--sp-8) 0 var(--sp-4);
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: var(--fs-19); line-height: 1.2; letter-spacing: var(--ls-title); color: var(--ink);
+  }
+  .ds-subhead:first-child { margin-top: 0; }
+  .ds-card-pad { padding: clamp(20px, 2.6vw, 32px); }
+  .ds-note { margin: var(--sp-4) 0 0; max-width: 76ch; font-size: var(--fs-13); line-height: var(--lh-body); color: var(--ink-muted); }
+
+  .ds-swatches {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: var(--sp-3); margin: 0; padding: 0; list-style: none;
+  }
+  .ds-swatch {
+    display: grid; gap: 6px; min-width: 0; padding: 10px;
+    border-radius: var(--r-16); border: 1px solid var(--edge); background: rgba(255, 255, 255, .72);
+  }
+  .ds-swatch__chip {
+    display: block; height: 56px; overflow: hidden; border-radius: var(--r-12); border: 1px solid var(--edge);
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, rgba(33, 52, 84, .07) 25%, transparent 25%, transparent 75%, rgba(33, 52, 84, .07) 75%),
+      linear-gradient(45deg, rgba(33, 52, 84, .07) 25%, transparent 25%, transparent 75%, rgba(33, 52, 84, .07) 75%);
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
+  }
+  .ds-swatch__fill { display: block; width: 100%; height: 100%; }
+  .ds-swatch__name { font-family: var(--ff-mono); font-size: var(--fs-12); font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+  .ds-swatch__val { font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted); overflow-wrap: anywhere; }
+
+  .ds-type-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+  .ds-specimen { display: grid; gap: var(--sp-4); justify-items: start; }
+  .ds-scale { margin: 0; padding: 0; list-style: none; }
+  .ds-scale__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+  .ds-scale__row:last-child { border-bottom: 0; }
+  .ds-scale__label { flex: 0 0 148px; font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted); }
+  .ds-scale__sample { font-family: var(--ff-display); font-weight: 800; line-height: 1.05; letter-spacing: var(--ls-tight); color: var(--ink); }
+  .ds-families { display: grid; gap: var(--sp-2); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+  .ds-families li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--fs-14); color: var(--ink-2); }
+  .ds-families code { font-size: var(--fs-12); color: var(--ink-muted); }
+  .ds-fonts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-5); }
+  .ds-font { display: grid; gap: 6px; min-width: 0; padding: var(--sp-4); border-radius: var(--r-16); }
+  .ds-font__sample { font-size: 26px; line-height: 1.1; letter-spacing: var(--ls-snug); color: var(--ink); }
+  .ds-font__name { font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted); }
+
+  .ds-space { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ds-space__row {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; align-items: center; gap: 12px;
+    font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted);
+  }
+  .ds-space__bar {
+    display: block; width: var(--w); min-width: 4px; height: 12px; border-radius: 6px; justify-self: start;
+    background: linear-gradient(90deg, var(--accent-hi), var(--accent));
+  }
+  .ds-radii { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .ds-radius { display: grid; gap: 6px; justify-items: center; font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--ink-muted); }
+  .ds-radius__box {
+    width: 76px; height: 60px; border: 1.5px solid var(--edge);
+    background: linear-gradient(160deg, var(--ceramic-hi), var(--ceramic)); box-shadow: var(--shadow-soft);
+  }
+  .ds-shadows { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-4); }
+  .ds-shadow {
+    display: grid; gap: 12px; padding: 16px; border-radius: var(--r-16);
+    border: 1px solid var(--edge); background: linear-gradient(160deg, var(--ceramic-hi), var(--ceramic));
+  }
+  .ds-shadow__sample { display: block; height: 44px; border-radius: var(--r-12); background: var(--surface); }
+  .ds-kv {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+    margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 1.45; color: var(--ink-2);
+  }
+  .ds-kv li { padding: 10px 12px; border-radius: var(--r-12); border: 1px solid var(--edge); background: rgba(255, 255, 255, .6); }
+  .ds-kv code { font-size: var(--fs-12); color: var(--ink); }
+
+  .ds-block {
+    padding: clamp(20px, 2.6vw, 28px); border-radius: var(--r-20);
+    border: 1px solid var(--edge); background: rgba(255, 255, 255, .74); box-shadow: var(--shadow-soft);
+  }
+  .ds-block + .ds-block { margin-top: var(--sp-4); }
+  .ds-block__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: var(--sp-5); }
+  .ds-block__head h3 {
+    margin: 0; font-family: var(--ff-display); font-weight: 800;
+    font-size: var(--fs-22); line-height: 1.15; letter-spacing: var(--ls-title); color: var(--ink);
+  }
+  .ds-block__desc { font-size: var(--fs-13); line-height: 1.45; color: var(--ink-muted); }
+  .ds-group + .ds-group { margin-top: var(--sp-6); }
+  .ds-group__title { margin: 0 0 var(--sp-3); font-family: var(--ff-mono); font-size: var(--fs-12); font-weight: 500; color: var(--ink-muted); }
+  .ds-state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .ds-state { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+  .ds-state__label { font-family: var(--ff-mono); font-size: var(--fs-12); line-height: 1.35; color: var(--ink-muted); }
+  .ds-state--card { align-items: stretch; }
+  .ds-state--card > .card-commerce { height: 100%; }
+  .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .ds-topbar-demo {
+    padding: 8px 16px; border-radius: var(--r-28);
+    border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .58); box-shadow: var(--shadow-soft);
+  }
+  .ds-topbar-demo .topbar { padding-block: 6px; }
+  .ds-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
+  .ds-status { margin: 12px 0 0; min-height: 20px; font-size: var(--fs-13); color: var(--ink-muted); }
+  .ds-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .ds-badge-item { display: grid; gap: 6px; justify-items: start; }
+  .ds-caption { font-family: var(--ff-mono); font-size: var(--fs-12); line-height: 1.4; color: var(--ink-muted); }
+  .ds-tab-demo .tabs__panel p { margin: 0; max-width: 66ch; font-size: var(--fs-15); line-height: var(--lh-body); color: var(--ink-2); }
+  .ds-skeleton-demo { display: grid; gap: 14px; max-width: 380px; padding: 18px; border-radius: var(--r-20); }
+  .ds-skeleton-row { display: flex; align-items: center; gap: 12px; }
+  .ds-skeleton-col { display: grid; flex: 1; gap: 8px; min-width: 0; }
+  .ds-tooltip-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 120px 40px; padding: 136px 8px 16px; }
+  .ds-ai { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .ds-ai-stage {
+    display: grid; justify-items: center; padding: clamp(16px, 2.4vw, 28px);
+    border: 1px solid var(--edge); border-radius: var(--r-28); overflow: hidden;
+    background:
+      radial-gradient(520px 320px at 24% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(160deg, var(--bg-studio), #eef0f4);
+  }
+  .ds-ai-stage .ai-dialog { width: 100%; max-height: none; }
+  .ds-ai-copy { display: grid; gap: var(--sp-4); align-content: start; justify-items: start; }
+  .ds-panel-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--sp-5); align-items: start; }
+  .ds-panel-demo .menu-popover__trigger svg { width: 16px; height: 16px; color: var(--ink-2); }
+  .ds-tile { display: grid; gap: 4px; padding: 16px; border-radius: var(--r-16); }
+  .ds-tile strong { font-family: var(--ff-display); font-weight: 800; font-size: var(--fs-17); letter-spacing: var(--ls-snug); color: var(--ink); }
+
+  .ds-plates { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .ds-plates__copy { display: grid; gap: var(--sp-4); justify-items: start; }
+  .ds-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ds-list li { position: relative; padding-left: 18px; font-size: var(--fs-14); line-height: 1.5; color: var(--ink-2); }
+  .ds-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .ds-plates-stage { position: relative; padding: clamp(12px, 2vw, 24px) 0; }
+  .ds-plates-stage::after {
+    content: ""; position: absolute; left: 12%; right: 4%; bottom: -4px; height: 44px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(140, 150, 168, .30), rgba(140, 150, 168, 0) 70%);
+    filter: blur(6px); pointer-events: none;
+  }
+  .ds-plates-stage .plate-stack { position: relative; z-index: 1; }
+
+  .ds-example { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--sp-5); align-items: start; }
+  .ds-chart-card { display: grid; gap: var(--sp-5); padding: clamp(20px, 2.6vw, 32px); }
+  .ds-chart-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .ds-chart-card__head .h-card { margin-top: 6px; }
+  .ds-kpis { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+  .ds-kpi { display: grid; gap: 2px; }
+  .ds-kpi__value {
+    font-family: var(--ff-display); font-weight: 800; font-size: var(--fs-32);
+    line-height: 1; letter-spacing: var(--ls-title); font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .ds-kpi__label { font-size: var(--fs-12); line-height: 1.4; color: var(--ink-muted); }
+  .ds-chart { display: grid; gap: 8px; margin: 0; }
+  .ds-chart svg { width: 100%; height: auto; overflow: visible; }
+  .ds-chart .ds-grid-line { stroke: var(--edge); stroke-width: 1; }
+  .ds-chart .ds-axis-label { fill: var(--ink-muted); font-family: var(--ff-body); font-size: 12px; }
+  .ds-chart .ds-area { stroke: none; }
+  .ds-chart .ds-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .ds-chart .ds-point { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+  .ds-chart .ds-point--last { fill: var(--accent); }
+  .ds-chart .ds-area-top { stop-color: var(--accent); stop-opacity: .26; }
+  .ds-chart .ds-area-bottom { stop-color: var(--accent); stop-opacity: 0; }
+  .ds-chart-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .ds-notes-card { display: grid; gap: var(--sp-3); align-content: start; padding: clamp(20px, 2.4vw, 28px); }
+  .ds-rules-card { display: grid; gap: var(--sp-3); align-content: start; padding: var(--sp-5); }
+  .ds-rules-card h3 { margin: 0; font-family: var(--ff-display); font-weight: 800; font-size: var(--fs-19); line-height: 1.2; letter-spacing: var(--ls-title); color: var(--ink); }
+  .ds-rules-card p { margin: 0; font-size: var(--fs-14); line-height: 1.55; color: var(--ink-2); }
+
+  .ds-footer { margin-top: var(--sp-6); padding-block: var(--sp-8) var(--sp-10); border-top: 1px solid var(--edge); }
+  .ds-footer__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .ds-footer p { margin: 0; font-size: var(--fs-13); color: var(--ink-muted); }
+  .ds-footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .ds-footer a { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--fs-13); color: var(--ink-2); text-decoration: none; }
+  .ds-footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  @media (max-width: 960px) {
+    .ds-hero { grid-template-columns: 1fr; gap: 28px; }
+    .ds-type-grid { grid-template-columns: 1fr; }
+    .ds-plates { grid-template-columns: 1fr; gap: 28px; }
+    .ds-example { grid-template-columns: 1fr; }
+    .ds-ai { grid-template-columns: 1fr; }
+    .ds-panel-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .ds-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-form-grid { grid-template-columns: 1fr; }
+    .ds-fonts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-space__row { grid-template-columns: 120px minmax(0, 1fr) 56px; }
+  }
+
+  @media (max-width: 560px) {
+    .ds-state-grid { grid-template-columns: 1fr; }
+    .ds-fonts { grid-template-columns: 1fr; }
+    .ds-scale__label { flex-basis: 100%; }
+    .ds-space__row { grid-template-columns: 112px minmax(0, 1fr) 52px; gap: 8px; }
+    .ds-chart .ds-axis-label { font-size: 15px; }
+  }
+
+  @media (max-width: 480px) {
+    .ds-chart .ds-axis-label { font-size: 22px; }
+  }
+</style>
+</head>
+<body class="ds-page" id="top">
+<div class="bg-living" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="ds-header">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="topbar__logo" href="#top" aria-label="ДЕРЯБИН — дизайн-система, к началу страницы"><span class="topbar__cube" aria-hidden="true"></span>Дерябин</a>
+      <nav class="topbar__nav" aria-label="Разделы страницы">
+        <div class="pill-nav">
+          <a class="is-active" href="#top" aria-current="page">Обзор</a>
+          <a href="#tokens">Цвет</a>
+          <a href="#typography">Типографика</a>
+          <a href="#foundation">Основа</a>
+          <a href="#plates">Плиты</a>
+          <a href="#components">Компоненты</a>
+          <a href="#ai">ИИ и панели</a>
+          <a href="#example">Пример</a>
+        </div>
+      </nav>
+      <div class="topbar__actions">
+        <a class="cta-top" href="/app/?start=audit">Аудит за 60 секунд</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="ds-hero wrap" aria-labelledby="ds-title">
+  <div class="ds-hero__copy">
+    <span class="eyebrow">ai-deryabin.ru · дизайн-система</span>
+    <h1 class="h-display" id="ds-title">Дизайн-система витрины</h1>
+    <p class="lead"><strong>Чистое белое стекло, матовая керамика и тонкий оранжевый акцент.</strong> Токены и компоненты для всех страниц: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ и демо до оплаты.</p>
+    <div class="ds-hero__actions">
+      <a class="btn btn--dark btn--lg" href="#components">К компонентам <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--glass btn--lg" href="#tokens">Смотреть токены</a>
+    </div>
+    <ul class="ds-meta" aria-label="Принципы системы">
+      <li>локальные шрифты</li>
+      <li>без внешних запросов</li>
+      <li>фокус и reduced-motion</li>
+    </ul>
+  </div>
+  <aside class="glass ds-hero__panel" aria-labelledby="ds-mat-title">
+    <div>
+      <span class="eyebrow">материалы</span>
+      <h2 class="h-card" id="ds-mat-title" style="margin-top:8px">Три материала системы</h2>
+    </div>
+    <ul class="ds-mats">
+      <li class="ds-mat">
+        <span class="ds-mat__swatch ds-mat__swatch--glass" aria-hidden="true"></span>
+        <div>
+          <span class="ds-mat__name">Стекло</span>
+          <p class="ds-mat__text">Панели, навигация, плиты 01–05. Полупрозрачный белый, белая грань, blur 14px.</p>
+        </div>
+      </li>
+      <li class="ds-mat">
+        <span class="ds-mat__swatch ds-mat__swatch--ceramic" aria-hidden="true"></span>
+        <div>
+          <span class="ds-mat__name">Керамика</span>
+          <p class="ds-mat__text">Карточки услуг, контентные блоки, подложки иконок. Матовая, без blur и блика.</p>
+        </div>
+      </li>
+      <li class="ds-mat">
+        <span class="ds-mat__swatch ds-mat__swatch--accent" aria-hidden="true"></span>
+        <div>
+          <span class="ds-mat__name">Оранжевый</span>
+          <p class="ds-mat__text">Только акцент: дуга, цифры, стрелка, точка CTA, линия графика. Не заливка.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="ds-row">
+      <a class="chip" href="#rules">Правила применения</a>
+      <span class="ds-caption">версия 1.0 · 23.12.2026</span>
+    </div>
+  </aside>
+</section>
+
+<section class="section" id="tokens" aria-labelledby="tokens-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">01 · цвет</span>
+      <h2 class="h-section" id="tokens-title">Токены цвета</h2>
+      <p class="lead">Студия, белое стекло, тёплая керамика и чернила. Оранжевый — только тонкий акцент; для текста на светлом используется затемнённый <code>--accent-ink</code>.</p>
+    </div>
+    <div class="glass glass--sm ds-card-pad">
+      <h3 class="ds-subhead">Студия, стекло и керамика</h3>
+      <ul class="ds-swatches">
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--bg-studio)"></span></span><span class="ds-swatch__name">--bg-studio</span><span class="ds-swatch__val">#f8f8fa</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--bg)"></span></span><span class="ds-swatch__name">--bg</span><span class="ds-swatch__val">#f4f5f7</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--surface)"></span></span><span class="ds-swatch__name">--surface</span><span class="ds-swatch__val">#ffffff</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--glass)"></span></span><span class="ds-swatch__name">--glass</span><span class="ds-swatch__val">rgba(255,255,255,.62)</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--glass-strong)"></span></span><span class="ds-swatch__name">--glass-strong</span><span class="ds-swatch__val">rgba(255,255,255,.86)</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--glass-line)"></span></span><span class="ds-swatch__name">--glass-line</span><span class="ds-swatch__val">rgba(255,255,255,.95)</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--edge)"></span></span><span class="ds-swatch__name">--edge</span><span class="ds-swatch__val">rgba(33,52,84,.12)</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--edge-strong)"></span></span><span class="ds-swatch__name">--edge-strong</span><span class="ds-swatch__val">rgba(33,52,84,.22)</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ceramic)"></span></span><span class="ds-swatch__name">--ceramic</span><span class="ds-swatch__val">#f4f2ee</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ceramic-hi)"></span></span><span class="ds-swatch__name">--ceramic-hi</span><span class="ds-swatch__val">#ffffff</span></li>
+      </ul>
+
+      <h3 class="ds-subhead">Чернила</h3>
+      <ul class="ds-swatches">
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ink)"></span></span><span class="ds-swatch__name">--ink</span><span class="ds-swatch__val">#121418 · 18.4:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ink-2)"></span></span><span class="ds-swatch__name">--ink-2</span><span class="ds-swatch__val">#4c545f · 7.7:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ink-3)"></span></span><span class="ds-swatch__name">--ink-3</span><span class="ds-swatch__val">#7b8492 · 3.8:1, декор</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ink-muted)"></span></span><span class="ds-swatch__name">--ink-muted</span><span class="ds-swatch__val">#626b78 · 5.4:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--ink-inverse)"></span></span><span class="ds-swatch__name">--ink-inverse</span><span class="ds-swatch__val">#ffffff</span></li>
+      </ul>
+
+      <h3 class="ds-subhead">Оранжевый акцент и фокус</h3>
+      <ul class="ds-swatches">
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent)"></span></span><span class="ds-swatch__name">--accent</span><span class="ds-swatch__val">#ff7c00</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent-hover)"></span></span><span class="ds-swatch__name">--accent-hover</span><span class="ds-swatch__val">#e85f00</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent-hi)"></span></span><span class="ds-swatch__name">--accent-hi</span><span class="ds-swatch__val">#ffb24d</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent-lo)"></span></span><span class="ds-swatch__name">--accent-lo</span><span class="ds-swatch__val">#df5500</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent-soft)"></span></span><span class="ds-swatch__name">--accent-soft</span><span class="ds-swatch__val">#fff2e6</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--accent-ink)"></span></span><span class="ds-swatch__name">--accent-ink</span><span class="ds-swatch__val">#9a3d00 · 6.9:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--focus)"></span></span><span class="ds-swatch__name">--focus</span><span class="ds-swatch__val">#c2410c · 5.2:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--focus-halo)"></span></span><span class="ds-swatch__name">--focus-halo</span><span class="ds-swatch__val">rgba(255,124,0,.24)</span></li>
+      </ul>
+
+      <h3 class="ds-subhead">Статусы</h3>
+      <ul class="ds-swatches">
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--success)"></span></span><span class="ds-swatch__name">--success</span><span class="ds-swatch__val">#15803d · 5.0:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--warning)"></span></span><span class="ds-swatch__name">--warning</span><span class="ds-swatch__val">#b45309 · 5.0:1</span></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" aria-hidden="true"><span class="ds-swatch__fill" style="background:var(--danger)"></span></span><span class="ds-swatch__name">--danger</span><span class="ds-swatch__val">#b91c1c · 6.5:1</span></li>
+      </ul>
+      <p class="ds-note">Контраст указан к белому #ffffff. Для фокуса выбран тёмный оранжевый <code>--focus: #c2410c</code> (5.18:1) вместо <code>#ff7c00</code> (2.58:1) — WCAG 2.4.11 требует не менее 3:1 для индикатора фокуса; фирменный оранжевый остаётся в ореоле <code>--focus-halo</code>. Токен <code>--ink-3</code> (3.78:1) — только для декора и крупных подписей; мелкий вторичный текст использует <code>--ink-muted</code> (5.4:1).</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="typography" aria-labelledby="typography-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">02 · типографика</span>
+      <h2 class="h-section" id="typography-title">Шрифты и шкала</h2>
+      <p class="lead">Manrope 800 — заголовки и цифры плит, Unbounded — крупные акценты и H1 главной, Onest — текст и интерфейс, IBM Plex Mono — подписи и числа. Минимум 12px.</p>
+    </div>
+    <div class="ds-type-grid">
+      <div class="glass ds-card-pad ds-specimen">
+        <span class="eyebrow">образец · Manrope 800</span>
+        <p class="h-display" style="font-size:clamp(36px,4.4vw,56px)">Чистое белое стекло</p>
+        <p class="h-section" style="font-size:var(--fs-32)">Аудит. Демо. Внедрение.</p>
+        <p class="lead">Аудит процессов → демо до оплаты → внедрение: интерфейсы, CRM, автоматизация и внедрение ИИ.</p>
+        <p style="margin:0;max-width:60ch;font-size:var(--fs-15);color:var(--ink-2)">Основной текст Onest 15px с интерлиньяжем 1.55: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ, демо до оплаты. Оранжевый остаётся акцентом, а не фоном.</p>
+        <p class="muted">Демо до оплаты · договор и поддержка · 12 блоков аудита</p>
+        <p style="margin:0;font-family:var(--ff-mono);font-size:var(--fs-13);color:var(--ink-muted)">IBM Plex Mono · подписи · 500 ₽ · 1 490 ₽/мес</p>
+      </div>
+      <div class="ceramic ds-card-pad">
+        <ul class="ds-scale">
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-64 · 64px</span><span class="ds-scale__sample" style="font-size:var(--fs-64)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-52 · 52px</span><span class="ds-scale__sample" style="font-size:var(--fs-52)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-40 · 40px</span><span class="ds-scale__sample" style="font-size:var(--fs-40)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-32 · 32px</span><span class="ds-scale__sample" style="font-size:var(--fs-32)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-26 · 26px</span><span class="ds-scale__sample" style="font-size:var(--fs-26)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-22 · 22px</span><span class="ds-scale__sample" style="font-size:var(--fs-22)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-19 · 19px</span><span class="ds-scale__sample" style="font-size:var(--fs-19)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-17 · 17px</span><span class="ds-scale__sample" style="font-size:var(--fs-17)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-15 · 15px</span><span class="ds-scale__sample" style="font-size:var(--fs-15)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-14 · 14px</span><span class="ds-scale__sample" style="font-size:var(--fs-14)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-13 · 13px</span><span class="ds-scale__sample" style="font-size:var(--fs-13)">Аудит</span></li>
+          <li class="ds-scale__row"><span class="ds-scale__label">--fs-12 · 12px</span><span class="ds-scale__sample" style="font-size:var(--fs-12)">Аудит</span></li>
+        </ul>
+        <ul class="ds-families">
+          <li><strong>--ff-display</strong> Manrope 400–800 <code>заголовки, цифры плит</code></li>
+          <li><strong>--ff-display2</strong> Unbounded 400–800 <code>крупные акценты, H1 главной</code></li>
+          <li><strong>--ff-body</strong> Onest 300–700 <code>текст, интерфейс</code></li>
+          <li><strong>--ff-mono</strong> IBM Plex Mono 400/500 <code>подписи, числа, код</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-fonts">
+      <div class="ceramic ds-font">
+        <span class="ds-font__sample" style="font-family:var(--ff-display);font-weight:800">Аудит</span>
+        <span class="ds-font__name">Manrope 800 · --ff-display</span>
+      </div>
+      <div class="ceramic ds-font">
+        <span class="ds-font__sample" style="font-family:var(--ff-display2);font-weight:800;font-size:24px">01 05</span>
+        <span class="ds-font__name">Unbounded 800 · --ff-display2</span>
+      </div>
+      <div class="ceramic ds-font">
+        <span class="ds-font__sample" style="font-family:var(--ff-body);font-weight:500;font-size:21px">Демо до оплаты</span>
+        <span class="ds-font__name">Onest 500 · --ff-body</span>
+      </div>
+      <div class="ceramic ds-font">
+        <span class="ds-font__sample" style="font-family:var(--ff-mono);font-weight:500;font-size:16px">демо · 500 ₽</span>
+        <span class="ds-font__name">IBM Plex Mono 500 · --ff-mono</span>
+      </div>
+    </div>
+    <p class="ds-note">Интерлиньяж: <code>--lh-tight</code> 1.04, <code>--lh-snug</code> 1.15, <code>--lh-title</code> 1.22, <code>--lh-body</code> 1.55, <code>--lh-relaxed</code> 1.65. Трекинг: <code>--ls-tight</code> −0.035em, <code>--ls-title</code> −0.02em, <code>--ls-snug</code> −0.01em, <code>--ls-normal</code> 0, <code>--ls-mono</code> 0.01em. Роли заголовков: <code>--fs-h1</code>, <code>--fs-h2</code>, <code>--fs-h3</code>, <code>--fs-lead</code> — через clamp().</p>
+  </div>
+</section>
+
+<section class="section" id="foundation" aria-labelledby="foundation-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">03 · основа</span>
+      <h2 class="h-section" id="foundation-title">Ритм, форма и тени</h2>
+      <p class="lead">Сетка отступов 4/8px, радиусы 8–28 и пилюля, мягкие тени без свечений. Всё — через переменные.</p>
+    </div>
+    <div class="grid-2" style="--grid-gap:20px">
+      <div class="ceramic ds-card-pad">
+        <h3 class="ds-subhead">Отступы 4–96px</h3>
+        <ul class="ds-space">
+          <li class="ds-space__row"><span>--sp-1</span><span class="ds-space__bar" style="--w:4px"></span><span>4px</span></li>
+          <li class="ds-space__row"><span>--sp-2</span><span class="ds-space__bar" style="--w:8px"></span><span>8px</span></li>
+          <li class="ds-space__row"><span>--sp-3</span><span class="ds-space__bar" style="--w:12px"></span><span>12px</span></li>
+          <li class="ds-space__row"><span>--sp-4</span><span class="ds-space__bar" style="--w:16px"></span><span>16px</span></li>
+          <li class="ds-space__row"><span>--sp-5</span><span class="ds-space__bar" style="--w:20px"></span><span>20px</span></li>
+          <li class="ds-space__row"><span>--sp-6</span><span class="ds-space__bar" style="--w:24px"></span><span>24px</span></li>
+          <li class="ds-space__row"><span>--sp-8</span><span class="ds-space__bar" style="--w:32px"></span><span>32px</span></li>
+          <li class="ds-space__row"><span>--sp-10</span><span class="ds-space__bar" style="--w:40px"></span><span>40px</span></li>
+          <li class="ds-space__row"><span>--sp-12</span><span class="ds-space__bar" style="--w:48px"></span><span>48px</span></li>
+          <li class="ds-space__row"><span>--sp-14</span><span class="ds-space__bar" style="--w:56px"></span><span>56px</span></li>
+          <li class="ds-space__row"><span>--sp-16</span><span class="ds-space__bar" style="--w:64px"></span><span>64px</span></li>
+          <li class="ds-space__row"><span>--sp-20</span><span class="ds-space__bar" style="--w:80px"></span><span>80px</span></li>
+          <li class="ds-space__row"><span>--sp-24</span><span class="ds-space__bar" style="--w:96px"></span><span>96px</span></li>
+        </ul>
+      </div>
+      <div class="ceramic ds-card-pad">
+        <h3 class="ds-subhead">Радиусы</h3>
+        <ul class="ds-radii">
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-8)" aria-hidden="true"></span><span>--r-8 · 8px</span></li>
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-12)" aria-hidden="true"></span><span>--r-12 · 12px</span></li>
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-16)" aria-hidden="true"></span><span>--r-16 · 16px</span></li>
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-20)" aria-hidden="true"></span><span>--r-20 · 20px</span></li>
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-28)" aria-hidden="true"></span><span>--r-28 · 28px</span></li>
+          <li class="ds-radius"><span class="ds-radius__box" style="border-radius:var(--r-pill)" aria-hidden="true"></span><span>--r-pill · 999px</span></li>
+        </ul>
+        <h3 class="ds-subhead" style="margin-top:var(--sp-6)">Стекло и blur</h3>
+        <div class="glass glass--sm" style="padding:18px">
+          <p style="margin:0;font-size:var(--fs-14);line-height:1.5;color:var(--ink-2)"><strong>--blur-glass: 14px</strong> · <code>--blur-nav: 10px</code> · <code>--glass-sat: 1.15</code>. На 390px blur отключается, фон становится плотнее.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ceramic ds-card-pad" style="margin-top:20px">
+      <h3 class="ds-subhead">Тени</h3>
+      <div class="ds-shadows">
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="box-shadow:var(--shadow-soft)" aria-hidden="true"></span><span class="ds-caption">--shadow-soft · покой</span></div>
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="box-shadow:var(--shadow-glass)" aria-hidden="true"></span><span class="ds-caption">--shadow-glass · стекло</span></div>
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="box-shadow:var(--shadow-lift)" aria-hidden="true"></span><span class="ds-caption">--shadow-lift · подъём</span></div>
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="background:var(--ink);box-shadow:var(--shadow-btn)" aria-hidden="true"></span><span class="ds-caption">--shadow-btn · тёмная кнопка</span></div>
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="box-shadow:var(--shadow-ceramic)" aria-hidden="true"></span><span class="ds-caption">--shadow-ceramic · керамика</span></div>
+        <div class="ds-shadow"><span class="ds-shadow__sample" style="background:linear-gradient(158deg,rgba(255,255,255,.92),rgba(232,238,247,.6));box-shadow:var(--shadow-plate)" aria-hidden="true"></span><span class="ds-caption">--shadow-plate · плита</span></div>
+      </div>
+      <h3 class="ds-subhead" style="margin-top:var(--sp-6)">Движение, слои, контейнеры</h3>
+      <ul class="ds-kv">
+        <li><code>--dur-fast / --dur / --dur-slow</code> — 140 / 200 / 320 ms</li>
+        <li><code>--dur-float</code> — 7 s, парение плит</li>
+        <li><code>--ease-out</code> — cubic-bezier(.22, 1, .36, 1)</li>
+        <li><code>--ease-in-out</code> — cubic-bezier(.4, 0, .2, 1)</li>
+        <li><code>--z-header / --z-tooltip / --z-skip</code> — 40 / 110 / 200</li>
+        <li><code>--wrap / --wrap-narrow / --wrap-text</code> — 1280 / 1200 / 860 px</li>
+        <li><code>--gutter</code> — clamp(16px, 4vw, 48px)</li>
+        <li>Брейкпоинты — 1440 · 1280 · 960 · 760 · 390</li>
+      </ul>
+      <p class="ds-note"><strong>.bg-living</strong> — живой фон из белых стеклянных волн: только градиенты и размытие, без цвета и свечений, цикл 32–40 секунд. Включён на этой странице; при <code>prefers-reduced-motion</code> замирает, на 390 остаётся один упрощённый блик.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plates" aria-labelledby="plates-title">
+  <div class="wrap">
+    <div class="ds-plates">
+      <div class="ds-plates__copy">
+        <span class="eyebrow">04 · навигация</span>
+        <h2 class="h-section" id="plates-title">Плиты 01–05</h2>
+        <p class="lead">Пять этапов работы в белом стекле: аудит, интерфейсы, CRM, автоматизация и внедрение ИИ. Оранжевые цифры — единственное место, где допустим градиент.</p>
+        <ul class="ds-list">
+          <li>Стекло: полупрозрачный белый, белая грань 1.5px, blur 12px.</li>
+          <li>3D-перспектива на десктопе, лёгкое парение 7 секунд.</li>
+          <li>На 390 — вертикальная стопка без 3D и blur.</li>
+          <li>При reduced-motion парение отключается.</li>
+        </ul>
+        <div class="ds-hero__actions">
+          <a class="btn btn--dark" href="/app/?start=audit">Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--glass" href="/showcase/">Все демо</a>
+        </div>
+      </div>
+      <div class="ds-plates-stage">
+        <nav class="plate-stack" aria-label="Этапы работы: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ">
+          <a class="plate-3d" href="/app/?start=audit" aria-label="01 Аудит — открыть аудит за 60 секунд">
+            <span class="plate-3d__num">01</span>
+            <span class="plate-3d__body">
+              <span class="plate-3d__title">Аудит</span>
+              <span class="plate-3d__desc">процессы, данные, ссылки и сайт</span>
+            </span>
+            <span class="plate-3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><circle cx="21" cy="21" r="11"/><path class="is-accent" d="M29.5 29.5 41 41"/><path class="is-accent" d="M16 25v-5M21 25V14M26 25v-8"/></svg>
+            </span>
+          </a>
+          <a class="plate-3d" href="/showcase/" aria-label="02 Интерфейсы — открыть прототипы">
+            <span class="plate-3d__num">02</span>
+            <span class="plate-3d__body">
+              <span class="plate-3d__title">Интерфейсы</span>
+              <span class="plate-3d__desc">кабинеты, панели, личные места</span>
+            </span>
+            <span class="plate-3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><rect x="6" y="10" width="36" height="28" rx="5"/><path d="M6 18h36"/><path class="is-accent" d="M12 24h12M12 30h8"/><rect class="is-accent" x="28" y="22" width="9" height="11" rx="2"/></svg>
+            </span>
+          </a>
+          <a class="plate-3d" href="/showcase/01-orders-hub/" aria-label="03 CRM — открыть пульт заявок">
+            <span class="plate-3d__num">03</span>
+            <span class="plate-3d__body">
+              <span class="plate-3d__title">CRM</span>
+              <span class="plate-3d__desc">заявки, сделки, воронка и статусы</span>
+            </span>
+            <span class="plate-3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><circle class="is-accent" cx="18" cy="17" r="6"/><path d="M7 39c1.6-7 6-10.5 11-10.5S27.4 32 29 39"/><rect x="29" y="13" width="13" height="8" rx="2.5"/><rect class="is-accent" x="29" y="25" width="13" height="8" rx="2.5"/></svg>
+            </span>
+          </a>
+          <a class="plate-3d" href="/tools/" aria-label="04 Автоматизация — открыть инструменты">
+            <span class="plate-3d__num">04</span>
+            <span class="plate-3d__body">
+              <span class="plate-3d__title">Автоматизация</span>
+              <span class="plate-3d__desc">интеграции, документы, отчёты</span>
+            </span>
+            <span class="plate-3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><circle class="is-accent" cx="12" cy="12" r="4"/><rect x="30" y="8" width="10" height="10" rx="2.5"/><rect x="8" y="30" width="10" height="10" rx="2.5"/><circle class="is-accent" cx="36" cy="36" r="4.5"/><path d="M15 15l14 14M16 12h14M12 16v14"/></svg>
+            </span>
+          </a>
+          <a class="plate-3d" href="/ai/" aria-label="05 Внедрение ИИ — открыть раздел об ИИ">
+            <span class="plate-3d__num">05</span>
+            <span class="plate-3d__body">
+              <span class="plate-3d__title">Внедрение ИИ</span>
+              <span class="plate-3d__desc">агенты, секретари, локальные модели</span>
+            </span>
+            <span class="plate-3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><rect x="13" y="13" width="22" height="22" rx="5"/><path d="M19 7v6M29 7v6M19 35v6M29 35v6M7 19h6M7 29h6M35 19h6M35 29h6"/><path class="is-accent" d="M18 27l6-9 6 9M20.6 24h6.8"/></svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="components" aria-labelledby="components-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">05 · компоненты</span>
+      <h2 class="h-section" id="components-title">Компоненты и состояния</h2>
+      <p class="lead">Кнопки, навигация, поля, чипы, бейджи, вкладки, карточки и обратная связь. Состояния показаны статически классами <code>.is-hover</code>, <code>.is-focus</code>, <code>.is-active</code> и атрибутом <code>disabled</code>; в реальном интерфейсе работают <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>.</p>
+    </div>
+
+    <div class="ds-block" id="ds-buttons">
+      <div class="ds-block__head">
+        <h3>Кнопки</h3>
+        <span class="ds-block__desc">.btn · .btn--dark · .btn--glass · .btn--ghost · .btn--sm / .btn--md / .btn--lg</span>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">.btn--dark — чёрная пилюля с оранжевой стрелкой</p>
+        <div class="ds-state-grid">
+          <div class="ds-state">
+            <span class="ds-state__label">default</span>
+            <button class="btn btn--dark" type="button">Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">hover · .is-hover</span>
+            <button class="btn btn--dark is-hover" type="button">Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">focus-visible · .is-focus</span>
+            <button class="btn btn--dark is-focus" type="button">Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">disabled</span>
+            <button class="btn btn--dark" type="button" disabled>Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">.btn — светлая базовая кнопка</p>
+        <div class="ds-state-grid">
+          <div class="ds-state">
+            <span class="ds-state__label">default</span>
+            <button class="btn" type="button">Демо до оплаты</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">hover · .is-hover</span>
+            <button class="btn is-hover" type="button">Демо до оплаты</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">focus-visible · .is-focus</span>
+            <button class="btn is-focus" type="button">Демо до оплаты</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">disabled</span>
+            <button class="btn" type="button" disabled>Демо до оплаты</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">.btn--glass — стеклянная кнопка, blur отключается на 390</p>
+        <div class="ds-state-grid">
+          <div class="ds-state">
+            <span class="ds-state__label">default</span>
+            <button class="btn btn--glass" type="button">Открыть демо</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">hover · .is-hover</span>
+            <button class="btn btn--glass is-hover" type="button">Открыть демо</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">focus-visible · .is-focus</span>
+            <button class="btn btn--glass is-focus" type="button">Открыть демо</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">disabled</span>
+            <button class="btn btn--glass" type="button" disabled>Открыть демо</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">.btn--ghost — прозрачная с тонкой границей</p>
+        <div class="ds-state-grid">
+          <div class="ds-state">
+            <span class="ds-state__label">default</span>
+            <button class="btn btn--ghost" type="button">Оставить заявку</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">hover · .is-hover</span>
+            <button class="btn btn--ghost is-hover" type="button">Оставить заявку</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">focus-visible · .is-focus</span>
+            <button class="btn btn--ghost is-focus" type="button">Оставить заявку</button>
+          </div>
+          <div class="ds-state">
+            <span class="ds-state__label">disabled</span>
+            <button class="btn btn--ghost" type="button" disabled>Оставить заявку</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Размеры: sm — 40px · md — 44px · lg — 52px</p>
+        <div class="ds-row">
+          <button class="btn btn--dark btn--sm" type="button">Демо <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--dark btn--md" type="button">Демо до оплаты <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--dark btn--lg" type="button">Аудит за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Навигация и шапка</h3>
+        <span class="ds-block__desc">.topbar · .pill-nav · .cta-top</span>
+      </div>
+      <div class="ds-topbar-demo">
+        <div class="topbar">
+          <a class="topbar__logo" href="#top"><span class="topbar__cube" aria-hidden="true"></span>Дерябин</a>
+          <div class="topbar__nav">
+            <div class="pill-nav" role="group" aria-label="Пример навигации">
+              <a class="is-active" href="#components" aria-current="page">Компоненты</a>
+              <a href="#tokens">Токены</a>
+              <a href="#plates">Плиты</a>
+              <a href="#example">Пример</a>
+            </div>
+          </div>
+          <a class="cta-top" href="/app/?start=audit">Аудит за 60 секунд</a>
+        </div>
+      </div>
+      <div class="ds-group" style="margin-top:var(--sp-6)">
+        <p class="ds-group__title">Состояния пункта навигации: обычный · наведение · фокус · активный · недоступный</p>
+        <div class="pill-nav" role="group" aria-label="Состояния навигационной пилюли">
+          <button type="button">Обычный</button>
+          <button type="button" class="is-hover">Наведение</button>
+          <button type="button" class="is-focus">Фокус</button>
+          <button type="button" class="is-active">Активный</button>
+          <button type="button" disabled>Недоступный</button>
+        </div>
+      </div>
+      <div class="ds-group">
+        <p class="ds-group__title">.cta-top — кнопка в шапке: default · hover · focus</p>
+        <div class="ds-row">
+          <button class="cta-top" type="button">Аудит за 60 секунд</button>
+          <button class="cta-top is-hover" type="button">Аудит за 60 секунд</button>
+          <button class="cta-top is-focus" type="button">Аудит за 60 секунд</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Поля ввода</h3>
+        <span class="ds-block__desc">.field · .field-group · .field-label · .field-hint · .field-error · .field-row</span>
+      </div>
+      <div class="ds-form-grid">
+        <div class="field-group">
+          <label class="field-label" for="ds-site">Ссылка на сайт</label>
+          <div class="field-row">
+            <input class="field" id="ds-site" name="site" type="url" inputmode="url" autocomplete="url" placeholder="ai-deryabin.ru" aria-describedby="ds-site-hint">
+            <a class="btn btn--dark" href="#example">Пример отчёта</a>
+          </div>
+          <span class="field-hint" id="ds-site-hint">Демо-отчёт по 12 блокам — до 60 секунд. Полный отчёт — 500 ₽.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ds-task">Задача</label>
+          <textarea class="field" id="ds-task" name="task" rows="3" placeholder="Заявки, документы, онлайн-запись или отчёты"></textarea>
+          <span class="field-hint">Коротко опишите процесс — подскажем, какой прототип открыть.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ds-site-hover">Состояние: наведение</label>
+          <input class="field is-hover" id="ds-site-hover" type="text" value="ai-deryabin.ru">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ds-site-focus">Состояние: фокус</label>
+          <input class="field is-focus" id="ds-site-focus" type="text" value="ai-deryabin.ru">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ds-site-error">Состояние: ошибка</label>
+          <input class="field" id="ds-site-error" type="text" value="demo" aria-invalid="true" aria-describedby="ds-site-error-msg">
+          <span class="field-error" id="ds-site-error-msg">Укажите домен, например ai-deryabin.ru</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ds-site-disabled">Состояние: недоступно</label>
+          <input class="field" id="ds-site-disabled" type="text" placeholder="Недоступно" disabled>
+          <span class="field-hint">Поле недоступно, пока не выбран тариф.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Чипы, бейджи и вкладки</h3>
+        <span class="ds-block__desc">.chip · .badge · .tabs · .tabs__tab · .tabs__panel</span>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Фильтр задач: выберите одно направление</p>
+        <div class="ds-row" role="group" aria-label="Фильтр по направлениям" data-ds-chips data-ds-status="ds-chip-status">
+          <button class="chip is-active" type="button" aria-pressed="true" data-ds-chip="все">Все</button>
+          <button class="chip" type="button" aria-pressed="false" data-ds-chip="аудит">Аудит</button>
+          <button class="chip" type="button" aria-pressed="false" data-ds-chip="интерфейсы">Интерфейсы</button>
+          <button class="chip" type="button" aria-pressed="false" data-ds-chip="CRM">CRM</button>
+          <button class="chip" type="button" aria-pressed="false" data-ds-chip="автоматизация">Автоматизация</button>
+          <button class="chip" type="button" aria-pressed="false" data-ds-chip="внедрение ИИ">Внедрение ИИ</button>
+        </div>
+        <p class="ds-status" id="ds-chip-status" role="status">Показаны все направления</p>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Состояния чипа: наведение · фокус · активный · недоступный</p>
+        <div class="ds-row">
+          <button class="chip is-hover" type="button">Наведение</button>
+          <button class="chip is-focus" type="button">Фокус</button>
+          <button class="chip is-active" type="button">Активный</button>
+          <button class="chip" type="button" disabled>Недоступный</button>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Бейджи: базовый, акцентный, статусы</p>
+        <div class="ds-badges">
+          <div class="ds-badge-item"><span class="badge">аудит</span><span class="ds-caption">.badge</span></div>
+          <div class="ds-badge-item"><span class="badge badge--accent">демо до оплаты</span><span class="ds-caption">.badge--accent</span></div>
+          <div class="ds-badge-item"><span class="badge badge--success">работает</span><span class="ds-caption">.badge--success</span></div>
+          <div class="ds-badge-item"><span class="badge badge--warning">черновик</span><span class="ds-caption">.badge--warning</span></div>
+          <div class="ds-badge-item"><span class="badge badge--danger">ошибка</span><span class="ds-caption">.badge--danger</span></div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Вкладки: клик или стрелки ← →, панели переключаются</p>
+        <div class="ds-tab-demo">
+          <div class="tabs" role="tablist" aria-label="Направления" data-ds-tabs>
+            <button class="tabs__tab" type="button" role="tab" id="ds-tab-audit" aria-selected="true" aria-controls="ds-panel-audit" tabindex="0">Аудит</button>
+            <button class="tabs__tab" type="button" role="tab" id="ds-tab-ui" aria-selected="false" aria-controls="ds-panel-ui" tabindex="-1">Интерфейсы</button>
+            <button class="tabs__tab" type="button" role="tab" id="ds-tab-crm" aria-selected="false" aria-controls="ds-panel-crm" tabindex="-1">CRM</button>
+          </div>
+          <div class="tabs__panel" id="ds-panel-audit" role="tabpanel" aria-labelledby="ds-tab-audit">
+            <p>12 блоков проверки: DNS, WHOIS, TLS, заголовки, почта, технологии, WAF, SEO, доступность, ссылки, редиректы, порты. Демо-отчёт — до 60 секунд, полный — 500 ₽.</p>
+          </div>
+          <div class="tabs__panel" id="ds-panel-ui" role="tabpanel" aria-labelledby="ds-tab-ui" hidden>
+            <p>Интерфейсы и кабинеты: заявки, документы, статусы и отчёты в одном окне. Демо показываем до оплаты.</p>
+          </div>
+          <div class="tabs__panel" id="ds-panel-crm" role="tabpanel" aria-labelledby="ds-tab-crm" hidden>
+            <p>Пульт заявок: 8 заявок → 1 очередь. Сделки, воронка и статусы — в одном экране прототипа.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Состояния вкладки: наведение · фокус · активная · недоступная</p>
+        <div class="tabs" role="group" aria-label="Состояния вкладок">
+          <button class="tabs__tab is-hover" type="button">Наведение</button>
+          <button class="tabs__tab is-focus" type="button">Фокус</button>
+          <button class="tabs__tab is-active" type="button">Активная</button>
+          <button class="tabs__tab" type="button" disabled>Недоступная</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Карточки</h3>
+        <span class="ds-block__desc">.ceramic · .card-commerce · .card-lift</span>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Керамика: матовая белая поверхность, без blur и блика</p>
+        <div class="grid-2">
+          <article class="ceramic ds-card-pad" style="display:grid;gap:12px;align-content:start">
+            <span class="eyebrow">аудит</span>
+            <h4 class="h-card">Аудит за 60 секунд</h4>
+            <p class="card-commerce__text">12 блоков проверки и демо-отчёт: оценка, находки и следующие шаги. Полный отчёт — 500 ₽.</p>
+            <div class="ds-badges">
+              <span class="badge badge--accent">демо до оплаты</span>
+              <span class="badge">12 блоков</span>
+            </div>
+            <div class="card-commerce__foot">
+              <span class="card-commerce__price">500 ₽</span>
+              <span class="card-commerce__meta">полный отчёт</span>
+            </div>
+          </article>
+          <article class="ceramic ds-card-pad" style="display:grid;gap:12px;align-content:start">
+            <span class="eyebrow">внедрение ИИ</span>
+            <h4 class="h-card">ИИ после аудита</h4>
+            <p class="card-commerce__text">Агенты, секретари и локальные модели — следующий шаг после аудита и демо до оплаты.</p>
+            <div class="ds-badges">
+              <span class="badge">агенты</span>
+              <span class="badge">секретари</span>
+              <span class="badge">локальные модели</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ds-group">
+        <p class="ds-group__title">Карточка услуги .card-commerce.card-lift: default · hover · focus</p>
+        <div class="grid-3">
+          <div class="ds-state ds-state--card">
+            <span class="ds-state__label">.card-lift · default</span>
+            <article class="card-commerce card-lift">
+              <div class="card-commerce__head"><span class="badge">интерфейсы</span><span class="card-commerce__meta">02</span></div>
+              <h4 class="card-commerce__title">Интерфейсы</h4>
+              <p class="card-commerce__text">Кабинеты, панели и личные места для клиентов и сотрудников.</p>
+              <div class="card-commerce__foot">
+                <span class="card-commerce__meta">демо до оплаты</span>
+                <a class="btn btn--glass btn--sm" href="/showcase/">Открыть демо</a>
+              </div>
+            </article>
+          </div>
+          <div class="ds-state ds-state--card">
+            <span class="ds-state__label">.card-lift:hover / .is-hover</span>
+            <article class="card-commerce card-lift is-hover">
+              <div class="card-commerce__head"><span class="badge">CRM</span><span class="card-commerce__meta">03</span></div>
+              <h4 class="card-commerce__title">CRM</h4>
+              <p class="card-commerce__text">Заявки, сделки, воронка и статусы: 8 заявок → 1 очередь.</p>
+              <div class="card-commerce__foot">
+                <span class="card-commerce__meta">прототип 01</span>
+                <a class="btn btn--glass btn--sm" href="/showcase/01-orders-hub/">Открыть пульт</a>
+              </div>
+            </article>
+          </div>
+          <div class="ds-state ds-state--card">
+            <span class="ds-state__label">:focus-within / .is-focus</span>
+            <article class="card-commerce card-lift is-focus">
+              <div class="card-commerce__head"><span class="badge">автоматизация</span><span class="card-commerce__meta">04</span></div>
+              <h4 class="card-commerce__title">Автоматизация</h4>
+              <p class="card-commerce__text">Интеграции, документы, отчёты и комплект КС-2 / КС-3 из сметы.</p>
+              <div class="card-commerce__foot">
+                <span class="card-commerce__meta">инструменты</span>
+                <a class="btn btn--glass btn--sm" href="/tools/">Открыть инструменты</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Сетка и контейнеры</h3>
+        <span class="ds-block__desc">.wrap · .wrap--narrow · .wrap--text · .grid-2 / .grid-3 / .grid-4 · .section · .sr-only · .skip-link</span>
+      </div>
+      <div class="grid-4">
+        <div class="ceramic ds-tile"><span class="card-commerce__meta">--grid-4 · 01</span><strong>Аудит</strong></div>
+        <div class="ceramic ds-tile"><span class="card-commerce__meta">--grid-4 · 02</span><strong>Интерфейсы</strong></div>
+        <div class="ceramic ds-tile"><span class="card-commerce__meta">--grid-4 · 03</span><strong>CRM</strong></div>
+        <div class="ceramic ds-tile"><span class="card-commerce__meta">--grid-4 · 04</span><strong>Автоматизация</strong></div>
+      </div>
+      <p class="ds-note">.wrap — 1280px, .wrap--narrow — 1200px, .wrap--text — 860px; боковые поля — --gutter (16–48px). .grid-4: 4 → 2 колонки на 960 → 1 на 600; .grid-3: 3 → 2 на 960 → 1 на 760; .grid-2: 2 → 1 на 760. .section: --section-y (48–96px), .section--tight: --section-y-sm (32–56px).</p>
+      <p class="ds-note"><code>.sr-only</code> скрывает текст визуально, но оставляет его скринридерам.<span class="sr-only">Пример текста, доступного только вспомогательным технологиям.</span> <code>.skip-link</code> появляется при Tab с клавиатуры в начале страницы.</p>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Пустое состояние, загрузка и подсказка</h3>
+        <span class="ds-block__desc">.empty-state · .skeleton · .tooltip</span>
+      </div>
+      <div class="grid-2">
+        <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7.5 12 13l8-5.5"/><rect x="3" y="5" width="18" height="14" rx="3"/></svg>
+          </span>
+          <h4 class="empty-state__title">Пока нет заявок</h4>
+          <p class="empty-state__text">Когда клиент оставит заявку, она появится здесь и придёт в Telegram — ничего не потеряется.</p>
+          <a class="btn btn--glass btn--sm" href="/showcase/01-orders-hub/">Открыть пульт заявок</a>
+        </div>
+        <div>
+          <div class="ceramic ds-skeleton-demo" role="status">
+            <div class="ds-skeleton-row" aria-hidden="true">
+              <span class="skeleton skeleton--avatar"></span>
+              <div class="ds-skeleton-col">
+                <span class="skeleton skeleton--title"></span>
+                <span class="skeleton skeleton--text"></span>
+                <span class="skeleton skeleton--text-short"></span>
+              </div>
+            </div>
+            <span class="skeleton skeleton--chart" aria-hidden="true"></span>
+            <div class="ds-row">
+              <span class="skeleton skeleton--chip" aria-hidden="true"></span>
+              <span class="skeleton skeleton--button" aria-hidden="true"></span>
+            </div>
+            <span class="sr-only">Загрузка данных…</span>
+          </div>
+          <p class="ds-caption" style="margin-top:10px">Скелетон загрузки: анимация отключается при prefers-reduced-motion.</p>
+        </div>
+      </div>
+      <div class="ds-tooltip-row">
+        <div class="tooltip">
+          <button class="btn btn--glass btn--sm" type="button" aria-describedby="ds-tip">Что входит в аудит?</button>
+          <span class="tooltip__bubble" id="ds-tip" role="tooltip">12 блоков: DNS, WHOIS, TLS, заголовки, почта, технологии, WAF, SEO, доступность, ссылки, редиректы, порты.</span>
+        </div>
+        <div class="tooltip is-open">
+          <button class="btn btn--glass btn--sm" type="button" aria-describedby="ds-tip-static">Показать подсказку</button>
+          <span class="tooltip__bubble" id="ds-tip-static" role="tooltip">Локальные шрифты и файлы: внешних запросов нет.</span>
+        </div>
+      </div>
+      <p class="ds-caption" style="text-align:center">Подсказка: наведение или фокус с клавиатуры. Справа — состояние .is-open для документации.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="example" aria-labelledby="example-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">06 · пример</span>
+      <h2 class="h-section" id="example-title">Стеклянная карточка с графиком</h2>
+      <p class="lead">Панель <code>.glass</code> с инлайновым SVG: без библиотек и внешних запросов. Цифры и подписи — демонстрационные, честно помеченные.</p>
+    </div>
+    <div class="ds-example">
+      <article class="glass ds-chart-card" aria-labelledby="ds-chart-title">
+        <div class="ds-chart-card__head">
+          <div>
+            <span class="eyebrow">пульт заявок · демо</span>
+            <h3 class="h-card" id="ds-chart-title">Заявки за неделю</h3>
+          </div>
+          <span class="badge badge--accent">демо-данные</span>
+        </div>
+        <div class="ds-kpis">
+          <div class="ds-kpi"><span class="ds-kpi__value">12</span><span class="ds-kpi__label">заявок за неделю (демо)</span></div>
+          <div class="ds-kpi"><span class="ds-kpi__value">8 → 1</span><span class="ds-kpi__label">заявок в одну очередь</span></div>
+        </div>
+        <figure class="ds-chart">
+          <svg viewBox="0 0 560 220" role="img" aria-labelledby="ds-chart-svg-title ds-chart-svg-desc">
+            <title id="ds-chart-svg-title">График заявок за неделю, демонстрационные данные</title>
+            <desc id="ds-chart-svg-desc">Понедельник — 4 заявки, вторник — 7, среда — 6, четверг — 10, пятница — 12.</desc>
+            <defs>
+              <linearGradient id="ds-area-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="ds-area-top"/>
+                <stop offset="1" class="ds-area-bottom"/>
+              </linearGradient>
+            </defs>
+            <line class="ds-grid-line" x1="48" y1="176" x2="536" y2="176"/>
+            <line class="ds-grid-line" x1="48" y1="125" x2="536" y2="125"/>
+            <line class="ds-grid-line" x1="48" y1="75" x2="536" y2="75"/>
+            <line class="ds-grid-line" x1="48" y1="24" x2="536" y2="24"/>
+            <text class="ds-axis-label" x="36" y="180" text-anchor="end">0</text>
+            <text class="ds-axis-label" x="36" y="129" text-anchor="end">5</text>
+            <text class="ds-axis-label" x="36" y="79" text-anchor="end">10</text>
+            <text class="ds-axis-label" x="36" y="28" text-anchor="end">15</text>
+            <path class="ds-area" fill="url(#ds-area-grad)" d="M64 135.5 L182 105.1 L300 115.2 L418 74.7 L520 54.4 L520 176 L64 176 Z"/>
+            <path class="ds-line" d="M64 135.5 L182 105.1 L300 115.2 L418 74.7 L520 54.4"/>
+            <circle class="ds-point" cx="64" cy="135.5" r="4"/>
+            <circle class="ds-point" cx="182" cy="105.1" r="4"/>
+            <circle class="ds-point" cx="300" cy="115.2" r="4"/>
+            <circle class="ds-point" cx="418" cy="74.7" r="4"/>
+            <circle class="ds-point ds-point--last" cx="520" cy="54.4" r="5"/>
+            <text class="ds-axis-label" x="64" y="202" text-anchor="middle">Пн</text>
+            <text class="ds-axis-label" x="182" y="202" text-anchor="middle">Вт</text>
+            <text class="ds-axis-label" x="300" y="202" text-anchor="middle">Ср</text>
+            <text class="ds-axis-label" x="418" y="202" text-anchor="middle">Чт</text>
+            <text class="ds-axis-label" x="520" y="202" text-anchor="middle">Пт</text>
+          </svg>
+          <figcaption class="ds-caption">Демонстрационные данные графика: Пн — 4, Вт — 7, Ср — 6, Чт — 10, Пт — 12 заявок.</figcaption>
+        </figure>
+        <div class="ds-chart-card__foot">
+          <p class="muted" style="font-size:var(--fs-13)">Панель .glass + SVG. Оранжевый — только линия, точка и мягкая заливка.</p>
+          <a class="btn btn--dark btn--sm" href="/showcase/01-orders-hub/">Открыть пульт заявок <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <aside class="ceramic ds-notes-card" aria-labelledby="ds-notes-title">
+        <span class="eyebrow">как собрано</span>
+        <h3 class="h-card" id="ds-notes-title">Без библиотек и внешних запросов</h3>
+        <ul class="ds-list">
+          <li>Цвета и тени — только <code>var(--…)</code> из <code>tokens-glass.css</code>.</li>
+          <li>График — инлайновый SVG с <code>role="img"</code>, <code>title</code> и <code>desc</code>.</li>
+          <li>Данные подписаны как демонстрационные: никаких выдуманных обещаний.</li>
+          <li>На 390 карточка занимает всю ширину, blur отключается.</li>
+          <li>Оранжевый — линия и точка; заливка — прозрачный градиент.</li>
+        </ul>
+        <a class="btn btn--glass btn--sm" href="/showcase/">Все прототипы</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">07 · ИИ и панели</span>
+      <h2 class="h-section" id="ai-title">ИИ-диалог, чистая панель и меню команд</h2>
+      <p class="lead">Ассистент — стеклянное окно с аватаром, статусом, лентой сообщений, быстрыми подсказками и бейджем «расчёт кодом». Панель показывает только 3–5 ключевых метрик и один рабочий список; остальное — через ИИ и меню команд.</p>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>ИИ-диалог и плавающая кнопка</h3>
+        <span class="ds-block__desc">.ai-dialog · .ai-fab</span>
+      </div>
+      <div class="ds-ai">
+        <div class="ds-ai-stage">
+          <section class="ai-dialog" id="ds-ai-dialog" role="dialog" aria-labelledby="ds-ai-name">
+            <header class="ai-dialog__head">
+              <span class="ai-dialog__avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="7" width="14" height="12" rx="4"/><path d="M12 3v4"/><path d="M9 13h.01M15 13h.01"/><path class="is-accent" d="M9 16c1.6 1.2 4.4 1.2 6 0"/></svg>
+              </span>
+              <span class="ai-dialog__id">
+                <span class="ai-dialog__name" id="ds-ai-name">ИИ-ассистент</span>
+                <span class="ai-dialog__status">на связи · демо-режим</span>
+              </span>
+              <button class="ai-dialog__close" type="button" aria-label="Закрыть диалог" data-ds-close-dialog>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </header>
+            <div class="ai-dialog__log" id="ds-ai-log" role="log" aria-live="polite" aria-label="Сообщения диалога">
+              <div class="ai-dialog__msg ai-dialog__msg--ai">
+                <span class="ai-dialog__bubble">Здравствуйте! Подскажу, какое демо открыть: аудит за 60 секунд, интерфейсы, CRM, автоматизация или внедрение ИИ.</span>
+                <span class="ai-dialog__meta">ИИ-ассистент · сейчас</span>
+              </div>
+              <div class="ai-dialog__msg ai-dialog__msg--user">
+                <span class="ai-dialog__bubble">Хочу проверить сайт за 60 секунд</span>
+                <span class="ai-dialog__meta">вы · сейчас</span>
+              </div>
+              <div class="ai-dialog__msg ai-dialog__msg--ai">
+                <span class="ai-dialog__bubble">Вставьте ссылку на сайт — запущу демо-аудит по 12 блокам. Полный отчёт — 500 ₽, разбор с Вячеславом — бесплатно 15 минут.</span>
+                <span class="ai-dialog__meta">ИИ-ассистент · сейчас</span>
+              </div>
+            </div>
+            <div class="ai-dialog__badges">
+              <span class="badge badge--accent">расчёт кодом</span>
+              <span class="ai-dialog__hint">цифры и цены — из базы знаний, без выдумок</span>
+            </div>
+            <div class="ai-dialog__quick" role="group" aria-label="Быстрые подсказки">
+              <button class="chip" type="button" data-ds-quick="Аудит за 60 секунд">Аудит за 60 секунд</button>
+              <button class="chip" type="button" data-ds-quick="Какое демо открыть?">Открыть демо</button>
+              <button class="chip" type="button" data-ds-quick="Хочу оставить заявку">Оставить заявку</button>
+              <button class="chip" type="button" data-ds-quick="Что входит в аудит?">Что входит в аудит?</button>
+            </div>
+            <form class="ai-dialog__form" id="ds-ai-form" novalidate>
+              <label class="sr-only" for="ds-ai-input">Сообщение ИИ-ассистенту</label>
+              <input class="field" id="ds-ai-input" name="message" type="text" autocomplete="off" placeholder="Спросите про аудит, демо или внедрение">
+              <button class="btn btn--dark ai-dialog__send" type="submit" aria-label="Отправить сообщение">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </button>
+            </form>
+          </section>
+        </div>
+        <div class="ds-ai-copy">
+          <h4 class="h-card">Как устроен диалог</h4>
+          <ul class="ds-list">
+            <li>Шапка: круглый аватар-керамика, имя, статус с зелёной точкой и кнопка закрытия 40px.</li>
+            <li>Лента сообщений: ответы ассистента — белое стекло, реплики пользователя — тёмная пилюля.</li>
+            <li>Бейдж «расчёт кодом»: цифры, цены и сроки берутся из базы знаний, без выдуманных обещаний.</li>
+            <li>Быстрые подсказки-чипы подставляют запрос в поле ввода; отправка добавляет сообщение в ленту.</li>
+            <li>На 390 диалог занимает всю ширину, blur отключается; .ai-fab становится круглой кнопкой 52px.</li>
+          </ul>
+          <div class="ds-row">
+            <button class="btn btn--dark" type="button" data-ds-open-dialog aria-controls="ds-ai-dialog" aria-expanded="true">Открыть и сфокусировать ввод <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn btn--glass" type="button" data-ds-close-dialog>Свернуть диалог</button>
+          </div>
+          <p class="ds-caption">Плавающая кнопка .ai-fab закреплена в правом нижнем углу: на десктопе — пилюля с подписью, на 390 — круглая 52px. Нажмите, чтобы открыть диалог.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-block__head">
+        <h3>Чистая панель и меню команд</h3>
+        <span class="ds-block__desc">.panel-clean · .menu-popover</span>
+      </div>
+      <div class="ds-panel-grid">
+        <div class="panel-clean ds-panel-demo" id="ds-panel-demo">
+          <div class="panel-clean__head">
+            <div class="panel-clean__title">
+              <span class="eyebrow">пульт заявок · демо</span>
+              <h4 class="panel-clean__name">Заявки в работе</h4>
+              <p class="panel-clean__sub">3 ключевые метрики и один список; остальное — через ИИ и меню команд.</p>
+            </div>
+            <div class="panel-clean__tools">
+              <div class="menu-popover" data-ds-popover>
+                <button class="btn btn--glass btn--sm menu-popover__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ds-panel-menu">
+                  Команды <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="menu-popover__menu" id="ds-panel-menu" role="menu" aria-label="Команды панели" hidden>
+                  <span class="menu-popover__label" role="presentation">Список заявок</span>
+                  <button class="menu-popover__item" type="button" role="menuitem" data-ds-list-action="hide-done">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M7 7h10"/></svg>Скрыть закрытые<span class="menu-popover__badge">1</span>
+                  </button>
+                  <button class="menu-popover__item" type="button" role="menuitem" data-ds-list-action="show-all">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"/></svg>Показать все<span class="menu-popover__badge">3</span>
+                  </button>
+                  <div class="menu-popover__sep" role="separator"></div>
+                  <a class="menu-popover__item" role="menuitem" href="/showcase/01-orders-hub/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Открыть пульт заявок
+                  </a>
+                  <button class="menu-popover__item menu-popover__item--accent" type="button" role="menuitem" data-ds-open-dialog>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><rect x="8" y="8" width="8" height="8" rx="2.5"/></svg>Спросить ИИ
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn--dark btn--sm" type="button" data-ds-open-dialog>Спросить ИИ</button>
+            </div>
+          </div>
+          <div class="panel-clean__metrics">
+            <div class="panel-clean__metric"><span class="panel-clean__metric-value">8</span><span class="panel-clean__metric-label">заявок в одной очереди</span></div>
+            <div class="panel-clean__metric"><span class="panel-clean__metric-value">12</span><span class="panel-clean__metric-label">блоков аудита сайта</span></div>
+            <div class="panel-clean__metric"><span class="panel-clean__metric-value">60 с</span><span class="panel-clean__metric-label">на демо-отчёт</span></div>
+          </div>
+          <ul class="panel-clean__list" id="ds-panel-list" aria-label="Список заявок">
+            <li class="panel-clean__row" data-status="new">
+              <div class="panel-clean__row-main"><span class="panel-clean__row-title">Заявка № 041 · аудит сайта</span><span class="panel-clean__row-meta">новый · сегодня, 10:20</span></div>
+              <span class="badge badge--accent">новый</span>
+            </li>
+            <li class="panel-clean__row" data-status="work">
+              <div class="panel-clean__row-main"><span class="panel-clean__row-title">Заявка № 040 · пульт заявок</span><span class="panel-clean__row-meta">в работе · вчера, 17:05</span></div>
+              <span class="badge badge--success">в работе</span>
+            </li>
+            <li class="panel-clean__row" data-status="done">
+              <div class="panel-clean__row-main"><span class="panel-clean__row-title">Заявка № 039 · КС-2 / КС-3</span><span class="panel-clean__row-meta">закрыта · 22.12, 14:40</span></div>
+              <span class="badge">закрыта</span>
+            </li>
+          </ul>
+          <div class="panel-clean__foot">
+            <span id="ds-panel-status" role="status">Показаны все заявки: 3 из 3</span>
+            <span>Демонстрационные данные списка</span>
+          </div>
+        </div>
+        <aside class="ceramic ds-notes-card" aria-labelledby="ds-panel-notes">
+          <span class="eyebrow">правило панели</span>
+          <h4 class="h-card" id="ds-panel-notes">Только главное на экране</h4>
+          <ul class="ds-list">
+            <li>3–5 ключевых метрик и один рабочий список или холст.</li>
+            <li>Остальные метрики и фильтры — «под капотом»: ИИ-диалог и .menu-popover.</li>
+            <li>Меню команд — стекло, пункты ≥40px, Escape закрывает и возвращает фокус.</li>
+            <li>На 390 blur у стеклянных слоёв отключается.</li>
+          </ul>
+          <button class="btn btn--glass btn--sm" type="button" data-ds-open-dialog>Открыть ИИ-диалог</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    <div class="ds-head">
+      <span class="eyebrow">08 · правила</span>
+      <h2 class="h-section" id="rules-title">Когда что применять</h2>
+      <p class="lead">Коротко: стекло — для навигации и парящих панелей, керамика — для контента, оранжевый — только акцент.</p>
+    </div>
+    <div class="grid-4">
+      <article class="ceramic ds-rules-card">
+        <span class="badge badge--accent">стекло</span>
+        <h3>Когда стекло</h3>
+        <p>Навигация, hero-панели, плиты 01–05, подсказки. Не больше 2–3 слоёв blur на экране; на 390 blur отключается.</p>
+      </article>
+      <article class="ceramic ds-rules-card">
+        <span class="badge">керамика</span>
+        <h3>Когда керамика</h3>
+        <p>Карточки услуг, контентные блоки, подложки иконок. Матовая, без blur и блика — держит длинный текст.</p>
+      </article>
+      <article class="ceramic ds-rules-card">
+        <span class="badge badge--accent">акцент</span>
+        <h3>Где оранжевый</h3>
+        <p>Дуга, цифры 01–05, стрелка тёмной кнопки, точка CTA, линия графика. Никогда не заливка кнопки или фона.</p>
+      </article>
+      <article class="ceramic ds-rules-card">
+        <span class="badge badge--danger">запреты</span>
+        <h3>Чего нет</h3>
+        <p>Фиолетовые градиенты, неон, эмодзи, капс-лейблы с трекингом, тени-свечения, внешние CDN и шрифты.</p>
+      </article>
+    </div>
+    <p class="ds-note">Подключение на странице: <code>&lt;link rel="stylesheet" href="/assets/design/tokens-glass.css"&gt;</code> и <code>&lt;link rel="stylesheet" href="/assets/design/components.css"&gt;</code>. Полная шпаргалка — в docs/design-system.md.</p>
+    <div class="ds-row" style="margin-top:var(--sp-4)">
+      <a class="btn btn--glass btn--sm" href="/docs/design-system.md">Шпаргалка design-system.md</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ds-footer">
+  <div class="wrap ds-footer__in">
+    <p>© 2026 Вячеслав Дерябин · ai-deryabin.ru · дизайн-система «Белое стекло»</p>
+    <nav aria-label="Страницы витрины">
+      <a href="/">Главная</a>
+      <a href="/showcase/">Прототипы</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/ai/">Внедрение ИИ</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="ai-fab" type="button" data-ds-open-dialog aria-controls="ds-ai-dialog" aria-expanded="true" aria-label="Открыть ИИ-ассистента">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+  <span class="ai-fab__label">ИИ-ассистент</span>
+</button>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Вкладки: клик, стрелки, Home/End */
+  var tablists = document.querySelectorAll('[data-ds-tabs]');
+  Array.prototype.forEach.call(tablists, function (tablist) {
+    var items = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    function select(tab, moveFocus) {
+      items.forEach(function (item) {
+        var on = item === tab;
+        item.setAttribute('aria-selected', on ? 'true' : 'false');
+        item.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) {
+          panel.hidden = !on;
+        }
+      });
+      if (moveFocus) {
+        tab.focus();
+      }
+    }
+    items.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        select(tab, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') {
+          next = items[(index + 1) % items.length];
+        } else if (event.key === 'ArrowLeft') {
+          next = items[(index - 1 + items.length) % items.length];
+        } else if (event.key === 'Home') {
+          next = items[0];
+        } else if (event.key === 'End') {
+          next = items[items.length - 1];
+        }
+        if (next) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+  });
+
+  /* Чипы-фильтры */
+  var chipGroups = document.querySelectorAll('[data-ds-chips]');
+  Array.prototype.forEach.call(chipGroups, function (group) {
+    var chips = Array.prototype.slice.call(group.querySelectorAll('.chip'));
+    var status = document.getElementById(group.getAttribute('data-ds-status'));
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (item) {
+          var on = item === chip;
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+          item.classList.toggle('is-active', on);
+        });
+        if (status) {
+          var value = chip.getAttribute('data-ds-chip');
+          status.textContent = value === 'все' ? 'Показаны все направления' : 'Выбрано направление: ' + value;
+        }
+      });
+    });
+  });
+
+  /* ИИ-диалог и плавающая кнопка */
+  var dialog = document.getElementById('ds-ai-dialog');
+  var fab = document.querySelector('.ai-fab');
+  var openers = document.querySelectorAll('[data-ds-open-dialog]');
+  var closers = document.querySelectorAll('[data-ds-close-dialog]');
+  var aiInput = document.getElementById('ds-ai-input');
+  var aiLog = document.getElementById('ds-ai-log');
+  var aiForm = document.getElementById('ds-ai-form');
+
+  function appendMessage(role, text, meta) {
+    if (!aiLog) {
+      return;
+    }
+    var message = document.createElement('div');
+    message.className = 'ai-dialog__msg ai-dialog__msg--' + role;
+    var bubble = document.createElement('span');
+    bubble.className = 'ai-dialog__bubble';
+    bubble.textContent = text;
+    var caption = document.createElement('span');
+    caption.className = 'ai-dialog__meta';
+    caption.textContent = meta;
+    message.appendChild(bubble);
+    message.appendChild(caption);
+    aiLog.appendChild(message);
+    aiLog.scrollTop = aiLog.scrollHeight;
+  }
+
+  function setDialog(open, focusInput) {
+    if (!dialog) {
+      return;
+    }
+    dialog.hidden = !open;
+    Array.prototype.forEach.call(openers, function (btn) {
+      if (btn.hasAttribute('aria-expanded')) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    });
+    if (open) {
+      if (dialog.scrollIntoView) {
+        dialog.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+      if (focusInput && aiInput) {
+        aiInput.focus({ preventScroll: true });
+      }
+    } else if (fab && dialog.contains(document.activeElement)) {
+      fab.focus();
+    }
+  }
+
+  Array.prototype.forEach.call(openers, function (btn) {
+    btn.addEventListener('click', function () {
+      setDialog(true, true);
+    });
+  });
+  Array.prototype.forEach.call(closers, function (btn) {
+    btn.addEventListener('click', function () {
+      setDialog(false, false);
+    });
+  });
+  if (dialog) {
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setDialog(false, false);
+      }
+    });
+  }
+
+  if (aiForm && aiInput) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ds-quick]'), function (chip) {
+      chip.addEventListener('click', function () {
+        aiInput.value = chip.getAttribute('data-ds-quick');
+        aiInput.focus();
+      });
+    });
+    aiForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var text = aiInput.value.trim();
+      if (!text) {
+        aiInput.focus();
+        return;
+      }
+      appendMessage('user', text, 'вы · сейчас');
+      var lower = text.toLowerCase();
+      var reply = 'Демо-режим: в рабочем интерфейсе ответ формирует /api/chat по базе знаний. Вопрос принят: «' + text + '».';
+      if (lower.indexOf('аудит') !== -1) {
+        reply = 'Аудит идёт по 12 блокам: DNS, WHOIS, TLS, заголовки, почта, технологии, WAF, SEO, доступность, ссылки, редиректы, порты. Демо-отчёт — до 60 секунд, полный — 500 ₽.';
+      } else if (lower.indexOf('демо') !== -1) {
+        reply = 'Все прототипы — в разделе /showcase/: пульт заявок, инженерная витрина, КС-2/КС-3, онлайн-запись, KPI-пульт и закупки. Демо показываем до оплаты.';
+      } else if (lower.indexOf('заявк') !== -1) {
+        reply = 'Заявку можно оставить на странице /contacts/ — она придёт в Telegram оператору и сохранится в базе.';
+      }
+      appendMessage('ai', reply, 'ИИ-ассистент · демо');
+      aiInput.value = '';
+      aiInput.focus();
+    });
+  }
+
+  /* Меню команд .menu-popover */
+  var popovers = document.querySelectorAll('[data-ds-popover]');
+  Array.prototype.forEach.call(popovers, function (popover) {
+    var trigger = popover.querySelector('.menu-popover__trigger');
+    var menu = popover.querySelector('.menu-popover__menu');
+    if (!trigger || !menu) {
+      return;
+    }
+    function closeMenu(returnFocus) {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) {
+        trigger.focus();
+      }
+    }
+    function openMenu() {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('[role="menuitem"]');
+      if (first) {
+        first.focus();
+      }
+    }
+    trigger.addEventListener('click', function () {
+      if (menu.hidden) {
+        openMenu();
+      } else {
+        closeMenu(false);
+      }
+    });
+    menu.addEventListener('keydown', function (event) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+      var index = items.indexOf(document.activeElement);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu(true);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(index + 1) % items.length].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(index - 1 + items.length) % items.length].focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (event.key === 'Tab') {
+        closeMenu(false);
+      }
+    });
+    Array.prototype.forEach.call(menu.querySelectorAll('[role="menuitem"]'), function (item) {
+      item.addEventListener('click', function () {
+        closeMenu(false);
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!menu.hidden && !popover.contains(event.target)) {
+        closeMenu(false);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !menu.hidden) {
+        closeMenu(true);
+      }
+    });
+  });
+
+  /* Рабочий список чистой панели */
+  var panelList = document.getElementById('ds-panel-list');
+  var panelStatus = document.getElementById('ds-panel-status');
+  function setListMode(mode) {
+    if (!panelList) {
+      return;
+    }
+    var rows = Array.prototype.slice.call(panelList.querySelectorAll('.panel-clean__row'));
+    var shown = 0;
+    rows.forEach(function (row) {
+      var hide = mode === 'hide-done' && row.getAttribute('data-status') === 'done';
+      row.hidden = hide;
+      if (!hide) {
+        shown += 1;
+      }
+    });
+    if (panelStatus) {
+      panelStatus.textContent = (mode === 'hide-done' ? 'Закрытые скрыты: ' : 'Показаны все заявки: ') + shown + ' из ' + rows.length;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ds-list-action]'), function (btn) {
+    btn.addEventListener('click', function () {
+      setListMode(btn.getAttribute('data-ds-list-action'));
+    });
+  });
+})();
+</script>
+</body>
+</html>

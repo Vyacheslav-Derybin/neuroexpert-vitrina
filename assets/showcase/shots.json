@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "01-orders-hub",
+    "title": "Orders Console: единая очередь заявок",
+    "url": "/showcase/01-orders-hub/",
+    "file": "01-orders-hub",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран светлого прототипа очереди заявок; карточка на /showcase/.",
+    "capturedAt": "2026-12-23",
+    "version": "08092920e260"
+  },
+  {
+    "slug": "02-engineering-vitrine",
+    "title": "Инженерная витрина B2B и конфигуратор",
+    "url": "/showcase/02-engineering-vitrine/",
+    "file": "02-engineering-vitrine",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран прототипа инженерной витрины B2B: 3D-кольцо направлений, кейсы и конструктор пилота.",
+    "capturedAt": "2026-12-23",
+    "version": "9a73f495c059"
+  },
+  {
+    "slug": "03-stroyka-ks-panel",
+    "title": "ПТО-Контроль: сверка сметы и актов КС-2 / КС-3",
+    "url": "/showcase/03-stroyka-ks-panel/",
+    "file": "03-stroyka-ks-panel",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран прототипа пульта ПТО: сверка сметы и акта КС-2, расхождения и протокол.",
+    "capturedAt": "2026-12-23",
+    "version": "fca1e4b6a4d3"
+  },
+  {
+    "slug": "04-service-booking-ai",
+    "title": "Сервис-Кабинет: онлайн-запись и ИИ-секретарь 24/7",
+    "url": "/showcase/04-service-booking-ai/",
+    "file": "04-service-booking-ai",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран прототипа кабинета онлайн-записи с сеткой слотов и чатом ИИ-секретаря.",
+    "capturedAt": "2026-12-23",
+    "version": "e51513616edf"
+  },
+  {
+    "slug": "05-executive-kpi-dashboard",
+    "title": "Пульт директора: KPI, каналы и ИИ-брифинг",
+    "url": "/showcase/05-executive-kpi-dashboard/",
+    "file": "05-executive-kpi-dashboard",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран прототипа пульта директора: выручка и маржа, график, юнит-экономика и API-коннекторы.",
+    "capturedAt": "2026-12-23",
+    "version": "00802e6742c6"
+  },
+  {
+    "slug": "06-procurement-panel",
+    "title": "Панель снабженца: сверка КП и комплектации",
+    "url": "/showcase/06-procurement-panel/",
+    "file": "06-procurement-panel",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "notes": "Живой экран прототипа панели снабженца: сверка КП по заявке 1С и черновик выбора.",
+    "capturedAt": "2026-12-23",
+    "version": "b739f012fb00"
+  },
+  {
+    "slug": "ks23",
+    "title": "КС-2 / КС-3: полный комплект",
+    "url": "/tools/ks23/",
+    "file": "ks23",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "outputDir": "assets/shots-02",
+    "notes": "Продуктовая страница /tools/ks23/. Целевая папка assets/shots-02; обложки по схеме 1280/768/480 там ещё не сняты (есть только старая ks.webp). В дефолтный --check не входит из-за отдельного outputDir."
+  },
+  {
+    "slug": "parser",
+    "title": "Парсеры данных для бизнеса",
+    "url": "/tools/parser/",
+    "file": "parser",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "outputDir": "assets/shots-02",
+    "notes": "Продуктовая страница /tools/parser/. В assets/shots-02 уже лежат parser.webp/-768/-480 прежней съёмки; переснимать через --slug parser (перезапишет их). В дефолтный --check не входит из-за отдельного outputDir."
+  },
+  {
+    "slug": "smeta",
+    "title": "Смета → проверенная таблица",
+    "url": "/tools/smeta/",
+    "file": "smeta",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "outputDir": "assets/shots-02",
+    "notes": "Продуктовая страница /tools/smeta/. Целевая папка assets/shots-02; обложки по схеме ещё не сняты. В дефолтный --check не входит из-за отдельного outputDir."
+  },
+  {
+    "slug": "nyrecord",
+    "title": "Онлайн-запись для бизнеса: 5 примеров",
+    "url": "/demo/ny-record/",
+    "file": "nyrecord",
+    "sizes": [
+      1280,
+      768,
+      480
+    ],
+    "source": "live-screen",
+    "outputDir": "assets/shots-02",
+    "notes": "Продуктовая страница /demo/ny-record/. В assets/shots-02 уже лежат nyrecord.webp/-768/-480 прежней съёмки; переснимать через --slug nyrecord (перезапишет их). В дефолтный --check не входит из-за отдельного outputDir."
+  }
+]

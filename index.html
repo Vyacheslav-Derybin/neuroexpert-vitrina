@@ -96,60 +96,152 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-  background: #e8eef2;
+  object-position: center top;
+  border-radius: 10px;
+  background: var(--paper-2);
 }
 .fin-portrait video {
+  cursor: pointer;
   filter: saturate(0.96) contrast(1.02);
 }
 .fin-portrait-media {
   position: relative;
 }
-.fin-portrait-sound {
+.fin-portrait-subs {
   position: absolute;
+  left: 10px;
   right: 10px;
   bottom: 10px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 38px;
-  padding: 0 13px;
-  gap: 7px;
-  border: 1px solid rgba(255,255,255,.75);
-  border-radius: 999px;
-  background: rgba(255,255,255,.94);
-  color: #0b111e;
-  font: 600 11.5px/1 var(--fm, Consolas, monospace);
-  cursor: pointer;
-  box-shadow: 0 8px 20px -12px rgba(11,17,30,.35);
-  backdrop-filter: blur(6px);
-  transition: background .15s ease, border-color .15s ease;
-}
-.fin-portrait-sound:hover { background: #fff; border-color: #0b111e; }
-.fin-portrait-sound:focus-visible { outline: 2px solid #0b111e; outline-offset: 2px; }
-.fin-portrait-subs {
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--frame-soft, rgba(148,163,184,.35));
-  border-radius: 10px;
-  background: rgba(255,255,255,.72);
-  font-size: 12px;
-  line-height: 1.4;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--white) 88%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.38;
   font-weight: 500;
   text-align: center;
-  color: #0b111e;
+  box-shadow: 0 10px 26px -18px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.fin-portrait-sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 90%, transparent);
+  color: var(--ink);
+  font: 600 11.5px/1 var(--fm, Consolas, monospace);
+  cursor: pointer;
+  box-shadow: 0 8px 20px -12px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.fin-portrait-sound:hover { background: var(--white); border-color: var(--line-2); }
+.fin-portrait-sound:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fin-portrait-actions {
+  margin-top: 12px;
+}
+.fin-portrait-cta {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 12px;
+}
+.fin-portrait-cta svg { flex: none; }
+
+/* Живой бело-стеклянный фон hero: только белый и холодно-серый, без свечений */
+.fin-hero-in { z-index: 1; }
+.fin-hero-living {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 44% at 14% 6%, color-mix(in srgb, var(--white) 62%, transparent) 0%, transparent 72%),
+    radial-gradient(44% 38% at 86% 18%, color-mix(in srgb, var(--white) 48%, transparent) 0%, transparent 74%),
+    radial-gradient(46% 36% at 52% 96%, color-mix(in srgb, var(--steel) 16%, transparent) 0%, transparent 76%);
+}
+.fin-hero-living::before,
+.fin-hero-living::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.fin-hero-living::before {
+  top: -34%;
+  left: -8%;
+  width: 58vw;
+  height: 148%;
+  background: linear-gradient(112deg, transparent 24%, color-mix(in srgb, var(--white) 64%, transparent) 47%, color-mix(in srgb, var(--steel) 14%, transparent) 55%, transparent 76%);
+  filter: blur(46px);
+  opacity: .34;
+  animation: fin-living-wave 34s var(--ease) infinite alternate;
+}
+.fin-hero-living::after {
+  right: -12%;
+  bottom: -22%;
+  width: 62vw;
+  height: 46vw;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--white) 66%, transparent) 0%, color-mix(in srgb, var(--steel) 12%, transparent) 48%, transparent 72%);
+  filter: blur(34px);
+  opacity: .38;
+  animation: fin-living-drift 38s var(--ease) infinite alternate;
+}
+@keyframes fin-living-wave {
+  0% { transform: translate3d(-5%, -2%, 0) rotate(10deg); }
+  100% { transform: translate3d(7%, 3%, 0) rotate(19deg); }
+}
+@keyframes fin-living-drift {
+  0% { transform: translate3d(-3%, 2%, 0) scale(1); }
+  100% { transform: translate3d(5%, -4%, 0) scale(1.06); }
 }
 @media (max-width: 860px) {
   .fin-about { grid-template-columns: minmax(0, 1fr); }
   .fin-portrait { max-width: 340px; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none; }
+  .fin-hero-living::before {
+    opacity: .26;
+    filter: blur(30px);
+    transform: rotate(12deg);
+  }
+  .fin-hero-living::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none !important; }
+  .fin-hero-living::before { transform: rotate(12deg); }
+  .fin-hero-living::after { transform: none; }
 }
 </style>
 <script>
@@ -349,6 +441,7 @@ document.documentElement.classList.add("fin-js");
     </svg>
     <span class="fin-dim d3">М 1:10</span>
   </div>
+  <div class="fin-hero-living" aria-hidden="true"></div>
 
   <div class="fin-wrap fin-hero-in">
     <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
@@ -893,15 +986,21 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-about">
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
-          <video muted playsinline preload="none" poster="/assets/avatar-main-poster-v2.jpg" width="1080" height="1440" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар">
-            <source src="/assets/avatar-main-hq.mp4" type="video/mp4">
+          <video id="fin-avatar" muted loop playsinline preload="metadata" poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар в полный рост">
+            <source src="/assets/avatar-fullbody.mp4" type="video/mp4">
           </video>
-          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить приветствие видео-аватара" title="Включить приветствие">
+          <script>
+          (function(){var v=document.getElementById("fin-avatar");if(!v)return;var s=v.querySelector("source");if(s&&s.getAttribute("src")){s.setAttribute("data-src",s.getAttribute("src"));s.removeAttribute("src");v.load();}})();
+          </script>
+          <div class="fin-portrait-subs" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</div>
+          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук" title="Включить звук">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg>
             <span data-avatar-sound-label>Включить звук</span>
           </button>
         </div>
-        <div class="fin-portrait-subs" data-avatar-subs aria-label="Субтитры видео-аватара">Привет! Я цифровой ассистент Вячеслава.</div>
+        <div class="fin-portrait-actions">
+          <a class="fin-contact-btn fin-portrait-cta" href="/app/?start=audit">Проверить ссылку бесплатно за 60 секунд <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
         <figcaption><span>В. Дерябин</span><span>НН / 2026</span></figcaption>
       </figure>
 
@@ -1060,63 +1159,131 @@ document.documentElement.classList.add("fin-js");
 <script src="/assets/agent/agent.js?v=20261223a" defer></script>
 <script>
 (function(){
+  var about=document.getElementById("about");
   var f=document.querySelector(".fin-portrait"); if(!f) return;
   var v=f.querySelector("video"); if(!v) return;
   var btn=f.querySelector("[data-avatar-sound]");
   var sub=f.querySelector("[data-avatar-subs]");
-  var mq=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
   var cues=[
-    {s:0,e:4.6,t:"Привет! Я цифровой ассистент Вячеслава, выберите задачу справа."},
-    {s:4.6,e:10.0,t:"За минуту соберу понятный план, бюджет и покажу живое демо ещё до оплаты."}
+    {s:0,e:1.1,t:"Привет, я Вячеслав."},
+    {s:1.1,e:5.1,t:"Ставь ссылку на сайт или канал, за 60 секунд покажу оценку, главные дыры и три шага, что исправить первым."},
+    {s:5.1,e:8.0,t:"Нажми «Проверить бесплатно»."}
   ];
-  var firstText=cues[0].t;
-  function setLabel(state){
-    if(!btn) return;
-    var playing=state==="playing", pausedMid=state==="paused", ended=state==="ended";
-    btn.setAttribute("aria-pressed", playing?"true":"false");
-    var label=playing?"Пауза":(pausedMid?"Продолжить приветствие":(ended?"Повторить приветствие":"Включить приветствие"));
-    btn.setAttribute("aria-label", label+" видео-аватара");
-    btn.setAttribute("title", label);
-    var lab=btn.querySelector("[data-avatar-sound-label]"); if(lab) lab.textContent=label;
-    var w=btn.querySelectorAll(".snd-waves"); for(var i=0;i<w.length;i++) w[i].style.display=playing?"":"none";
-    var o=btn.querySelectorAll(".snd-off"); for(var j=0;j<o.length;j++) o[j].style.display=playing?"none":"";
+  var firstText=cues[0].t, lastText=cues[cues.length-1].t;
+  var started=false, inView=false;
+  function reduced(){ return !!(mq&&mq.matches); }
+  function cueAt(t){
+    for(var i=0;i<cues.length;i++){ if(t>=cues[i].s && t<cues[i].e) return cues[i].t; }
+    return t<cues[0].s?firstText:lastText;
   }
   function syncSub(){
     if(!sub) return;
-    if(v.ended){ sub.textContent=firstText; return; }
-    var t=v.currentTime, text=cues[0].t;
-    for(var i=0;i<cues.length;i++){ if(t>=cues[i].s && t<cues[i].e){ text=cues[i].t; break; } }
+    var text=cueAt(v.currentTime||0);
     if(sub.textContent!==text) sub.textContent=text;
   }
-  v.muted=false;
-  v.volume=1;
-  setLabel("idle");
-  syncSub();
-  v.addEventListener("timeupdate", syncSub);
-  v.addEventListener("seeked", syncSub);
-  v.addEventListener("play", function(){ setLabel("playing"); });
-  v.addEventListener("pause", function(){
-    if(!v.ended) setLabel(v.currentTime>0?"paused":"idle");
-  });
-  v.addEventListener("ended", function(){
-    v.pause();
-    syncSub();
-    setLabel("ended");
-  });
-  function toggle(){
-    if(v.ended){ v.currentTime=0; }
-    if(v.paused){
-      v.muted=false;
-      v.volume=1;
-      var pr=v.play();
-      if(pr&&pr.catch){ pr.catch(function(){ setLabel(v.currentTime>0?"paused":"idle"); }); }
-    } else {
-      v.pause();
+  function label(){
+    if(!v.muted) return "Выключить звук";
+    if(reduced()&&v.paused) return "Смотреть приветствие";
+    return "Включить звук";
+  }
+  function syncUI(){
+    if(!btn) return;
+    var text=label(), on=!v.muted;
+    btn.setAttribute("aria-pressed", on?"true":"false");
+    btn.setAttribute("aria-label", text);
+    btn.setAttribute("title", text);
+    var lab=btn.querySelector("[data-avatar-sound-label]");
+    if(lab&&lab.textContent!==text) lab.textContent=text;
+    var waves=btn.querySelectorAll(".snd-waves");
+    for(var i=0;i<waves.length;i++) waves[i].style.display=on?"":"none";
+    var off=btn.querySelectorAll(".snd-off");
+    for(var j=0;j<off.length;j++) off[j].style.display=on?"none":"";
+  }
+  function ensureSource(){
+    var s=v.querySelector("source");
+    if(s&&!s.getAttribute("src")&&s.getAttribute("data-src")){
+      s.setAttribute("src", s.getAttribute("data-src"));
+      v.load();
     }
   }
-  if(btn){ btn.addEventListener("click", function(e){ e.stopPropagation(); toggle(); }); }
-  v.addEventListener("click", toggle);
-  v.style.cursor="pointer";
+  function playMuted(){
+    ensureSource();
+    v.muted=true;
+    v.volume=1;
+    v.loop=true;
+    syncUI();
+    var pr=v.play();
+    if(pr&&pr.catch){ pr.catch(function(){}); }
+  }
+  function playWithSound(){
+    started=true;
+    ensureSource();
+    v.muted=false;
+    v.volume=1;
+    v.loop=true;
+    syncUI();
+    var pr=null;
+    try{ pr=v.play(); }catch(err){ pr=null; }
+    if(pr&&pr.catch){
+      pr.catch(function(){
+        v.muted=true;
+        syncUI();
+        if(!reduced()&&inView){ playMuted(); }
+      });
+    }
+  }
+  function activate(){
+    if(v.paused){
+      playWithSound();
+    } else if(v.muted){
+      v.muted=false;
+      v.volume=1;
+      syncUI();
+    } else {
+      v.muted=true;
+      syncUI();
+    }
+  }
+  v.muted=true;
+  v.loop=true;
+  syncSub();
+  syncUI();
+  v.addEventListener("timeupdate", syncSub);
+  v.addEventListener("seeked", syncSub);
+  v.addEventListener("loadedmetadata", syncSub);
+  v.addEventListener("play", function(){ started=true; v.loop=true; syncUI(); });
+  v.addEventListener("volumechange", syncUI);
+  v.addEventListener("click", activate);
+  if(btn){ btn.addEventListener("click", function(e){ e.stopPropagation(); activate(); }); }
+  if("IntersectionObserver" in window){
+    var target=about||f;
+    var io=new IntersectionObserver(function(entries){
+      var e=entries[entries.length-1]; if(!e) return;
+      var ratio=e.intersectionRatio||0;
+      if(ratio>=0.35){
+        inView=true;
+        if(reduced()) return;
+        if(v.paused) playMuted();
+      } else if(ratio<0.1){
+        inView=false;
+        if(!v.paused) v.pause();
+      }
+    },{threshold:[0,0.1,0.35,0.6]});
+    io.observe(target);
+  }
+  if(mq){
+    var onMq=function(){
+      if(reduced()){
+        if(!v.paused) v.pause();
+      } else if(inView && v.paused){
+        playMuted();
+      }
+      syncUI();
+    };
+    if(mq.addEventListener) mq.addEventListener("change", onMq);
+    else if(mq.addListener) mq.addListener(onMq);
+  }
 })();
 </script>
 </body>
