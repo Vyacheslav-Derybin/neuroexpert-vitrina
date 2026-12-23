@@ -1039,11 +1039,8 @@ document.documentElement.classList.add("fin-js");
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
           <video id="fin-avatar" muted loop playsinline preload="metadata" poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар в полный рост">
-            <source src="/assets/avatar-fullbody.mp4" type="video/mp4">
+            <source data-src="/assets/avatar-fullbody.mp4" type="video/mp4">
           </video>
-          <script>
-          (function(){var v=document.getElementById("fin-avatar");if(!v)return;var s=v.querySelector("source");if(s&&s.getAttribute("src")){s.setAttribute("data-src",s.getAttribute("src"));s.removeAttribute("src");v.load();}})();
-          </script>
           <div class="fin-portrait-subs" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</div>
           <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук" title="Включить звук">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg>
