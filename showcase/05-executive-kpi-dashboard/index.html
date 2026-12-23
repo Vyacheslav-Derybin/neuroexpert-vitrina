@@ -1027,7 +1027,7 @@ select:disabled,
     justify-content: center;
     padding: 0 4px;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .topbar-right {
     flex-direction: column;
@@ -1045,6 +1045,142 @@ select:disabled,
   .status-item {
     padding-right: 0;
     border-right: none;
+  }
+}
+
+/* Доступность, навигация и мобильные размеры */
+.brand-sub,
+.nav-badge,
+.kpi-delta,
+.st-badge,
+.log-time,
+.metric-k {
+  font-size: 12px;
+}
+
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.topbar :focus-visible,
+.drawer-head :focus-visible,
+.tg-preview :focus-visible {
+  outline-color: var(--bar-mark-fg);
+}
+
+.tbl-wrap:focus-visible,
+.log-box:focus-visible {
+  outline-offset: -2px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.back-link:hover {
+  color: var(--acc);
+  text-decoration: underline;
+}
+
+.period-btn:hover {
+  background-color: var(--bar-ghost);
+  color: var(--on-bar);
+}
+
+.period-btn.is-active:hover,
+.drawer-close:hover {
+  background-color: var(--bar-hover);
+}
+
+.ch-link {
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ch-link:hover,
+tr.is-click:hover .ch-link {
+  color: var(--acc);
+  text-decoration: underline;
+}
+
+.chart-bar {
+  cursor: pointer;
+}
+
+.chart-bar:hover .bar-hit {
+  fill: var(--acc-soft);
+  fill-opacity: 0.6;
+}
+
+.chart-bar:focus-visible {
+  outline: none;
+}
+
+.chart-bar:focus-visible .bar-hit {
+  stroke: var(--acc);
+  stroke-width: 2;
+}
+
+.chart-svg polyline,
+.chart-svg circle {
+  pointer-events: none;
+}
+
+.toast {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 780px) {
+  .nav-tab,
+  .period-btn,
+  .btn-primary,
+  .btn-sec,
+  .ch-link,
+  .back-link {
+    min-height: 40px;
+  }
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    position: static;
+  }
+  .nav-badge {
+    padding: 0 4px;
+  }
+  .kpi-top {
+    flex-wrap: wrap;
+  }
+  .tg-preview .btn-primary {
+    white-space: normal;
   }
 }
 
@@ -1078,7 +1214,7 @@ select:disabled,
     </div>
 
     <nav class="nav-tabs" aria-label="Разделы дашборда">
-      <button type="button" class="nav-tab is-active" data-view="overview">
+      <button type="button" class="nav-tab is-active" data-view="overview" aria-current="true">
         Сводка KPI
       </button>
       <button type="button" class="nav-tab" data-view="apis">
@@ -1091,9 +1227,9 @@ select:disabled,
 
     <div class="topbar-right">
       <div class="period-switch" role="group" aria-label="Выбор периода">
-        <button type="button" class="period-btn" data-period="7d">7 дней</button>
-        <button type="button" class="period-btn is-active" data-period="30d">30 дней</button>
-        <button type="button" class="period-btn" data-period="90d">Квартал</button>
+        <button type="button" class="period-btn" aria-pressed="false" data-period="7d">7 дней</button>
+        <button type="button" class="period-btn is-active" aria-pressed="true" data-period="30d">30 дней</button>
+        <button type="button" class="period-btn" aria-pressed="false" data-period="90d">Квартал</button>
       </div>
       <button type="button" class="btn-primary" id="btn-sync-all">Синхронизировать API</button>
     </div>
@@ -1102,6 +1238,7 @@ select:disabled,
 
 <main class="main">
   <div class="wrap">
+    <a class="back-link" href="/showcase/">← Все прототипы</a>
     <section class="kpi-grid" id="kpi-grid" aria-label="Главные показатели бизнеса"></section>
 
     <!-- VIEW 1: EXECUTIVE OVERVIEW -->
@@ -1120,8 +1257,8 @@ select:disabled,
               </div>
             </div>
             <div class="chart-body">
-              <svg class="chart-svg" id="kpi-chart" viewBox="0 0 760 190" role="img" aria-label="График выручки и маржи"></svg>
-              <div class="chart-focus" id="chart-focus"></div>
+              <svg class="chart-svg" id="kpi-chart" viewBox="0 0 760 190" role="group" aria-label="График выручки и маржи, столбцы выбираются клавишами Enter и Пробел"></svg>
+              <div class="chart-focus" id="chart-focus" aria-live="polite"></div>
             </div>
           </div>
 
@@ -1133,7 +1270,7 @@ select:disabled,
               </div>
               <span class="st-badge st-acc" id="econ-period-badge">30 дней</span>
             </div>
-            <div class="tbl-wrap">
+            <div class="tbl-wrap" role="region" aria-label="Таблица юнит-экономики по каналам" tabindex="0">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -1179,7 +1316,7 @@ select:disabled,
             </div>
             <button type="button" class="btn-sec" id="btn-back-overview">К сводке KPI</button>
           </div>
-          <div class="tbl-wrap">
+          <div class="tbl-wrap" role="region" aria-label="Таблица API-коннекторов" tabindex="0">
             <table class="data-table">
               <thead>
                 <tr>
@@ -1202,7 +1339,7 @@ select:disabled,
               <p class="panel-sub">Аудит всех запусков синхронизации</p>
             </div>
           </div>
-          <div class="log-box" id="api-log-box"></div>
+          <div class="log-box" id="api-log-box" role="region" aria-label="Лента событий обмена" tabindex="0"></div>
         </div>
       </div>
     </section>
@@ -1213,7 +1350,7 @@ select:disabled,
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Выводы ИИ-аналитика за период</h2>
+              <h2 class="panel-title">Выводы ИИ-аналитика: <span id="digest-period">30 дней</span></h2>
               <p class="panel-sub">Автоматический поиск аномалий в марже, дебиторке и конверсии</p>
             </div>
             <button type="button" class="btn-sec" id="btn-digest-back">К сводке KPI</button>
@@ -1253,7 +1390,7 @@ select:disabled,
 </footer>
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Карточка канала продаж">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-hidden="true" inert>
   <div class="drawer-head">
     <div>
       <h2 class="drawer-title" id="dr-title">Канал</h2>
@@ -1262,7 +1399,7 @@ select:disabled,
     <button type="button" class="drawer-close" id="dr-close" aria-label="Закрыть">×</button>
   </div>
   <div class="drawer-body" id="dr-body"></div>
-</aside>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1273,9 +1410,9 @@ select:disabled,
       label: "7 дней",
       kpi: [
         { label: "Выручка по оплатам", val: 1480000, delta: "+9.4%", up: true, sub: "План недели выполнен на 104%" },
-        { label: "Чистая маржа", val: 468000, delta: "31.6%", up: true, sub: "+1.8 п.п. к прошлой неделе" },
-        { label: "Средний цикл сделки", val: "4.2 дн", raw: true, delta: "−0.6 дн", up: true, sub: "Ускорение после авто-КП" },
-        { label: "Просроченная дебиторка", val: 195000, delta: "2 счёта", up: false, sub: "Контроль сроков по 1С" }
+        { label: "Чистая маржа", val: 468000, up: true, sub: "+1.8 п.п. к прошлой неделе" },
+        { label: "Средний цикл сделки", val: "4.2 дн", raw: true, cut: 0.6, up: true, sub: "Ускорение после авто-КП" },
+        { label: "Просроченная дебиторка", val: 195000, count: 2, up: false, sub: "Контроль сроков по 1С" }
       ],
       series: [
         { label: "Пн", rev: 185, margin: 58 },
@@ -1287,19 +1424,19 @@ select:disabled,
         { label: "Вс", rev: 172, margin: 53 }
       ],
       channels: [
-        { id: "tg", name: "Telegram-витрина и ИИ", leads: 44, deals: 14, rev: 560000, cost: 48000, romi: 1067, rec: "Самый высокий ROMI за неделю. Рекомендуется усилить выпуск кейс-демо." },
-        { id: "b2b", name: "Прямой B2B-аутрич", leads: 28, deals: 8, rev: 490000, cost: 64000, romi: 666, rec: "Высокий средний чек (61 250 ₽). Автодожим КП через 48 ч даёт +2 сделки." },
-        { id: "search", name: "Поиск и Яндекс.Директ", leads: 52, deals: 9, rev: 295000, cost: 78000, romi: 278, rec: "Отключить 3 нецелевые фразы с высокой ценой клика, чтобы снизить CAC на 18%." },
-        { id: "ref", name: "Повторные и рекомендации", leads: 12, deals: 6, rev: 135000, cost: 9000, romi: 1400, rec: "Настроить автонапоминание о допработах через 30 дней после сдачи." }
+        { id: "tg", name: "Telegram-витрина и ИИ", leads: 44, deals: 14, rev: 560000, cost: 48000, rec: "Рекомендуется усилить выпуск кейс-демо." },
+        { id: "b2b", name: "Прямой B2B-аутрич", leads: 28, deals: 8, rev: 490000, cost: 64000, rec: "Рекомендуется включить автодожим КП для клиентов без ответа." },
+        { id: "search", name: "Поиск и Яндекс.Директ", leads: 52, deals: 9, rev: 295000, cost: 78000, rec: "Отключить нецелевые фразы с высокой ценой клика, чтобы снизить CAC." },
+        { id: "ref", name: "Повторные и рекомендации", leads: 12, deals: 6, rev: 135000, cost: 9000, rec: "Настроить автонапоминание о допработах через месяц после сдачи." }
       ]
     },
     "30d": {
       label: "30 дней",
       kpi: [
         { label: "Выручка по оплатам", val: 6420000, delta: "+14.2%", up: true, sub: "План месяца: 6 100 000 ₽ (105%)" },
-        { label: "Чистая маржа", val: 2054000, delta: "32.0%", up: true, sub: "+2.4 п.п. к прошлому месяцу" },
-        { label: "Средний цикл сделки", val: "4.6 дн", raw: true, delta: "−1.1 дн", up: true, sub: "Автосбор заявок и КП в CRM" },
-        { label: "Просроченная дебиторка", val: 410000, delta: "3 счёта", up: false, sub: "Автоуведомления клиентам включены" }
+        { label: "Чистая маржа", val: 2054000, up: true, sub: "+2.4 п.п. к прошлому месяцу" },
+        { label: "Средний цикл сделки", val: "4.6 дн", raw: true, cut: 1.1, up: true, sub: "Автосбор заявок и КП в CRM" },
+        { label: "Просроченная дебиторка", val: 410000, count: 3, up: false, sub: "Автоуведомления клиентам включены" }
       ],
       series: [
         { label: "Нед 1", rev: 1320, margin: 410 },
@@ -1308,19 +1445,19 @@ select:disabled,
         { label: "Нед 4", rev: 1930, margin: 627 }
       ],
       channels: [
-        { id: "tg", name: "Telegram-витрина и ИИ", leads: 182, deals: 54, rev: 2380000, cost: 195000, romi: 1121, rec: "Лидер по чистой прибыли: ИИ-квалификация сократила потери заявок до нуля." },
-        { id: "b2b", name: "Прямой B2B-аутрич", leads: 114, deals: 31, rev: 2040000, cost: 260000, romi: 685, rec: "Средний чек 65 800 ₽. Рекомендуется подключить автосверку статусов в CRM." },
-        { id: "search", name: "Поиск и Яндекс.Директ", leads: 218, deals: 36, rev: 1310000, cost: 342000, romi: 283, rec: "Перераспределить 20% бюджета на ретаргетинг по тёплым визитам." },
-        { id: "ref", name: "Повторные и рекомендации", leads: 48, deals: 25, rev: 690000, cost: 38000, romi: 1716, rec: "Запустить квартальный аудит текущих клиентов через ИИ-бриф." }
+        { id: "tg", name: "Telegram-витрина и ИИ", leads: 182, deals: 54, rev: 2380000, cost: 195000, rec: "ИИ-квалификация помогает не терять заявки, канал стоит масштабировать." },
+        { id: "b2b", name: "Прямой B2B-аутрич", leads: 114, deals: 31, rev: 2040000, cost: 260000, rec: "Рекомендуется подключить автосверку статусов в CRM." },
+        { id: "search", name: "Поиск и Яндекс.Директ", leads: 218, deals: 36, rev: 1310000, cost: 342000, rec: "Перераспределить часть бюджета на ретаргетинг по тёплым визитам." },
+        { id: "ref", name: "Повторные и рекомендации", leads: 48, deals: 25, rev: 690000, cost: 38000, rec: "Запустить квартальный аудит текущих клиентов через ИИ-бриф." }
       ]
     },
     "90d": {
       label: "Квартал",
       kpi: [
         { label: "Выручка по оплатам", val: 18450000, delta: "+21.8%", up: true, sub: "Рост квартал к кварталу +3.3 млн ₽" },
-        { label: "Чистая маржа", val: 5810000, delta: "31.5%", up: true, sub: "Операционные расходы в лимите" },
-        { label: "Средний цикл сделки", val: "4.9 дн", raw: true, delta: "−1.8 дн", up: true, sub: "Сквозная воронка CRM + 1С" },
-        { label: "Просроченная дебиторка", val: 410000, delta: "2.2% выр.", up: true, sub: "Снижена с 5.1% в начале квартала" }
+        { label: "Чистая маржа", val: 5810000, up: true, sub: "Операционные расходы в лимите" },
+        { label: "Средний цикл сделки", val: "4.9 дн", raw: true, cut: 1.8, up: true, sub: "Сквозная воронка CRM + 1С" },
+        { label: "Просроченная дебиторка", val: 410000, count: 3, asShare: true, up: true, sub: "Снижена с 5.1% в начале квартала" }
       ],
       series: [
         { label: "Окт", rev: 5420, margin: 1680 },
@@ -1328,10 +1465,10 @@ select:disabled,
         { label: "Дек", rev: 6420, margin: 2054 }
       ],
       channels: [
-        { id: "tg", name: "Telegram-витрина и ИИ", leads: 520, deals: 158, rev: 6840000, cost: 560000, romi: 1121, rec: "Стабильный рост доли канала с 29% до 37% за квартал." },
-        { id: "b2b", name: "Прямой B2B-аутрич", leads: 340, deals: 91, rev: 5910000, cost: 740000, romi: 699, rec: "Основной драйвер крупных чеков B2B; цикл сделки снижен на 1.4 дня." },
-        { id: "search", name: "Поиск и Яндекс.Директ", leads: 640, deals: 102, rev: 3720000, cost: 990000, romi: 276, rec: "Требует еженедельной авточистки минус-слов по API Директа." },
-        { id: "ref", name: "Повторные и рекомендации", leads: 138, deals: 72, rev: 1980000, cost: 112000, romi: 1668, rec: "Высокая возвращаемость клиентов на пакеты сопровождения." }
+        { id: "tg", name: "Telegram-витрина и ИИ", leads: 520, deals: 158, rev: 6840000, cost: 560000, rec: "Доля канала в обороте стабильно растёт, стоит продолжать выпуск кейс-демо." },
+        { id: "b2b", name: "Прямой B2B-аутрич", leads: 340, deals: 91, rev: 5910000, cost: 740000, rec: "Канал приносит крупные чеки B2B, стоит закрепить работу с авточерновиками КП." },
+        { id: "search", name: "Поиск и Яндекс.Директ", leads: 640, deals: 102, rev: 3720000, cost: 990000, rec: "Требует еженедельной авточистки минус-слов по API Директа." },
+        { id: "ref", name: "Повторные и рекомендации", leads: 138, deals: 72, rev: 1980000, cost: 112000, rec: "Высокая возвращаемость клиентов на пакеты сопровождения." }
       ]
     }
   };
@@ -1355,15 +1492,70 @@ select:disabled,
       { at: "17:06:51", text: "1С:Предприятие: задержка ответа 840 мс — 14 документов поставлены в автоповтор." },
       { at: "08:30:00", text: "ИИ-брифинг: утренняя сводка руководителя доставлена в Telegram (0 ошибок)." }
     ],
-    insights: [
-      { tag: "Точка роста", badgeCls: "st-ok", title: "Канал «Telegram-витрина и ИИ» дал 37% выручки при ROMI 1 121%", text: "Стоимость привлечения клиента здесь в 2.6 раза ниже поиска. Масштабирование демо-кейсов окупается в первый месяц." },
-      { tag: "Контроль ДДС", badgeCls: "st-warn", title: "3 счёта на 410 000 ₽ перешли в просрочку более 5 дней", text: "Данные подтянуты из 1С и банковской выписки. Рекомендуется отправить автонапоминание с актом сверки." },
-      { tag: "Оптимизация", badgeCls: "st-acc", title: "Цикл сделки сократился на 1.1 дня после запуска авточерновиков КП", text: "Менеджеры отвечают в течение 15 минут вместо 3 часов, что подняло конверсию из лида в сделку до 29.7%." }
-    ]
+    syncing: false,
+    sendLocked: false
   };
 
   const fmtRub = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
   const fmtNum = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n));
+  const pct = (part, total) => ((part / Math.max(1, total)) * 100).toFixed(1);
+  const plural = (n, one, few, many) => {
+    const d = n % 10;
+    const h = n % 100;
+    if (d === 1 && h !== 11) return one;
+    return d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+  };
+
+  // Демо-часы: продолжают время журнала с 17:22:08
+  const bootAt = Date.now();
+  const demoTime = () => {
+    const s = (17 * 3600 + 22 * 60 + 8 + Math.floor((Date.now() - bootAt) / 1000)) % 86400;
+    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":");
+  };
+
+  // Единый источник KPI, графика, каналов, выводов ИИ и текста Telegram
+  function computePeriod(periodId) {
+    const raw = PERIODS[periodId];
+    const [rev, margin, cycle, debt] = raw.kpi;
+    const countText = `${debt.count} ${plural(debt.count, "счёт", "счёта", "счетов")}`;
+    const debtShare = pct(debt.val, rev.val);
+    const kpi = [
+      rev,
+      { ...margin, delta: `${pct(margin.val, rev.val)}%` },
+      { ...cycle, delta: `−${cycle.cut.toFixed(1)} дн` },
+      { ...debt, delta: debt.asShare ? `${debtShare}% выр.` : countText }
+    ];
+
+    const base = raw.channels.map((c) => ({
+      ...c,
+      romi: Math.round(((c.rev - c.cost) / c.cost) * 100),
+      cac: Math.round(c.cost / Math.max(1, c.deals)),
+      avgCheck: Math.round(c.rev / Math.max(1, c.deals)),
+      conv: pct(c.deals, c.leads),
+      share: pct(c.rev, rev.val)
+    }));
+    const maxBy = (key) => base.reduce((best, c) => (c[key] > best[key] ? c : best));
+    const romiLeader = maxBy("romi");
+    const revLeader = maxBy("rev");
+    const costly = maxBy("cac");
+    const channels = base.map((c) => {
+      let lead = `Средний чек ${fmtRub(c.avgCheck)}. `;
+      if (c.id === romiLeader.id) lead = `Лучший ROMI периода: ${c.romi}%. `;
+      else if (c.id === revLeader.id) lead = `Лидер по выручке: ${c.share}% оборота. Максимальный ROMI у канала «${romiLeader.name}»: ${romiLeader.romi}%. `;
+      return { ...c, rec: lead + c.rec };
+    });
+
+    const leads = base.reduce((s, c) => s + c.leads, 0);
+    const deals = base.reduce((s, c) => s + c.deals, 0);
+    const cacText = costly.id === romiLeader.id ? "" : ` Это в ${(costly.cac / romiLeader.cac).toFixed(1)} раза ниже, чем у канала «${costly.name}».`;
+    const revText = revLeader.id === romiLeader.id ? "" : ` Больше всего выручки принёс канал «${revLeader.name}»: ${revLeader.share}% при ROMI ${revLeader.romi}%.`;
+    const insights = [
+      { tag: "Точка роста", badgeCls: "st-ok", title: `Лидер по ROMI: «${romiLeader.name}», ${romiLeader.romi}%`, text: `Доля канала в выручке ${romiLeader.share}%, CAC ${fmtRub(romiLeader.cac)}.${cacText}${revText} ${romiLeader.rec}` },
+      { tag: "Контроль ДДС", badgeCls: "st-warn", title: `Просроченная дебиторка: ${countText} на ${fmtRub(debt.val)}`, text: `Это ${debtShare}% выручки периода. Данные подтянуты из 1С и банковской выписки. Рекомендуется отправить автонапоминание с актом сверки.` },
+      { tag: "Оптимизация", badgeCls: "st-acc", title: `Цикл сделки сократился на ${cycle.cut.toFixed(1)} дня`, text: `Средний цикл: ${cycle.val}. Авточерновики КП ускоряют ответ менеджеров. Конверсия из лида в сделку по всем каналам: ${pct(deals, leads)}% (${fmtNum(deals)} из ${fmtNum(leads)}).` }
+    ];
+    return { label: raw.label, series: raw.series, kpi, channels, romiLeader, revLeader, countText, insights };
+  }
 
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -1374,7 +1566,7 @@ select:disabled,
   }
 
   function renderKPI() {
-    const p = PERIODS[state.period];
+    const p = computePeriod(state.period);
     document.getElementById("kpi-grid").innerHTML = p.kpi.map((k) => `
       <div class="kpi-card">
         <div class="kpi-top">
@@ -1387,21 +1579,25 @@ select:disabled,
     `).join("");
 
     document.querySelectorAll(".period-btn").forEach((b) => {
-      b.classList.toggle("is-active", b.getAttribute("data-period") === state.period);
+      const active = b.getAttribute("data-period") === state.period;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
     document.getElementById("econ-period-badge").textContent = p.label;
   }
 
   function renderChart() {
-    const p = PERIODS[state.period];
+    const p = computePeriod(state.period);
     const data = p.series;
     if (state.focusIdx >= data.length) state.focusIdx = data.length - 1;
 
     const svg = document.getElementById("kpi-chart");
-    const W = 760;
-    const H = 190;
-    const padL = 48;
-    const padR = 20;
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 760);
+    const narrow = W < 520;
+    const H = narrow ? 220 : 190;
+    const padL = narrow ? 46 : 48;
+    const padR = narrow ? 4 : 20;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const padT = 18;
     const padB = 28;
     const plotW = W - padL - padR;
@@ -1416,7 +1612,7 @@ select:disabled,
       const y = padT + (plotH * i) / 3;
       const val = Math.round(maxRev * (1 - i / 3));
       gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3" />`;
-      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11" font-family="IBM Plex Mono, monospace">${val}к</text>`;
+      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12" font-family="IBM Plex Mono, monospace">${val}к</text>`;
     }
 
     let barsSvg = "";
@@ -1429,9 +1625,10 @@ select:disabled,
       const fill = isFocus ? "var(--chart-bar-active)" : "var(--chart-bar)";
 
       barsSvg += `
-        <g data-bar-idx="${idx}" style="cursor:pointer;">
+        <g class="chart-bar" data-bar-idx="${idx}" tabindex="0" role="button" aria-pressed="${isFocus}" aria-label="${d.label}: выручка ${fmtRub(d.rev * 1000)}, чистая маржа ${fmtRub(d.margin * 1000)}">
+          <rect class="bar-hit" x="${(cx - step / 2).toFixed(1)}" y="${padT - 8}" width="${step.toFixed(1)}" height="${H - padT + 6}" rx="4" fill="transparent" />
           <rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" />
-          <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${isFocus ? "var(--ink)" : "var(--muted)"}" font-size="11.5" font-weight="${isFocus ? "700" : "500"}" font-family="Onest, sans-serif">${d.label}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${isFocus ? "var(--ink)" : "var(--muted)"}" font-size="12" font-weight="${isFocus ? "700" : "500"}" font-family="Onest, sans-serif">${d.label}</text>
         </g>
       `;
 
@@ -1452,9 +1649,17 @@ select:disabled,
     `;
 
     svg.querySelectorAll("[data-bar-idx]").forEach((g) => {
-      g.addEventListener("click", () => {
+      const selectBar = () => {
         state.focusIdx = Number(g.getAttribute("data-bar-idx"));
         renderChart();
+        svg.querySelector(`[data-bar-idx="${state.focusIdx}"]`).focus({ preventScroll: true });
+      };
+      g.addEventListener("click", selectBar);
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectBar();
+        }
       });
     });
 
@@ -1468,13 +1673,13 @@ select:disabled,
   }
 
   function renderEconomics() {
-    const p = PERIODS[state.period];
+    const p = computePeriod(state.period);
     const tbody = document.getElementById("econ-tbody");
     tbody.innerHTML = p.channels.map((ch) => {
-      const cac = Math.round(ch.cost / Math.max(1, ch.deals));
+      const cac = ch.cac;
       return `
         <tr class="is-click" data-ch-id="${ch.id}">
-          <td><strong>${ch.name}</strong></td>
+          <td><button type="button" class="ch-link" aria-haspopup="dialog" aria-label="${ch.name}: открыть карточку канала">${ch.name}</button></td>
           <td class="r num">${fmtNum(ch.leads)}</td>
           <td class="r num">${fmtNum(ch.deals)}</td>
           <td class="r num"><strong>${fmtRub(ch.rev)}</strong></td>
@@ -1502,7 +1707,7 @@ select:disabled,
     const sideBadge = document.getElementById("side-api-status");
     sideBadge.textContent = warnCount === 0 ? "Все 5 в норме" : `${warnCount} задержка`;
     sideBadge.className = `st-badge ${warnCount === 0 ? "st-ok" : "st-warn"}`;
-    document.getElementById("last-sync-txt").textContent = `Последний обмен: ${state.lastSync}`;
+    document.getElementById("last-sync-txt").textContent = state.syncing ? "Идёт синхронизация..." : `Последний обмен: ${state.lastSync}`;
 
     document.getElementById("side-api-list").innerHTML = state.apis.map((a) => `
       <div class="api-row${a.status === "warn" ? " is-warn" : ""}">
@@ -1539,7 +1744,9 @@ select:disabled,
   }
 
   function renderDigest() {
-    document.getElementById("insight-list").innerHTML = state.insights.map((ins) => `
+    const p = computePeriod(state.period);
+    document.getElementById("digest-period").textContent = p.label;
+    document.getElementById("insight-list").innerHTML = p.insights.map((ins) => `
       <div class="insight-card">
         <div class="insight-head">
           <span class="insight-title">${ins.title}</span>
@@ -1549,37 +1756,48 @@ select:disabled,
       </div>
     `).join("");
 
-    const p = PERIODS[state.period];
     document.getElementById("tg-digest-text").textContent = [
       `Утренняя сводка руководителя (${p.label})`,
       ``,
       `Выручка по оплатам: ${fmtRub(p.kpi[0].val)} (${p.kpi[0].delta})`,
       `Чистая маржа: ${fmtRub(p.kpi[1].val)} (${p.kpi[1].delta})`,
-      `Просроченная дебиторка: ${fmtRub(p.kpi[3].val)}`,
+      `Средний цикл сделки: ${p.kpi[2].val} (${p.kpi[2].delta})`,
+      `Просроченная дебиторка: ${fmtRub(p.kpi[3].val)} (${p.countText})`,
       ``,
       `Главный фокус дня:`,
-      `1. Канал Telegram + ИИ держит ROMI > 1 000%.`,
-      `2. Проверить 3 просроченных счёта из 1С.`,
-      `3. Коннекторы API: ${state.apis.filter((a) => a.status === "ok").length}/${state.apis.length} в норме.`
+      `1. Лидер по ROMI: «${p.romiLeader.name}», ${p.romiLeader.romi}%.`,
+      `2. Лидер по выручке: «${p.revLeader.name}», ${p.revLeader.share}% при ROMI ${p.revLeader.romi}%.`,
+      `3. Проверить просрочку в 1С: ${p.countText}.`,
+      `4. Коннекторы API: ${state.apis.filter((a) => a.status === "ok").length}/${state.apis.length} в норме.`
     ].join("\n");
   }
 
-  function renderDrawer() {
-    const bd = document.getElementById("drawer-backdrop");
+  function setDrawerOpen(open) {
+    const root = document.documentElement;
     const dr = document.getElementById("drawer");
+    const gap = window.innerWidth - root.clientWidth;
+    if (open && !root.classList.contains("is-locked") && gap > 0) document.body.style.paddingRight = `${gap}px`;
+    if (!open) document.body.style.paddingRight = "";
+    root.classList.toggle("is-locked", open);
+    document.getElementById("drawer-backdrop").classList.toggle("is-open", open);
+    dr.classList.toggle("is-open", open);
+    dr.inert = !open;
+    dr.setAttribute("aria-hidden", String(!open));
+    document.querySelectorAll(".topbar, .main, .statusline").forEach((el) => { el.inert = open; });
+    if (open) document.getElementById("dr-close").focus({ preventScroll: true });
+  }
+
+  function renderDrawer() {
     if (!state.drawerChannelId) {
-      bd.classList.remove("is-open");
-      dr.classList.remove("is-open");
+      setDrawerOpen(false);
       return;
     }
 
-    const p = PERIODS[state.period];
+    const p = computePeriod(state.period);
     const ch = p.channels.find((c) => c.id === state.drawerChannelId);
     if (!ch) return;
 
-    const conv = ((ch.deals / Math.max(1, ch.leads)) * 100).toFixed(1);
-    const avgCheck = Math.round(ch.rev / Math.max(1, ch.deals));
-    const cac = Math.round(ch.cost / Math.max(1, ch.deals));
+    const { conv, avgCheck, cac } = ch;
 
     document.getElementById("dr-title").textContent = ch.name;
     document.getElementById("dr-sub").textContent = `Юнит-экономика за период: ${p.label}`;
@@ -1588,7 +1806,7 @@ select:disabled,
         <div class="metric-tile"><div class="metric-k">Выручка канала</div><div class="metric-v">${fmtRub(ch.rev)}</div></div>
         <div class="metric-tile"><div class="metric-k">Затраты на привлечение</div><div class="metric-v">${fmtRub(ch.cost)}</div></div>
         <div class="metric-tile"><div class="metric-k">Конверсия лид в сделку</div><div class="metric-v">${conv}%</div></div>
-        <div class="metric-tile"><div class="metric-k">Средний чек / CAC</div><div class="metric-v">${fmtRub(avgCheck)}</div></div>
+        <div class="metric-tile"><div class="metric-k">Средний чек</div><div class="metric-v">${fmtRub(avgCheck)}</div></div>
       </div>
       <div class="rec-box">
         <strong>Рекомендация ИИ-аналитика (ROMI ${ch.romi}%, CAC ${fmtRub(cac)}):</strong><br>
@@ -1598,46 +1816,83 @@ select:disabled,
     `;
 
     document.getElementById("btn-dr-to-digest").addEventListener("click", () => {
-      closeDrawer();
-      switchView("digest");
+      closeDrawer(false);
+      goView("digest");
     });
 
-    bd.classList.add("is-open");
-    dr.classList.add("is-open");
+    setDrawerOpen(true);
   }
 
-  function closeDrawer() {
+  function closeDrawer(restore = true) {
+    const id = state.drawerChannelId;
+    if (!id) return;
     state.drawerChannelId = null;
     renderDrawer();
+    if (restore) {
+      const opener = document.querySelector(`[data-ch-id="${id}"] .ch-link`);
+      if (opener) opener.focus({ preventScroll: true });
+    }
   }
 
   function syncApisNow() {
+    if (state.syncing) {
+      showToast("Синхронизация уже идёт, дождитесь завершения");
+      return;
+    }
+    state.syncing = true;
+    const btn = document.getElementById("btn-sync-all");
+    btn.setAttribute("aria-disabled", "true");
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = "Синхронизация...";
+    renderApis();
+    showToast(`Демо: синхронизируем коннекторы (${state.apis.length})`);
+    setTimeout(finishSync, 1200);
+  }
+
+  function finishSync() {
+    const btn = document.getElementById("btn-sync-all");
+    btn.removeAttribute("aria-disabled");
+    btn.removeAttribute("aria-busy");
+    btn.textContent = "Синхронизировать API";
+    state.syncing = false;
     const oneC = state.apis.find((a) => a.id === "1c");
-    if (oneC) {
+    const restored = Boolean(oneC) && oneC.status !== "ok";
+    if (restored) {
       oneC.status = "ok";
       oneC.latency = "162 мс";
       oneC.records += 14;
       oneC.note = "Очередь закрыта, данные синхронизированы";
     }
-    state.lastSync = "17:22";
+    const at = demoTime();
+    state.lastSync = at.slice(0, 5);
     state.logs.unshift({
-      at: "17:22:08",
-      text: "Ручная синхронизация: 1С:Предприятие восстановлен (162 мс), загружены 14 документов, все 5 коннекторов онлайн."
+      at,
+      text: restored
+        ? "Ручная синхронизация: 1С:Предприятие восстановлен (162 мс), загружены 14 документов, все 5 коннекторов онлайн."
+        : "Ручная синхронизация: новых документов нет, все 5 коннекторов онлайн."
     });
     renderApis();
     renderDigest();
-    showToast("Все 5 API-коннекторов синхронизированы (1С, CRM, Банк, TG, ERP)");
+    showToast("Демо: все 5 API-коннекторов синхронизированы (1С, CRM, Банк, TG, ERP)");
   }
 
   function switchView(v) {
     state.view = v;
     document.querySelectorAll(".nav-tab").forEach((t) => {
-      t.classList.toggle("is-active", t.getAttribute("data-view") === v);
+      const active = t.getAttribute("data-view") === v;
+      t.classList.toggle("is-active", active);
+      if (active) t.setAttribute("aria-current", "true");
+      else t.removeAttribute("aria-current");
     });
     document.querySelectorAll(".view-pane").forEach((p) => {
       p.classList.toggle("is-active", p.id === "view-" + v);
     });
     renderAll();
+  }
+
+  function goView(v) {
+    switchView(v);
+    document.querySelector(`.nav-tab[data-view="${v}"]`).focus();
   }
 
   function renderAll() {
@@ -1666,26 +1921,61 @@ select:disabled,
   });
 
   document.getElementById("btn-sync-all").addEventListener("click", syncApisNow);
-  document.getElementById("btn-open-apis").addEventListener("click", () => switchView("apis"));
-  document.getElementById("btn-back-overview").addEventListener("click", () => switchView("overview"));
-  document.getElementById("btn-digest-back").addEventListener("click", () => switchView("overview"));
-  document.getElementById("btn-send-digest").addEventListener("click", () => {
+  document.getElementById("btn-open-apis").addEventListener("click", () => goView("apis"));
+  document.getElementById("btn-back-overview").addEventListener("click", () => goView("overview"));
+  document.getElementById("btn-digest-back").addEventListener("click", () => goView("overview"));
+  document.getElementById("btn-send-digest").addEventListener("click", (e) => {
+    if (state.sendLocked) return;
+    const btn = e.currentTarget;
+    const label = computePeriod(state.period).label;
+    state.sendLocked = true;
+    btn.setAttribute("aria-disabled", "true");
+    setTimeout(() => {
+      state.sendLocked = false;
+      btn.removeAttribute("aria-disabled");
+    }, 2000);
     state.logs.unshift({
-      at: "17:23:12",
-      text: "ИИ-брифинг: внеплановая сводка руководителя отправлена в Telegram (демо)."
+      at: demoTime(),
+      text: `ИИ-брифинг (демо): сводка сформирована, период: ${label}. Реальная отправка в Telegram не выполнялась.`
     });
     renderApis();
-    showToast("Демо-сводка руководителя отправлена в Telegram");
+    showToast(`Демо: сводка готова (${label}), в Telegram ничего не отправлено`);
   });
 
   document.getElementById("dr-close").addEventListener("click", closeDrawer);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.drawerChannelId) closeDrawer();
+    if (!state.drawerChannelId) return;
+    if (e.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const dr = document.getElementById("drawer");
+    const items = [...dr.querySelectorAll("button:not(:disabled), a[href]")];
+    const first = items[0];
+    const last = items[items.length - 1];
+    const inside = dr.contains(document.activeElement);
+    if (e.shiftKey && (!inside || document.activeElement === first)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (state.view === "overview") renderChart();
+    }, 120);
   });
 
   window.__exec = {
-    setPeriod: (per) => { state.period = per; state.focusIdx = PERIODS[per].series.length - 1; renderAll(); },
+    computePeriod,
+    setPeriod: (per) => { closeDrawer(); state.period = per; state.focusIdx = PERIODS[per].series.length - 1; renderAll(); },
     switchView,
     syncApisNow,
     openChannel: (id) => { state.drawerChannelId = id; renderDrawer(); },

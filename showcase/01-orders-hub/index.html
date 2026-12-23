@@ -718,7 +718,7 @@ main {
 /* ── View 2: Kanban Pipeline Board ─────────────────────── */
 .kanban-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-4);
   align-items: start;
 }
@@ -1148,6 +1148,122 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Navigation link, focus, states, touch targets ─────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 var(--space-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--on-bar-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.back-link:hover {
+  color: var(--on-bar);
+  background-color: var(--bar-2);
+}
+
+.topbar :focus-visible,
+.drawer-head :focus-visible {
+  outline-color: var(--on-bar);
+}
+
+.nav-tab:focus-visible,
+.drawer:focus-visible {
+  outline-offset: -2px;
+}
+
+.btn-primary[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.st-btn:not([aria-pressed="true"]):hover,
+.chk-pill:hover,
+.input-box:hover,
+.draft-box textarea:hover {
+  border-color: var(--ink);
+}
+
+.drawer-next {
+  margin-top: var(--space-2);
+}
+
+.drawer {
+  overscroll-behavior: contain;
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+.ops-scroll {
+  overflow-x: auto;
+}
+
+.ops-scroll .ops-table {
+  min-width: 560px;
+}
+
+.kanban-card-foot {
+  flex-wrap: wrap;
+}
+
+.kanban-empty {
+  padding: var(--space-3);
+  font-size: 12.5px;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.kpi-note,
+.kanban-count,
+.kanban-card-top,
+.panel-card-head span,
+.drawer-kv span,
+.timeline time,
+.console-foot {
+  font-size: 12px;
+}
+
+@media (max-width: 1340px) {
+  .brand-txt span {
+    display: none;
+  }
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .back-link,
+  .nav-tab,
+  .btn-primary,
+  .btn-ghost,
+  .src-tab,
+  .input-box,
+  .chk-pill,
+  .st-btn {
+    min-height: 40px;
+  }
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-in {
+    row-gap: var(--space-2);
+  }
+  .back-link {
+    margin-left: auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -1162,10 +1278,12 @@ main {
       </span>
     </div>
 
+    <a class="back-link" href="/showcase/">← Все прототипы</a>
+
     <nav class="nav-tabs" role="tablist" aria-label="Разделы панели">
-      <button class="nav-tab" type="button" role="tab" aria-selected="true" data-view="orders">Заявки</button>
-      <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="kanban">Воронка</button>
-      <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="ops">Очередь и каналы</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-orders" aria-controls="view-orders" tabindex="0" aria-selected="true" data-view="orders">Заявки</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-kanban" aria-controls="view-kanban" tabindex="-1" aria-selected="false" data-view="kanban">Воронка</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-ops" aria-controls="view-ops" tabindex="-1" aria-selected="false" data-view="ops">Очередь и каналы</button>
     </nav>
 
     <div class="top-right">
@@ -1181,13 +1299,13 @@ main {
       <h1 id="view-title">Единая очередь заявок из всех каналов</h1>
       <p class="page-sub" id="view-sub">Скоринг, статусы, черновики КП и журнал действий без потерь в чатах. Демо-пример на тестовых данных.</p>
     </div>
-    <span class="page-meta" id="sync-stamp">Обновлено: 15:05 МСК</span>
+    <span class="page-meta" id="sync-stamp" role="status">Обновлено: 15:05 МСК</span>
   </div>
 
   <section class="kpi-grid" id="kpi-grid" aria-label="Сводка по статусам"></section>
 
   <!-- VIEW 1: ORDERS TABLE -->
-  <section id="view-orders" aria-label="Таблица заявок">
+  <section id="view-orders" role="tabpanel" aria-labelledby="tab-orders">
     <h2 class="sr-only">Фильтры и реестр заявок</h2>
     <div class="toolbar">
       <div class="src-bar" id="src-bar" role="group" aria-label="Фильтр по каналу"></div>
@@ -1203,7 +1321,7 @@ main {
       </div>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Реестр заявок, таблица прокручивается по горизонтали">
       <table class="orders-table">
         <thead>
           <tr>
@@ -1224,18 +1342,19 @@ main {
   </section>
 
   <!-- VIEW 2: KANBAN PIPELINE -->
-  <section id="view-kanban" hidden aria-label="Воронка по этапам">
+  <section id="view-kanban" hidden role="tabpanel" aria-labelledby="tab-kanban">
     <div class="kanban-grid" id="kanban-grid"></div>
   </section>
 
   <!-- VIEW 3: OPERATIONS & CHANNELS -->
-  <section id="view-ops" hidden aria-label="Контроль очереди и интеграций">
+  <section id="view-ops" hidden role="tabpanel" aria-labelledby="tab-ops">
     <div class="ops-grid">
       <div class="panel-card">
         <div class="panel-card-head">
           <h2>Задачи и модули в работе</h2>
           <span>Честные статусы и проверка</span>
         </div>
+        <div class="ops-scroll" tabindex="0" role="region" aria-label="Задачи и модули, таблица прокручивается по горизонтали">
         <table class="ops-table">
           <thead>
             <tr>
@@ -1277,6 +1396,7 @@ main {
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
       <div class="panel-card">
@@ -1313,8 +1433,8 @@ main {
 </footer>
 
 <!-- Slide-over Order Detail Drawer -->
-<div class="drawer-backdrop" id="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-  <div class="drawer">
+<div class="drawer-backdrop" id="drawer-backdrop" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
     <div class="drawer-head">
       <div class="drawer-head-info">
         <span class="mono" id="drawer-id">#408</span>
@@ -1338,6 +1458,7 @@ main {
       <div>
         <p class="page-sub" style="margin-bottom:var(--space-2)">Сменить статус заявки (сводка пересчитается сразу):</p>
         <div class="status-switch" id="status-switch"></div>
+        <button class="btn-ghost drawer-next" type="button" id="drawer-next">Дальше</button>
       </div>
 
       <div class="draft-box">
@@ -1348,6 +1469,7 @@ main {
           <button class="btn-ghost" type="button" id="gen-draft-btn">Собрать шаблон КП</button>
           <button class="btn-primary" type="button" id="save-draft-btn">Сохранить черновик</button>
         </div>
+        <p class="page-sub" id="draft-status" role="status"></p>
       </div>
 
       <div>
@@ -1365,8 +1487,8 @@ main {
   const STATUS_META = {
     new: { label: "Новый", cls: "st-new", next: "taken" },
     taken: { label: "В работе", cls: "st-taken", next: "responded" },
-    responded: { label: "Отклик / КП", cls: "st-responded", next: "deal" },
-    answered: { label: "Ответил", cls: "st-answered", next: "deal" },
+    responded: { label: "Отклик / КП", cls: "st-responded", next: "answered" },
+    answered: { label: "Ответили", cls: "st-answered", next: "deal" },
     deal: { label: "Сделка", cls: "st-deal", next: null }
   };
 
@@ -1509,6 +1631,49 @@ main {
   const genDraftBtn = document.getElementById("gen-draft-btn");
   const saveDraftBtn = document.getElementById("save-draft-btn");
   const drawerTimeline = document.getElementById("drawer-timeline");
+  const drawer = drawerBackdrop.querySelector(".drawer");
+  const drawerNext = document.getElementById("drawer-next");
+  const draftStatus = document.getElementById("draft-status");
+  const syncStamp = document.getElementById("sync-stamp");
+  const addBtn = document.getElementById("add-demo-btn");
+  const pageBackground = document.querySelectorAll(".topbar, main, .console-foot");
+
+  // Демо-часы: каждое действие получает следующую минуту после 15:05
+  let clock = 15 * 60 + 5;
+  const tick = () => {
+    clock = (clock + 1) % 1440;
+    const ts = String(Math.floor(clock / 60)).padStart(2, "0") + ":" + String(clock % 60).padStart(2, "0");
+    syncStamp.textContent = "Обновлено: " + ts + " МСК";
+    return ts;
+  };
+
+  const setStatus = (o, key) => {
+    if (!key || o.status === key) return;
+    o.status = key;
+    o.events.unshift({ ts: tick(), text: "Статус изменён на «" + STATUS_META[key].label + "»" });
+    renderAll();
+    if (!drawerBackdrop.hidden && selectedId === o.id) renderDrawerContent(o);
+  };
+
+  // Быстрый двойной клик двигает заявку только на один этап
+  let advanceLocked = false;
+  const advance = (o) => {
+    if (advanceLocked || !STATUS_META[o.status].next) return false;
+    advanceLocked = true;
+    setTimeout(() => { advanceLocked = false; }, 400);
+    setStatus(o, STATUS_META[o.status].next);
+    return true;
+  };
+
+  const setDraftStatus = (text) => {
+    if (draftStatus.textContent !== text) draftStatus.textContent = text;
+  };
+
+  const renderDraftStatus = (o) => {
+    if (o.draftDirty) setDraftStatus("Есть несохранённые изменения. При смене статуса текст останется в карточке.");
+    else if (o.draft) setDraftStatus("Черновик сохранён в карточке. Демо-режим: клиенту ничего не отправляется.");
+    else setDraftStatus("Черновик пока пуст. Введите текст или соберите шаблон.");
+  };
 
   const getFilteredOrders = () => {
     const q = searchQuery.trim().toLowerCase();
@@ -1556,6 +1721,7 @@ main {
         statusFilter = statusFilter === it.key ? "all" : it.key;
         if (activeView !== "orders") switchView("orders");
         renderAll();
+        kpiGrid.querySelector('[data-kpi="' + it.key + '"]').focus();
       });
       kpiGrid.appendChild(btn);
     });
@@ -1574,6 +1740,7 @@ main {
       btn.addEventListener("click", () => {
         sourceFilter = s.key;
         renderAll();
+        srcBar.querySelector('[data-src="' + s.key + '"]').focus();
       });
       srcBar.appendChild(btn);
     });
@@ -1613,7 +1780,8 @@ main {
     const cols = [
       { key: "new", title: "Новые", statuses: ["new"] },
       { key: "taken", title: "В работе", statuses: ["taken"] },
-      { key: "responded", title: "Отклик / Диалог", statuses: ["responded", "answered"] },
+      { key: "responded", title: "Отклик / КП", statuses: ["responded"] },
+      { key: "answered", title: "Ответили", statuses: ["answered"] },
       { key: "deal", title: "Сделки", statuses: ["deal"] }
     ];
     kanbanGrid.innerHTML = "";
@@ -1633,19 +1801,26 @@ main {
           '<div class="kanban-card-meta">' + o.niche + " / " + o.owner + "</div>" +
           '<div class="kanban-card-foot">' +
             '<button class="btn-ghost btn-sm" type="button" data-k-open="' + o.id + '">Карточка</button>' +
-            (meta.next ? '<button class="btn-ghost btn-sm" type="button" data-k-next="' + o.id + '">Дальше</button>' : '<span class="status-pill st-deal">В работе</span>') +
+            (meta.next ? '<button class="btn-ghost btn-sm" type="button" data-k-next="' + o.id + '">Дальше</button>' : '<span class="status-pill st-deal">Сделка</span>') +
           "</div>";
         card.querySelector("[data-k-open]").addEventListener("click", () => openDrawer(o.id));
         const nxt = card.querySelector("[data-k-next]");
         if (nxt) {
           nxt.addEventListener("click", () => {
-            o.status = meta.next;
-            o.events.unshift({ ts: "Сейчас", text: "Этап переведён в «" + STATUS_META[o.status].label + "»" });
-            renderAll();
+            if (!advance(o)) return;
+            const target = kanbanGrid.querySelector('[data-k-next="' + o.id + '"]') ||
+              kanbanGrid.querySelector('[data-k-open="' + o.id + '"]');
+            if (target) target.focus();
           });
         }
         sec.appendChild(card);
       });
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "kanban-empty";
+        empty.textContent = "На этом этапе заявок нет.";
+        sec.appendChild(empty);
+      }
       kanbanGrid.appendChild(sec);
     });
   };
@@ -1661,7 +1836,10 @@ main {
     drawerOwner.textContent = o.owner;
     drawerScore.textContent = o.score + " / 100";
     drawerBody.textContent = o.body;
-    draftText.value = o.draft || "";
+    if (draftText.value !== (o.draft || "")) draftText.value = o.draft || "";
+    renderDraftStatus(o);
+    drawerNext.disabled = !meta.next;
+    drawerNext.textContent = meta.next ? "Дальше: " + STATUS_META[meta.next].label : "Финальный этап";
 
     statusSwitch.innerHTML = "";
     Object.keys(STATUS_META).forEach((key) => {
@@ -1673,10 +1851,8 @@ main {
       b.textContent = STATUS_META[key].label;
       b.addEventListener("click", () => {
         if (o.status === key) return;
-        o.status = key;
-        o.events.unshift({ ts: "15:06", text: "Статус изменён на «" + STATUS_META[key].label + "»" });
-        renderDrawerContent(o);
-        renderAll();
+        setStatus(o, key);
+        statusSwitch.querySelector('[data-set-status="' + key + '"]').focus();
       });
       statusSwitch.appendChild(b);
     });
@@ -1694,14 +1870,37 @@ main {
     if (!o) return;
     selectedId = id;
     renderDrawerContent(o);
+    if (drawerBackdrop.hidden) {
+      const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.paddingRight = scrollbar > 0 ? scrollbar + "px" : "";
+      document.documentElement.classList.add("is-locked");
+    }
     drawerBackdrop.hidden = false;
+    drawer.scrollTop = 0;
     renderTable();
+    drawerClose.focus();
+    pageBackground.forEach((el) => {
+      el.inert = true;
+      el.setAttribute("aria-hidden", "true");
+    });
   };
 
   const closeDrawer = () => {
+    if (drawerBackdrop.hidden) return;
+    const id = selectedId;
     drawerBackdrop.hidden = true;
     selectedId = null;
+    document.documentElement.classList.remove("is-locked");
+    document.body.style.paddingRight = "";
+    pageBackground.forEach((el) => {
+      el.inert = false;
+      el.removeAttribute("aria-hidden");
+    });
     renderTable();
+    // Строки и карточки перерисовываются, поэтому активатор ищем заново по номеру
+    const attr = activeView === "kanban" ? "data-k-open" : "data-open-order";
+    const opener = activeView === "ops" ? null : document.querySelector("[" + attr + '="' + id + '"]');
+    (opener || document.querySelector('.nav-tab[aria-selected="true"]')).focus({ preventScroll: activeView === "orders" });
   };
 
   drawerClose.addEventListener("click", closeDrawer);
@@ -1709,28 +1908,80 @@ main {
     if (e.target === drawerBackdrop) closeDrawer();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !drawerBackdrop.hidden) closeDrawer();
+    if (drawerBackdrop.hidden) return;
+    if (e.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = drawer.querySelectorAll("button:not([disabled]), textarea:not([disabled])");
+    const first = items[0];
+    const last = items[items.length - 1];
+    const current = document.activeElement;
+    const outside = current === drawer || !drawer.contains(current);
+    if (e.shiftKey && (current === first || outside)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (current === last || outside)) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  drawerNext.addEventListener("click", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (!o || !advance(o)) return;
+    if (drawerNext.disabled) statusSwitch.querySelector('[aria-pressed="true"]').focus();
+  });
+
+  draftText.addEventListener("input", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (!o) return;
+    o.draft = draftText.value;
+    o.draftDirty = true;
+    renderDraftStatus(o);
   });
 
   genDraftBtn.addEventListener("click", () => {
     const o = ORDERS.find((x) => x.id === selectedId);
     if (!o) return;
-    draftText.value =
+    const template =
       "Здравствуйте! По задаче «" + o.title + "» готовы начать с аудита процесса и показать рабочий прототип на фрагменте ваших данных до основного этапа. Ориентир пилота: 5–7 дней, бюджет " + o.budget + ".";
+    const own = draftText.value.trim();
+    if (own.includes(template)) {
+      setDraftStatus("Шаблон уже есть в черновике, повторно не добавлен.");
+      return;
+    }
+    o.draft = own ? own + "\n\n" + template : template;
+    o.draftDirty = true;
+    draftText.value = o.draft;
+    setDraftStatus(own
+      ? "Шаблон добавлен после вашего текста. Проверьте и сохраните черновик."
+      : "Шаблон собран. Проверьте и сохраните черновик, клиенту он не отправлен.");
   });
 
   saveDraftBtn.addEventListener("click", () => {
     const o = ORDERS.find((x) => x.id === selectedId);
     if (!o) return;
+    if (!o.draftDirty) {
+      setDraftStatus(o.draft ? "Изменений нет, черновик уже сохранён." : "Сохранять пока нечего: введите текст или соберите шаблон.");
+      return;
+    }
     o.draft = draftText.value.trim();
-    o.events.unshift({ ts: "15:07", text: "Сохранён черновик КП (ожидает подтверждения GO)" });
+    o.draftDirty = false;
+    o.events.unshift({
+      ts: tick(),
+      text: o.draft ? "Сохранён черновик КП (ожидает проверки оператором)" : "Черновик КП очищен"
+    });
     renderDrawerContent(o);
   });
 
   const switchView = (view) => {
     activeView = view;
     document.querySelectorAll("[data-view]").forEach((btn) => {
-      btn.setAttribute("aria-selected", String(btn.getAttribute("data-view") === view));
+      const isActive = btn.getAttribute("data-view") === view;
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.tabIndex = isActive ? 0 : -1;
     });
     document.getElementById("view-orders").hidden = view !== "orders";
     document.getElementById("view-kanban").hidden = view !== "kanban";
@@ -1751,6 +2002,19 @@ main {
 
   document.querySelectorAll("[data-view]").forEach((btn) => {
     btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+    btn.addEventListener("keydown", (e) => {
+      const tabs = Array.from(document.querySelectorAll("[data-view]"));
+      const i = tabs.indexOf(btn);
+      let target = null;
+      if (e.key === "ArrowRight") target = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") target = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") target = tabs[0];
+      else if (e.key === "End") target = tabs[tabs.length - 1];
+      if (!target) return;
+      e.preventDefault();
+      switchView(target.getAttribute("data-view"));
+      target.focus();
+    });
   });
 
   searchInput.addEventListener("input", () => {
@@ -1773,19 +2037,65 @@ main {
     renderAll();
   });
 
-  document.getElementById("add-demo-btn").addEventListener("click", () => {
+  const DEMO_ORDERS = [
+    {
+      score: 89, src: "tg", title: "Внедрение кабинета онлайн-записи и уведомлений для клиники",
+      niche: "Медицина / Сервис", budget: "48 000 ₽", owner: "Отдел внедрения", nextStep: "Подготовить демо слотов",
+      body: "Тестовая заявка: объединение записи с сайта и Telegram-бота с передачей карточек администратору."
+    },
+    {
+      score: 84, src: "mail", title: "Разбор входящих счетов из почты и сверка с заказами",
+      niche: "Оптовая торговля", budget: "36 000 ₽", owner: "Инженер ИИ", nextStep: "Запросить 3 обезличенных счёта",
+      body: "Тестовая заявка: извлечение позиций и сумм из вложений PDF, сверка с заказом и список расхождений для бухгалтера."
+    },
+    {
+      score: 87, src: "site", title: "Калькулятор стоимости доставки с передачей заявки логисту",
+      niche: "Грузоперевозки", budget: "44 000 ₽", owner: "Менеджер А.", nextStep: "Уточнить тарифную сетку",
+      body: "Тестовая заявка: расчёт по маршруту, весу и объёму с карточкой заявки для дежурного логиста."
+    },
+    {
+      score: 80, src: "fl", title: "Учёт выездов сервисных инженеров и фотоотчёты по объектам",
+      niche: "Обслуживание оборудования", budget: "52 000 ₽", owner: "Отдел внедрения", nextStep: "Согласовать форму отчёта",
+      body: "Тестовая заявка: график выездов, чек-лист работ и фотоотчёт, привязанный к объекту и договору."
+    },
+    {
+      score: 92, src: "tg", title: "Контроль сроков поставки материалов на строительные объекты",
+      niche: "Строительство / Снабжение", budget: "58 000 ₽", owner: "Инженер ИИ", nextStep: "Показать демо-график поставок",
+      body: "Тестовая заявка: единый график поставок по объектам с уведомлением снабженца о риске срыва срока."
+    }
+  ];
+
+  let demoCount = 0;
+  let addLocked = false;
+
+  addBtn.addEventListener("click", () => {
+    if (addLocked) return;
+    addLocked = true;
+    // aria-disabled сохраняет фокус клавиатуры на кнопке во время паузы
+    addBtn.setAttribute("aria-disabled", "true");
+    setTimeout(() => {
+      addLocked = false;
+      addBtn.removeAttribute("aria-disabled");
+    }, 700);
+
+    const sample = DEMO_ORDERS[demoCount % DEMO_ORDERS.length];
+    const round = Math.floor(demoCount / DEMO_ORDERS.length);
+    demoCount += 1;
     const id = nextId++;
+    const ts = tick();
     ORDERS.unshift({
-      id, score: 89, src: "tg", status: "new",
-      title: "Внедрение кабинета онлайн-записи и уведомлений для клиники",
-      niche: "Медицина / Сервис", budget: "48 000 ₽", owner: "Отдел внедрения",
-      nextStep: "Подготовить демо слотов",
-      body: "Тестовая заявка: объединение записи с сайта и Telegram-бота с передачей карточек администратору.",
+      ...sample,
+      id,
+      status: "new",
+      title: sample.title + (round ? ", филиал " + (round + 1) : ""),
       draft: "",
-      events: [{ ts: "Только что", text: "Добавлена новая тестовая заявка #" + id }]
+      draftDirty: false,
+      events: [{ ts, text: "Добавлена новая тестовая заявка #" + id }]
     });
     if (activeView !== "orders") switchView("orders");
     renderAll();
+    const visible = getFilteredOrders().some((o) => o.id === id);
+    syncStamp.textContent = "Добавлена #" + id + (visible ? "" : " (скрыта фильтром)") + ", " + ts + " МСК";
   });
 
   const renderAll = () => {

@@ -165,6 +165,7 @@ button, input, select, textarea {
   color: inherit;
 }
 
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -1322,6 +1323,185 @@ textarea:disabled,
   }
 }
 
+/* Navigation back, dates, dialog and empty states */
+.back-link {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.niche-select {
+  min-width: 0;
+}
+
+.day-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.day-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.day-btn:hover,
+.chip:hover,
+.chat-tab:hover,
+.drawer-close:hover {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+.niche-select:hover,
+.chat-input:hover,
+.field input:hover,
+.field select:hover {
+  border-color: var(--ink-2);
+}
+
+.brand-sub,
+.nav-pill,
+.master-role,
+.slot-tag,
+.slot-srv,
+.slot-price,
+.msg-meta,
+.extract-k,
+.st-badge {
+  font-size: 12px;
+}
+
+.msg {
+  overflow-wrap: anywhere;
+}
+
+.rec-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.empty-state strong {
+  color: var(--ink);
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+.drawer {
+  visibility: hidden;
+  transition: transform 200ms ease, visibility 0s linear 200ms;
+}
+
+.drawer.is-open {
+  visibility: visible;
+  transition: transform 200ms ease, visibility 0s;
+}
+
+@media (max-width: 1280px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 780px) {
+  .topbar {
+    position: static;
+  }
+  .nav-tab,
+  .day-btn,
+  .chat-tab,
+  .chip,
+  .btn-primary,
+  .btn-sec,
+  .btn-danger,
+  .niche-select,
+  .chat-input,
+  .toggle-wrap,
+  .field input,
+  .field select {
+    min-height: 40px;
+  }
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-tab {
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .day-tools {
+    align-items: flex-start;
+  }
+  .sched-table th:first-child {
+    width: 60px;
+  }
+  .sched-table th:first-child,
+  .time-cell {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  .data-table thead {
+    display: none;
+  }
+  .data-table,
+  .data-table tbody,
+  .data-table tr {
+    display: block;
+  }
+  .data-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 16px;
+    border-bottom: none;
+    text-align: right;
+  }
+  .data-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: left;
+  }
+  .data-table td.empty-cell {
+    display: block;
+  }
+  .data-table td.empty-cell::before {
+    content: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1336,6 +1516,7 @@ textarea:disabled,
 
 <header class="topbar">
   <div class="wrap topbar-inner">
+    <a class="btn-sec back-link" href="/showcase/">← Все прототипы</a>
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
@@ -1382,9 +1563,12 @@ textarea:disabled,
               <h1 class="panel-title" id="sched-title">Сетка специалистов</h1>
               <p class="panel-sub" id="sched-sub">Свободное окно для новой записи, занятое для карточки визита</p>
             </div>
-            <div class="day-switch">
-              <button type="button" class="day-btn is-active" data-day="today">Сегодня, 21 дек</button>
-              <button type="button" class="day-btn" data-day="tomorrow">Завтра, 22 дек</button>
+            <div class="day-tools">
+              <div class="day-switch" role="group" aria-label="Дата расписания">
+                <button type="button" class="day-btn is-active" data-day="today">Сегодня</button>
+                <button type="button" class="day-btn" data-day="tomorrow">Завтра</button>
+              </div>
+              <span class="day-note">Демо-данные на текущую дату</span>
             </div>
           </div>
 
@@ -1417,7 +1601,7 @@ textarea:disabled,
 
           <div class="chat-composer">
             <div class="composer-row">
-              <input type="text" class="chat-input" id="chat-input" placeholder="Сымитировать фразу клиента (напр.: на 15:00)…" aria-label="Сообщение клиента">
+              <input type="text" class="chat-input" id="chat-input" placeholder="Например: запиши на 16:00" aria-label="Сообщение клиента">
               <button type="button" class="btn-sec" id="btn-send-client">Отправить</button>
             </div>
           </div>
@@ -1443,14 +1627,20 @@ textarea:disabled,
     <section class="view-pane" id="view-records">
       <div class="panel">
         <div class="list-toolbar">
-          <div class="chips" id="rec-chips"></div>
-          <span class="num" id="rec-sum-label">Итого: 0 ₽</span>
+          <div class="rec-head">
+            <h2 class="panel-title" id="rec-title">Журнал записей</h2>
+            <div class="chips" id="rec-chips"></div>
+          </div>
+          <div class="rec-tools">
+            <span class="num" id="rec-sum-label">Итого: 0 ₽</span>
+            <button type="button" class="btn-sec" id="btn-back-records">Вернуться к расписанию</button>
+          </div>
         </div>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Время</th>
+                <th>Дата и время</th>
                 <th>Клиент</th>
                 <th>Услуга</th>
                 <th>Специалист</th>
@@ -1482,7 +1672,7 @@ textarea:disabled,
 </footer>
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Карточка записи">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-describedby="dr-sub" aria-hidden="true" tabindex="-1" inert>
   <div class="drawer-head">
     <div>
       <h2 class="drawer-title" id="dr-title">Карточка записи</h2>
@@ -1491,7 +1681,7 @@ textarea:disabled,
     <button type="button" class="drawer-close" id="dr-close" aria-label="Закрыть">×</button>
   </div>
   <div class="drawer-body" id="dr-body"></div>
-</aside>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1591,7 +1781,7 @@ textarea:disabled,
           target: { day: "today", masterId: "m1", time: "16:00", service: "Детейлинг-мойка + кварц", price: 4800 },
           messages: [
             { who: "client", at: "15:10", text: "Привет! Возьмёте кроссовер сегодня в 16:00 на мойку с кварцем?" },
-            { who: "ai", at: "15:10", text: "Роман, добрый день! Бокс 1 (Максим) свободен в 16:00. Детейлинг-мойка + кварц — 4 800 ₽. Закрепляем слот?" },
+            { who: "ai", at: "15:10", text: "Роман, добрый день! Бокс 1 (Максим) свободен сегодня в 16:00. Детейлинг-мойка + кварц — 4 800 ₽. Закрепляем слот?" },
             { who: "client", at: "15:11", text: "Да, буду к 16:00." }
           ]
         }
@@ -1603,8 +1793,55 @@ textarea:disabled,
     }
   ];
 
+  // Все подписи дат считаются от даты открытия страницы
+  const BASE_DATE = new Date();
+  const DATE_FMT = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short" });
+
+  function dateText(day) {
+    const d = new Date(BASE_DATE.getFullYear(), BASE_DATE.getMonth(), BASE_DATE.getDate() + (day === "tomorrow" ? 1 : 0));
+    return DATE_FMT.format(d).replace(/\.$/, "");
+  }
+
+  function dayLabel(day) {
+    return `${day === "tomorrow" ? "Завтра" : "Сегодня"}, ${dateText(day)}`;
+  }
+
+  function dayPhrase(day) {
+    return dayLabel(day).toLowerCase();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+  }
+
+  // У каждого диалога отдельная ветка на каждую дату: статус, черновик и сообщения
+  function buildNiches() {
+    const niches = JSON.parse(JSON.stringify(NICHES));
+    niches.forEach((n) => n.chats.forEach((c) => {
+      c.threads = {};
+      ["today", "tomorrow"].forEach((day) => {
+        c.threads[day] = {
+          status: c.status,
+          bookingId: null,
+          target: { ...c.target, day },
+          messages: c.messages.map((m) => ({
+            ...m,
+            text: m.text.replace(/сегодня/gi, (w) => {
+              const full = w[0] === "С" ? dayLabel(day) : dayPhrase(day);
+              return m.who === "ai" ? `${full},` : full.split(",")[0];
+            })
+          }))
+        };
+      });
+      delete c.status;
+      delete c.target;
+      delete c.messages;
+    }));
+    return niches;
+  }
+
   const state = {
-    niches: JSON.parse(JSON.stringify(NICHES)),
+    niches: buildNiches(),
     nicheId: NICHES[0].id,
     view: "schedule",
     day: "today",
@@ -1614,6 +1851,7 @@ textarea:disabled,
     drawerMode: null, // null | "view" | "create"
     drawerBookingId: null,
     drawerSlot: null,
+    returnSel: null,
     nextId: 500
   };
 
@@ -1621,6 +1859,66 @@ textarea:disabled,
 
   function getNiche() {
     return state.niches.find((n) => n.id === state.nicheId) || state.niches[0];
+  }
+
+  function getThread(chat) {
+    return chat.threads[state.day];
+  }
+
+  function slotTaken(niche, day, masterId, time) {
+    return niche.bookings.some((b) => b.day === day && b.masterId === masterId && b.time === time);
+  }
+
+  function toMin(time) {
+    const [h, m] = time.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  // Ближайшее свободное окно; при равном удалении выбирается более позднее
+  function pickSlot(niche, day, wanted, masterId) {
+    const want = toMin(wanted);
+    const times = [...TIMES].sort((a, b) =>
+      Math.abs(toMin(a) - want) - Math.abs(toMin(b) - want) || toMin(b) - toMin(a));
+    const ids = [masterId, ...niche.masters.map((m) => m.id).filter((id) => id !== masterId)];
+    for (const time of times) {
+      const id = ids.find((x) => !slotTaken(niche, day, x, time));
+      if (id) return { masterId: id, time };
+    }
+    return null;
+  }
+
+  function slotText(niche, t) {
+    return `${dayLabel(t.day)}, ${t.time}, ${getMasterName(niche, t.masterId)}, ${t.service}, ${fmtRub(t.price)}`;
+  }
+
+  function nextAt(thread) {
+    const total = (toMin(thread.messages[thread.messages.length - 1].at) + 1) % 1440;
+    return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  }
+
+  function parseTime(low) {
+    const m = low.match(/(?:^|\D)([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)/) ||
+      low.match(/(?:^|\s)(?:на|в|к|с|после)\s+([01]?\d|2[0-3])(?!\d|[:.]\d|\s*(?:янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек))/);
+    return m ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : null;
+  }
+
+  function findService(niche, low) {
+    return niche.services.find((s) => s.name.toLowerCase().split(/[^а-яёa-z]+/)
+      .some((w) => w.length > 4 && low.includes(w.slice(0, 5)))) || null;
+  }
+
+  function pluralRecords(n) {
+    const d = n % 10;
+    const h = n % 100;
+    if (d === 1 && h !== 11) return "запись";
+    if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return "записи";
+    return "записей";
+  }
+
+  function focusSel(sel) {
+    const el = document.querySelector(sel);
+    if (el) el.focus({ preventScroll: true });
+    return Boolean(el) && document.activeElement === el;
   }
 
   function getMasterName(niche, masterId) {
@@ -1661,7 +1959,7 @@ textarea:disabled,
       </div>
       <div class="kpi-card is-ai">
         <span class="kpi-label">Записал ИИ-секретарь</span>
-        <span class="kpi-val">${aiCount} записей</span>
+        <span class="kpi-val">${aiCount} ${pluralRecords(aiCount)}</span>
         <span class="kpi-sub">${aiShare}% всех броней без участия админа</span>
       </div>
       <div class="kpi-card">
@@ -1678,13 +1976,16 @@ textarea:disabled,
   }
 
   function renderSchedule(niche) {
-    document.getElementById("sched-title").textContent = "Расписание специалистов";
+    document.getElementById("sched-title").textContent = `Расписание специалистов: ${dayPhrase(state.day)}`;
     const dayBookings = niche.bookings.filter((b) => b.day === state.day);
     const totalSlots = niche.masters.length * TIMES.length;
     document.getElementById("slot-free-summary").textContent = `Свободно: ${totalSlots - dayBookings.length} из ${totalSlots}`;
 
     document.querySelectorAll(".day-btn").forEach((b) => {
-      b.classList.toggle("is-active", b.getAttribute("data-day") === state.day);
+      const day = b.getAttribute("data-day");
+      b.textContent = dayLabel(day);
+      b.classList.toggle("is-active", day === state.day);
+      b.setAttribute("aria-pressed", String(day === state.day));
     });
 
     const headCols = `<th>Время</th>` + niche.masters.map((m) => `
@@ -1712,7 +2013,7 @@ textarea:disabled,
           <td>
             <button type="button" class="slot-btn ${isAi ? "is-ai" : "is-busy"}${justCls}" data-booking-id="${bk.id}">
               <div class="slot-top">
-                <span class="slot-client">${bk.client}</span>
+                <span class="slot-client">${esc(bk.client)}</span>
                 <span class="slot-tag ${isAi ? "tag-ai" : "tag-adm"}">${isAi ? "ИИ" : "Адм"}</span>
               </div>
               <div class="slot-srv">${bk.service}</div>
@@ -1743,11 +2044,12 @@ textarea:disabled,
   function renderChat(niche) {
     const activeChat = niche.chats.find((c) => c.id === state.chatId) || niche.chats[0];
     state.chatId = activeChat.id;
+    const thread = getThread(activeChat);
 
     const tabs = document.getElementById("chat-tabs");
     tabs.innerHTML = niche.chats.map((c) => `
       <button type="button" class="chat-tab${c.id === activeChat.id ? " is-active" : ""}" data-chat-id="${c.id}">
-        ${c.client} (${c.channel})${c.status === "booked" ? " ✓" : ""}
+        ${c.client} (${c.channel})${getThread(c).status === "booked" ? " ✓" : ""}
       </button>
     `).join("");
 
@@ -1755,29 +2057,56 @@ textarea:disabled,
       b.addEventListener("click", () => {
         state.chatId = b.getAttribute("data-chat-id");
         renderChat(niche);
+        focusSel(".chat-tab.is-active");
       });
     });
 
     const feed = document.getElementById("chat-feed");
-    feed.innerHTML = activeChat.messages.map((m) => `
+    feed.innerHTML = thread.messages.map((m) => `
       <div class="msg ${m.who === "ai" ? "msg-ai" : "msg-client"}">
         <div class="msg-meta">
           <strong>${m.who === "ai" ? "ИИ-секретарь" : activeChat.client}</strong>
           <span class="num">${m.at}</span>
         </div>
-        <div>${m.text}</div>
+        <div>${esc(m.text)}</div>
       </div>
     `).join("");
     feed.scrollTop = feed.scrollHeight;
 
     const slotBox = document.getElementById("extract-slot");
-    const tgt = activeChat.target;
-    if (activeChat.status === "booked") {
+    const tgt = thread.target;
+    if (thread.status !== "booked" && slotTaken(niche, tgt.day, tgt.masterId, tgt.time)) {
+      const alt = pickSlot(niche, tgt.day, tgt.time, tgt.masterId);
+      slotBox.innerHTML = `
+        <div class="extract-card">
+          <div class="extract-head">
+            <span>Это окно уже занято</span>
+            <span class="num">${dayLabel(tgt.day)}, ${tgt.time}</span>
+          </div>
+          <p class="kpi-sub">${alt
+            ? `Ближайшее свободное: ${alt.time}, ${getMasterName(niche, alt.masterId)}`
+            : "Свободных окон на эту дату нет. Выберите другую дату в расписании."}</p>
+          ${alt ? `<button type="button" class="btn-sec" id="btn-ai-alt">Предложить окно ${alt.time}</button>` : ""}
+        </div>
+      `;
+      if (alt) {
+        document.getElementById("btn-ai-alt").addEventListener("click", () => {
+          thread.target = { ...tgt, ...alt };
+          thread.messages.push({
+            who: "ai",
+            at: nextAt(thread),
+            text: `Прежнее окно заняли, предлагаю другое. ${slotText(niche, thread.target)}. Подтвердить запись?`
+          });
+          renderChat(niche);
+          focusSel("#btn-ai-confirm");
+        });
+      }
+    } else if (thread.status === "booked") {
       slotBox.innerHTML = `
         <div class="extract-card">
           <div class="extract-head">
             <span>Слот забронирован ИИ-секретарём</span>
-            <span class="num">${tgt.time}</span>
+            <span class="num">${dayLabel(tgt.day)}, ${tgt.time}</span>
           </div>
           <div class="extract-grid">
             <div><div class="extract-k">Специалист</div><div class="extract-v">${getMasterName(niche, tgt.masterId)}</div></div>
@@ -1790,7 +2119,7 @@ textarea:disabled,
         <div class="extract-card">
           <div class="extract-head">
             <span>ИИ распознал запрос на запись</span>
-            <span class="num">${tgt.time}</span>
+            <span class="num">${dayLabel(tgt.day)}, ${tgt.time}</span>
           </div>
           <div class="extract-grid">
             <div><div class="extract-k">Специалист</div><div class="extract-v">${getMasterName(niche, tgt.masterId)}</div></div>
@@ -1799,46 +2128,51 @@ textarea:disabled,
           <button type="button" class="btn-primary" id="btn-ai-confirm">Подтвердить и занять слот через ИИ</button>
         </div>
       `;
-      document.getElementById("btn-ai-confirm").addEventListener("click", () => confirmAiBooking(activeChat.id));
+      document.getElementById("btn-ai-confirm").addEventListener("click", () => {
+        confirmAiBooking(activeChat.id);
+        focusSel(".chat-tab.is-active");
+      });
     }
   }
 
   function confirmAiBooking(chatId) {
     const niche = getNiche();
     const chat = niche.chats.find((c) => c.id === chatId);
-    if (!chat || chat.status === "booked") return;
+    if (!chat) return;
+    const thread = getThread(chat);
+    if (thread.status === "booked") return;
 
-    const tgt = chat.target;
-    const exists = niche.bookings.find((b) => b.day === tgt.day && b.masterId === tgt.masterId && b.time === tgt.time);
-    let bookedId;
-    if (!exists) {
-      bookedId = state.nextId++;
-      niche.bookings.push({
-        id: bookedId,
-        day: tgt.day,
-        masterId: tgt.masterId,
-        time: tgt.time,
-        client: chat.client,
-        service: tgt.service,
-        price: tgt.price,
-        source: "ai",
-        remind: "За 2 часа (авто)"
-      });
-    } else {
-      bookedId = exists.id;
+    const tgt = thread.target;
+    if (slotTaken(niche, tgt.day, tgt.masterId, tgt.time)) {
+      renderAll();
+      showToast(`${dayLabel(tgt.day)}, ${tgt.time}: окно уже занято, выберите другое`);
+      return;
     }
 
-    chat.status = "booked";
-    chat.messages.push({
-      who: "ai",
-      at: "16:52",
-      text: `Готово! Записала вас к ${getMasterName(niche, tgt.masterId)} сегодня в ${tgt.time} (${tgt.service}, ${fmtRub(tgt.price)}). Напомню за 2 часа до визита.`
+    const bookedId = state.nextId++;
+    niche.bookings.push({
+      id: bookedId,
+      day: tgt.day,
+      masterId: tgt.masterId,
+      time: tgt.time,
+      client: chat.client,
+      service: tgt.service,
+      price: tgt.price,
+      source: "ai",
+      remind: tgt.day === "tomorrow" ? "Запланировано" : "За 2 часа (авто)"
     });
 
-    state.day = tgt.day;
+    thread.status = "booked";
+    thread.bookingId = bookedId;
+    thread.messages.push({
+      who: "ai",
+      at: nextAt(thread),
+      text: `Готово, запись подтверждена! ${slotText(niche, tgt)}. Напомню за 2 часа до визита.`
+    });
+
     state.justBookedId = bookedId;
     renderAll();
-    showToast(`ИИ-секретарь занял слот ${tgt.time} для ${chat.client} (+${fmtRub(tgt.price)})`);
+    showToast(`${dayLabel(tgt.day)}, ${tgt.time}: ИИ-секретарь записал клиента ${chat.client} (+${fmtRub(tgt.price)})`);
   }
 
   function handleClientMessage() {
@@ -1849,23 +2183,48 @@ textarea:disabled,
 
     const niche = getNiche();
     const chat = niche.chats.find((c) => c.id === state.chatId) || niche.chats[0];
-    chat.messages.push({ who: "client", at: "16:53", text: txt });
-
-    const freeSlot = findFirstFreeSlot(niche, state.day);
-    if (freeSlot) {
-      chat.messages.push({
-        who: "ai",
-        at: "16:53",
-        text: `Проверила расписание: ближайший свободный слот — ${freeSlot.time} у ${getMasterName(niche, freeSlot.masterId)}. Могу закрепить его одним нажатием.`
-      });
-    } else {
-      chat.messages.push({
-        who: "ai",
-        at: "16:53",
-        text: "На сегодня все окна заняты — могу записать на завтра с 10:00 или добавить в лист ожидания."
-      });
+    const low = txt.toLowerCase();
+    const beyond = low.includes("послезавтра");
+    // Дата из фразы переключает общий state.day, чтобы чат и сетка не расходились
+    if (!beyond) {
+      if (/(^|[^а-яё])завтра/.test(low)) state.day = "tomorrow";
+      else if (low.includes("сегодня")) state.day = "today";
     }
-    renderChat(niche);
+
+    const thread = getThread(chat);
+    const at = nextAt(thread);
+    thread.messages.push({ who: "client", at, text: txt });
+
+    const prev = thread.target;
+    const time = parseTime(low);
+    const service = findService(niche, low);
+    let reply;
+    if (beyond) {
+      reply = `Запись открыта на две даты: ${dateText("today")} и ${dateText("tomorrow")}. Напишите удобный день и время.`;
+    } else if (thread.status === "booked" && !service && (!time || time === prev.time)) {
+      reply = `Запись уже подтверждена. ${slotText(niche, prev)}. Для ещё одного визита напишите другое время, например: запиши на 18:00.`;
+    } else {
+      const slot = pickSlot(niche, state.day, time || prev.time, prev.masterId);
+      if (!slot) {
+        reply = `Свободных окон нет: ${dayPhrase(state.day)}. Выберите другую дату.`;
+      } else {
+        thread.status = "pending";
+        thread.bookingId = null;
+        thread.target = {
+          day: state.day,
+          masterId: slot.masterId,
+          time: slot.time,
+          service: service ? service.name : prev.service,
+          price: service ? service.price : prev.price
+        };
+        const lead = time && time !== slot.time
+          ? `На ${time} свободного окна нет, предлагаю ближайшее.`
+          : "Есть свободное окно.";
+        reply = `${lead} ${slotText(niche, thread.target)}. Подтвердите запись кнопкой ниже.`;
+      }
+    }
+    thread.messages.push({ who: "ai", at, text: reply });
+    renderAll();
   }
 
   function findFirstFreeSlot(niche, day) {
@@ -1903,7 +2262,7 @@ textarea:disabled,
         const s = niche.scenarios.find((x) => x.id === chk.getAttribute("data-scen-id"));
         if (!s) return;
         s.active = chk.checked;
-        renderScenarios(niche);
+        chk.nextElementSibling.textContent = s.active ? "Вкл" : "Выкл";
         showToast(`Сценарий «${s.title}» ${s.active ? "включён" : "приостановлен"}`);
       });
     });
@@ -1926,52 +2285,118 @@ textarea:disabled,
       b.addEventListener("click", () => {
         state.recFilter = b.getAttribute("data-rec-filter");
         renderRecords(niche);
+        focusSel("#rec-chips .chip.is-active");
       });
     });
 
+    document.getElementById("rec-title").textContent = `Журнал записей: ${dayPhrase(state.day)}`;
     const totalSum = filtered.reduce((s, b) => s + b.price, 0);
     document.getElementById("rec-sum-label").textContent = `Сумма выборки: ${fmtRub(totalSum)}`;
 
+    if (!filtered.length) {
+      document.getElementById("rec-tbody").innerHTML = `
+        <tr>
+          <td colspan="7" class="empty-cell">
+            <div class="empty-state">
+              <strong>${all.length ? "По этому фильтру записей нет" : `Записей пока нет: ${dayPhrase(state.day)}`}</strong>
+              <span>${all.length
+                ? "Выберите «Все записи», чтобы увидеть остальные визиты этой даты."
+                : "Вернитесь к расписанию и выберите свободное окно или подтвердите запись в чате ИИ-секретаря."}</span>
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
     document.getElementById("rec-tbody").innerHTML = filtered.map((b) => `
       <tr>
-        <td class="num">${b.time}</td>
-        <td><strong>${b.client}</strong></td>
-        <td>${b.service}</td>
-        <td>${getMasterName(niche, b.masterId)}</td>
-        <td><span class="st-badge ${b.source === "ai" ? "st-ai" : "st-adm"}">${b.source === "ai" ? "ИИ-секретарь" : "Администратор"}</span></td>
-        <td><span class="st-badge st-warn">${b.remind}</span></td>
-        <td class="r num"><strong>${fmtRub(b.price)}</strong></td>
+        <td class="num" data-label="Дата и время">${dateText(b.day)}, ${b.time}</td>
+        <td data-label="Клиент"><strong>${esc(b.client)}</strong></td>
+        <td data-label="Услуга">${b.service}</td>
+        <td data-label="Специалист">${getMasterName(niche, b.masterId)}</td>
+        <td data-label="Источник"><span class="st-badge ${b.source === "ai" ? "st-ai" : "st-adm"}">${b.source === "ai" ? "ИИ-секретарь" : "Администратор"}</span></td>
+        <td data-label="Напоминание"><span class="st-badge st-warn">${b.remind}</span></td>
+        <td class="r num" data-label="Сумма"><strong>${fmtRub(b.price)}</strong></td>
       </tr>
     `).join("");
   }
 
   function openCreateDrawer(masterId, time) {
     const niche = getNiche();
-    const fallback = findFirstFreeSlot(niche, state.day) || { masterId: niche.masters[0].id, time: TIMES[0] };
+    const fallback = findFirstFreeSlot(niche, state.day);
+    if (!fallback) {
+      showToast(`Свободных окон нет: ${dayPhrase(state.day)}. Выберите другую дату`);
+      return;
+    }
+    state.returnSel = masterId && time
+      ? `[data-free-master="${masterId}"][data-free-time="${time}"]`
+      : "#btn-new-booking";
     state.drawerMode = "create";
     state.drawerSlot = { masterId: masterId || fallback.masterId, time: time || fallback.time };
     renderDrawer();
   }
 
   function openViewDrawer(bookingId) {
+    if (!getNiche().bookings.some((b) => b.id === bookingId)) return;
+    state.returnSel = `[data-booking-id="${bookingId}"]`;
     state.drawerMode = "view";
     state.drawerBookingId = bookingId;
     renderDrawer();
   }
 
-  function closeDrawer() {
+  function closeDrawer(target) {
+    const wasOpen = Boolean(state.drawerMode);
+    const sel = typeof target === "string" ? target : state.returnSel;
     state.drawerMode = null;
     state.drawerBookingId = null;
     state.drawerSlot = null;
+    state.returnSel = null;
     renderDrawer();
+    if (wasOpen && !(sel && focusSel(sel))) focusSel("#btn-new-booking");
+  }
+
+  function setModal(open) {
+    const dr = document.getElementById("drawer");
+    document.getElementById("drawer-backdrop").classList.toggle("is-open", open);
+    dr.classList.toggle("is-open", open);
+    dr.toggleAttribute("inert", !open);
+    if (open) dr.removeAttribute("aria-hidden");
+    else dr.setAttribute("aria-hidden", "true");
+    document.querySelectorAll(".topbar, .main, .statusline").forEach((el) => el.toggleAttribute("inert", open));
+    document.documentElement.classList.toggle("is-locked", open);
+  }
+
+  function trapFocus(e) {
+    const dr = document.getElementById("drawer");
+    const items = [...dr.querySelectorAll("button, input, select")].filter((el) => !el.disabled);
+    const first = items[0];
+    const last = items[items.length - 1];
+    const cur = document.activeElement;
+    if (!items.includes(cur)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && cur === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && cur === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function timeOptions(niche, masterId, selected) {
+    const free = TIMES.filter((t) => !slotTaken(niche, state.day, masterId, t));
+    const value = free.includes(selected) ? selected : free[0];
+    return (free.length ? "" : `<option value="" selected>Свободных окон нет</option>`) + TIMES.map((t) =>
+      `<option value="${t}"${t === value ? " selected" : ""}${free.includes(t) ? "" : " disabled"}>${t}${free.includes(t) ? "" : " (занято)"}</option>`
+    ).join("");
   }
 
   function renderDrawer() {
-    const bd = document.getElementById("drawer-backdrop");
-    const dr = document.getElementById("drawer");
+    const wasOpen = document.getElementById("drawer").classList.contains("is-open");
     if (!state.drawerMode) {
-      bd.classList.remove("is-open");
-      dr.classList.remove("is-open");
+      setModal(false);
       return;
     }
 
@@ -1980,7 +2405,7 @@ textarea:disabled,
 
     if (state.drawerMode === "create") {
       document.getElementById("dr-title").textContent = "Новая запись в расписание";
-      document.getElementById("dr-sub").textContent = `${state.day === "today" ? "Сегодня, 21 дек" : "Завтра, 22 дек"}`;
+      document.getElementById("dr-sub").textContent = dayLabel(state.day);
       body.innerHTML = `
         <div class="field">
           <label for="f-client">Имя клиента</label>
@@ -1995,7 +2420,7 @@ textarea:disabled,
         <div class="field">
           <label for="f-time">Время слота</label>
           <select id="f-time">
-            ${TIMES.map((t) => `<option value="${t}"${t === state.drawerSlot.time ? " selected" : ""}>${t}</option>`).join("")}
+            ${timeOptions(niche, state.drawerSlot.masterId, state.drawerSlot.time)}
           </select>
         </div>
         <div class="field">
@@ -2010,14 +2435,19 @@ textarea:disabled,
         </div>
       `;
       document.getElementById("btn-cancel-new").addEventListener("click", closeDrawer);
+      document.getElementById("f-master").addEventListener("change", (e) => {
+        const timeSel = document.getElementById("f-time");
+        timeSel.innerHTML = timeOptions(niche, e.target.value, timeSel.value);
+      });
       document.getElementById("btn-save-new").addEventListener("click", () => {
+        if (state.drawerMode !== "create") return;
         const client = document.getElementById("f-client").value.trim() || "Клиент";
         const masterId = document.getElementById("f-master").value;
         const time = document.getElementById("f-time").value;
         const srv = niche.services[Number(document.getElementById("f-service").value)] || niche.services[0];
         const exists = niche.bookings.find((b) => b.day === state.day && b.masterId === masterId && b.time === time);
-        if (exists) {
-          showToast(`Слот ${time} уже занят — выберите другое время`);
+        if (!time || exists) {
+          showToast("Это окно занято, выберите другое время или специалиста");
           return;
         }
         const newId = state.nextId++;
@@ -2033,15 +2463,15 @@ textarea:disabled,
           remind: "За 2 часа (авто)"
         });
         state.justBookedId = newId;
-        closeDrawer();
         renderAll();
-        showToast(`Запись для ${client} на ${time} создана`);
+        closeDrawer(state.returnSel === "#btn-new-booking" ? state.returnSel : `[data-booking-id="${newId}"]`);
+        showToast(`${dayLabel(state.day)}, ${time}: запись для ${client} создана`);
       });
     } else {
       const bk = niche.bookings.find((b) => b.id === state.drawerBookingId);
       if (!bk) return;
       document.getElementById("dr-title").textContent = bk.client;
-      document.getElementById("dr-sub").textContent = `${bk.time} / ${getMasterName(niche, bk.masterId)}`;
+      document.getElementById("dr-sub").textContent = `${dayLabel(bk.day)}, ${bk.time} / ${getMasterName(niche, bk.masterId)}`;
       body.innerHTML = `
         <div class="info-box">
           <div class="info-row"><span class="info-k">Услуга</span><strong>${bk.service}</strong></div>
@@ -2058,18 +2488,30 @@ textarea:disabled,
         bk.remind = "Отправлено сейчас";
         renderAll();
         renderDrawer();
+        focusSel("#btn-ping-remind");
         showToast(`Напоминание отправлено клиенту ${bk.client}`);
       });
       document.getElementById("btn-del-booking").addEventListener("click", () => {
+        if (state.drawerMode !== "view") return;
         niche.bookings = niche.bookings.filter((b) => b.id !== bk.id);
-        closeDrawer();
+        niche.chats.forEach((c) => Object.values(c.threads).forEach((th) => {
+          if (th.bookingId !== bk.id) return;
+          th.status = "pending";
+          th.bookingId = null;
+          th.messages.push({
+            who: "ai",
+            at: nextAt(th),
+            text: `Запись отменена. ${dayLabel(bk.day)}, ${bk.time}: окно снова свободно, его можно забронировать заново.`
+          });
+        }));
         renderAll();
-        showToast(`Запись ${bk.client} (${bk.time}) отменена, окно открыто`);
+        closeDrawer(`[data-free-master="${bk.masterId}"][data-free-time="${bk.time}"]`);
+        showToast(`${dayLabel(bk.day)}, ${bk.time}: запись ${bk.client} отменена, окно открыто`);
       });
     }
 
-    bd.classList.add("is-open");
-    dr.classList.add("is-open");
+    setModal(true);
+    if (!wasOpen) focusSel(state.drawerMode === "create" ? "#f-client" : "#dr-close");
   }
 
   function switchView(v) {
@@ -2118,16 +2560,23 @@ textarea:disabled,
   });
 
   document.getElementById("btn-new-booking").addEventListener("click", () => openCreateDrawer());
-  document.getElementById("btn-back-sched").addEventListener("click", () => switchView("schedule"));
+  ["btn-back-sched", "btn-back-records"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", () => {
+      switchView("schedule");
+      focusSel('.nav-tab[data-view="schedule"]');
+    });
+  });
   document.getElementById("btn-send-client").addEventListener("click", handleClientMessage);
   document.getElementById("chat-input").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleClientMessage();
+    if (e.key === "Enter" && !e.isComposing) handleClientMessage();
   });
 
   document.getElementById("dr-close").addEventListener("click", closeDrawer);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.drawerMode) closeDrawer();
+    if (!state.drawerMode) return;
+    if (e.key === "Escape") closeDrawer();
+    else if (e.key === "Tab") trapFocus(e);
   });
 
   window.__booking = {

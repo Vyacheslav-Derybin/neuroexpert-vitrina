@@ -226,6 +226,7 @@ textarea:disabled,
 
 .topbar-inner {
   min-height: 56px;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1614,6 +1615,110 @@ table.ks-table tbody tr.row-rejected {
   }
 }
 
+/* Навигация, доступность, валидация */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--bar-line);
+  border-radius: var(--r-sm);
+  color: var(--on-bar);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease;
+}
+
+.back-link:hover {
+  background-color: var(--bar-hover);
+}
+
+.table-wrap:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+
+.topbar a:focus-visible,
+.topbar button:focus-visible,
+.topbar select:focus-visible,
+.drawer-head button:focus-visible {
+  outline: 2px solid var(--bar-mark-fg);
+  outline-offset: 2px;
+}
+
+.table-hint {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.row-open {
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-open:hover .fer-code {
+  color: var(--acc);
+  text-decoration: underline;
+}
+
+table.ks-table tbody tr:not([data-row-id]) {
+  cursor: default;
+}
+
+.empty-state .btn-sec {
+  margin-top: 12px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--err-fg);
+  background-color: var(--err-bg);
+}
+
+.field-error {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--err-fg);
+}
+
+.a4-vat {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+
+.brand-sub, .nav-badge, .kpi-sub, .chip-count, .pos-no, .work-sec, .old-qty,
+.formula-note, .st-badge, .a4-stamp, .a4-kpi-lbl, .sign-line, .cmp-lbl, .cmp-sub, .log-meta {
+  font-size: 12px;
+}
+
+@media (max-width: 820px) {
+  .back-link, .nav-tab, .chip, .btn-primary, .btn-sec, .btn-ghost-danger,
+  .obj-select, .search-input, .section-select, .formula-toggle, .field input {
+    min-height: 40px;
+  }
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    position: static;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1635,6 +1740,38 @@ table.ks-table tbody tr.row-rejected {
     border: none !important;
     padding: 0 !important;
     max-width: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  .view-pane {
+    display: none !important;
+  }
+  #view-protocol {
+    display: block !important;
+  }
+  .main, .wrap {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .panel {
+    border: none !important;
+    overflow: visible !important;
+  }
+  .table-wrap {
+    overflow: visible !important;
+  }
+  .a4-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .a4-kpi-row, .a4-signs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .a4-table tr, .a4-signs, .a4-kpi-row {
+    break-inside: avoid;
   }
 }
 </style>
@@ -1643,6 +1780,7 @@ table.ks-table tbody tr.row-rejected {
 
 <header class="topbar">
   <div class="wrap topbar-inner">
+    <a class="back-link" href="/showcase/">← Все прототипы</a>
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
@@ -1704,7 +1842,8 @@ table.ks-table tbody tr.row-rejected {
           </div>
         </div>
 
-        <div class="table-wrap">
+        <p class="table-hint" id="ks2-hint">Все цены и суммы в таблице без НДС. На узком экране таблица прокручивается вбок.</p>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Таблица сверки позиций КС-2" aria-describedby="ks2-hint">
           <table class="ks-table">
             <thead>
               <tr>
@@ -1726,6 +1865,7 @@ table.ks-table tbody tr.row-rejected {
         <div class="table-footer">
           <span id="table-count-label">Показано позиций: 0</span>
           <div class="totals-inline" id="table-totals"></div>
+          <button type="button" class="btn-sec" id="btn-export-csv-ks2">Выгрузить выборку CSV</button>
         </div>
       </div>
     </section>
@@ -1741,14 +1881,15 @@ table.ks-table tbody tr.row-rejected {
           <button type="button" class="btn-sec" id="btn-ks3-to-ks2">Вернуться к позициям КС-2</button>
         </div>
 
-        <div class="table-wrap">
+        <p class="table-hint" id="ks3-hint">Все суммы в таблице без НДС, НДС 20% показан в итогах ниже. На узком экране таблица прокручивается вбок.</p>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Таблица справки КС-3 по разделам сметы" aria-describedby="ks3-hint">
           <table class="ks-table">
             <thead>
               <tr>
                 <th>Раздел сметы</th>
                 <th class="r">Лимит договора, ₽</th>
                 <th class="r">Принято ранее, ₽</th>
-                <th class="r">Текущий акт (к оплате), ₽</th>
+                <th class="r">Текущий акт (к оплате), ₽ без НДС</th>
                 <th class="r">Снято ПТО, ₽</th>
                 <th class="r">С начала работ, ₽</th>
                 <th>Освоение сметы</th>
@@ -1769,6 +1910,7 @@ table.ks-table tbody tr.row-rejected {
           <div>
             <strong>Печатный протокол расхождений и согласования (формат А4)</strong>
             <div class="protocol-sub">Готов к выгрузке в PDF или передаче подрядчику на устранение замечаний</div>
+            <div class="protocol-sub" id="csv-scope"></div>
           </div>
           <div class="protocol-actions">
             <button type="button" class="btn-sec" id="btn-export-csv">Выгрузить реестр CSV</button>
@@ -1798,7 +1940,7 @@ table.ks-table tbody tr.row-rejected {
 </footer>
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Карточка сверки позиции">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-code dr-title" tabindex="-1" inert>
   <div class="drawer-head">
     <div>
       <div class="drawer-code" id="dr-code">ФЕР 00-00-000</div>
@@ -1807,7 +1949,7 @@ table.ks-table tbody tr.row-rejected {
     <button type="button" class="drawer-close" id="dr-close" aria-label="Закрыть карточку">×</button>
   </div>
   <div class="drawer-body" id="dr-body"></div>
-</aside>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2153,6 +2295,7 @@ table.ks-table tbody tr.row-rejected {
 
   for (const proj of state.projects) {
     for (const r of proj.rows) {
+      r.posNo = proj.rows.indexOf(r) + 1;
       r.acceptedQty = r.status === "ok" ? r.actQty : r.estQty;
       r.acceptedPrice = r.status === "ok" ? r.actPrice : r.estPrice;
       r.userComment = "";
@@ -2161,6 +2304,30 @@ table.ks-table tbody tr.row-rejected {
 
   const fmtRub = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
   const fmtNum = (n) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(n);
+  const fmtPct = (n) => n.toFixed(1).replace(".", ",") + "%";
+  const posNum = (r) => String(r.posNo).padStart(2, "0");
+  const posLabel = (r) => `Поз. ${posNum(r)}`;
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  // Единая проверка объёма и цены: верхний предел задаёт смета
+  function checkAmount(raw, limit, unit, isQty) {
+    const s = String(raw).replace(/\s/g, "").replace(",", ".");
+    if (!s) return { error: isQty ? "Укажите принимаемый объём." : "Укажите принимаемую цену." };
+    const n = Number(s);
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) || !Number.isFinite(n)) {
+      return { error: "Введите число, например 60 или 60,5." };
+    }
+    if (n <= 0) {
+      return { error: `${isQty ? "Объём должен быть больше нуля" : "Цена должна быть больше нуля"}. Чтобы снять позицию целиком, отклоните её.` };
+    }
+    if (n > limit) {
+      return { error: `${isQty ? "Объём выше сметного" : "Цена выше сметной"} (${fmtNum(limit)} ${unit}). Без допсоглашения фиксация недоступна.` };
+    }
+    if (Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) {
+      return { error: "Не больше двух знаков после запятой." };
+    }
+    return { value: n, error: "" };
+  }
 
   function getProject() {
     return state.projects.find((p) => p.id === state.projectId) || state.projects[0];
@@ -2215,6 +2382,8 @@ table.ks-table tbody tr.row-rejected {
     const cumulative = prevTotal + acceptedTotal;
     const masteryPct = Math.min(100, (cumulative / proj.contractLimit) * 100);
     const totalRemoved = Math.max(0, claimedTotal - acceptedTotal);
+    const vat = Math.round(acceptedTotal * 0.2);
+    const withVat = acceptedTotal + vat;
 
     return {
       estTotal,
@@ -2226,6 +2395,8 @@ table.ks-table tbody tr.row-rejected {
       okCount,
       prevTotal,
       cumulative,
+      vat,
+      withVat,
       masteryPct
     };
   }
@@ -2277,33 +2448,33 @@ table.ks-table tbody tr.row-rejected {
 
     grid.innerHTML = `
       <button type="button" class="kpi-card${activeAll ? " is-active" : ""}" data-kpi="all">
-        <span class="kpi-label">По смете (текущий этап)</span>
+        <span class="kpi-label">По смете (текущий этап), без НДС</span>
         <span class="kpi-val">${fmtRub(sum.estTotal)}</span>
         <span class="kpi-sub">${proj.rows.length} позиций в ведомости</span>
       </button>
       <button type="button" class="kpi-card" data-kpi="all">
-        <span class="kpi-label">Заявлено подрядчиком</span>
+        <span class="kpi-label">Заявлено подрядчиком, без НДС</span>
         <span class="kpi-val">${fmtRub(sum.claimedTotal)}</span>
         <span class="kpi-sub">Входящий акт КС-2</span>
       </button>
       <button type="button" class="kpi-card ${sum.issueCount > 0 ? "is-alert" : "is-ok"}${activeIssues ? " is-active" : ""}" data-kpi="issues">
-        <span class="kpi-label">Расхождения / снятие</span>
+        <span class="kpi-label">Расхождения / снятие, без НДС</span>
         <span class="kpi-val">${sum.totalRemoved > 0 ? "+" + fmtRub(sum.totalRemoved) : "0 ₽"}</span>
         <span class="kpi-sub">${sum.issueCount > 0 ? `Требуют правки: ${sum.issueCount} поз.` : `Все замечания отработаны (${sum.fixedCount})`}</span>
       </button>
       <button type="button" class="kpi-card is-ok${activeOk ? " is-active" : ""}" data-kpi="ok_fixed">
-        <span class="kpi-label">К оплате по КС-3</span>
+        <span class="kpi-label">К оплате по КС-3, без НДС</span>
         <span class="kpi-val">${fmtRub(sum.acceptedTotal)}</span>
-        <span class="kpi-sub">Экономия проверки: ${fmtRub(sum.totalRemoved)}</span>
+        <span class="kpi-sub">С НДС 20%: ${fmtRub(sum.withVat)}</span>
       </button>
       <button type="button" class="kpi-card" data-kpi="ks3">
-        <span class="kpi-label">Освоение договора <span class="tab-num">${sum.masteryPct.toFixed(1)}%</span></span>
+        <span class="kpi-label">Освоение договора, без НДС <span class="tab-num">${fmtPct(sum.masteryPct)}</span></span>
         <span class="kpi-val">${fmtRub(sum.cumulative)}</span>
         <span class="kpi-bar"><span class="kpi-bar-fill" style="transform:scaleX(${scaleX})"></span></span>
       </button>
     `;
 
-    grid.querySelectorAll("[data-kpi]").forEach((btn) => {
+    grid.querySelectorAll("[data-kpi]").forEach((btn, i) => {
       btn.addEventListener("click", () => {
         const mode = btn.getAttribute("data-kpi");
         if (mode === "ks3") {
@@ -2312,6 +2483,7 @@ table.ks-table tbody tr.row-rejected {
           state.filter = mode;
           switchView("ks2");
         }
+        grid.querySelectorAll("[data-kpi]")[i].focus();
       });
     });
   }
@@ -2346,6 +2518,7 @@ table.ks-table tbody tr.row-rejected {
       b.addEventListener("click", () => {
         state.filter = b.getAttribute("data-filter");
         renderAll();
+        chips.querySelector(".chip.is-active").focus();
       });
     });
 
@@ -2371,14 +2544,25 @@ table.ks-table tbody tr.row-rejected {
     });
   }
 
+  function resetFilters() {
+    state.filter = "all";
+    state.section = "all";
+    state.search = "";
+    const input = document.getElementById("search-input");
+    input.value = "";
+    renderAll();
+    input.focus();
+  }
+
   function renderKS2Table(proj) {
     const rows = getFilteredRows(proj);
     const tbody = document.getElementById("ks2-tbody");
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="9" class="empty-state">По выбранным фильтрам позиций нет. Сбросьте фильтр или выберите «Все позиции».</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" class="empty-state">По выбранным фильтрам и поиску позиций нет.<br><button type="button" class="btn-sec" id="btn-reset-filters">Сбросить фильтры и поиск</button></td></tr>`;
+      document.getElementById("btn-reset-filters").addEventListener("click", resetFilters);
     } else {
-      tbody.innerHTML = rows.map((r, idx) => {
+      tbody.innerHTML = rows.map((r) => {
         const c = rowCalcs(r);
         const sm = statusMeta(r.status);
         const selCls = state.drawerRowId === r.id ? " row-selected" : "";
@@ -2411,10 +2595,10 @@ table.ks-table tbody tr.row-rejected {
         return `
           <tr class="${sm.rowCls}${selCls}" data-row-id="${r.id}">
             <td>
-              <div class="code-cell">
-                <span class="pos-no">Поз. ${String(idx + 1).padStart(2, "0")}</span>
+              <button type="button" class="code-cell row-open" data-open-row="${r.id}" aria-haspopup="dialog" aria-label="${posLabel(r)} ${r.code}, открыть карточку">
+                <span class="pos-no">${posLabel(r)}</span>
                 <span class="fer-code">${r.code}</span>
-              </div>
+              </button>
             </td>
             <td>
               <div class="work-title">${r.name}</div>
@@ -2444,14 +2628,15 @@ table.ks-table tbody tr.row-rejected {
     const visClaimed = rows.reduce((s, r) => s + rowCalcs(r).claimedSum, 0);
     const visAccepted = rows.reduce((s, r) => s + rowCalcs(r).acceptedSum, 0);
     document.getElementById("table-count-label").textContent = `Показано позиций: ${rows.length} из ${proj.rows.length}`;
+    document.getElementById("csv-scope").textContent = `В CSV попадёт текущая выборка КС-2: ${rows.length} из ${proj.rows.length} поз. Протокол А4 всегда включает все замечания.`;
     document.getElementById("table-totals").innerHTML = `
-      <span>По выборке заявлено: <strong>${fmtRub(visClaimed)}</strong></span>
-      <span>К принятию: <strong>${fmtRub(visAccepted)}</strong></span>
+      <span>По выборке заявлено, без НДС: <strong>${fmtRub(visClaimed)}</strong></span>
+      <span>К принятию, без НДС: <strong>${fmtRub(visAccepted)}</strong></span>
     `;
   }
 
   function renderKS3(proj, sum) {
-    document.getElementById("ks3-submeta").textContent = `${proj.name} — ${proj.contract}, период ${proj.period}`;
+    document.getElementById("ks3-submeta").textContent = `${proj.name}, ${proj.contract}, период ${proj.period}`;
     const sections = Object.keys(proj.sectionsLimit);
     const tbody = document.getElementById("ks3-tbody");
 
@@ -2467,7 +2652,7 @@ table.ks-table tbody tr.row-rejected {
 
       return `
         <tr>
-          <td><strong>${sec}</strong><div class="work-sec">${secRows.length} поз. в текущем акте</div></td>
+          <td><strong>${sec}</strong><div class="work-sec">${secRows.length} поз. в текущем акте${secRows.length ? `: № ${secRows.map(posNum).join(", ")}` : ""}</div></td>
           <td class="r num">${fmtRub(limit)}</td>
           <td class="r num">${fmtRub(prev)}</td>
           <td class="r num"><strong>${fmtRub(curAccepted)}</strong></td>
@@ -2476,15 +2661,14 @@ table.ks-table tbody tr.row-rejected {
           <td class="prog-cell">
             <div class="prog-row">
               <div class="prog-track"><div class="prog-fill${pct >= 80 ? " is-high" : ""}" style="width:${pct.toFixed(1)}%"></div></div>
-              <span class="num prog-pct">${pct.toFixed(1)}%</span>
+              <span class="num prog-pct">${fmtPct(pct)}</span>
             </div>
           </td>
         </tr>
       `;
     }).join("");
 
-    const vat = Math.round(sum.acceptedTotal * 0.20);
-    const withVat = sum.acceptedTotal + vat;
+    const { vat, withVat } = sum;
 
     document.getElementById("ks3-summary").innerHTML = `
       <div class="ks3-box">
@@ -2513,9 +2697,9 @@ table.ks-table tbody tr.row-rejected {
           const diff = c.claimedSum - c.acceptedSum;
           return `
             <tr>
-              <td class="num">${i + 1}</td>
+              <td class="num">${posNum(r)}</td>
               <td class="num">${r.code}</td>
-              <td><strong>${r.name}</strong><div class="a4-note">${r.userComment || r.note}</div></td>
+              <td><strong>${r.name}</strong><div class="a4-note">${esc(r.userComment || r.note)}</div></td>
               <td class="r num">${fmtRub(c.claimedSum)}</td>
               <td class="r num">${fmtRub(c.acceptedSum)}</td>
               <td class="r num"><strong>${diff > 0 ? "−" + fmtRub(diff) : "0 ₽"}</strong></td>
@@ -2549,11 +2733,11 @@ table.ks-table tbody tr.row-rejected {
 
       <div class="a4-kpi-row">
         <div class="a4-kpi">
-          <div class="a4-kpi-lbl">Заявлено подрядчиком в КС-2</div>
+          <div class="a4-kpi-lbl">Заявлено подрядчиком в КС-2 (без НДС)</div>
           <div class="a4-kpi-num">${fmtRub(sum.claimedTotal)}</div>
         </div>
         <div class="a4-kpi is-save">
-          <div class="a4-kpi-lbl">Снято по результатам сверки ПТО</div>
+          <div class="a4-kpi-lbl">Снято по результатам сверки ПТО (без НДС)</div>
           <div class="a4-kpi-num">−${fmtRub(sum.totalRemoved)}</div>
         </div>
         <div class="a4-kpi">
@@ -2562,10 +2746,13 @@ table.ks-table tbody tr.row-rejected {
         </div>
       </div>
 
+      <p class="a4-vat">НДС 20% по проверенному объёму: <strong class="num">${fmtRub(sum.vat)}</strong>. К оплате по КС-3 с НДС 20%: <strong class="num">${fmtRub(sum.withVat)}</strong>. Суммы в таблице ниже указаны без НДС.</p>
+
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Таблица замечаний протокола">
       <table class="a4-table">
         <thead>
           <tr>
-            <th>№</th>
+            <th>№ поз.</th>
             <th>Шифр</th>
             <th>Наименование позиции и суть замечания ПТО</th>
             <th class="r">Заявлено</th>
@@ -2576,6 +2763,7 @@ table.ks-table tbody tr.row-rejected {
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
+      </div>
 
       <div class="a4-signs">
         <div>
@@ -2594,12 +2782,23 @@ table.ks-table tbody tr.row-rejected {
     `;
   }
 
+  function setModal(open) {
+    document.querySelectorAll(".topbar, .main, .statusline").forEach((el) => { el.inert = open; });
+    document.getElementById("drawer").inert = !open;
+  }
+
+  function focusDrawer() {
+    if (state.drawerRowId == null) return;
+    document.getElementById("dr-close").focus({ preventScroll: true });
+  }
+
   function renderDrawer() {
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("drawer");
     if (state.drawerRowId == null) {
       backdrop.classList.remove("is-open");
       drawer.classList.remove("is-open");
+      setModal(false);
       return;
     }
 
@@ -2609,7 +2808,7 @@ table.ks-table tbody tr.row-rejected {
 
     const c = rowCalcs(r);
     const sm = statusMeta(r.status);
-    document.getElementById("dr-code").textContent = `${r.code} / ${r.section}`;
+    document.getElementById("dr-code").textContent = `${posLabel(r)} / ${r.code} / ${r.section}`;
     document.getElementById("dr-title").textContent = r.name;
 
     let bannerCls = "issue-banner";
@@ -2631,12 +2830,12 @@ table.ks-table tbody tr.row-rejected {
 
       <div class="compare-grid">
         <div class="cmp-card">
-          <div class="cmp-lbl">По смете (норматив)</div>
+          <div class="cmp-lbl">По смете (норматив), без НДС</div>
           <div class="cmp-val">${fmtRub(c.estSum)}</div>
           <div class="cmp-sub num">${fmtNum(r.estQty)} ${r.unit} × ${fmtNum(r.estPrice)} ₽</div>
         </div>
         <div class="cmp-card">
-          <div class="cmp-lbl">Заявлено в акте КС-2</div>
+          <div class="cmp-lbl">Заявлено в акте КС-2, без НДС</div>
           <div class="cmp-val">${fmtRub(c.claimedSum)}</div>
           <div class="cmp-sub num">${fmtNum(r.actQty)} ${r.unit} × ${fmtNum(r.actPrice)} ₽</div>
         </div>
@@ -2651,27 +2850,29 @@ table.ks-table tbody tr.row-rejected {
         <div class="form-grid">
           <div class="field">
             <label for="inp-qty">Принимаемый объём (${r.unit})</label>
-            <input type="number" step="0.1" id="inp-qty" value="${initQty}">
+            <input type="text" inputmode="decimal" autocomplete="off" id="inp-qty" value="${initQty}" aria-describedby="err-qty">
+            <div class="field-error" id="err-qty" aria-live="polite"></div>
           </div>
           <div class="field">
-            <label for="inp-price">Принимаемая цена (₽)</label>
-            <input type="number" step="10" id="inp-price" value="${initPrice}">
+            <label for="inp-price">Принимаемая цена (₽ без НДС)</label>
+            <input type="text" inputmode="decimal" autocomplete="off" id="inp-price" value="${initPrice}" aria-describedby="err-price">
+            <div class="field-error" id="err-price" aria-live="polite"></div>
           </div>
         </div>
 
         <div class="field">
           <label for="inp-comment">Комментарий в протокол замечаний</label>
-          <textarea id="inp-comment" placeholder="Укажите основание правки для подрядчика…">${r.userComment || ""}</textarea>
+          <textarea id="inp-comment" placeholder="Укажите основание правки для подрядчика…">${esc(r.userComment || "")}</textarea>
         </div>
 
         <div class="preview-calc">
-          <span>Итог после правки:</span>
+          <span>Итог после правки, без НДС:</span>
           <strong class="num" id="calc-preview-val">${fmtRub(initQty * initPrice)}</strong>
         </div>
 
         <div class="drawer-actions">
           <button type="button" class="btn-primary" id="btn-apply-fix">Зафиксировать правку</button>
-          <button type="button" class="btn-ghost-danger" id="btn-reject-row">Отклонить позицию</button>
+          <button type="button" class="btn-ghost-danger" id="btn-reject-row"${r.status === "rejected" ? " disabled" : ""}>${r.status === "rejected" ? "Позиция отклонена" : "Отклонить позицию"}</button>
         </div>
       </div>
 
@@ -2681,7 +2882,7 @@ table.ks-table tbody tr.row-rejected {
           ${r.logs.map((l) => `
             <div class="log-item">
               <div class="log-meta">${l.at} / ${l.who}</div>
-              <div>${l.text}</div>
+              <div>${esc(l.text)}</div>
             </div>
           `).join("")}
         </div>
@@ -2691,13 +2892,24 @@ table.ks-table tbody tr.row-rejected {
     const qtyEl = document.getElementById("inp-qty");
     const priceEl = document.getElementById("inp-price");
     const previewEl = document.getElementById("calc-preview-val");
+    const showFieldState = (input, errId, res) => {
+      input.setAttribute("aria-invalid", res.error ? "true" : "false");
+      const errEl = document.getElementById(errId);
+      if (errEl.textContent !== res.error) errEl.textContent = res.error;
+    };
     const updatePreview = () => {
-      const q = Math.max(0, Number(qtyEl.value) || 0);
-      const p = Math.max(0, Number(priceEl.value) || 0);
-      previewEl.textContent = fmtRub(q * p);
+      const q = checkAmount(qtyEl.value, r.estQty, r.unit, true);
+      const p = checkAmount(priceEl.value, r.estPrice, "₽", false);
+      showFieldState(qtyEl, "err-qty", q);
+      showFieldState(priceEl, "err-price", p);
+      const valid = !q.error && !p.error;
+      document.getElementById("btn-apply-fix").disabled = !valid;
+      previewEl.textContent = valid ? fmtRub(q.value * p.value) : "Проверьте поля";
+      return valid ? { q: q.value, p: p.value } : null;
     };
     qtyEl.addEventListener("input", updatePreview);
     priceEl.addEventListener("input", updatePreview);
+    updatePreview();
 
     document.getElementById("btn-fit-norm").addEventListener("click", () => {
       qtyEl.value = r.estQty;
@@ -2710,8 +2922,9 @@ table.ks-table tbody tr.row-rejected {
     });
 
     document.getElementById("btn-apply-fix").addEventListener("click", () => {
-      const q = Math.max(0, Number(qtyEl.value) || 0);
-      const p = Math.max(0, Number(priceEl.value) || 0);
+      const checked = updatePreview();
+      if (!checked) return;
+      const { q, p } = checked;
       const cm = document.getElementById("inp-comment").value.trim();
       applyFix(r.id, q, p, cm || `Утверждено ПТО: ${fmtNum(q)} ${r.unit} × ${fmtNum(p)} ₽.`);
     });
@@ -2723,12 +2936,18 @@ table.ks-table tbody tr.row-rejected {
 
     backdrop.classList.add("is-open");
     drawer.classList.add("is-open");
+    setModal(true);
   }
 
   function applyFix(rowId, qty, price, comment) {
     const proj = getProject();
     const r = proj.rows.find((x) => x.id === rowId);
     if (!r) return;
+    const error = checkAmount(qty, r.estQty, r.unit, true).error || checkAmount(price, r.estPrice, "₽", false).error;
+    if (error) {
+      showToast(`Правка не зафиксирована. ${error}`);
+      return;
+    }
     r.acceptedQty = qty;
     r.acceptedPrice = price;
     r.userComment = comment;
@@ -2742,7 +2961,8 @@ table.ks-table tbody tr.row-rejected {
     });
     renderAll();
     renderDrawer();
-    showToast(`Позиция ${r.code} скорректирована — снято ${fmtRub(saved)}`);
+    focusDrawer();
+    showToast(`${posLabel(r)} (${r.code}) скорректирована, снято ${fmtRub(saved)} без НДС`);
   }
 
   function rejectRow(rowId, comment) {
@@ -2760,19 +2980,26 @@ table.ks-table tbody tr.row-rejected {
     });
     renderAll();
     renderDrawer();
-    showToast(`Позиция ${r.code} отклонена и перенесена в протокол`);
+    focusDrawer();
+    showToast(`${posLabel(r)} (${r.code}) отклонена и перенесена в протокол`);
   }
 
   function openDrawer(rowId) {
     state.drawerRowId = rowId;
     renderAll();
     renderDrawer();
+    focusDrawer();
   }
 
   function closeDrawer() {
+    const rowId = state.drawerRowId;
+    if (rowId == null) return;
     state.drawerRowId = null;
     renderDrawer();
     renderKS2Table(getProject());
+    // Если после правки строка ушла из фильтра, фокус получает активный фильтр
+    const back = document.querySelector(`[data-open-row="${rowId}"]`) || document.querySelector(".chip.is-active");
+    if (back) back.focus();
   }
 
   function switchView(viewName) {
@@ -2788,30 +3015,36 @@ table.ks-table tbody tr.row-rejected {
 
   function exportCSV() {
     const proj = getProject();
-    const header = ["Шифр", "Раздел", "Наименование", "Ед.", "Смета объём", "Акт объём", "Цена ед.", "Заявлено ₽", "К оплате ₽", "Статус"];
+    const rows = getFilteredRows(proj);
+    if (!rows.length) {
+      showToast("В выборке нет позиций. Сбросьте фильтры КС-2 и повторите выгрузку.");
+      return;
+    }
+    const csvNum = (n) => String(n).replace(".", ",");
+    const header = ["№ / Шифр", "Раздел", "Наименование", "Ед.", "Смета объём", "Акт объём", "Цена ед.", "Заявлено ₽ без НДС", "К оплате ₽ без НДС", "Статус"];
     const lines = [header.join(";")];
-    for (const r of proj.rows) {
+    for (const r of rows) {
       const c = rowCalcs(r);
       lines.push([
-        r.code,
+        `${posLabel(r)} / ${r.code}`,
         r.section,
         `"${r.name.replace(/"/g, '""')}"`,
         r.unit,
-        r.estQty,
-        r.actQty,
-        r.actPrice,
+        csvNum(r.estQty),
+        csvNum(r.actQty),
+        csvNum(r.actPrice),
         c.claimedSum,
         c.acceptedSum,
-        statusMeta(r.status).label
+        statusMeta(r.status).label + (r.status === "fixed" ? `: ${csvNum(r.acceptedQty)} × ${csvNum(r.acceptedPrice)} ₽` : "")
       ].join(";"));
     }
-    const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `ks2_protocol_${proj.id}.csv`;
     a.click();
-    URL.revokeObjectURL(a.href);
-    showToast(`Реестр сверки выгружен (ks2_protocol_${proj.id}.csv)`);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast(`Выгружено позиций: ${rows.length} из ${proj.rows.length} (ks2_protocol_${proj.id}.csv)`);
   }
 
   function renderAll() {
@@ -2869,18 +3102,43 @@ table.ks-table tbody tr.row-rejected {
   document.getElementById("dr-close").addEventListener("click", closeDrawer);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.drawerRowId != null) closeDrawer();
+    if (state.drawerRowId == null) return;
+    if (e.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const drawer = document.getElementById("drawer");
+    const items = [...drawer.querySelectorAll("button, input, textarea")].filter((el) => !el.disabled);
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    const outside = !items.includes(active);
+    if (e.shiftKey && (active === first || outside)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (active === last || outside)) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+  document.getElementById("btn-export-csv-ks2").addEventListener("click", exportCSV);
   document.getElementById("btn-print-a4").addEventListener("click", () => {
-    showToast("Подготовка печатной формы А4…");
-    window.print();
+    try {
+      window.print();
+      showToast("Протокол А4 передан в окно печати браузера");
+    } catch (err) {
+      showToast("Печать недоступна в этом браузере. Откройте файл в другом браузере.");
+    }
   });
 
   window.__pto = {
     selectProject: (id) => {
       state.projectId = id;
+      state.search = "";
+      document.getElementById("search-input").value = "";
       state.section = "all";
       state.filter = "all";
       closeDrawer();
