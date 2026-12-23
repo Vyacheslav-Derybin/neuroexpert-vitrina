@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель снабженца / Сверка КП и комплектации</title>
+<meta name="description" content="Демо-прототип панели снабженца: заявки из 1С, КП поставщиков из закрытой папки, локальная сверка отличий комплектации и черновик выбора поставщика для Google Sheets.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1e2320">
+<style>
+/* Hallmark · genre: industrial-flow · idea: Procurement control panel that turns 1C requests and closed-folder quotes into one supplier comparison sheet with local model checks and a human decision · posture: crisp · nav: slate-bar · footer: console-statusline · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · architectural stone (#ecefe9) with slate header (#182024) and single ochre accent (#a34b08); live supplier rows with spec-difference highlighting, total-with-purchase recalculation, and Google Sheets export proof */
+
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2"); }
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --bg: #f2efe7;
+  --surface: #fbf9f4;
+  --surface-alt: #e7e3d8;
+  --bar: #1e2320;
+  --on-bar: #f4f5f1;
+  --on-bar-muted: #b6b9ae;
+  --ink: #1b1f1d;
+  --ink-2: #3d4641;
+  --muted: #5b655e;
+  --line: #d9d2c3;
+  --line-strong: #b4ac99;
+  --acc: #9a4a0b;
+  --acc-hover: #7e3b08;
+  --acc-soft: #f8ecdc;
+  --acc-bd: #e9c8a0;
+  --ok-bg: #e8f2e6;
+  --ok-fg: #1f5a34;
+  --ok-bd: #b8d8bf;
+  --warn-bg: #f8eedb;
+  --warn-fg: #7a4a09;
+  --warn-bd: #e6cc9c;
+  --err-bg: #fbe9e6;
+  --err-fg: #941d17;
+  --err-bd: #edb9b4;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --shadow-toast: 0 10px 28px rgba(27, 31, 29, 0.28);
+  --fade-end: rgba(251, 249, 244, 0);
+  --font-display: "Unbounded", "Onest", sans-serif;
+  --font-body: "Onest", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; background-color: var(--bg); color: var(--ink); }
+body { margin: 0; overflow-x: clip; width: 100%; min-height: 100vh; display: flex; flex-direction: column; background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.48; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+button:disabled, [aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 20px; }
+
+.topbar { background-color: var(--bar); color: var(--on-bar); border-bottom: 2px solid var(--acc); }
+.topbar-inner { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; flex-wrap: wrap; }
+.brand-name { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
+.brand-sub { font-size: 12px; color: var(--on-bar-muted); }
+.topbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn-primary { min-height: 36px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--acc); background-color: var(--acc); color: var(--surface); font-family: var(--font-body); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; }
+.btn-primary:hover { background-color: var(--acc-hover); border-color: var(--acc-hover); }
+.btn-primary:active { opacity: 0.9; }
+.btn-primary[aria-pressed="true"] { background-color: var(--surface); color: var(--acc-hover); border-color: var(--acc-bd); }
+.btn-ghost { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--on-bar-muted); color: var(--on-bar); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color 0.16s ease, background-color 0.16s ease; }
+.btn-ghost:hover { border-color: var(--on-bar); background-color: var(--bar); }
+
+.main { flex: 1 0 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.intro { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
+.intro-copy { max-width: 840px; }
+.intro h1 { font-family: var(--font-display); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.22; font-weight: 700; margin-bottom: 8px; }
+.intro-lead { font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 72ch; }
+
+.flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.step-card {
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.step-card.is-local { border-color: var(--acc-bd); background-color: var(--acc-soft); }
+.step-no { font-size: 11.5px; font-weight: 700; color: var(--acc); }
+.step-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.step-desc { font-size: 12.5px; color: var(--ink-2); }
+
+.panel { background-color: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.panel-head { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-title { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
+.panel-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.panel-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background-color: var(--surface-alt); }
+.summary-item { padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
+.summary-item:last-child { border-right: 0; }
+.summary-label { font-size: 11.5px; color: var(--muted); }
+.summary-value { font-family: var(--font-mono); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.scroll-hint { display: none; }
+.tbl-shell { position: relative; }
+.tbl-wrap { width: 100%; overflow-x: auto; }
+.tbl-wrap:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px; background-color: var(--surface); color: var(--ink-2); font-size: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr { transition: background-color 0.16s ease; }
+tbody tr[data-diff="1"].is-diff { background-color: var(--warn-bg); }
+tbody tr.is-picked { box-shadow: inset 3px 0 0 var(--acc); }
+th.r, td.r { text-align: right; white-space: nowrap; }
+.cell-sub { font-size: 12px; color: var(--muted); }
+.badge { display: inline-flex; padding: 4px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.b-ok { background-color: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+.b-warn { background-color: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+.b-err { background-color: var(--err-bg); color: var(--err-fg); border-color: var(--err-bd); }
+.pick { min-height: 40px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background-color: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: border-color 0.16s ease, background-color 0.16s ease; }
+.pick:hover { border-color: var(--acc); background-color: var(--acc-soft); }
+.pick[aria-pressed="true"] { background-color: var(--acc); border-color: var(--acc); color: var(--surface); }
+.draft-box { padding: 16px; background-color: var(--acc-soft); border-top: 1px solid var(--acc-bd); font-size: 13px; color: var(--ink); display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 8px 24px; align-items: start; }
+.draft-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.draft-box p { line-height: 1.5; max-width: 72ch; }
+
+.statusline { background-color: var(--surface); color: var(--muted); border-top: 1px solid var(--line); padding: 8px 0; font-size: 12px; }
+.statusline-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.status-group { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: min(560px, calc(100vw - 24px)); padding: 12px 16px; border-radius: var(--r-md); background-color: var(--bar); color: var(--on-bar); font-size: 13px; line-height: 1.4; box-shadow: var(--shadow-toast); z-index: 20; }
+.toast[hidden] { display: none; }
+
+@media (max-width: 980px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .summary { grid-template-columns: 1fr; } .summary-item { border-right: 0; border-bottom: 1px solid var(--line); } .summary-item:last-child { border-bottom: 0; } .draft-box { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .wrap { padding-inline: 12px; }
+  .flow-grid { grid-template-columns: 1fr; }
+  .intro { gap: 8px; }
+  .topbar-actions { gap: 8px; }
+  .btn-ghost, .btn-primary { min-height: 40px; }
+  .scroll-hint { display: block; padding: 8px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); border-bottom: 1px solid var(--line); background-color: var(--surface); }
+  .tbl-shell::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 24px; background: linear-gradient(to left, var(--surface), var(--fade-end)); pointer-events: none; transition: opacity 0.16s ease; }
+  .tbl-shell.is-end::after { opacity: 0; }
+  th, td { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div>
+      <div class="brand-name">Панель снабженца</div>
+      <div class="brand-sub">1С (заявки) и Яндекс Диск (КП) → локальная модель → Google Sheets</div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-ghost" href="/showcase/">Все прототипы</a>
+      <button type="button" class="btn-primary" id="btn-toggle-diff" aria-pressed="false">Показать отличия</button>
+    </div>
+  </div>
+</header>
+
+<main class="main wrap">
+  <section class="intro" aria-labelledby="page-title">
+    <div class="intro-copy">
+      <h1 id="page-title">Сверка коммерческих предложений и комплектации до выбора поставщика</h1>
+      <p class="intro-lead">Заявки отдела закупок из 1С и КП поставщиков из закрытой папки сводятся в одну таблицу. Локальная модель находит скрытые отличия комплектации, считает итог с дозакупкой и оставляет финальное решение снабженцу.</p>
+    </div>
+  </section>
+
+  <section class="flow-grid" aria-label="Схема потока данных">
+    <article class="step-card">
+      <div class="step-no">Шаг 01 / 1С</div>
+      <h2 class="step-title">Заявки и номенклатура</h2>
+      <p class="step-desc">Забираем заявки отделов, артикулы, количество и обязательную комплектацию через HTTP/OData или выгрузку 1С.</p>
+    </article>
+    <article class="step-card">
+      <div class="step-no">Шаг 02 / Яндекс Диск</div>
+      <h2 class="step-title">КП поставщиков в закрытой папке</h2>
+      <p class="step-desc">Читаем Excel, PDF и Word по API Яндекс Диска, извлекаем цены, сроки поставки, НДС и состав предложения.</p>
+    </article>
+    <article class="step-card is-local">
+      <div class="step-no">Шаг 03 / Ollama, локально</div>
+      <h2 class="step-title">Сверка внутри контура</h2>
+      <p class="step-desc">Локальная модель сопоставляет позиции с 1С, находит отличия в комплектации и формирует черновик выбора. Данные не уходят во внешние ИИ.</p>
+    </article>
+    <article class="step-card">
+      <div class="step-no">Шаг 04 / Google Sheets</div>
+      <h2 class="step-title">Сравнительная таблица</h2>
+      <p class="step-desc">Отдел закупок получает сводку с подсветкой рисков и обоснованием. Утверждение поставщика остаётся за человеком.</p>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="table-title">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="table-title">Сравнительная таблица закупок · заявка 1С № 418-З</h2>
+        <p class="panel-sub">Позиция: компрессор винтовой 15 кВт с осушителем и ресивером 500 л, 2 шт.</p>
+      </div>
+      <div class="panel-tools">
+        <button type="button" class="pick" id="btn-export">Выгрузить сводку в Google Sheets</button>
+        <span class="badge b-ok">Финальное решение за снабженцем</span>
+      </div>
+    </div>
+
+    <div class="summary" aria-label="Сводка по предложениям">
+      <div class="summary-item">
+        <span class="summary-label">Минимум по цене</span>
+        <span class="summary-value" id="sum-min">785 000 ₽ · без осушителя</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Полная комплектация</span>
+        <span class="summary-value" id="sum-full">842 000 ₽ · 7 дней</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Выбор снабженца</span>
+        <span class="summary-value" id="sum-pick">пока не утверждён</span>
+      </div>
+    </div>
+
+    <p class="scroll-hint" id="table-hint">Сравнительная таблица шире экрана: прокрутите её вправо, чтобы увидеть все колонки.</p>
+    <div class="tbl-shell">
+      <div class="tbl-wrap" role="region" aria-label="Сравнительная таблица поставщиков" aria-describedby="table-hint" tabindex="0">
+        <table>
+        <thead>
+          <tr>
+            <th scope="col">Поставщик и файл КП</th>
+            <th scope="col" class="r">Цена с НДС</th>
+            <th scope="col" class="r">Срок</th>
+            <th scope="col">Отличия в комплектации, которые нашла модель</th>
+            <th scope="col">Черновик оценки</th>
+            <th scope="col">Решение</th>
+          </tr>
+        </thead>
+        <tbody id="sup-tbody">
+          <tr data-diff="0" data-supplier="promteh" data-total="842000">
+            <td><strong>ООО «ПромТехСнаб» (демо)</strong><div class="cell-sub">KP_PromTeh_12.pdf</div></td>
+            <td class="r num"><strong>842 000 ₽</strong></td>
+            <td class="r num">7 дн.</td>
+            <td>Полное соответствие заявке 1С: осушитель, ресивер 500 л и комплект фильтров включены.</td>
+            <td><span class="badge b-ok">Рекомендован №1</span></td>
+            <td><button type="button" class="pick" data-pick="promteh" aria-pressed="false">Утвердить</button></td>
+          </tr>
+          <tr data-diff="1" data-supplier="energo" data-total="879000">
+            <td><strong>ТД «ЭнергоМаш» (демо)</strong><div class="cell-sub">KP_Energo_v2.xlsx</div></td>
+            <td class="r num">785 000 ₽</td>
+            <td class="r num">10 дн.</td>
+            <td><strong>Внимание:</strong> цена ниже на 57 000 ₽, но в КП отсутствует осушитель воздуха, его придётся докупать за 94 000 ₽.</td>
+            <td><span class="badge b-err">Неполная комплектация</span></td>
+            <td><button type="button" class="pick" data-pick="energo" aria-pressed="false">Утвердить</button></td>
+          </tr>
+          <tr data-diff="1" data-supplier="industry" data-total="896000">
+            <td><strong>ООО «Индустрия-Плюс» (демо)</strong><div class="cell-sub">Offer_IndPlus.docx</div></td>
+            <td class="r num">896 000 ₽</td>
+            <td class="r num">14 дн.</td>
+            <td>Комплектация полная, но ресивер 300 л вместо 500 л и срок поставки вдвое дольше.</td>
+            <td><span class="badge b-warn">Замена ресивера, дороже</span></td>
+            <td><button type="button" class="pick" data-pick="industry" aria-pressed="false">Утвердить</button></td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="draft-box" aria-live="polite">
+      <div class="draft-head">
+        <strong>Черновик выбора (Ollama)</strong>
+        <span class="badge b-ok" id="draft-status">Ожидает решения снабженца</span>
+      </div>
+      <p id="draft-text">При внешне низкой цене ТД «ЭнергоМаш» итоговая стоимость с дозакупкой осушителя составит 879 000 ₽. Оптимальный вариант по полной комплектации и сроку: ООО «ПромТехСнаб»: 842 000 ₽, 7 дней. В Google Sheets выгружается только согласованная сводка, коммерческие файлы остаются в закрытом контуре.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="statusline">
+  <div class="wrap statusline-inner">
+    <div class="status-group">
+      <span>Демо-прототип панели снабженца</span>
+      <span>Данные вымышленные</span>
+      <span>КП остаются в закрытом контуре</span>
+    </div>
+    <div class="status-group">
+      <span class="num">ai-deryabin.ru</span>
+      <span>Экспонат #06 (панель снабженца)</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  const rows = [...document.querySelectorAll("#sup-tbody tr")];
+  const toggle = document.getElementById("btn-toggle-diff");
+  const pickButtons = [...document.querySelectorAll("[data-pick]")];
+  const sumPick = document.getElementById("sum-pick");
+  const draftStatus = document.getElementById("draft-status");
+  const draftText = document.getElementById("draft-text");
+  const toast = document.getElementById("toast");
+  const toastTimer = { id: 0 };
+
+  const showToast = (message) => {
+    toast.textContent = message;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer.id);
+    toastTimer.id = window.setTimeout(() => { toast.hidden = true; }, 3200);
+  };
+
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.textContent = on ? "Скрыть отличия" : "Показать отличия";
+    rows.forEach((row) => row.classList.toggle("is-diff", on && row.dataset.diff === "1"));
+  });
+
+  const drafts = {
+    promteh: "Утверждено снабженцем: ООО «ПромТехСнаб», 842 000 ₽, 7 дней, полная комплектация по заявке 1С.",
+    energo: "Утверждено снабженцем: ТД «ЭнергоМаш», 785 000 ₽ плюс дозакупка осушителя 94 000 ₽, итог 879 000 ₽, 10 дней.",
+    industry: "Утверждено снабженцем: ООО «Индустрия-Плюс», 896 000 ₽, 14 дней; ресивер 300 л вместо 500 л требует отдельного согласования."
+  };
+
+  pickButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.pick;
+      pickButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+      rows.forEach((row) => row.classList.toggle("is-picked", row.dataset.supplier === id));
+      const row = rows.find((r) => r.dataset.supplier === id);
+      const supplier = row.querySelector("td strong").textContent;
+      const total = Number(row.dataset.total).toLocaleString("ru-RU") + " ₽";
+      sumPick.textContent = supplier.replace(" (демо)", "") + " · " + total;
+      draftStatus.textContent = "Выбор утверждён снабженцем";
+      draftStatus.className = "badge b-ok";
+      draftText.textContent = drafts[id];
+      showToast("Выбор зафиксирован: " + supplier.replace(" (демо)", "") + ". Сводка готова к выгрузке.");
+    });
+  });
+
+  document.getElementById("btn-export").addEventListener("click", () => {
+    showToast("Демо: сводка из 3 КП выгружена в Google Sheets. Коммерческие файлы остались в закрытом контуре.");
+  });
+
+  const tblWrap = document.querySelector(".tbl-wrap");
+  const tblShell = document.querySelector(".tbl-shell");
+  const syncTableFade = () => {
+    tblShell.classList.toggle("is-end", tblWrap.scrollLeft + tblWrap.clientWidth >= tblWrap.scrollWidth - 2);
+  };
+  tblWrap.addEventListener("scroll", syncTableFade, { passive: true });
+  window.addEventListener("resize", syncTableFade);
+  syncTableFade();
+})();
+</script>
+</body>
+</html>
