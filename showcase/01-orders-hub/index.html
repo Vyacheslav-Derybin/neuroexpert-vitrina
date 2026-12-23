@@ -3,1504 +3,599 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orders Console / Единая админ-панель заявок и контроля</title>
-<meta name="description" content="Демо-прототип админ-панели заявок в стиле Borders / panel.py: единая очередь из каналов, скоринг, канбан-воронка, карточка заказа и контроль интеграций.">
+<title>Очередь заявок: панель обработки входящих обращений</title>
+<meta name="description" content="Демо-прототип панели заявок: очередь из Telegram, FL.ru, витрины и почты, скоринг, статусы, черновик КП и воронка.">
+<link rel="icon" href="data:,">
 <style>
-/* Hallmark · genre: operational-console · idea: Unified B2B orders admin console modeled on panel.py / Borders with live KPI filtering, detail drawer, kanban stage advance, and integration monitor · posture: crisp · nav: dark-utility-bar · footer: console-statusline · copy: verbatim */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · warm stone workspace (#f5f3ee) paired with charcoal topbar (#16181d) and single burnt terracotta accent (#be4212); live 3-view console with single primary action button recipe, tabular mono figures, and zero visual clutter */
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-:root {
-  color-scheme: light;
-  --bg: #f5f3ee;
-  --surface: #fcfbf8;
-  --surface-alt: #f0ede6;
-  --surface-hover: #f8f6f0;
-  --bar: #16181d;
-  --bar-2: #242830;
-  --bar-line: #2d323c;
-  --on-bar: #f4f2ec;
-  --on-bar-muted: #adb4bf;
-  --ink: #17191e;
-  --ink-2: #484f59;
-  --muted: #616873;
-  --line: #e2dfd7;
-  --line-strong: #c8c3b8;
-  --acc: #be4212;
-  --acc-hover: #9a330d;
-  --acc-active: #7d2809;
-  --acc-soft: #fdf2ec;
-  --acc-border: #efc7b5;
-  --st-new-bg: #ecf2fc;
-  --st-new-fg: #1d499e;
-  --st-new-bd: #bfd4f7;
-  --st-taken-bg: #fdf2ec;
-  --st-taken-fg: #a83910;
-  --st-taken-bd: #f0c9b7;
-  --st-resp-bg: #eaf6ef;
-  --st-resp-fg: #176b3d;
-  --st-resp-bd: #b7e3c9;
-  --st-ans-bg: #eaf6f8;
-  --st-ans-fg: #126273;
-  --st-ans-bd: #b5e0e8;
-  --st-deal-bg: #174c31;
-  --st-deal-fg: #f4f9f6;
-  --st-deal-bd: #174c31;
-  --ok-dot: #2eb872;
-  --warn-bg: #fbf5e4;
-  --warn-fg: #8c5a0d;
-  --warn-bd: #ecd69c;
-  --backdrop: rgba(22, 24, 29, 0.56);
-  --shadow-sm: 0 6px 18px -12px rgba(22, 24, 29, 0.24);
-  --shadow-lg: 0 28px 60px -24px rgba(22, 24, 29, 0.42);
-
-  --font-display: "Unbounded", "Onest", "Segoe UI", sans-serif;
-  --font-body: "Onest", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "Consolas", monospace;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
-  --wrap: 1400px;
-  --ease: cubic-bezier(0.2, 0.72, 0.2, 1);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  overflow-x: clip;
-  background-color: var(--bg);
-}
-
-body {
-  margin: 0;
-  overflow-x: clip;
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink);
-  background-color: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3 {
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-p, ul, ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-}
-
-button:disabled,
-input:disabled,
-select:disabled,
-textarea:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Dark Charcoal Topbar (panel.py signature) ─────────── */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background-color: var(--bar);
-  color: var(--on-bar);
-  border-bottom: 1px solid var(--bar-line);
-}
-
-.topbar-in {
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding: var(--space-3) var(--space-5);
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.brand-cube {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--on-bar);
-  background-color: var(--acc);
-  border-radius: var(--radius-sm);
-}
-
-.brand-txt {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.brand-txt strong {
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--on-bar);
-}
-
-.brand-txt span {
-  font-size: 12px;
-  color: var(--on-bar-muted);
-}
-
-.nav-tabs {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-left: var(--space-4);
-}
-
-.nav-tab {
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--on-bar-muted);
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
-}
-
-.nav-tab:hover {
-  color: var(--on-bar);
-  background-color: var(--bar-2);
-}
-
-.nav-tab:active {
-  background-color: var(--bar-line);
-}
-
-.nav-tab[aria-selected="true"] {
-  color: var(--on-bar);
-  background-color: var(--bar-2);
-  border-color: var(--acc);
-}
-
-.top-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.live-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  font-size: 12px;
-  color: var(--on-bar-muted);
-  background-color: var(--bar-2);
-  border: 1px solid var(--bar-line);
-  border-radius: var(--radius-sm);
-}
-
-.live-indicator i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--ok-dot);
-}
-
-/* ── Buttons (Single Filled Primary Recipe) ────────────── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 36px;
-  padding: 0 var(--space-4);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--on-bar);
-  background-color: var(--acc);
-  border: 1px solid var(--acc);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
-}
-
-.btn-primary:hover {
-  background-color: var(--acc-hover);
-  border-color: var(--acc-hover);
-}
-
-.btn-primary:active {
-  background-color: var(--acc-active);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-  background-color: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink);
-  background-color: var(--surface-alt);
-}
-
-.btn-ghost:active {
-  background-color: var(--line);
-}
-
-.btn-sm {
-  min-height: 28px;
-  padding: 0 var(--space-2);
-  font-size: 12px;
-}
-
-/* ── Main Layout ───────────────────────────────────────── */
-main {
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding: var(--space-5) var(--space-5) var(--space-8);
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-4);
-}
-
-.page-head h1 {
-  font-family: var(--font-display);
-  font-size: clamp(19px, 2vw, 24px);
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.page-sub {
-  margin-top: var(--space-1);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.page-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-  padding: var(--space-1) var(--space-3);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-/* ── KPI Strip (Clickable Filter Cards) ────────────────── */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.kpi-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  text-align: left;
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
-}
-
-.kpi-card:hover {
-  border-color: var(--line-strong);
-}
-
-.kpi-card:active {
-  background-color: var(--surface-alt);
-}
-
-.kpi-card[aria-pressed="true"] {
-  border-color: var(--acc);
-  background-color: var(--acc-soft);
-}
-
-.kpi-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.kpi-val {
-  font-family: var(--font-mono);
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.kpi-card[aria-pressed="true"] .kpi-val {
-  color: var(--acc);
-}
-
-.kpi-note {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-/* ── Toolbar (Channels + Search + Filters) ─────────────── */
-.toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.src-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.src-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.src-tab:hover {
-  border-color: var(--line-strong);
-  background-color: var(--surface);
-}
-
-.src-tab:active {
-  background-color: var(--line);
-}
-
-.src-tab[aria-pressed="true"] {
-  color: var(--acc);
-  background-color: var(--acc-soft);
-  border-color: var(--acc-border);
-}
-
-.src-tab b {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.filter-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.input-box {
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-}
-
-.input-search {
-  flex: 1 1 260px;
-  min-width: 200px;
-}
-
-.chk-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  font-size: 13px;
-  color: var(--ink-2);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  user-select: none;
-}
-
-.chk-pill input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--acc);
-  cursor: pointer;
-}
-
-.filter-count {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* ── Orders Table ──────────────────────────────────────── */
-.table-wrap {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  overflow-x: auto;
-}
-
-.orders-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 960px;
-}
-
-.orders-table th {
-  padding: var(--space-3);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: left;
-  color: var(--muted);
-  background-color: var(--surface-alt);
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-
-.orders-table td {
-  padding: var(--space-3);
-  border-bottom: 1px solid var(--line);
-  vertical-align: middle;
-  font-size: 13px;
-}
-
-.orders-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.orders-table tbody tr {
-  cursor: pointer;
-  transition: background-color 0.14s var(--ease);
-}
-
-.orders-table tbody tr:hover td {
-  background-color: var(--surface-hover);
-}
-
-.orders-table tbody tr.is-selected td {
-  background-color: var(--acc-soft);
-}
-
-.score-tag {
-  display: inline-block;
-  min-width: 30px;
-  text-align: center;
-  padding: var(--space-1) var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-alt);
-  color: var(--ink);
-}
-
-.score-tag.is-hi {
-  background-color: var(--acc-soft);
-  color: var(--acc);
-  border: 1px solid var(--acc-border);
-}
-
-.src-badge {
-  display: inline-block;
-  padding: var(--space-1) var(--space-2);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-2);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-}
-
-.order-title {
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.3;
-}
-
-.order-meta {
-  margin-top: var(--space-1);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.status-pill {
-  display: inline-block;
-  padding: var(--space-1) var(--space-2);
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.st-new { background-color: var(--st-new-bg); color: var(--st-new-fg); border-color: var(--st-new-bd); }
-.st-taken { background-color: var(--st-taken-bg); color: var(--st-taken-fg); border-color: var(--st-taken-bd); }
-.st-responded { background-color: var(--st-resp-bg); color: var(--st-resp-fg); border-color: var(--st-resp-bd); }
-.st-answered { background-color: var(--st-ans-bg); color: var(--st-ans-fg); border-color: var(--st-ans-bd); }
-.st-deal { background-color: var(--st-deal-bg); color: var(--st-deal-fg); border-color: var(--st-deal-bd); }
-
-.empty-cell {
-  padding: var(--space-8);
-  text-align: center;
-  color: var(--muted);
-}
-
-/* ── View 2: Kanban Pipeline Board ─────────────────────── */
-.kanban-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.kanban-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.kanban-col-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.kanban-col-head h2 {
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.kanban-count {
-  padding: var(--space-1) var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-2);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-.kanban-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.kanban-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.kanban-card h3 {
-  font-size: 13.5px;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.kanban-card-meta {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.kanban-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px dashed var(--line);
-}
-
-/* ── View 3: Operations & Integrations Monitor ─────────── */
-.ops-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.panel-card {
-  padding: var(--space-4);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.panel-card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-3);
-  border-bottom: 1px solid var(--line);
-}
-
-.panel-card-head h2 {
-  font-size: 15px;
-  color: var(--ink);
-}
-
-.panel-card-head span {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.ops-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ops-table th {
-  padding: var(--space-2) var(--space-3);
-  font-size: 12px;
-  text-align: left;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
-}
-
-.ops-table td {
-  padding: var(--space-3);
-  font-size: 13px;
-  border-bottom: 1px solid var(--line);
-}
-
-.ops-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.prog-wrap {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.prog-track {
-  width: 72px;
-  height: 6px;
-  background-color: var(--surface-alt);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.prog-fill {
-  height: 100%;
-  background-color: var(--acc);
-}
-
-.channel-list {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.channel-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-.channel-row strong {
-  display: block;
-  font-size: 13.5px;
-  color: var(--ink);
-}
-
-.channel-row span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* ── Slide-over Order Detail Drawer ────────────────────── */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: flex;
-  justify-content: flex-end;
-  background-color: var(--backdrop);
-}
-
-.drawer {
-  width: min(100%, 580px);
-  height: 100%;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-lg);
-}
-
-.drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  background-color: var(--bar);
-  color: var(--on-bar);
-}
-
-.drawer-head-info {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.drawer-close {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  font-size: 18px;
-  color: var(--on-bar);
-  background-color: var(--bar-2);
-  border: 1px solid var(--bar-line);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.drawer-close:hover {
-  border-color: var(--acc);
-}
-
-.drawer-close:active {
-  background-color: var(--acc);
-}
-
-.drawer-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-}
-
-.drawer-body h2 {
-  font-size: 18px;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.drawer-kv {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  padding: var(--space-3);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.drawer-kv div {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.drawer-kv span {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.drawer-kv strong {
-  font-size: 13px;
-  color: var(--ink);
-}
-
-.drawer-desc {
-  padding: var(--space-3);
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-.status-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.st-btn {
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.st-btn[aria-pressed="true"] {
-  color: var(--acc);
-  background-color: var(--acc-soft);
-  border-color: var(--acc);
-}
-
-.st-btn:active {
-  background-color: var(--line);
-}
-
-.draft-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  background-color: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.draft-box textarea {
-  width: 100%;
-  min-height: 88px;
-  padding: var(--space-3);
-  font-size: 13px;
-  line-height: 1.5;
-  background-color: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  resize: vertical;
-}
-
-.draft-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.timeline {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.timeline li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  font-size: 12.5px;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-.timeline time {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-/* ── Footer ────────────────────────────────────────────── */
-.console-foot {
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-/* ── Responsive ────────────────────────────────────────── */
-@media (max-width: 1100px) {
-  .kpi-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .kanban-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ops-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 720px) {
-  .topbar-in {
-    padding: var(--space-3) var(--space-4);
-  }
-  .nav-tabs {
-    margin-left: 0;
-    width: 100%;
-    overflow-x: auto;
-  }
-  .top-right {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .brand-txt span {
-    display: none;
-  }
-  main {
-    padding: var(--space-4) var(--space-3) var(--space-6);
-  }
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kanban-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .drawer-kv {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ── Navigation link, focus, states, touch targets ─────── */
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 var(--space-2);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--on-bar-muted);
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
-}
-
-.back-link:hover {
-  color: var(--on-bar);
-  background-color: var(--bar-2);
-}
-
-.topbar :focus-visible,
-.drawer-head :focus-visible {
-  outline-color: var(--on-bar);
-}
-
-.nav-tab:focus-visible,
-.drawer:focus-visible {
-  outline-offset: -2px;
-}
-
-.btn-primary[aria-disabled="true"] {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.st-btn:not([aria-pressed="true"]):hover,
-.chk-pill:hover,
-.input-box:hover,
-.draft-box textarea:hover {
-  border-color: var(--ink);
-}
-
-.drawer-next {
-  margin-top: var(--space-2);
-}
-
-.drawer {
-  overscroll-behavior: contain;
-}
-
-html.is-locked {
-  overflow: hidden;
-}
-
-.ops-scroll {
-  overflow-x: auto;
-}
-
-.ops-scroll .ops-table {
-  min-width: 560px;
-}
-
-.kanban-card-foot {
-  flex-wrap: wrap;
-}
-
-.kanban-empty {
-  padding: var(--space-3);
-  font-size: 12.5px;
-  color: var(--muted);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-sm);
-}
-
-.kpi-note,
-.kanban-count,
-.kanban-card-top,
-.panel-card-head span,
-.drawer-kv span,
-.timeline time,
-.console-foot {
-  font-size: 12px;
-}
-
-@media (max-width: 1340px) {
-  .brand-txt span {
-    display: none;
-  }
-}
-
-@media (max-width: 820px), (pointer: coarse) {
-  .back-link,
-  .nav-tab,
-  .btn-primary,
-  .btn-ghost,
-  .src-tab,
-  .input-box,
-  .chk-pill,
-  .st-btn {
-    min-height: 40px;
-  }
-  .drawer-close {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-@media (max-width: 720px) {
-  .topbar-in {
-    row-gap: var(--space-2);
-  }
-  .back-link {
-    margin-left: auto;
-  }
-}
+/* Hallmark · genre: clean-ops-console · idea: single lightweight orders queue with KPI strip, channel chips, table and step-by-step drawer · posture: crisp · nav: light-topbar · footer: statusline */
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+20BD}
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2265}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+20BD}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212,U+2265}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116,U+20BD}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2265}
+:root{
+  color-scheme:light;
+  --bg-page:#F6F6F4;
+  --bg-surface:#FFFFFF;
+  --bg-subtle:#F1F2F0;
+  --bg-hover:#F5F6F8;
+  --border-subtle:#E3E5E8;
+  --border-strong:#C9CDD3;
+  --text-primary:#15171A;
+  --text-secondary:#4A5260;
+  --text-muted:#667085;
+  --accent:#2B52C9;
+  --accent-hover:#2343A8;
+  --accent-soft:#EEF2FF;
+  --status-success:#15803D;
+  --status-warning:#B45309;
+  --status-danger:#B91C1C;
+  --scrim:rgba(21,23,26,.4);
+  --shadow:0 8px 24px -16px rgba(16,20,28,.24);
+  --font-display:"Unbounded","Onest",sans-serif;
+  --font-body:"Onest","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+}
+html{overflow-x:clip}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{overflow-x:clip;margin:0;background:var(--bg-page);color:var(--text-primary);font:400 14px/1.5 var(--font-body)}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+h1{font:500 24px/1.24 var(--font-display);text-wrap:balance}
+h2{font:600 16px/1.35 var(--font-body)}
+h3{font:600 14px/1.4 var(--font-body)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+html.is-locked{overflow:hidden}
+
+.topbar{background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:5}
+.topbar-in{max-width:1320px;margin:0 auto;padding:8px 24px;min-height:56px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:32px;height:32px;border-radius:8px;background:var(--text-primary);color:var(--bg-surface);display:grid;place-items:center;font:500 12px/1 var(--font-mono)}
+.brand b{display:block;font:600 14px/1.25 var(--font-body);white-space:nowrap}
+.brand span{display:block;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:8px;color:var(--text-secondary);text-decoration:none;font-weight:500;white-space:nowrap;transition:background-color .15s,color .15s}
+.back-link:hover{background:var(--bg-subtle);color:var(--text-primary)}
+.nav-tabs{display:flex;gap:4px;margin-left:auto;padding:4px;background:var(--bg-subtle);border-radius:10px}
+.nav-tab{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.nav-tab:hover{background:var(--bg-surface);color:var(--text-primary)}
+.nav-tab[aria-selected="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--bg-surface));color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+
+.btn,.btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:not(:disabled):hover{background:var(--bg-subtle)}
+.btn:not(:disabled):active{background:var(--border-subtle)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg-surface)}
+.btn.primary:not(:disabled):hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.primary:not(:disabled):active{background:var(--accent-hover)}
+.btn:disabled{opacity:.55;cursor:not-allowed;background:var(--bg-subtle);color:var(--text-secondary);border-color:var(--border-subtle)}
+.btn-cta{border-color:var(--accent);color:var(--accent);font-weight:600}
+.btn-cta:hover{background:var(--accent-soft)}
+.btn-cta:active{background:var(--border-subtle)}
+.btn svg,.btn-cta svg{width:16px;height:16px;flex:none}
+
+.main{max-width:1320px;margin:0 auto;padding:24px 24px 40px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:20px}
+.lead{margin-top:6px;font-size:14px;color:var(--text-secondary);max-width:72ch}
+.page-meta{font-size:12px;color:var(--text-muted);white-space:nowrap}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi-label{font-size:13px;color:var(--text-secondary)}
+.kpi-val{font-size:24px;line-height:1.25;color:var(--text-primary)}
+.kpi-note{font-size:12px;color:var(--text-muted)}
+
+.workspace{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;overflow:hidden}
+.filters{padding:16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--border-subtle)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-surface);color:var(--text-secondary);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.chip:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.chip:active{background:var(--border-subtle)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip .num{font-size:12px}
+.filter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.search-field{position:relative;display:flex;align-items:center;flex:0 1 300px;min-width:200px}
+.search-field svg{position:absolute;left:12px;width:16px;height:16px;color:var(--text-muted);pointer-events:none}
+.input{width:100%;height:40px;padding:0 12px 0 36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);font-size:14px;transition:border-color .15s}
+.input:hover{border-color:var(--text-muted)}
+.input::placeholder{color:var(--text-muted)}
+.chk{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--border-subtle);border-radius:8px;font-size:13px;color:var(--text-secondary);cursor:pointer;user-select:none;background:var(--bg-surface);transition:background-color .15s,border-color .15s}
+.chk:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.chk:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chk-box{flex:none;width:18px;height:18px;border:1px solid var(--border-strong);border-radius:5px;background:var(--bg-surface);position:relative;transition:background-color .15s,border-color .15s}
+.chk input:checked + .chk-box{background:var(--accent);border-color:var(--accent)}
+.chk input:checked + .chk-box::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:10px;border:solid var(--bg-surface);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.table-meta{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap}
+.filter-count{font-size:13px;color:var(--text-secondary);white-space:nowrap}
+
+.table-wrap{overflow-x:auto}
+.orders-table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+.orders-table th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:var(--text-muted);border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+.orders-table td{padding:12px 16px;border-bottom:1px solid var(--border-subtle);vertical-align:middle}
+.orders-table tbody tr:last-child td{border-bottom:0}
+.orders-table tbody tr[data-order-row]{cursor:pointer;transition:background-color .15s}
+.orders-table tbody tr[data-order-row]:hover{background:var(--bg-hover)}
+.orders-table tbody tr[data-order-row]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.orders-table tbody tr[data-order-row].is-new{background:var(--accent-soft)}
+.orders-table tbody tr.is-updating{opacity:.5}
+.req-id{display:inline-block;padding:2px 8px;margin-right:4px;border-radius:6px;background:var(--bg-subtle);font-size:12px;color:var(--text-secondary);vertical-align:1px}
+.req-title{font-size:14px;font-weight:600;line-height:1.35;color:var(--text-primary)}
+tr[data-order-row]:hover .req-title{text-decoration:underline;text-underline-offset:3px}
+.req-niche{display:block;margin-top:4px;font-size:12px;color:var(--text-muted)}
+.score-wrap{display:inline-flex;align-items:baseline;gap:2px}
+.score-num{font-size:14px}
+.score-max{font-size:12px;color:var(--text-muted)}
+.src-label{font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.budget{font-size:13px;color:var(--text-primary)}
+.next-step{display:inline-block;font-size:13px;color:var(--text-secondary);max-width:22ch}
+.next-k{display:none}
+.row-open{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 12px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface);font-size:13px;font-weight:500;color:var(--text-secondary);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.row-open:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.row-open:active{background:var(--border-subtle)}
+.row-open svg{width:14px;height:14px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:500;line-height:1.3;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.st-new{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--bg-surface));color:var(--accent)}
+.pill.st-taken{background:color-mix(in srgb,var(--status-warning) 10%,var(--bg-surface));border-color:color-mix(in srgb,var(--status-warning) 30%,var(--bg-surface));color:var(--status-warning)}
+.pill.st-responded{background:var(--bg-subtle);border-color:var(--border-subtle);color:var(--text-secondary)}
+.pill.st-answered{background:color-mix(in srgb,var(--status-success) 10%,var(--bg-surface));border-color:color-mix(in srgb,var(--status-success) 30%,var(--bg-surface));color:var(--status-success)}
+.pill.st-deal{background:color-mix(in srgb,var(--status-success) 16%,var(--bg-surface));border-color:color-mix(in srgb,var(--status-success) 40%,var(--bg-surface));color:var(--status-success)}
+.pill.st-done{background:color-mix(in srgb,var(--status-success) 10%,var(--bg-surface));border-color:color-mix(in srgb,var(--status-success) 30%,var(--bg-surface));color:var(--status-success)}
+.pill.st-run{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--bg-surface));color:var(--accent)}
+
+.empty-row td{padding:40px 16px;text-align:center;border:0;cursor:default}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty svg{width:24px;height:24px;color:var(--text-muted)}
+.empty p{font-size:14px;font-weight:600}
+.empty span{font-size:13px;color:var(--text-muted)}
+.skeleton-row td{padding:16px;border-bottom:1px solid var(--border-subtle)}
+.skel{display:flex;align-items:center;gap:12px}
+.skel span{display:block;height:12px;border-radius:6px;background:var(--bg-subtle)}
+.skel span:nth-child(1){width:24%}
+.skel span:nth-child(2){width:40%}
+.skel span:nth-child(3){width:16%}
+
+.kanban-scroll{overflow-x:auto;padding-bottom:4px}
+.kanban-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;min-width:980px}
+.kanban-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.kanban-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 8px;border-bottom:1px solid var(--border-subtle)}
+.kanban-head h2{font-size:14px;font-weight:600}
+.kanban-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--bg-subtle);font:500 12px/1 var(--font-mono);color:var(--text-secondary)}
+.kanban-item{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s,background-color .15s}
+.kanban-item:hover{border-color:var(--border-strong);background:var(--bg-hover)}
+.kanban-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kanban-item.is-updating{opacity:.5}
+.kanban-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted)}
+.kanban-title{font-size:13px;font-weight:600;line-height:1.35;color:var(--text-primary)}
+.kanban-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-muted)}
+.kanban-empty{padding:16px 12px;border:1px dashed var(--border-subtle);border-radius:10px;font-size:12px;color:var(--text-muted);text-align:center}
+
+.ops-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;min-width:0}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.panel-head p{font-size:12px;color:var(--text-muted)}
+.ops-scroll{overflow-x:auto}
+.ops-table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.ops-table th{padding:8px;text-align:left;font-size:12px;font-weight:500;color:var(--text-muted);border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+.ops-table td{padding:12px 8px;border-bottom:1px solid var(--border-subtle);vertical-align:middle}
+.ops-table tr:last-child td{border-bottom:0}
+.ops-table th:first-child,.ops-table td:first-child{padding-left:0}
+.ops-table th:last-child,.ops-table td:last-child{padding-right:0}
+.prog{display:flex;align-items:center;gap:8px;min-width:120px}
+.prog-track{flex:1;height:6px;border-radius:999px;background:var(--bg-subtle);overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:var(--accent)}
+.prog span{font-size:12px;color:var(--text-secondary)}
+.channel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border-subtle);min-height:56px}
+.channel-row:first-child{border-top:0}
+.channel-row b{display:block;font-size:14px;font-weight:600}
+.channel-row .sub{display:block;font-size:12px;color:var(--text-muted)}
+
+.statusline{border-top:1px solid var(--border-subtle);background:var(--bg-surface)}
+.statusline-in{max-width:1320px;margin:0 auto;padding:8px 24px;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:var(--text-muted)}
+.st-part{display:inline}
+
+.drawer-backdrop{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;justify-content:flex-end}
+.drawer{width:min(480px,100%);height:100%;background:var(--bg-surface);border-left:1px solid var(--border-subtle);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border-subtle);min-height:60px}
+.drawer-head-left{display:flex;align-items:center;gap:8px;min-width:0}
+.icon-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface);color:var(--text-secondary);transition:background-color .15s,border-color .15s}
+.icon-btn:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.icon-btn:active{background:var(--border-subtle)}
+.icon-btn svg{width:18px;height:18px}
+.drawer-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+.drawer-title{font:600 18px/1.35 var(--font-body);color:var(--text-primary)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.kv div{min-width:0}
+.kv dt{font-size:12px;color:var(--text-muted);margin-bottom:2px}
+.kv dd{font-size:14px;font-weight:500;color:var(--text-primary);overflow-wrap:anywhere}
+.drawer-desc{font-size:14px;color:var(--text-secondary);line-height:1.55}
+.drawer-sec{display:flex;flex-direction:column;gap:8px}
+.drawer-sec h3{font-size:13px;font-weight:600;color:var(--text-primary)}
+.hint{font-size:12px;color:var(--text-muted)}
+.status-switch{display:flex;flex-wrap:wrap;gap:8px}
+.status-btn{min-height:40px;padding:0 12px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-surface);font-size:12px;font-weight:500;color:var(--text-secondary);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.status-btn:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.status-btn:active{background:var(--border-subtle)}
+.status-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.drawer-next{width:100%;min-height:44px}
+.draft-box{padding:12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-page);display:flex;flex-direction:column;gap:8px}
+#draft-text{width:100%;min-height:140px;padding:12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);font-size:13px;line-height:1.5;resize:vertical}
+#draft-text::placeholder{color:var(--text-muted)}
+.draft-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.draft-actions .btn{padding:0 8px;white-space:normal;line-height:1.25;min-height:44px}
+#draft-status{font-size:12px;color:var(--status-success);min-height:16px}
+#draft-status.is-muted{color:var(--text-muted)}
+.timeline{list-style:none;display:flex;flex-direction:column}
+.timeline li{position:relative;padding:0 0 12px 16px;border-left:1px solid var(--border-subtle);margin-left:4px}
+.timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.timeline time{display:block;font:500 12px/1.3 var(--font-mono);color:var(--text-muted)}
+.timeline span{font-size:13px;color:var(--text-secondary)}
+
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--bg-surface));border-radius:10px;background:var(--accent-soft)}
+.cta-box p{font-size:13px;color:var(--text-primary)}
+.cta-box .btn-cta{background:var(--bg-surface)}
+#page-cta{margin-top:16px}
+
+#toast{position:fixed;left:50%;bottom:20px;z-index:30;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:12px 16px;border-radius:10px;background:var(--text-primary);color:var(--bg-surface);font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.is-on{opacity:1}
+
+@media(max-width:900px){
+  .kanban-grid{min-width:820px}
+  .ops-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:960px){
+  .topbar-in{padding:8px 16px}
+  .nav-tabs{order:4;width:100%;margin-left:0;overflow-x:auto;justify-content:flex-start}
+  .top-actions{order:3}
+  .back-link{order:2;margin-left:auto}
+}
+@media(max-width:760px){
+  h1{font-size:20px}
+  .main{padding:16px 12px 32px}
+  .page-head{margin-bottom:16px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kpi{padding:8px 12px;gap:0}
+  .kpi-val{font-size:22px}
+  .workspace{background:transparent;border:0;border-radius:0;overflow:visible}
+  .filters{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:2px 12px 4px}
+  .filter-row{align-items:stretch;gap:8px}
+  .search-field{flex:1 1 100%;min-width:0}
+  .chk{width:100%}
+  .table-meta{width:100%;margin-left:0;justify-content:space-between}
+  .table-wrap{overflow:visible}
+  .orders-table{min-width:0;display:block}
+  .orders-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .orders-table tbody{display:flex;flex-direction:column;gap:12px}
+  .orders-table tbody tr[data-order-row]{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface);align-items:center}
+  .orders-table tbody tr[data-order-row] td{display:contents}
+  .orders-table tbody tr[data-order-row] .req-id{grid-column:1;grid-row:1;margin-right:0;justify-self:start}
+  .orders-table tbody tr[data-order-row] .cell-src{grid-column:2;grid-row:1;justify-self:start}
+  .orders-table tbody tr[data-order-row] .src-label{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bg-subtle);font-size:12px}
+  .orders-table tbody tr[data-order-row] .score-wrap{grid-column:3;grid-row:1;justify-self:end}
+  .orders-table tbody tr[data-order-row] .req-title{display:block;grid-column:1/-1;grid-row:2}
+  .orders-table tbody tr[data-order-row] .req-niche{grid-column:1/-1;grid-row:3;margin-top:0}
+  .orders-table tbody tr[data-order-row] .budget{grid-column:1;grid-row:4;justify-self:start;font-size:14px}
+  .orders-table tbody tr[data-order-row] .pill{grid-column:2/4;grid-row:4;justify-self:end}
+  .orders-table tbody tr[data-order-row] .next-step{grid-column:1/-1;grid-row:5;max-width:none;font-size:13px}
+  .orders-table tbody tr[data-order-row] .next-k{display:inline;font-size:12px;color:var(--text-muted)}
+  .orders-table tbody tr[data-order-row] .row-open{grid-column:1/-1;grid-row:6;width:100%;min-height:44px}
+  .orders-table tbody tr.is-updating td{display:none}
+  .empty-row{display:block;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface)}
+  .empty-row td{display:block;padding:32px 16px}
+  .skeleton-row{display:block;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface);padding:12px}
+  .skeleton-row td{display:block;padding:0;border:0}
+  .kanban-grid{min-width:0;grid-template-columns:1fr}
+  .kanban-scroll{overflow:visible}
+  .drawer{width:100%;border-left:0}
+  .draft-actions{grid-template-columns:1fr}
+  .statusline-in{padding:8px 12px}
+}
+@media(max-width:560px){
+  .topbar-in{padding:8px 12px}
+  .brand > span:not(.brand-mark) > span{display:none}
+  .top-actions{width:100%;margin-left:0}
+  .top-actions .btn.primary{flex:1}
+  .top-actions .btn-cta{flex:1}
+  .kv{grid-template-columns:1fr 1fr}
+  .cta-box{padding:12px}
+  .cta-box .btn-cta{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
+<div id="page">
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <span class="brand-cube" aria-hidden="true">OC</span>
-      <span class="brand-txt">
-        <strong>Orders Console</strong>
-        <span>Единый пульт заявок / Демо-пример</span>
+      <span class="brand-mark" aria-hidden="true">OH</span>
+      <span>
+        <b>Orders Hub</b>
+        <span>Единая очередь заявок</span>
       </span>
     </div>
-
     <a class="back-link" href="/showcase/">← Все прототипы</a>
-
     <nav class="nav-tabs" role="tablist" aria-label="Разделы панели">
-      <button class="nav-tab" type="button" role="tab" id="tab-orders" aria-controls="view-orders" tabindex="0" aria-selected="true" data-view="orders">Заявки</button>
-      <button class="nav-tab" type="button" role="tab" id="tab-kanban" aria-controls="view-kanban" tabindex="-1" aria-selected="false" data-view="kanban">Воронка</button>
-      <button class="nav-tab" type="button" role="tab" id="tab-ops" aria-controls="view-ops" tabindex="-1" aria-selected="false" data-view="ops">Очередь и каналы</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-orders" aria-controls="view-orders" aria-selected="true" tabindex="0" data-view="orders">Заявки</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-kanban" aria-controls="view-kanban" aria-selected="false" tabindex="-1" data-view="kanban">Воронка</button>
+      <button class="nav-tab" type="button" role="tab" id="tab-ops" aria-controls="view-ops" aria-selected="false" tabindex="-1" data-view="ops">Очередь и каналы</button>
     </nav>
-
-    <div class="top-right">
-      <span class="live-indicator"><i aria-hidden="true"></i>Синхронизация: 4 канала</span>
-      <button class="btn-primary" type="button" id="add-demo-btn">+ Тестовая заявка</button>
+    <div class="top-actions">
+      <button class="btn primary" type="button" id="add-order-btn">Новая заявка</button>
+      <a class="btn-cta" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a>
     </div>
   </div>
 </header>
 
-<main>
+<main class="main">
   <div class="page-head">
     <div>
-      <h1 id="view-title">Единая очередь заявок из всех каналов</h1>
-      <p class="page-sub" id="view-sub">Скоринг, статусы, черновики КП и журнал действий без потерь в чатах. Демо-пример на тестовых данных.</p>
+      <h1>Очередь заявок</h1>
+      <p class="lead" id="view-sub">Входящие из четырёх каналов, скоринг и следующий шаг по каждой. Откройте строку, чтобы сменить статус или собрать черновик КП.</p>
     </div>
-    <span class="page-meta" id="sync-stamp" role="status">Обновлено: 15:05 МСК</span>
+    <span class="page-meta" id="updated-at" role="status">Обновлено: 15:05 МСК</span>
   </div>
 
-  <section class="kpi-grid" id="kpi-grid" aria-label="Сводка по статусам"></section>
+  <section class="kpi-grid" id="kpi-grid" aria-label="Сводка по заявкам">
+    <div class="kpi" data-kpi="all">
+      <span class="kpi-label">Всего</span>
+      <strong class="kpi-val num">8</strong>
+      <span class="kpi-note">из 4 каналов</span>
+    </div>
+    <div class="kpi" data-kpi="new">
+      <span class="kpi-label">Новые</span>
+      <strong class="kpi-val num">2</strong>
+      <span class="kpi-note">ждут первого ответа</span>
+    </div>
+    <div class="kpi" data-kpi="work">
+      <span class="kpi-label">В работе</span>
+      <strong class="kpi-val num">3</strong>
+      <span class="kpi-note">включая ответивших</span>
+    </div>
+    <div class="kpi" data-kpi="deal">
+      <span class="kpi-label">Сделка</span>
+      <strong class="kpi-val num">1</strong>
+      <span class="kpi-note">подтверждённый пилот</span>
+    </div>
+  </section>
 
-  <!-- VIEW 1: ORDERS TABLE -->
   <section id="view-orders" role="tabpanel" aria-labelledby="tab-orders">
     <h2 class="sr-only">Фильтры и реестр заявок</h2>
-    <div class="toolbar">
-      <div class="src-bar" id="src-bar" role="group" aria-label="Фильтр по каналу"></div>
-      <div class="filter-row">
-        <label class="sr-only" for="search-input">Поиск по заявкам</label>
-        <input class="input-box input-search" id="search-input" type="search" placeholder="Поиск по задаче, отрасли или номеру (например: КС-2, CRM, запись)">
-        <label class="chk-pill">
-          <input type="checkbox" id="hot-only">
-          <span>Только приоритетные (скор ≥ 85)</span>
-        </label>
-        <button class="btn-ghost" type="button" id="reset-filters">Сбросить</button>
-        <span class="filter-count" id="filter-count">Показано: 8 из 8</span>
-      </div>
-    </div>
-
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Реестр заявок, таблица прокручивается по горизонтали">
-      <table class="orders-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Скор</th>
-            <th>Канал</th>
-            <th>Заявка и отрасль</th>
-            <th>Бюджет</th>
-            <th>Статус</th>
-            <th>Ответственный</th>
-            <th>Следующий шаг</th>
-            <th>Действие</th>
-          </tr>
-        </thead>
-        <tbody id="orders-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- VIEW 2: KANBAN PIPELINE -->
-  <section id="view-kanban" hidden role="tabpanel" aria-labelledby="tab-kanban">
-    <div class="kanban-grid" id="kanban-grid"></div>
-  </section>
-
-  <!-- VIEW 3: OPERATIONS & CHANNELS -->
-  <section id="view-ops" hidden role="tabpanel" aria-labelledby="tab-ops">
-    <div class="ops-grid">
-      <div class="panel-card">
-        <div class="panel-card-head">
-          <h2>Задачи и модули в работе</h2>
-          <span>Честные статусы и проверка</span>
+    <div class="workspace">
+      <div class="filters">
+        <div class="chips" id="src-bar" role="group" aria-label="Фильтр по каналу"></div>
+        <div class="filter-row">
+          <label class="search-field" for="search-input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="search-input" type="search" placeholder="Поиск: КС-2, отрасль, номер" autocomplete="off">
+          </label>
+          <label class="chk" for="hot-only">
+            <input id="hot-only" type="checkbox">
+            <span class="chk-box" aria-hidden="true"></span>
+            <span>Только приоритетные (скор ≥ 85)</span>
+          </label>
+          <div class="table-meta">
+            <span class="filter-count" id="filter-count" role="status">Показано: 8 из 8</span>
+            <button class="btn" type="button" id="reset-filters" hidden>Сбросить фильтры</button>
+          </div>
         </div>
-        <div class="ops-scroll" tabindex="0" role="region" aria-label="Задачи и модули, таблица прокручивается по горизонтали">
-        <table class="ops-table">
+      </div>
+      <div class="table-wrap">
+        <table class="orders-table" aria-labelledby="tab-orders" aria-describedby="table-hint">
+          <caption class="sr-only">Реестр заявок: номер, название, скор, канал, бюджет, статус и следующий шаг</caption>
           <thead>
             <tr>
-              <th>#</th>
-              <th>Модуль</th>
-              <th>Задача</th>
-              <th>Статус</th>
-              <th>Прогресс</th>
+              <th scope="col">№ / Заявка</th>
+              <th scope="col">Скор</th>
+              <th scope="col">Канал</th>
+              <th scope="col">Бюджет</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Следующий шаг</th>
+              <th scope="col">Действие</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td class="mono">#412</td>
-              <td class="mono">tg-sync</td>
-              <td>Сбор заявок из рабочих чатов Telegram без дублей</td>
-              <td><span class="status-pill st-responded">Проверено</span></td>
-              <td><div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="mono">100%</span></div></td>
-            </tr>
-            <tr>
-              <td class="mono">#413</td>
-              <td class="mono">kp-builder</td>
-              <td>Сборка черновика КП и спецификации по шаблону</td>
-              <td><span class="status-pill st-taken">Выполняется</span></td>
-              <td><div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:74%"></div></div><span class="mono">74%</span></div></td>
-            </tr>
-            <tr>
-              <td class="mono">#414</td>
-              <td class="mono">crm-hook</td>
-              <td>Синхронизация статусов сделок с внешней учётной системой</td>
-              <td><span class="status-pill st-responded">Проверено</span></td>
-              <td><div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="mono">100%</span></div></td>
-            </tr>
-            <tr>
-              <td class="mono">#415</td>
-              <td class="mono">pdf-audit</td>
-              <td>Сверка сметы и позиций КС-2 перед отправкой акта</td>
-              <td><span class="status-pill st-new">В очереди</span></td>
-              <td><div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:30%"></div></div><span class="mono">30%</span></div></td>
-            </tr>
-          </tbody>
+          <tbody id="orders-tbody"></tbody>
         </table>
+      </div>
+      <p class="sr-only" id="table-hint">Нажмите Enter на строке или кнопку «Открыть», чтобы открыть карточку заявки.</p>
+    </div>
+  </section>
+
+  <section id="view-kanban" role="tabpanel" aria-labelledby="tab-kanban" hidden>
+    <h2 class="sr-only">Воронка заявок по этапам</h2>
+    <div class="kanban-scroll">
+      <div class="kanban-grid" id="kanban-grid"></div>
+    </div>
+  </section>
+
+  <section id="view-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+    <h2 class="sr-only">Очередь задач и подключённые каналы</h2>
+    <div class="ops-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Задачи и модули в работе</h2>
+          <p>4 задачи · статусы проверяются вручную</p>
+        </div>
+        <div class="ops-scroll">
+          <table class="ops-table">
+            <caption class="sr-only">Задачи и модули с прогрессом</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Модуль</th>
+                <th scope="col">Задача</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Прогресс</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">#412</td>
+                <td class="num">tg-sync</td>
+                <td>Сбор заявок из рабочих чатов Telegram без дублей</td>
+                <td><span class="pill st-done">Проверено</span></td>
+                <td><div class="prog"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="num">100%</span></div></td>
+              </tr>
+              <tr>
+                <td class="num">#413</td>
+                <td class="num">kp-builder</td>
+                <td>Сборка черновика КП и спецификации по шаблону</td>
+                <td><span class="pill st-run">Выполняется</span></td>
+                <td><div class="prog"><div class="prog-track"><div class="prog-fill" style="width:74%"></div></div><span class="num">74%</span></div></td>
+              </tr>
+              <tr>
+                <td class="num">#414</td>
+                <td class="num">crm-hook</td>
+                <td>Синхронизация статусов сделок с внешней учётной системой</td>
+                <td><span class="pill st-done">Проверено</span></td>
+                <td><div class="prog"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="num">100%</span></div></td>
+              </tr>
+              <tr>
+                <td class="num">#415</td>
+                <td class="num">pdf-audit</td>
+                <td>Сверка сметы и позиций КС-2 перед отправкой акта</td>
+                <td><span class="pill st-run">Выполняется</span></td>
+                <td><div class="prog"><div class="prog-track"><div class="prog-fill" style="width:30%"></div></div><span class="num">30%</span></div></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-
-      <div class="panel-card">
-        <div class="panel-card-head">
+      <div class="panel">
+        <div class="panel-head">
           <h2>Подключённые источники</h2>
-          <span>4 из 4 активны</span>
+          <p>4 из 4 активны</p>
         </div>
         <div class="channel-list">
           <div class="channel-row">
-            <div><strong>Telegram-чаты и бот</strong><span>Автосбор обращений каждые 2 мин</span></div>
-            <span class="status-pill st-responded">Подключено</span>
+            <div><b>Telegram-чаты и бот</b><span class="sub">Автосбор обращений каждые 2 мин</span></div>
+            <span class="pill st-done">Подключено</span>
           </div>
           <div class="channel-row">
-            <div><strong>Биржа FL.ru</strong><span>Фильтр целевых заказов по API и ключам</span></div>
-            <span class="status-pill st-responded">Подключено</span>
+            <div><b>Биржа FL.ru</b><span class="sub">Фильтр целевых заказов по API и ключам</span></div>
+            <span class="pill st-done">Подключено</span>
           </div>
           <div class="channel-row">
-            <div><strong>Корпоративная почта</strong><span>Разбор писем и вложений Excel/PDF</span></div>
-            <span class="status-pill st-responded">Подключено</span>
+            <div><b>Корпоративная почта</b><span class="sub">Разбор писем и вложений Excel/PDF</span></div>
+            <span class="pill st-done">Подключено</span>
           </div>
           <div class="channel-row">
-            <div><strong>Витрина и формы сайта</strong><span>Мгновенная запись в единую таблицу</span></div>
-            <span class="status-pill st-responded">Подключено</span>
+            <div><b>Витрина и формы сайта</b><span class="sub">Мгновенная запись в единую таблицу</span></div>
+            <span class="pill st-done">Подключено</span>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="cta-box" id="page-cta" hidden>
+    <p>Нужна такая система для своих заявок? Соберём прототип под ваш процесс и каналы.</p>
+    <a class="btn-cta" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+  </div>
 </main>
 
-<footer class="console-foot">
-  <span>Orders Console / Демо-образец №02 в стиле panel.py</span>
-  <span>Тестовые данные / Без раскрытия реальных контактов</span>
-</footer>
-
-<!-- Slide-over Order Detail Drawer -->
-<div class="drawer-backdrop" id="drawer-backdrop" hidden>
-  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
-    <div class="drawer-head">
-      <div class="drawer-head-info">
-        <span class="mono" id="drawer-id">#408</span>
-        <span class="status-pill st-new" id="drawer-status-pill">Новый</span>
-      </div>
-      <button class="drawer-close" type="button" id="drawer-close" aria-label="Закрыть карточку">&times;</button>
+<footer class="statusline">
+  <div class="statusline-in">
+    <div class="status-copy">
+      <p class="st-part">Демо-прототип · данные вымышленные</p>
+      <p class="st-part">· синхронизация: 4 канала</p>
     </div>
-
-    <div class="drawer-body">
-      <h2 id="drawer-title">Заголовок заявки</h2>
-
-      <div class="drawer-kv">
-        <div><span>Канал поступления</span><strong id="drawer-src">Telegram</strong></div>
-        <div><span>Ориентир бюджета</span><strong class="mono" id="drawer-budget">45 000 ₽</strong></div>
-        <div><span>Ответственный</span><strong id="drawer-owner">Отдел внедрения</strong></div>
-        <div><span>Приоритет (скор)</span><strong class="mono" id="drawer-score">92 / 100</strong></div>
-      </div>
-
-      <div class="drawer-desc" id="drawer-body"></div>
-
-      <div>
-        <p class="page-sub" style="margin-bottom:var(--space-2)">Сменить статус заявки (сводка пересчитается сразу):</p>
-        <div class="status-switch" id="status-switch"></div>
-        <button class="btn-ghost drawer-next" type="button" id="drawer-next">Дальше</button>
-      </div>
-
-      <div class="draft-box">
-        <p class="page-sub">Черновик ответа / КП (отправка только после проверки оператором):</p>
-        <label class="sr-only" for="draft-text">Текст черновика</label>
-        <textarea id="draft-text" placeholder="Сформируйте черновик ответа или введите свой текст..."></textarea>
-        <div class="draft-actions">
-          <button class="btn-ghost" type="button" id="gen-draft-btn">Собрать шаблон КП</button>
-          <button class="btn-primary" type="button" id="save-draft-btn">Сохранить черновик</button>
-        </div>
-        <p class="page-sub" id="draft-status" role="status"></p>
-      </div>
-
-      <div>
-        <p class="page-sub" style="margin-bottom:var(--space-2)">Журнал событий по заявке:</p>
-        <ul class="timeline" id="drawer-timeline"></ul>
-      </div>
-    </div>
+    <span>ai-deryabin.ru</span>
   </div>
+</footer>
 </div>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+    <div class="drawer-head">
+      <div class="drawer-head-left">
+        <span class="req-id num" id="drawer-id">#408</span>
+        <span class="pill st-new" id="drawer-status-pill">Новая</span>
+      </div>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Закрыть карточку заявки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <h2 class="drawer-title" id="drawer-title">Заголовок заявки</h2>
+      <dl class="kv">
+        <div><dt>Канал поступления</dt><dd id="drawer-src">Telegram</dd></div>
+        <div><dt>Ориентир бюджета</dt><dd class="num" id="drawer-budget">65 000 ₽</dd></div>
+        <div><dt>Ответственный</dt><dd id="drawer-owner">Инженер ИИ</dd></div>
+        <div><dt>Приоритет (скор)</dt><dd class="num" id="drawer-score">94 / 100</dd></div>
+      </dl>
+      <p class="drawer-desc" id="drawer-desc"></p>
+
+      <section class="drawer-sec" aria-labelledby="status-title">
+        <h3 id="status-title">Смена статуса</h3>
+        <div class="status-switch" id="status-switch" role="group" aria-label="Статус заявки"></div>
+        <button class="btn primary drawer-next" type="button" id="drawer-next">Дальше: В работе</button>
+      </section>
+
+      <section class="drawer-sec draft-box" aria-labelledby="draft-title">
+        <h3 id="draft-title">Черновик ответа и КП</h3>
+        <p class="hint">Отправка только после проверки оператором. Черновик хранится в памяти сессии.</p>
+        <label class="sr-only" for="draft-text">Текст черновика КП</label>
+        <textarea id="draft-text" placeholder="Соберите шаблон КП или напишите ответ вручную"></textarea>
+        <div class="draft-actions">
+          <button class="btn" type="button" id="gen-draft-btn">Собрать шаблон КП</button>
+          <button class="btn" type="button" id="save-draft-btn" disabled>Сохранить черновик</button>
+        </div>
+        <p id="draft-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="cta-box" id="drawer-cta" hidden>
+        <p>Такая система нужна под ваш процесс?</p>
+        <a class="btn-cta" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+      </div>
+
+      <section class="drawer-sec" aria-labelledby="history-title">
+        <h3 id="history-title">История заявки</h3>
+        <ol class="timeline" id="drawer-timeline"></ol>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   "use strict";
 
-  const STATUS_META = {
-    new: { label: "Новый", cls: "st-new", next: "taken" },
-    taken: { label: "В работе", cls: "st-taken", next: "responded" },
-    responded: { label: "Отклик / КП", cls: "st-responded", next: "answered" },
-    answered: { label: "Ответили", cls: "st-answered", next: "deal" },
-    deal: { label: "Сделка", cls: "st-deal", next: null }
+  const STATUS = {
+    new: { label: "Новая", cls: "st-new", next: "taken", nextLabel: "В работе" },
+    taken: { label: "В работе", cls: "st-taken", next: "responded", nextLabel: "Отклик / КП" },
+    responded: { label: "Отклик / КП", cls: "st-responded", next: "answered", nextLabel: "Ответили" },
+    answered: { label: "Ответили", cls: "st-answered", next: "deal", nextLabel: "Сделка" },
+    deal: { label: "Сделка", cls: "st-deal", next: null, nextLabel: null }
   };
-
+  const STATUS_KEYS = ["new", "taken", "responded", "answered", "deal"];
   const SOURCES = [
-    { key: "all", label: "Все каналы" },
+    { key: "all", label: "Все" },
     { key: "tg", label: "Telegram" },
     { key: "fl", label: "FL.ru" },
     { key: "site", label: "Витрина" },
     { key: "mail", label: "Почта" }
   ];
-
   const SRC_LABEL = { tg: "Telegram", fl: "FL.ru", site: "Витрина", mail: "Почта" };
+  const KANBAN_COLS = [
+    { key: "new", title: "Новые" },
+    { key: "taken", title: "В работе" },
+    { key: "responded", title: "Отклик / КП" },
+    { key: "answered", title: "Ответили" },
+    { key: "deal", title: "Сделки" }
+  ];
+  const DRAFT_KEY = "orders-hub-drafts-v1";
 
   let nextId = 409;
   const ORDERS = [
@@ -1510,7 +605,7 @@ html.is-locked {
       niche: "Строительство / ПТО", budget: "65 000 ₽", owner: "Инженер ИИ",
       nextStep: "Показать демо-сверку на 1 акте",
       body: "Нужен внутренний кабинет для инженеров ПТО: загрузка сметы в Excel, сверка объёмов по актам КС-2 и выгрузка протокола расхождений в PDF.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "14:52", text: "Заявка поступила из Telegram и прошла антидубль" },
         { ts: "14:53", text: "Присвоен приоритет 94/100 (профильная ниша)" }
@@ -1522,7 +617,7 @@ html.is-locked {
       niche: "Автосервис / 4 поста", budget: "42 000 ₽", owner: "Отдел внедрения",
       nextStep: "Отправить прототип расписания",
       body: "Требуется бот для ответов по прайсу и подбора свободного окна на подъёмник с передачей карточки мастеру-приёмщику.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "14:38", text: "Импортировано с FL.ru по фильтру автоматизации" }
       ]
@@ -1533,7 +628,7 @@ html.is-locked {
       niche: "Оптовые поставки", budget: "38 000 ₽", owner: "Менеджер А.",
       nextStep: "Согласовать поля карточки",
       body: "Заявки с сайта и почты теряются в переписке. Нужна простая таблица статусов, поиск и уведомление ответственному менеджеру.",
-      draft: "Подготовим пилот единой очереди заявок за 5 дней: импорт из 3 каналов, таблица статусов и уведомления.",
+      draft: "Подготовим пилот единой очереди заявок за 5 дней: импорт из 3 каналов, таблица статусов и уведомления.", draftSaved: true,
       events: [
         { ts: "13:45", text: "Заявка взята в работу (Менеджер А.)" },
         { ts: "14:10", text: "Проведён первичный разбор источников" }
@@ -1545,7 +640,7 @@ html.is-locked {
       niche: "Дистрибуция / B2B", budget: "30 000 ₽", owner: "Инженер ИИ",
       nextStep: "Ждём обратную связь по КП",
       body: "Каждое утро менеджеры вручную сводят 14 прайсов в Excel. Нужен автоматический сбор, нормализация артикулов и выгрузка CSV.",
-      draft: "Отправлен разбор архитектуры и срок пилота 5 дней на тестовом наборе из 3 прайсов.",
+      draft: "Отправлен разбор архитектуры и срок пилота 5 дней на тестовом наборе из 3 прайсов.", draftSaved: true,
       events: [
         { ts: "12:20", text: "Сформировано КП с примером итоговой таблицы" },
         { ts: "12:35", text: "Отправлено заказчику после подтверждения" }
@@ -1557,7 +652,7 @@ html.is-locked {
       niche: "Инженерная компания", budget: "55 000 ₽", owner: "Отдел внедрения",
       nextStep: "Назначить демо-созвон",
       body: "Нужен наглядный экран для директора: активные договоры, просроченные этапы, факт оплат и алерты в Telegram.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "11:15", text: "Заказчик ответил и прислал структуру отчёта" }
       ]
@@ -1568,7 +663,7 @@ html.is-locked {
       niche: "Производство химии", budget: "80 000 ₽", owner: "Инженер ИИ",
       nextStep: "Передача этапа 1 на тест",
       body: "Витрина подбора составов по отраслям, карточка спецификации и прямая отправка запроса в отдел продаж.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "Вчера", text: "Подтверждён пилот, зафиксировано ТЗ" },
         { ts: "10:10", text: "Статус переведён в «Сделка»" }
@@ -1580,7 +675,7 @@ html.is-locked {
       niche: "Логистика", budget: "24 000 ₽", owner: "Менеджер А.",
       nextStep: "Проверить шаблоны DOCX/PDF",
       body: "Формирование закрывающих документов по кнопке без ручного копирования реквизитов из карточки клиента.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "Вчера", text: "Получены образцы бланков без ПДн" }
       ]
@@ -1591,523 +686,558 @@ html.is-locked {
       niche: "Сервисный центр", budget: "48 000 ₽", owner: "Инженер ИИ",
       nextStep: "Ожидание ответа по пилоту",
       body: "Внутренний помощник по 120 инструкциям с быстрым ответом и ссылкой на нужный пункт регламента.",
-      draft: "",
+      draft: "", draftSaved: false,
       events: [
         { ts: "Вчера", text: "Отправлена схема локального контура" }
       ]
     }
   ];
 
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  const page = $("#page");
+  const kpiGrid = $("#kpi-grid");
+  const srcBar = $("#src-bar");
+  const tbody = $("#orders-tbody");
+  const filterCount = $("#filter-count");
+  const searchInput = $("#search-input");
+  const hotCheck = $("#hot-only");
+  const resetBtn = $("#reset-filters");
+  const kanbanGrid = $("#kanban-grid");
+  const viewSub = $("#view-sub");
+  const updatedAt = $("#updated-at");
+  const addBtn = $("#add-order-btn");
+  const toastEl = $("#toast");
+  const pageCta = $("#page-cta");
+
+  const drawerBackdrop = $("#drawer-backdrop");
+  const drawer = $("#drawer");
+  const drawerClose = $("#drawer-close");
+  const drawerId = $("#drawer-id");
+  const drawerStatusPill = $("#drawer-status-pill");
+  const drawerTitle = $("#drawer-title");
+  const drawerSrc = $("#drawer-src");
+  const drawerBudget = $("#drawer-budget");
+  const drawerOwner = $("#drawer-owner");
+  const drawerScore = $("#drawer-score");
+  const drawerDesc = $("#drawer-desc");
+  const statusSwitch = $("#status-switch");
+  const drawerNext = $("#drawer-next");
+  const draftText = $("#draft-text");
+  const genDraftBtn = $("#gen-draft-btn");
+  const saveDraftBtn = $("#save-draft-btn");
+  const draftStatus = $("#draft-status");
+  const drawerTimeline = $("#drawer-timeline");
+  const drawerCta = $("#drawer-cta");
+
+  const tabs = $$(".nav-tab");
+  const panels = { orders: $("#view-orders"), kanban: $("#view-kanban"), ops: $("#view-ops") };
+
   let activeView = "orders";
-  let statusFilter = "all";
   let sourceFilter = "all";
   let searchQuery = "";
   let hotOnly = false;
   let selectedId = null;
-
-  const kpiGrid = document.getElementById("kpi-grid");
-  const srcBar = document.getElementById("src-bar");
-  const tbody = document.getElementById("orders-tbody");
-  const filterCount = document.getElementById("filter-count");
-  const searchInput = document.getElementById("search-input");
-  const hotCheck = document.getElementById("hot-only");
-  const resetBtn = document.getElementById("reset-filters");
-  const kanbanGrid = document.getElementById("kanban-grid");
-  const viewTitle = document.getElementById("view-title");
-  const viewSub = document.getElementById("view-sub");
-
-  const drawerBackdrop = document.getElementById("drawer-backdrop");
-  const drawerClose = document.getElementById("drawer-close");
-  const drawerId = document.getElementById("drawer-id");
-  const drawerStatusPill = document.getElementById("drawer-status-pill");
-  const drawerTitle = document.getElementById("drawer-title");
-  const drawerSrc = document.getElementById("drawer-src");
-  const drawerBudget = document.getElementById("drawer-budget");
-  const drawerOwner = document.getElementById("drawer-owner");
-  const drawerScore = document.getElementById("drawer-score");
-  const drawerBody = document.getElementById("drawer-body");
-  const statusSwitch = document.getElementById("status-switch");
-  const draftText = document.getElementById("draft-text");
-  const genDraftBtn = document.getElementById("gen-draft-btn");
-  const saveDraftBtn = document.getElementById("save-draft-btn");
-  const drawerTimeline = document.getElementById("drawer-timeline");
-  const drawer = drawerBackdrop.querySelector(".drawer");
-  const drawerNext = document.getElementById("drawer-next");
-  const draftStatus = document.getElementById("draft-status");
-  const syncStamp = document.getElementById("sync-stamp");
-  const addBtn = document.getElementById("add-demo-btn");
-  const pageBackground = document.querySelectorAll(".topbar, main, .console-foot");
-
-  // Демо-часы: каждое действие получает следующую минуту после 15:05
+  let addBusy = false;
+  let statusBusy = false;
+  let highlightId = null;
+  let toastTimer = null;
   let clock = 15 * 60 + 5;
+
+  const VIEW_SUB = {
+    orders: "Входящие из четырёх каналов, скоринг и следующий шаг по каждой. Откройте строку, чтобы сменить статус или собрать черновик КП.",
+    kanban: "Те же заявки по этапам воронки. Нажмите на карточку для деталей или кнопку «Дальше», чтобы перевести её на следующий шаг.",
+    ops: "Задачи и модули автоматизации, а также подключённые источники заявок."
+  };
+
   const tick = () => {
     clock = (clock + 1) % 1440;
     const ts = String(Math.floor(clock / 60)).padStart(2, "0") + ":" + String(clock % 60).padStart(2, "0");
-    syncStamp.textContent = "Обновлено: " + ts + " МСК";
+    updatedAt.textContent = "Обновлено: " + ts + " МСК";
     return ts;
   };
 
-  const setStatus = (o, key) => {
-    if (!key || o.status === key) return;
-    o.status = key;
-    o.events.unshift({ ts: tick(), text: "Статус изменён на «" + STATUS_META[key].label + "»" });
-    renderAll();
-    if (!drawerBackdrop.hidden && selectedId === o.id) renderDrawerContent(o);
+  const toast = (text) => {
+    toastEl.textContent = text;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 3200);
   };
 
-  // Быстрый двойной клик двигает заявку только на один этап
-  let advanceLocked = false;
-  const advance = (o) => {
-    if (advanceLocked || !STATUS_META[o.status].next) return false;
-    advanceLocked = true;
-    setTimeout(() => { advanceLocked = false; }, 400);
-    setStatus(o, STATUS_META[o.status].next);
-    return true;
+  const readSession = () => {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  };
+  const persistSession = (o) => {
+    try {
+      const data = readSession();
+      data[o.id] = { draft: o.draft || "", saved: !!o.draftSaved };
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    } catch (e) {}
   };
 
-  const setDraftStatus = (text) => {
-    if (draftStatus.textContent !== text) draftStatus.textContent = text;
+  const restoreSession = () => {
+    const data = readSession();
+    ORDERS.forEach((o) => {
+      const d = data[o.id];
+      if (d && typeof d.draft === "string") {
+        o.draft = d.draft;
+        o.draftSaved = !!d.saved;
+      }
+    });
   };
 
-  const renderDraftStatus = (o) => {
-    if (o.draftDirty) setDraftStatus("Есть несохранённые изменения. При смене статуса текст останется в карточке.");
-    else if (o.draft) setDraftStatus("Черновик сохранён в карточке. Демо-режим: клиенту ничего не отправляется.");
-    else setDraftStatus("Черновик пока пуст. Введите текст или соберите шаблон.");
+  const kpiCounts = () => {
+    let nNew = 0, nWork = 0, nDeal = 0;
+    ORDERS.forEach((o) => {
+      if (o.status === "new") nNew += 1;
+      if (o.status === "taken" || o.status === "answered") nWork += 1;
+      if (o.status === "deal") nDeal += 1;
+    });
+    return { all: ORDERS.length, new: nNew, work: nWork, deal: nDeal };
   };
+
+  const hasActiveFilter = () => sourceFilter !== "all" || searchQuery.trim() !== "" || hotOnly;
 
   const getFilteredOrders = () => {
     const q = searchQuery.trim().toLowerCase();
     return ORDERS.filter((o) => {
-      if (statusFilter !== "all" && o.status !== statusFilter) return false;
       if (sourceFilter !== "all" && o.src !== sourceFilter) return false;
       if (hotOnly && o.score < 85) return false;
       if (q) {
-        const hay = ("#" + o.id + " " + o.title + " " + o.niche + " " + o.nextStep + " " + o.owner).toLowerCase();
+        const hay = ("#" + o.id + " " + o.title + " " + o.niche + " " + o.nextStep + " " + o.owner + " " + SRC_LABEL[o.src]).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   };
 
-  const renderKPIs = () => {
-    const counts = {
-      all: ORDERS.length,
-      new: ORDERS.filter((o) => o.status === "new").length,
-      taken: ORDERS.filter((o) => o.status === "taken").length,
-      responded: ORDERS.filter((o) => o.status === "responded").length,
-      answered: ORDERS.filter((o) => o.status === "answered").length,
-      deal: ORDERS.filter((o) => o.status === "deal").length
-    };
-    const items = [
-      { key: "all", label: "Всего заявок", val: counts.all, note: "Все 4 канала" },
-      { key: "new", label: "Новые", val: counts.new, note: "Ждут разбора" },
-      { key: "taken", label: "В работе", val: counts.taken, note: "Назначен ответственный" },
-      { key: "responded", label: "Отклик / КП", val: counts.responded, note: "Отправлено предложение" },
-      { key: "answered", label: "Ответили", val: counts.answered, note: "Идёт диалог" },
-      { key: "deal", label: "Сделки", val: counts.deal, note: "Подтверждён пилот" }
-    ];
-    kpiGrid.innerHTML = "";
-    items.forEach((it) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "kpi-card";
-      btn.setAttribute("data-kpi", it.key);
-      btn.setAttribute("aria-pressed", String(statusFilter === it.key));
-      btn.innerHTML =
-        '<span class="kpi-label">' + it.label + "</span>" +
-        '<span class="kpi-val">' + it.val + "</span>" +
-        '<span class="kpi-note">' + it.note + "</span>";
-      btn.addEventListener("click", () => {
-        statusFilter = statusFilter === it.key ? "all" : it.key;
-        if (activeView !== "orders") switchView("orders");
-        renderAll();
-        kpiGrid.querySelector('[data-kpi="' + it.key + '"]').focus();
-      });
-      kpiGrid.appendChild(btn);
-    });
-  };
+  function renderKpis() {
+    const c = kpiCounts();
+    kpiGrid.querySelector('[data-kpi="all"] .kpi-val').textContent = c.all;
+    kpiGrid.querySelector('[data-kpi="new"] .kpi-val').textContent = c.new;
+    kpiGrid.querySelector('[data-kpi="work"] .kpi-val').textContent = c.work;
+    kpiGrid.querySelector('[data-kpi="deal"] .kpi-val').textContent = c.deal;
+  }
 
-  const renderSources = () => {
-    srcBar.innerHTML = "";
-    SOURCES.forEach((s) => {
-      const cnt = s.key === "all" ? ORDERS.length : ORDERS.filter((o) => o.src === s.key).length;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "src-tab";
-      btn.setAttribute("data-src", s.key);
-      btn.setAttribute("aria-pressed", String(sourceFilter === s.key));
-      btn.innerHTML = s.label + " <b>" + cnt + "</b>";
+  function renderChips() {
+    srcBar.innerHTML = SOURCES.map((s) => {
+      const n = s.key === "all" ? ORDERS.length : ORDERS.filter((o) => o.src === s.key).length;
+      const active = sourceFilter === s.key;
+      return '<button class="chip" type="button" data-src="' + s.key + '" aria-pressed="' + active + '">' +
+        '<span>' + s.label + '</span><span class="num">' + n + '</span></button>';
+    }).join("");
+    $$("#src-bar [data-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        sourceFilter = s.key;
+        const key = btn.dataset.src;
+        if (key === "all") sourceFilter = "all";
+        else sourceFilter = sourceFilter === key ? "all" : key;
         renderAll();
-        srcBar.querySelector('[data-src="' + s.key + '"]').focus();
       });
-      srcBar.appendChild(btn);
     });
-  };
+  }
 
-  const renderTable = () => {
+  function renderTable() {
     const rows = getFilteredOrders();
-    filterCount.textContent = "Показано: " + rows.length + " из " + ORDERS.length;
-    tbody.innerHTML = "";
-    if (!rows.length) {
-      const tr = document.createElement("tr");
-      tr.innerHTML = '<td colspan="9" class="empty-cell">По выбранным фильтрам заявок нет. Нажмите «Сбросить», чтобы показать всю очередь.</td>';
-      tbody.appendChild(tr);
-      return;
-    }
+    const total = ORDERS.length;
+    filterCount.textContent = "Показано: " + rows.length + " из " + total;
+    resetBtn.hidden = !hasActiveFilter();
+
+    let html = "";
     rows.forEach((o) => {
-      const meta = STATUS_META[o.status];
-      const tr = document.createElement("tr");
-      tr.setAttribute("data-order-row", String(o.id));
-      if (o.id === selectedId) tr.classList.add("is-selected");
-      tr.innerHTML =
-        '<td class="mono">#' + o.id + "</td>" +
-        '<td><span class="score-tag' + (o.score >= 85 ? " is-hi" : "") + '">' + o.score + "</span></td>" +
-        '<td><span class="src-badge">' + SRC_LABEL[o.src] + "</span></td>" +
-        '<td><div class="order-title">' + o.title + '</div><div class="order-meta">' + o.niche + "</div></td>" +
-        '<td class="mono">' + o.budget + "</td>" +
-        '<td><span class="status-pill ' + meta.cls + '">' + meta.label + "</span></td>" +
-        "<td>" + o.owner + "</td>" +
-        "<td>" + o.nextStep + "</td>" +
-        '<td><button class="btn-ghost btn-sm" type="button" data-open-order="' + o.id + '">Открыть</button></td>';
-      tr.addEventListener("click", () => openDrawer(o.id));
-      tbody.appendChild(tr);
+      const st = STATUS[o.status];
+      const newCls = highlightId === o.id ? " is-new" : "";
+      html += '<tr data-order-row="' + o.id + '" data-status="' + o.status + '" tabindex="0" aria-label="Заявка #' + o.id + ': ' + escapeHtml(o.title) + '" class="' + newCls.trim() + '">' +
+        '<td class="cell-req"><span class="req-id num">#' + o.id + '</span><span class="req-title">' + escapeHtml(o.title) + '</span><span class="req-niche">' + escapeHtml(o.niche) + '</span></td>' +
+        '<td class="cell-score"><span class="score-wrap"><span class="score-num num">' + o.score + '</span><span class="score-max">/100</span></span></td>' +
+        '<td class="cell-src"><span class="src-label">' + SRC_LABEL[o.src] + '</span></td>' +
+        '<td class="cell-budget"><span class="budget num">' + o.budget + '</span></td>' +
+        '<td class="cell-status"><span class="pill ' + st.cls + '">' + st.label + '</span></td>' +
+        '<td class="cell-next"><span class="next-step"><span class="next-k">Следующий шаг: </span>' + escapeHtml(o.nextStep) + '</span></td>' +
+        '<td class="cell-action"><button class="row-open" type="button" data-open-order="' + o.id + '">Открыть<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></td>' +
+        '</tr>';
     });
-  };
+    if (!rows.length) {
+      html += '<tr class="empty-row" id="empty-row"><td colspan="7"><div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>' +
+        '<p>Ничего не найдено</p><span>Измените запрос или сбросьте фильтры.</span>' +
+        '<button class="btn" type="button" id="empty-reset">Сбросить фильтры</button></div></td></tr>';
+    }
+    tbody.innerHTML = html;
 
-  const renderKanban = () => {
-    const cols = [
-      { key: "new", title: "Новые", statuses: ["new"] },
-      { key: "taken", title: "В работе", statuses: ["taken"] },
-      { key: "responded", title: "Отклик / КП", statuses: ["responded"] },
-      { key: "answered", title: "Ответили", statuses: ["answered"] },
-      { key: "deal", title: "Сделки", statuses: ["deal"] }
-    ];
-    kanbanGrid.innerHTML = "";
-    cols.forEach((col) => {
-      const items = ORDERS.filter((o) => col.statuses.includes(o.status));
-      const sec = document.createElement("div");
-      sec.className = "kanban-col";
-      sec.innerHTML =
-        '<div class="kanban-col-head"><h2>' + col.title + '</h2><span class="kanban-count">' + items.length + "</span></div>";
-      items.forEach((o) => {
-        const meta = STATUS_META[o.status];
-        const card = document.createElement("article");
-        card.className = "kanban-card";
-        card.innerHTML =
-          '<div class="kanban-card-top"><span>#' + o.id + " / " + SRC_LABEL[o.src] + "</span><span>" + o.budget + "</span></div>" +
-          "<h3>" + o.title + "</h3>" +
-          '<div class="kanban-card-meta">' + o.niche + " / " + o.owner + "</div>" +
-          '<div class="kanban-card-foot">' +
-            '<button class="btn-ghost btn-sm" type="button" data-k-open="' + o.id + '">Карточка</button>' +
-            (meta.next ? '<button class="btn-ghost btn-sm" type="button" data-k-next="' + o.id + '">Дальше</button>' : '<span class="status-pill st-deal">Сделка</span>') +
-          "</div>";
-        card.querySelector("[data-k-open]").addEventListener("click", () => openDrawer(o.id));
-        const nxt = card.querySelector("[data-k-next]");
-        if (nxt) {
-          nxt.addEventListener("click", () => {
-            if (!advance(o)) return;
-            const target = kanbanGrid.querySelector('[data-k-next="' + o.id + '"]') ||
-              kanbanGrid.querySelector('[data-k-open="' + o.id + '"]');
-            if (target) target.focus();
-          });
+    $$("#orders-tbody tr[data-order-row]").forEach((tr) => {
+      const id = Number(tr.dataset.orderRow);
+      tr.addEventListener("click", () => openDrawer(id, tr));
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDrawer(id, tr);
         }
-        sec.appendChild(card);
       });
-      if (!items.length) {
-        const empty = document.createElement("p");
-        empty.className = "kanban-empty";
-        empty.textContent = "На этом этапе заявок нет.";
-        sec.appendChild(empty);
-      }
-      kanbanGrid.appendChild(sec);
     });
-  };
+    const emptyReset = $("#empty-reset");
+    if (emptyReset) emptyReset.addEventListener("click", resetFilters);
+  }
 
-  const renderDrawerContent = (o) => {
-    const meta = STATUS_META[o.status];
-    drawerId.textContent = "#" + o.id;
-    drawerStatusPill.textContent = meta.label;
-    drawerStatusPill.className = "status-pill " + meta.cls;
-    drawerTitle.textContent = o.title;
-    drawerSrc.textContent = SRC_LABEL[o.src];
-    drawerBudget.textContent = o.budget;
-    drawerOwner.textContent = o.owner;
-    drawerScore.textContent = o.score + " / 100";
-    drawerBody.textContent = o.body;
-    if (draftText.value !== (o.draft || "")) draftText.value = o.draft || "";
-    renderDraftStatus(o);
-    drawerNext.disabled = !meta.next;
-    drawerNext.textContent = meta.next ? "Дальше: " + STATUS_META[meta.next].label : "Финальный этап";
+  function renderKanban() {
+    kanbanGrid.innerHTML = KANBAN_COLS.map((col) => {
+      const items = ORDERS.filter((o) => o.status === col.key);
+      const cards = items.map((o) => {
+        const st = STATUS[o.status];
+        const next = st.next;
+        const btn = next
+          ? '<button class="btn" type="button" data-k-next="' + o.id + '" data-next-status="' + next + '">Дальше: ' + st.nextLabel + '</button>'
+          : '<button class="btn" type="button" disabled>Сделка завершена</button>';
+        return '<article class="kanban-item" data-k-open="' + o.id + '" data-order-card="' + o.id + '" tabindex="0" aria-label="Заявка #' + o.id + ': ' + escapeHtml(o.title) + '">' +
+          '<div class="kanban-top"><span class="num">#' + o.id + '</span><span class="num">' + o.score + ' / 100</span></div>' +
+          '<div class="kanban-title">' + escapeHtml(o.title) + '</div>' +
+          '<div class="kanban-meta"><span>' + SRC_LABEL[o.src] + '</span><span class="num">' + o.budget + '</span></div>' +
+          '<span class="pill ' + st.cls + '">' + st.label + '</span>' + btn + '</article>';
+      }).join("");
+      return '<div class="kanban-col" data-col="' + col.key + '">' +
+        '<div class="kanban-head"><h2>' + col.title + '</h2><span class="kanban-count num">' + items.length + '</span></div>' +
+        (cards || '<p class="kanban-empty">Нет заявок на этом этапе</p>') + '</div>';
+    }).join("");
 
-    statusSwitch.innerHTML = "";
-    Object.keys(STATUS_META).forEach((key) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "st-btn";
-      b.setAttribute("data-set-status", key);
-      b.setAttribute("aria-pressed", String(o.status === key));
-      b.textContent = STATUS_META[key].label;
-      b.addEventListener("click", () => {
-        if (o.status === key) return;
-        setStatus(o, key);
-        statusSwitch.querySelector('[data-set-status="' + key + '"]').focus();
+    $$("#kanban-grid [data-k-open]").forEach((card) => {
+      const id = Number(card.dataset.kOpen);
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-k-next]")) return;
+        openDrawer(id, card);
       });
-      statusSwitch.appendChild(b);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDrawer(id, card);
+        }
+      });
     });
-
-    drawerTimeline.innerHTML = "";
-    o.events.forEach((ev) => {
-      const li = document.createElement("li");
-      li.innerHTML = "<span>" + ev.text + "</span><time>" + ev.ts + "</time>";
-      drawerTimeline.appendChild(li);
+    $$("#kanban-grid [data-k-next]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(btn.dataset.kNext);
+        const o = ORDERS.find((x) => x.id === id);
+        if (o) changeStatus(o, btn.dataset.nextStatus);
+      });
     });
-  };
+  }
 
-  const openDrawer = (id) => {
-    const o = ORDERS.find((x) => x.id === id);
-    if (!o) return;
-    selectedId = id;
-    renderDrawerContent(o);
-    if (drawerBackdrop.hidden) {
-      const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-      document.body.style.paddingRight = scrollbar > 0 ? scrollbar + "px" : "";
-      document.documentElement.classList.add("is-locked");
-    }
-    drawerBackdrop.hidden = false;
-    drawer.scrollTop = 0;
+  function renderAll() {
+    renderKpis();
+    renderChips();
     renderTable();
-    drawerClose.focus();
-    pageBackground.forEach((el) => {
-      el.inert = true;
-      el.setAttribute("aria-hidden", "true");
-    });
-  };
+    renderKanban();
+  }
 
-  const closeDrawer = () => {
-    if (drawerBackdrop.hidden) return;
-    const id = selectedId;
-    drawerBackdrop.hidden = true;
-    selectedId = null;
-    document.documentElement.classList.remove("is-locked");
-    document.body.style.paddingRight = "";
-    pageBackground.forEach((el) => {
-      el.inert = false;
-      el.removeAttribute("aria-hidden");
-    });
-    renderTable();
-    // Строки и карточки перерисовываются, поэтому активатор ищем заново по номеру
-    const attr = activeView === "kanban" ? "data-k-open" : "data-open-order";
-    const opener = activeView === "ops" ? null : document.querySelector("[" + attr + '="' + id + '"]');
-    (opener || document.querySelector('.nav-tab[aria-selected="true"]')).focus({ preventScroll: activeView === "orders" });
-  };
-
-  drawerClose.addEventListener("click", closeDrawer);
-  drawerBackdrop.addEventListener("click", (e) => {
-    if (e.target === drawerBackdrop) closeDrawer();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (drawerBackdrop.hidden) return;
-    if (e.key === "Escape") {
-      closeDrawer();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = drawer.querySelectorAll("button:not([disabled]), textarea:not([disabled])");
-    const first = items[0];
-    const last = items[items.length - 1];
-    const current = document.activeElement;
-    const outside = current === drawer || !drawer.contains(current);
-    if (e.shiftKey && (current === first || outside)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && (current === last || outside)) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
-  drawerNext.addEventListener("click", () => {
-    const o = ORDERS.find((x) => x.id === selectedId);
-    if (!o || !advance(o)) return;
-    if (drawerNext.disabled) statusSwitch.querySelector('[aria-pressed="true"]').focus();
-  });
-
-  draftText.addEventListener("input", () => {
-    const o = ORDERS.find((x) => x.id === selectedId);
-    if (!o) return;
-    o.draft = draftText.value;
-    o.draftDirty = true;
-    renderDraftStatus(o);
-  });
-
-  genDraftBtn.addEventListener("click", () => {
-    const o = ORDERS.find((x) => x.id === selectedId);
-    if (!o) return;
-    const template =
-      "Здравствуйте! По задаче «" + o.title + "» готовы начать с аудита процесса и показать рабочий прототип на фрагменте ваших данных до основного этапа. Ориентир пилота: 5–7 дней, бюджет " + o.budget + ".";
-    const own = draftText.value.trim();
-    if (own.includes(template)) {
-      setDraftStatus("Шаблон уже есть в черновике, повторно не добавлен.");
-      return;
-    }
-    o.draft = own ? own + "\n\n" + template : template;
-    o.draftDirty = true;
-    draftText.value = o.draft;
-    setDraftStatus(own
-      ? "Шаблон добавлен после вашего текста. Проверьте и сохраните черновик."
-      : "Шаблон собран. Проверьте и сохраните черновик, клиенту он не отправлен.");
-  });
-
-  saveDraftBtn.addEventListener("click", () => {
-    const o = ORDERS.find((x) => x.id === selectedId);
-    if (!o) return;
-    if (!o.draftDirty) {
-      setDraftStatus(o.draft ? "Изменений нет, черновик уже сохранён." : "Сохранять пока нечего: введите текст или соберите шаблон.");
-      return;
-    }
-    o.draft = draftText.value.trim();
-    o.draftDirty = false;
-    o.events.unshift({
-      ts: tick(),
-      text: o.draft ? "Сохранён черновик КП (ожидает проверки оператором)" : "Черновик КП очищен"
-    });
-    renderDrawerContent(o);
-  });
-
-  const switchView = (view) => {
-    activeView = view;
-    document.querySelectorAll("[data-view]").forEach((btn) => {
-      const isActive = btn.getAttribute("data-view") === view;
-      btn.setAttribute("aria-selected", String(isActive));
-      btn.tabIndex = isActive ? 0 : -1;
-    });
-    document.getElementById("view-orders").hidden = view !== "orders";
-    document.getElementById("view-kanban").hidden = view !== "kanban";
-    document.getElementById("view-ops").hidden = view !== "ops";
-
-    if (view === "orders") {
-      viewTitle.textContent = "Единая очередь заявок из всех каналов";
-      viewSub.textContent = "Скоринг, статусы, черновики КП и журнал действий без потерь в чатах. Демо-пример на тестовых данных.";
-    } else if (view === "kanban") {
-      viewTitle.textContent = "Воронка сделок по этапам";
-      viewSub.textContent = "Переводите заявки по стадиям в один клик: сводка и реестр синхронизируются автоматически.";
-    } else {
-      viewTitle.textContent = "Контроль очереди модулей и подключённых каналов";
-      viewSub.textContent = "Прозрачные статусы интеграций, прогресс задач и подтверждение проверок в одном окне.";
-    }
-    renderAll();
-  };
-
-  document.querySelectorAll("[data-view]").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
-    btn.addEventListener("keydown", (e) => {
-      const tabs = Array.from(document.querySelectorAll("[data-view]"));
-      const i = tabs.indexOf(btn);
-      let target = null;
-      if (e.key === "ArrowRight") target = tabs[(i + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") target = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") target = tabs[0];
-      else if (e.key === "End") target = tabs[tabs.length - 1];
-      if (!target) return;
-      e.preventDefault();
-      switchView(target.getAttribute("data-view"));
-      target.focus();
-    });
-  });
-
-  searchInput.addEventListener("input", () => {
-    searchQuery = searchInput.value;
-    renderTable();
-  });
-
-  hotCheck.addEventListener("change", () => {
-    hotOnly = hotCheck.checked;
-    renderTable();
-  });
-
-  resetBtn.addEventListener("click", () => {
-    statusFilter = "all";
+  function resetFilters() {
     sourceFilter = "all";
     searchQuery = "";
     hotOnly = false;
     searchInput.value = "";
     hotCheck.checked = false;
     renderAll();
-  });
+  }
 
-  const DEMO_ORDERS = [
-    {
-      score: 89, src: "tg", title: "Внедрение кабинета онлайн-записи и уведомлений для клиники",
-      niche: "Медицина / Сервис", budget: "48 000 ₽", owner: "Отдел внедрения", nextStep: "Подготовить демо слотов",
-      body: "Тестовая заявка: объединение записи с сайта и Telegram-бота с передачей карточек администратору."
-    },
-    {
-      score: 84, src: "mail", title: "Разбор входящих счетов из почты и сверка с заказами",
-      niche: "Оптовая торговля", budget: "36 000 ₽", owner: "Инженер ИИ", nextStep: "Запросить 3 обезличенных счёта",
-      body: "Тестовая заявка: извлечение позиций и сумм из вложений PDF, сверка с заказом и список расхождений для бухгалтера."
-    },
-    {
-      score: 87, src: "site", title: "Калькулятор стоимости доставки с передачей заявки логисту",
-      niche: "Грузоперевозки", budget: "44 000 ₽", owner: "Менеджер А.", nextStep: "Уточнить тарифную сетку",
-      body: "Тестовая заявка: расчёт по маршруту, весу и объёму с карточкой заявки для дежурного логиста."
-    },
-    {
-      score: 80, src: "fl", title: "Учёт выездов сервисных инженеров и фотоотчёты по объектам",
-      niche: "Обслуживание оборудования", budget: "52 000 ₽", owner: "Отдел внедрения", nextStep: "Согласовать форму отчёта",
-      body: "Тестовая заявка: график выездов, чек-лист работ и фотоотчёт, привязанный к объекту и договору."
-    },
-    {
-      score: 92, src: "tg", title: "Контроль сроков поставки материалов на строительные объекты",
-      niche: "Строительство / Снабжение", budget: "58 000 ₽", owner: "Инженер ИИ", nextStep: "Показать демо-график поставок",
-      body: "Тестовая заявка: единый график поставок по объектам с уведомлением снабженца о риске срыва срока."
-    }
-  ];
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
 
-  let demoCount = 0;
-  let addLocked = false;
+  function buildTemplate(o) {
+    return "КП по заявке #" + o.id + "\n" +
+      "Задача: " + o.title + "\n" +
+      "Отрасль: " + o.niche + "\n" +
+      "Ориентир бюджета: " + o.budget + "\n\n" +
+      "Что предлагаем: пилот на 5 рабочих дней с проверкой на ваших данных.\n" +
+      "Состав этапа: разбор процесса, прототип интерфейса, тестовый прогон и передача инструкции.\n" +
+      "Следующий шаг: " + o.nextStep + ".\n" +
+      "Срок и стоимость фиксируем после короткого созвона.";
+  }
 
-  addBtn.addEventListener("click", () => {
-    if (addLocked) return;
-    addLocked = true;
-    // aria-disabled сохраняет фокус клавиатуры на кнопке во время паузы
-    addBtn.setAttribute("aria-disabled", "true");
-    setTimeout(() => {
-      addLocked = false;
-      addBtn.removeAttribute("aria-disabled");
-    }, 700);
-
-    const sample = DEMO_ORDERS[demoCount % DEMO_ORDERS.length];
-    const round = Math.floor(demoCount / DEMO_ORDERS.length);
-    demoCount += 1;
-    const id = nextId++;
-    const ts = tick();
-    ORDERS.unshift({
-      ...sample,
-      id,
-      status: "new",
-      title: sample.title + (round ? ", филиал " + (round + 1) : ""),
-      draft: "",
-      draftDirty: false,
-      events: [{ ts, text: "Добавлена новая тестовая заявка #" + id }]
+  function renderStatusSwitch(o) {
+    statusSwitch.innerHTML = STATUS_KEYS.map((key) =>
+      '<button class="status-btn" type="button" data-set-status="' + key + '" aria-pressed="' + (o.status === key) + '">' + STATUS[key].label + '</button>'
+    ).join("");
+    $$("#status-switch [data-set-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = ORDERS.find((x) => x.id === selectedId);
+        if (cur) changeStatus(cur, btn.dataset.setStatus);
+      });
     });
-    if (activeView !== "orders") switchView("orders");
+  }
+
+  function updateDraftUi(o) {
+    draftStatus.textContent = o.draftSaved ? "Сохранено" : (o.draft ? "Есть несохранённые изменения" : "");
+    draftStatus.classList.toggle("is-muted", !o.draftSaved);
+    saveDraftBtn.disabled = !(o.draft && o.draft.trim());
+    const done = o.status === "deal" || o.draftSaved;
+    drawerCta.hidden = !done;
+  }
+
+  function renderDrawer(o, resetText) {
+    drawerId.textContent = "#" + o.id;
+    const st = STATUS[o.status];
+    drawerStatusPill.textContent = st.label;
+    drawerStatusPill.className = "pill " + st.cls;
+    drawerTitle.textContent = o.title;
+    drawerSrc.textContent = SRC_LABEL[o.src];
+    drawerBudget.textContent = o.budget;
+    drawerOwner.textContent = o.owner;
+    drawerScore.textContent = o.score + " / 100";
+    drawerDesc.textContent = o.body;
+
+    if (resetText) {
+      draftText.value = o.draft || "";
+      renderStatusSwitch(o);
+    } else {
+      $$("#status-switch [data-set-status]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setStatus === o.status)));
+    }
+
+    if (st.next) {
+      drawerNext.disabled = false;
+      drawerNext.textContent = "Дальше: " + st.nextLabel;
+      drawerNext.dataset.next = st.next;
+    } else {
+      drawerNext.disabled = true;
+      drawerNext.textContent = "Сделка завершена";
+      drawerNext.dataset.next = "";
+    }
+
+    drawerTimeline.innerHTML = o.events.map((ev) =>
+      '<li><time>' + escapeHtml(ev.ts) + '</time><span>' + escapeHtml(ev.text) + '</span></li>'
+    ).join("");
+
+    updateDraftUi(o);
+  }
+
+  function openDrawer(id, opener) {
+    const o = ORDERS.find((x) => x.id === id);
+    if (!o) return;
+    if (!drawerBackdrop.hidden && selectedId === id) return;
+    selectedId = id;
+    renderDrawer(o, true);
+    drawerBackdrop.hidden = false;
+    page.inert = true;
+    document.documentElement.classList.add("is-locked");
+    drawerClose.focus();
+  }
+
+  function closeDrawer() {
+    if (drawerBackdrop.hidden) return;
+    const id = selectedId;
+    const o = ORDERS.find((x) => x.id === id);
+    const unsaved = o && o.draft && !o.draftSaved;
+    drawerBackdrop.hidden = true;
+    page.inert = false;
+    document.documentElement.classList.remove("is-locked");
+    selectedId = null;
+    let target = null;
+    if (activeView === "kanban") target = document.querySelector('#kanban-grid [data-k-open="' + id + '"]');
+    else if (activeView === "ops") target = document.getElementById("tab-ops");
+    else target = document.querySelector('#orders-tbody tr[data-order-row="' + id + '"]');
+    if (!target) target = document.getElementById("tab-" + activeView);
+    if (target) target.focus();
+    if (unsaved) toast("Черновик по заявке #" + id + " сохранён в памяти сессии");
+  }
+
+  function changeStatus(o, key) {
+    if (!o || !key || o.status === key || statusBusy) return;
+    statusBusy = true;
+    const row = document.querySelector('#orders-tbody tr[data-order-row="' + o.id + '"]');
+    const card = document.querySelector('#kanban-grid [data-k-open="' + o.id + '"]');
+    if (row) { row.classList.add("is-updating"); row.setAttribute("aria-busy", "true"); }
+    if (card) { card.classList.add("is-updating"); card.setAttribute("aria-busy", "true"); }
+    if (!drawerBackdrop.hidden && selectedId === o.id) {
+      drawerNext.disabled = true;
+      drawerNext.setAttribute("aria-busy", "true");
+      drawerNext.textContent = "Обновляем…";
+    }
+    setTimeout(() => {
+      const label = STATUS[key].label;
+      o.status = key;
+      o.events.unshift({ ts: tick(), text: "Статус изменён на «" + label + "»" });
+      statusBusy = false;
+      renderAll();
+      if (!drawerBackdrop.hidden && selectedId === o.id) renderDrawer(o, false);
+      if (key === "deal" || (o.draft && o.draftSaved)) showCtas();
+      if (key === "taken") toast("Заявка #" + o.id + " переведена в работу");
+      else if (key === "deal") toast("Заявка #" + o.id + " переведена в сделку");
+      else toast("Заявка #" + o.id + ": статус «" + label + "»");
+    }, 320);
+  }
+
+  function showCtas() {
+    pageCta.hidden = false;
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (o && !drawerBackdrop.hidden) drawerCta.hidden = !(o.status === "deal" || o.draftSaved);
+  }
+
+  function makeNewOrder(id) {
+    const ts = tick();
+    return {
+      id: id, score: 87, src: "site", status: "new",
+      title: "Онлайн-калькулятор стоимости монтажа с заявкой в Telegram",
+      niche: "Строительный подряд", budget: "36 000 ₽", owner: "Инженер ИИ",
+      nextStep: "Отправить бриф и пример расчёта",
+      body: "Клиент хочет считать предварительную стоимость работ на сайте и получать готовую заявку с параметрами в Telegram отдела продаж.",
+      draft: "", draftSaved: false,
+      events: [{ ts: ts, text: "Заявка добавлена в демо-панели" }]
+    };
+  }
+
+  function addOrder() {
+    if (addBusy) return;
+    addBusy = true;
+    addBtn.disabled = true;
+    addBtn.setAttribute("aria-busy", "true");
+    sourceFilter = "all";
+    searchQuery = "";
+    hotOnly = false;
+    searchInput.value = "";
+    hotCheck.checked = false;
     renderAll();
-    const visible = getFilteredOrders().some((o) => o.id === id);
-    syncStamp.textContent = "Добавлена #" + id + (visible ? "" : " (скрыта фильтром)") + ", " + ts + " МСК";
+
+    const skel = document.createElement("tr");
+    skel.className = "skeleton-row";
+    skel.id = "skeleton-row";
+    skel.setAttribute("aria-hidden", "true");
+    skel.innerHTML = '<td colspan="7"><div class="skel"><span></span><span></span><span></span></div></td>';
+    tbody.prepend(skel);
+
+    setTimeout(() => {
+      skel.remove();
+      const o = makeNewOrder(nextId++);
+      ORDERS.unshift(o);
+      highlightId = o.id;
+      addBusy = false;
+      addBtn.disabled = false;
+      addBtn.removeAttribute("aria-busy");
+      if (activeView !== "orders") switchView("orders");
+      renderAll();
+      const row = document.querySelector('#orders-tbody tr[data-order-row="' + o.id + '"]');
+      if (row) {
+        row.focus();
+        row.scrollIntoView({ block: "nearest" });
+      }
+      toast("Заявка #" + o.id + " добавлена (демо)");
+      setTimeout(() => {
+        const active = document.querySelector('#orders-tbody tr[data-order-row="' + o.id + '"]');
+        if (active) active.classList.remove("is-new");
+        if (highlightId === o.id) highlightId = null;
+      }, 2000);
+    }, 340);
+  }
+
+  function switchView(view) {
+    if (!panels[view]) return;
+    activeView = view;
+    tabs.forEach((tab) => {
+      const on = tab.dataset.view === view;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(panels).forEach((k) => { panels[k].hidden = k !== view; });
+    viewSub.textContent = VIEW_SUB[view];
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => switchView(tab.dataset.view));
+    tab.addEventListener("keydown", (e) => {
+      let ni = null;
+      if (e.key === "ArrowRight") ni = (index + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") ni = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = tabs.length - 1;
+      if (ni !== null) {
+        e.preventDefault();
+        tabs[ni].focus();
+        switchView(tabs[ni].dataset.view);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        switchView(tab.dataset.view);
+      }
+    });
   });
 
-  const renderAll = () => {
-    renderKPIs();
-    renderSources();
-    renderTable();
-    renderKanban();
-  };
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    renderAll();
+  });
+  hotCheck.addEventListener("change", () => {
+    hotOnly = hotCheck.checked;
+    renderAll();
+  });
+  resetBtn.addEventListener("click", resetFilters);
+  addBtn.addEventListener("click", addOrder);
 
+  drawerClose.addEventListener("click", closeDrawer);
+  drawerBackdrop.addEventListener("click", (e) => {
+    if (e.target === drawerBackdrop) closeDrawer();
+  });
+  drawerNext.addEventListener("click", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (o && STATUS[o.status].next) changeStatus(o, STATUS[o.status].next);
+  });
+
+  genDraftBtn.addEventListener("click", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (!o) return;
+    const text = buildTemplate(o);
+    draftText.value = text;
+    o.draft = text;
+    o.draftSaved = false;
+    persistSession(o);
+    updateDraftUi(o);
+    toast("Шаблон КП по заявке #" + o.id + " собран");
+  });
+
+  saveDraftBtn.addEventListener("click", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (!o) return;
+    if (!draftText.value.trim()) return;
+    o.draft = draftText.value;
+    o.draftSaved = true;
+    persistSession(o);
+    updateDraftUi(o);
+    pageCta.hidden = false;
+    drawerCta.hidden = false;
+    toast("Черновик КП по заявке #" + o.id + " сохранён");
+  });
+
+  draftText.addEventListener("input", () => {
+    const o = ORDERS.find((x) => x.id === selectedId);
+    if (!o) return;
+    o.draft = draftText.value;
+    o.draftSaved = false;
+    persistSession(o);
+    updateDraftUi(o);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (drawerBackdrop.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeDrawer();
+      return;
+    }
+    if (e.key === "Tab") {
+      const f = Array.from(drawer.querySelectorAll('button, textarea, a[href], [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      const ni = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+      f[ni].focus();
+    }
+  });
+
+  restoreSession();
   renderAll();
-
-  window.__console = { switchView, openDrawer, closeDrawer };
+  renderDrawer(ORDERS[0], true);
 })();
 </script>
 </body>

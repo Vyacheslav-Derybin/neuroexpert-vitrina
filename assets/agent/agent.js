@@ -310,6 +310,7 @@
       '<p class="agw-hello" data-agw-hello></p>' +
       '<p class="agw-label" data-agw-label></p>' +
       '<div class="agw-tasks" data-agw-tasks role="group" aria-label="Быстрый старт"></div>' +
+      '<p class="agw-proto"><a href="/showcase/">Выбрать задачу и открыть живой прототип</a></p>' +
       '<p class="agw-hint">Или напишите своими словами: разберу процесс и предложу следующий шаг.</p>' +
       '<ul class="agw-facts" data-agw-facts aria-label="Условия работы"></ul>' +
       "</div>" +

@@ -3,2204 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИИ-автоматизация для бизнеса / Витрина систем</title>
-<meta name="description" content="Демо-витрина в стиле ai-deryabin.ru: интерфейсы, админ-панели, интеграции и ИИ-агенты полным циклом.">
+<title>Инженерная витрина: кейсы и конструктор пилота</title>
+<meta name="description" content="Демо-витрина: 6 кейсов автоматизации, конструктор состава пилота со сроком и бриф для отправки в Telegram.">
+<link rel="icon" href="data:,">
 <style>
-/* Hallmark · genre: architectural-drafting · idea: Flagship interactive 3D ring showcase and niche automation configurator modeled on ai-deryabin.ru · posture: crisp · nav: floating-capsule · footer: blueprint-sheetline · copy: verbatim */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · architectural drafting ground (#eef1f5) with true 3D perspective ring carousel, real interface shots, live case inspector modal, and interactive niche module configurator with single primary CTA recipe */
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-:root {
-  color-scheme: light;
-  --paper: #eef1f5;
-  --paper-2: #e5eaf0;
-  --panel: #fafbfd;
-  --panel-solid: #f7f9fc;
-  --paper-stuck: #edf1f6;
-  --ink: #10151f;
-  --ink-2: #3f4857;
-  --ink-3: #576273;
-  --dark: #111622;
-  --dark-2: #192030;
-  --on-dark: #f2f5f9;
-  --on-dark-muted: #b8c2d1;
-  --on-dark-line: rgba(242, 245, 249, 0.16);
-  --accent: #2a44b3;
-  --accent-active: #1d3187;
-  --accent-soft: rgba(42, 68, 179, 0.09);
-  --frame: #66b8cf;
-  --frame-strong: #2c9ab8;
-  --frame-line: rgba(44, 154, 184, 0.36);
-  --frame-soft: rgba(102, 184, 207, 0.14);
-  --line: rgba(24, 41, 74, 0.14);
-  --line-strong: rgba(24, 41, 74, 0.28);
-  --grid-minor: rgba(54, 79, 122, 0.055);
-  --grid-major: rgba(54, 79, 122, 0.095);
-  --steel: #bfc7d3;
-  --live: #1b6b4c;
-  --live-bg: #dcf0e6;
-  --live-on-dark: rgba(56, 184, 124, 0.22);
-  --live-dot: #38b87c;
-  --shadow-sm: 0 8px 20px -14px rgba(16, 21, 31, 0.28);
-  --shadow-md: 0 22px 44px -26px rgba(16, 21, 31, 0.34);
-  --shadow-lg: 0 36px 68px -34px rgba(16, 21, 31, 0.42);
-  --backdrop: rgba(16, 21, 31, 0.72);
-
-  --font-display: "Unbounded", "Onest", "Segoe UI", sans-serif;
-  --font-body: "Onest", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "Consolas", monospace;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
-  --wrap: 1360px;
-  --pad: clamp(16px, 2.8vw, 40px);
-  --head-h: 72px;
-  --ease: cubic-bezier(0.2, 0.72, 0.2, 1);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  overflow-x: clip;
-  scroll-behavior: smooth;
-  background-color: var(--paper);
-}
-
-body {
-  margin: 0;
-  overflow-x: clip;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-  background-size: 32px 32px, 32px 32px, 160px 160px, 160px 160px;
-  background-position: -1px -1px;
-  -webkit-font-smoothing: antialiased;
-}
-
-img, svg {
-  display: block;
-  max-width: 100%;
-}
-
-ul, ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-p, h1, h2, h3, h4 {
-  margin: 0;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input {
-  font-family: inherit;
-  color: inherit;
-}
-
-button:disabled,
-input:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--pad);
-}
-
-/* ── Header ─────────────────────────────────────────────── */
-.site-head {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 60;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
-}
-
-.site-head.is-stuck {
-  background-color: var(--paper-stuck);
-  border-bottom-color: var(--frame-line);
-}
-
-.head-in {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 44px;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  background-color: var(--panel);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-  transform: rotate(-3deg);
-  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
-}
-
-.brand:hover .brand-mark {
-  transform: rotate(0deg);
-  border-color: var(--accent);
-}
-
-.brand-domain {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-.head-nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  background-color: var(--panel-solid);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.head-nav a {
-  padding: var(--space-2) var(--space-4);
-  font-size: 14px;
-  color: var(--ink-2);
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.head-nav a:hover,
-.head-nav a[aria-current="true"] {
-  color: var(--ink);
-  background-color: var(--frame-soft);
-}
-
-.head-nav a:active {
-  background-color: var(--accent-soft);
-}
-
-.head-badge {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--panel-solid);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.head-badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--live-dot);
-  flex: none;
-}
-
-.head-badge-txt {
-  display: grid;
-  gap: 0;
-}
-
-.head-badge-txt strong {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.head-badge-txt span {
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  color: var(--ink-3);
-}
-
-.head-burger {
-  display: none;
-  align-items: center;
-  gap: var(--space-2);
-  height: 40px;
-  padding: 0 var(--space-4);
-  font-size: 13px;
-  font-weight: 600;
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.head-burger:active {
-  background-color: var(--frame-soft);
-}
-
-.head-mnav {
-  margin: var(--space-2) var(--pad) 0;
-  padding: var(--space-2) var(--space-3);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-}
-
-.head-mnav a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  font-size: 15px;
-  border-bottom: 1px solid var(--line);
-}
-
-.head-mnav a:last-child {
-  border-bottom: 0;
-}
-
-.head-mnav a span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-}
-
-/* ── Primary Button (Single Filled Recipe) ──────────────── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--on-dark);
-  background-color: var(--dark);
-  border: 1.5px solid var(--dark);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.btn-primary:hover {
-  transform: translateY(-1px);
-  background-color: var(--accent);
-  border-color: var(--accent);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-  background-color: var(--accent-active);
-}
-
-.btn-primary svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  transition: transform 0.2s var(--ease);
-}
-
-.btn-primary:hover svg {
-  transform: translateX(3px);
-}
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background-color: var(--accent-soft);
-}
-
-.btn-outline:active {
-  background-color: var(--frame-soft);
-}
-
-.btn-outline--on-dark {
-  color: var(--on-dark);
-  background-color: var(--dark-2);
-  border-color: var(--frame-strong);
-}
-
-.btn-outline--on-dark:hover {
-  color: var(--on-dark);
-  background-color: var(--accent);
-  border-color: var(--accent);
-}
-
-/* ── Hero & Blueprint Background ────────────────────────── */
-.hero {
-  position: relative;
-  padding-top: calc(var(--head-h) + var(--space-4));
-  padding-bottom: var(--space-5);
-  overflow: clip;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: clip;
-}
-
-.gear {
-  position: absolute;
-  color: var(--steel);
-  opacity: 0.42;
-  transform-origin: 50% 50%;
-  animation: gear-spin 64s linear infinite;
-}
-
-.gear-1 {
-  width: clamp(260px, 28vw, 480px);
-  left: -8%;
-  bottom: -10%;
-}
-
-.gear-2 {
-  width: clamp(200px, 22vw, 390px);
-  right: -7%;
-  top: 24%;
-  opacity: 0.32;
-  animation-duration: 46s;
-  animation-direction: reverse;
-}
-
-.gear-3 {
-  width: clamp(130px, 13vw, 230px);
-  left: 11%;
-  top: -8%;
-  opacity: 0.22;
-  animation-duration: 38s;
-}
-
-@keyframes gear-spin {
-  to { transform: rotate(360deg); }
-}
-
-.guides {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--accent);
-  opacity: 0.16;
-}
-
-.guides path {
-  stroke-dasharray: 3 10;
-}
-
-.scale-stamp {
-  position: absolute;
-  right: var(--pad);
-  top: calc(var(--head-h) + var(--space-5));
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-}
-
-.hero-in {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-title {
-  text-align: center;
-  font-size: clamp(28px, 4.3vw, 62px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.hero-title-accent {
-  color: var(--accent);
-}
-
-.hero-sub {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-3);
-  font-size: clamp(13.5px, 1.1vw, 16px);
-  font-weight: 500;
-  color: var(--ink-2);
-  text-align: center;
-}
-
-.hero-sub i {
-  font-family: var(--font-mono);
-  font-style: normal;
-  color: var(--accent);
-}
-
-/* ── 3D Ring Carousel ───────────────────────────────────── */
-.carousel {
-  margin-top: var(--space-6);
-}
-
-.carousel-viewport {
-  position: relative;
-  height: clamp(320px, 27vw, 384px);
-  perspective: 3600px;
-  perspective-origin: 50% 44%;
-  touch-action: pan-y;
-  cursor: grab;
-}
-
-.carousel-viewport.is-drag {
-  cursor: grabbing;
-}
-
-.carousel-viewport::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -10px;
-  width: min(86%, 940px);
-  height: 48px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border: 1px dashed var(--frame-line);
-  background: radial-gradient(50% 50% at 50% 50%, var(--frame-soft) 0%, transparent 74%);
-  pointer-events: none;
-}
-
-.carousel-viewport::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  width: min(44%, 440px);
-  height: 22px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border: 1px solid var(--frame);
-  pointer-events: none;
-}
-
-.carousel-track {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.carousel-slide {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(248px, 21.2vw, 300px);
-  height: 94%;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  transition: opacity 0.25s var(--ease);
-}
-
-.carousel-viewport.is-drag .carousel-slide,
-.carousel-viewport.is-spin .carousel-slide {
-  transition: none;
-}
-
-.ring-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  text-align: left;
-  background-color: var(--panel);
-  color: var(--ink);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  user-select: none;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
-}
-
-.carousel-slide.is-active .ring-card,
-.ring-card:hover {
-  border-color: var(--frame-strong);
-  box-shadow: var(--shadow-lg);
-}
-
-.carousel-slide.is-active .ring-card {
-  transform: translateY(-4px);
-}
-
-.ring-card--dark {
-  background-color: var(--dark);
-  color: var(--on-dark);
-  border-color: var(--frame-strong);
-}
-
-.ring-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--ink-3);
-  background-color: var(--paper-2);
-  border-bottom: 1px solid var(--frame-line);
-}
-
-.ring-card--dark .ring-bar {
-  color: var(--on-dark-muted);
-  background-color: var(--dark-2);
-  border-bottom-color: var(--on-dark-line);
-}
-
-.ring-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-  color: var(--live);
-  background-color: var(--live-bg);
-}
-
-.ring-card--dark .ring-status {
-  color: var(--on-dark);
-  background-color: var(--live-on-dark);
-}
-
-.ring-status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--live-dot);
-}
-
-.ring-shot {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  background-color: var(--paper-2);
-}
-
-.ring-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  pointer-events: none;
-}
-
-.ring-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  border-top: 1px solid var(--line);
-}
-
-.ring-card--dark .ring-body {
-  border-top-color: var(--on-dark-line);
-}
-
-.ring-body h3 {
-  font-size: 15.5px;
-  line-height: 1.22;
-  color: var(--ink);
-}
-
-.ring-card--dark .ring-body h3 {
-  color: var(--on-dark);
-}
-
-.ring-body p {
-  font-size: 12.5px;
-  line-height: 1.42;
-  color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.ring-card--dark .ring-body p {
-  color: var(--on-dark-muted);
-}
-
-.ring-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-}
-
-.ring-card--dark .ring-foot {
-  color: var(--on-dark-muted);
-}
-
-.ring-open {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.ring-card--dark .ring-open {
-  color: var(--frame);
-}
-
-.ring-open:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ring-open:active {
-  opacity: 0.75;
-}
-
-/* ── Carousel Controls Bar ──────────────────────────────── */
-.carousel-ctrl {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.ctrl-arrows {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  justify-self: start;
-}
-
-.ctrl-btn {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--ink);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: 50%;
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.ctrl-btn:hover {
-  transform: translateY(-1px);
-  color: var(--on-dark);
-  background-color: var(--accent);
-  border-color: var(--accent);
-}
-
-.ctrl-btn:active {
-  transform: scale(0.95);
-  background-color: var(--accent-active);
-}
-
-.ctrl-btn svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-
-.ctrl-count {
-  min-width: 68px;
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  color: var(--ink);
-  background-color: var(--panel);
-  border: 1px solid var(--frame-line);
-  border-radius: var(--radius-sm);
-}
-
-.ctrl-ticks {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
-  background-color: var(--panel-solid);
-  border: 1px solid var(--frame-line);
-  border-radius: var(--radius-sm);
-}
-
-.ctrl-tick {
-  position: relative;
-  width: 24px;
-  height: 36px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.ctrl-tick::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 10px;
-  height: 2.5px;
-  border-radius: 2px;
-  background-color: var(--line-strong);
-  transform: translate(-50%, -50%) scaleX(1);
-  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
-}
-
-.ctrl-tick[aria-current="true"]::before {
-  transform: translate(-50%, -50%) scaleX(2.1);
-  background-color: var(--accent);
-}
-
-.ctrl-cta-wrap {
-  justify-self: end;
-}
-
-.sheetline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--frame-line);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-}
-
-/* ── Sections ───────────────────────────────────────────── */
-.section {
-  padding-block: clamp(44px, 5.5vw, 76px);
-  border-top: 1px solid var(--frame-line);
-  scroll-margin-top: calc(var(--head-h) + var(--space-3));
-}
-
-.sec-head {
-  display: grid;
-  grid-template-columns: minmax(140px, 0.24fr) minmax(0, 1fr);
-  gap: var(--space-3) var(--space-8);
-  align-items: start;
-  margin-bottom: var(--space-8);
-}
-
-.sec-head-body {
-  grid-column: 2;
-  grid-row: 1;
-  display: grid;
-  gap: var(--space-3);
-}
-
-.sec-num {
-  grid-column: 1;
-  grid-row: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  justify-self: start;
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-sm);
-}
-
-.sec-num::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent);
-}
-
-.sec-head h2 {
-  font-size: clamp(24px, 3vw, 42px);
-  color: var(--ink);
-}
-
-.sec-lead {
-  max-width: 66ch;
-  font-size: 15.5px;
-  color: var(--ink-2);
-}
-
-/* ── Section 02: Interactive Niche Configurator ─────────── */
-.niche-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-}
-
-.niche-tab {
-  min-height: 44px;
-  padding: 0 var(--space-5);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-2);
-  background-color: var(--panel);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.niche-tab:hover {
-  border-color: var(--frame-strong);
-  color: var(--ink);
-}
-
-.niche-tab:active {
-  background-color: var(--frame-soft);
-}
-
-.niche-tab[aria-selected="true"] {
-  color: var(--accent);
-  font-weight: 600;
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-}
-
-.config-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: var(--space-5);
-  align-items: start;
-}
-
-.blueprint-card {
-  padding: var(--space-6);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
-
-.flow-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-bottom: var(--space-4);
-  margin-bottom: var(--space-5);
-  border-bottom: 1px dashed var(--frame-line);
-}
-
-.flow-header h3 {
-  font-size: 20px;
-  color: var(--ink);
-}
-
-.flow-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-3);
-}
-
-.arch-flow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-.arch-node {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  background-color: var(--paper);
-  border: 1.5px solid var(--frame-line);
-  border-radius: var(--radius-sm);
-}
-
-.arch-node-step {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.arch-node strong {
-  font-size: 13.5px;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.arch-node span {
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
-.modules-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-3);
-  margin-bottom: var(--space-3);
-}
-
-.modules-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.mod-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--paper);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.mod-item:hover {
-  border-color: var(--frame-strong);
-}
-
-.mod-item.is-on {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-}
-
-.mod-item input {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  accent-color: var(--accent);
-  cursor: pointer;
-  flex: none;
-}
-
-.mod-copy {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.mod-copy strong {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.mod-copy span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-}
-
-.summary-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  background-color: var(--dark);
-  color: var(--on-dark);
-  border: 1.5px solid var(--frame-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-}
-
-.summary-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--on-dark-line);
-  font-size: 12.5px;
-  color: var(--on-dark-muted);
-}
-
-.summary-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.metric-box {
-  padding: var(--space-3);
-  background-color: var(--dark-2);
-  border: 1px solid var(--on-dark-line);
-  border-radius: var(--radius-sm);
-}
-
-.metric-label {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: var(--on-dark-muted);
-  margin-bottom: var(--space-1);
-}
-
-.metric-val {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--on-dark);
-}
-
-.deliverables {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.deliverables li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 13.5px;
-  color: var(--on-dark);
-}
-
-.deliverables li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--frame);
-  flex: none;
-}
-
-.summary-note {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--on-dark-muted);
-  padding-top: var(--space-3);
-  border-top: 1px dashed var(--on-dark-line);
-}
-
-/* ── Section 03: Process Steps ──────────────────────────── */
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.step-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.step-card::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 20px;
-  width: 8px;
-  height: 8px;
-  background-color: var(--paper);
-  border: 2px solid var(--frame-strong);
-  border-radius: 50%;
-}
-
-.step-card h3 {
-  font-size: 16px;
-  color: var(--ink);
-}
-
-.step-num {
-  order: -1;
-  width: fit-content;
-  padding: var(--space-1) var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  border: 1px solid var(--frame-line);
-  border-radius: var(--radius-sm);
-}
-
-.step-card p {
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: var(--ink-2);
-}
-
-/* ── Section 04: Pilot Brief Builder ────────────────────── */
-.pilot-box {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-6);
-  padding: var(--space-8);
-  background-color: var(--panel);
-  border: 1.5px solid var(--frame);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-}
-
-.brief-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.brief-chip {
-  min-height: 36px;
-  padding: 0 var(--space-4);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  background-color: var(--paper);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.brief-chip:active {
-  background-color: var(--frame-soft);
-}
-
-.brief-chip[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-}
-
-.brief-input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 var(--space-4);
-  font-size: 15px;
-  color: var(--ink);
-  background-color: var(--paper);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-}
-
-.brief-input:focus {
-  border-color: var(--accent);
-  outline: none;
-}
-
-.brief-preview {
-  padding: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--ink);
-  background-color: var(--paper);
-  border: 1.5px dashed var(--frame-strong);
-  border-radius: var(--radius-sm);
-}
-
-.brief-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.brief-status {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--live);
-}
-
-/* ── Footer ─────────────────────────────────────────────── */
-.site-foot {
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--frame-line);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-3);
-}
-
-.foot-in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-/* ── Case Inspector Modal ───────────────────────────────── */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  background-color: var(--backdrop);
-}
-
-.modal-dialog {
-  width: min(100%, 860px);
-  max-height: 90svh;
-  overflow-y: auto;
-  background-color: var(--panel);
-  color: var(--ink);
-  border: 1.5px solid var(--frame-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-
-.modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  background-color: var(--paper-2);
-  border-bottom: 1px solid var(--frame-line);
-}
-
-.modal-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--accent);
-}
-
-.modal-close {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  font-size: 20px;
-  color: var(--ink);
-  background-color: var(--panel);
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.modal-close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.modal-close:active {
-  background-color: var(--frame-soft);
-}
-
-.modal-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-5);
-  align-items: start;
-  padding: var(--space-5);
-}
-
-.modal-img-wrap {
-  align-self: start;
-  overflow: hidden;
-  border: 1.5px solid var(--frame-line);
-  border-radius: var(--radius-md);
-  background-color: var(--paper-2);
-}
-
-.modal-img-wrap img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.modal-details {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.modal-details h3 {
-  font-size: 22px;
-  color: var(--ink);
-}
-
-.modal-row {
-  padding-top: var(--space-2);
-  border-top: 1px dashed var(--line);
-}
-
-.modal-row span {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-3);
-  margin-bottom: var(--space-1);
-}
-
-.modal-row p {
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: var(--ink-2);
-}
-
-/* ── Navigation back link, states, minimum sizes ───────── */
-.head-back {
-  margin-right: auto;
-  padding: 0 var(--space-4);
-  font-size: 13px;
-}
-
-.head-burger:hover,
-.head-mnav a:hover {
-  color: var(--accent);
-  background-color: var(--accent-soft);
-}
-
-.head-badge-txt span,
-.head-mnav a span,
-.scale-stamp,
-.ring-bar,
-.ring-foot,
-.sheetline,
-.sec-num,
-.flow-meta,
-.mod-copy span,
-.step-num,
-.site-foot,
-.modal-meta {
-  font-size: 12px;
-}
-
-.ring-bar {
-  font-family: var(--font-body);
-}
-
-.ring-status {
-  flex: none;
-  white-space: nowrap;
-}
-
-.ctrl-btn:disabled {
-  pointer-events: none;
-}
-
-.ctrl-tick:hover::before {
-  background-color: var(--accent);
-}
-
-.brief-chip {
-  min-height: 40px;
-}
-
-.brief-chip:hover {
-  border-color: var(--frame-strong);
-  color: var(--ink);
-}
-
-.brief-input:hover {
-  border-color: var(--frame-strong);
-}
-
-.brief-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.mod-item:focus-within {
-  border-color: var(--accent);
-}
-
-.ring-card--dark :focus-visible,
-.summary-card :focus-visible {
-  outline-color: var(--frame);
-}
-
-html.is-locked {
-  overflow: hidden;
-}
-
-.modal-backdrop {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.modal-dialog {
-  overscroll-behavior: contain;
-}
-
-.modal-head {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-.modal-close {
-  flex: none;
-  width: 44px;
-  height: 44px;
-}
-
-@media (min-width: 1121px) and (max-width: 1240px) {
-  .brand-domain {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .ring-open {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-  }
-  .ctrl-tick {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-@media (max-width: 480px) {
-  .brand-domain {
-    display: none;
-  }
-  .head-in {
-    gap: var(--space-2);
-  }
-}
-
-/* ── Responsive ─────────────────────────────────────────── */
-@media (max-width: 1120px) {
-  .head-nav {
-    display: none;
-  }
-  .head-burger {
-    display: inline-flex;
-  }
-  .config-grid,
-  .pilot-box {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .arch-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .head-badge,
-  .scale-stamp {
-    display: none;
-  }
-  .carousel-viewport {
-    height: 356px;
-  }
-  .carousel-slide {
-    width: min(74vw, 276px);
-  }
-  .carousel-ctrl {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: var(--space-3);
-  }
-  .ctrl-arrows,
-  .ctrl-cta-wrap {
-    justify-self: center;
-  }
-  .sec-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sec-head-body,
-  .sec-num {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .modules-list,
-  .process-grid,
-  .modal-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pilot-box {
-    padding: var(--space-5);
-  }
-  .sheetline {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gear {
-    animation: none;
-  }
-  *, *::before, *::after {
-    transition: none !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
+/* Hallmark · genre: engineering-vitrine · idea: static case grid, transparent pilot constructor and brief sender · posture: crisp · nav: light-topbar · footer: statusline */
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{
+  color-scheme:light;
+  --bg:#f5f4f0;--surface:#ffffff;--surface-alt:#efede7;
+  --ink:#1c1f1d;--ink-2:#404743;--muted:#616964;
+  --line:#e1ddd3;--line-strong:#c2bcae;
+  --acc:#8a4a12;--acc-hover:#6f3a0c;--acc-soft:#f7eee2;--acc-bd:#e3c9a6;--on-acc:#ffffff;
+  --ok-bg:#e8f2e6;--ok-fg:#1f5a34;--ok-bd:#b8d8bf;
+  --warn-bg:#f8eedb;--warn-fg:#7a4a09;--warn-bd:#e6cc9c;
+  --scrim:rgba(28,31,29,.48);--shadow:0 12px 32px rgba(28,31,29,.24);--on-dark:#ffffff;
+  --font-display:"Unbounded","Onest",sans-serif;
+  --font-body:"Onest","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+}
+html{overflow-x:clip;scroll-behavior:smooth}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body)}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--font-display);font-weight:600;text-wrap:balance}
+h1{font-size:32px;line-height:1.2}
+h2{font-size:21px;line-height:1.25}
+h3{font-size:15px;font-weight:600;line-height:1.35}
+ul,ol{list-style:none}
+a{color:var(--acc)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.btn:hover{background:var(--surface-alt);border-color:var(--line-strong)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{background:var(--surface)}
+.btn-acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn-acc:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
+.btn-outline-acc{background:var(--surface);border-color:var(--acc-bd);color:var(--acc)}
+.btn-outline-acc:hover{background:var(--acc-soft);border-color:var(--acc)}
+.btn-quiet{border-color:transparent;background:transparent;padding:0 10px}
+.btn-quiet:hover{background:var(--surface-alt)}
+
+.topbar{position:sticky;top:0;z-index:20;height:60px;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:0 8px 0 0;font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--acc)}
+.brand{font-size:13px;font-weight:600;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.spacer{flex:1}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hero{padding-top:28px;padding-bottom:8px}
+.hero-status{font-size:12px;color:var(--muted);margin-bottom:8px}
+.hero h1{max-width:760px}
+.lead{margin-top:10px;max-width:680px;font-size:15px;color:var(--ink-2);line-height:1.5}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hero-note{font-size:12px;color:var(--muted)}
+.niche-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips-label{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
+.niche-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;text-align:left}
+.niche-chip:hover{border-color:var(--line-strong);background:var(--surface-alt)}
+.niche-chip[aria-pressed="true"]{border-color:var(--acc);background:var(--surface);color:var(--acc);font-weight:600}
+
+.section{padding-top:28px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head p{font-size:13px;color:var(--muted);max-width:560px;line-height:1.45}
+.cases-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.case-media{background:var(--surface-alt);border-bottom:1px solid var(--line)}
+.case-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.case-body{display:flex;flex-direction:column;flex:1;padding:14px;gap:6px}
+.case-meta{font-size:12px;color:var(--muted);line-height:1.35}
+.case-title{font-size:15px}
+.case-desc{font-size:13px;color:var(--ink-2);line-height:1.45;flex:1}
+.case-body .btn{width:100%;min-height:44px;margin-top:6px}
+
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"flow modules" "summary modules";gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.cfg-flow{grid-area:flow}
+.cfg-summary{grid-area:summary}
+.cfg-modules{grid-area:modules}
+.cfg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cfg-head h3{font-family:var(--font-display);font-size:17px;font-weight:600}
+.cfg-code{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.flow-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.flow-step{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-alt);min-width:0}
+.flow-s{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.flow-t{display:block;font-size:13px;font-weight:600;margin-top:4px;line-height:1.3}
+.flow-d{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
+.sum-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sum-line:first-child{padding-top:0}
+.sum-line strong{font-family:var(--font-mono);font-size:14px;font-weight:500}
+.sum-formula{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--acc-soft);border:1px solid var(--acc-bd);font-size:13px;line-height:1.45}
+.outputs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.outputs li{position:relative;padding-left:16px;font-size:12px;color:var(--ink-2);line-height:1.4}
+.outputs li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.niche-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.niche-tab{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.niche-tab:hover{background:var(--surface-alt);border-color:var(--line-strong)}
+.niche-tab[aria-selected="true"]{border-color:var(--acc-bd);background:var(--acc-soft);color:var(--acc);font-weight:600}
+.modules-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.module-list{display:flex;flex-direction:column;gap:8px}
+.module{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.module:hover{background:var(--surface-alt);border-color:var(--line-strong)}
+.module:has(input:checked){border-color:var(--acc-bd);background:var(--acc-soft)}
+.module:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.module input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.module-box{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center}
+.module input:checked + .module-box{background:var(--acc);border-color:var(--acc)}
+.module input:checked + .module-box::after{content:"";width:10px;height:6px;border-left:2px solid var(--on-acc);border-bottom:2px solid var(--on-acc);transform:rotate(-45deg);margin-top:-2px}
+.module-text{min-width:0}
+.module-name{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.module-days{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.module-out{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+.cfg-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cfg-hint{font-size:12px;color:var(--muted)}
+
+.brief-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.brief-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.brief-chips{display:flex;gap:8px;flex-wrap:wrap}
+.brief-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.brief-chip:hover{border-color:var(--line-strong);background:var(--surface-alt)}
+.brief-chip[aria-pressed="true"]{border-color:var(--acc-bd);background:var(--acc-soft);color:var(--acc);font-weight:600}
+.brief-input{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-size:13px}
+.brief-input::placeholder{color:var(--muted)}
+.brief-result{display:flex;flex-direction:column;gap:10px;min-width:0}
+.brief-preview{min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);font-size:13px;line-height:1.5;white-space:pre-line;word-break:break-word}
+.brief-actions{display:flex;gap:8px;flex-wrap:wrap}
+.brief-note{font-size:12px;color:var(--muted);line-height:1.4}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.step-num{display:block;font-family:var(--font-mono);font-size:12px;color:var(--acc);margin-bottom:6px}
+.step h3{font-size:14px}
+.step p{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.4}
+
+.statusline{max-width:1280px;margin:0 auto;padding:32px 24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12px;color:var(--muted)}
+
+.modal-backdrop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--scrim)}
+.modal{width:100%;max-width:920px;max-height:92vh;overflow-y:auto;background:var(--surface);border-radius:12px;box-shadow:var(--shadow)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.modal-meta{font-size:12px;color:var(--muted)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.icon-btn:hover{background:var(--surface-alt);border-color:var(--line-strong)}
+.modal-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.modal-body img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt)}
+.modal-block h3{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.modal-block p{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.modal-cta{display:flex;justify-content:flex-start;padding-top:4px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,8px);max-width:min(92vw,560px);padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--on-dark);font-size:13px;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease;box-shadow:var(--shadow)}
+.toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+#constructor,#cases,#brief,#process{scroll-margin-top:72px}
+
+@media (max-width:1000px){
+  .brand{display:none}
+  .cases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cfg{grid-template-columns:1fr;grid-template-areas:"flow" "summary" "modules"}
+  .brief-box{grid-template-columns:1fr}
+  .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  .topbar-in{padding:0 12px;gap:6px}
+  .wrap{padding:0 12px}
+  .hero{padding-top:16px;padding-bottom:4px}
+  .hero-status,.hero-note{display:none}
+  h1{font-size:24px}
+  h2{font-size:18px}
+  .lead{font-size:14px}
+  .btn-reset-text{display:none}
+  .topbar .btn-quiet{width:40px;padding:0}
+  .topbar .btn-outline-acc{padding:0 10px;font-size:12px}
+  .back{font-size:12px;padding-right:2px}
+  .cases-grid{grid-template-columns:1fr}
+  .niche-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;margin-top:12px}
+  .chips-label{display:none}
+  .niche-chip{flex:0 0 auto;white-space:nowrap}
+  .flow-list{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .step{padding:12px}
+  .modal-backdrop{padding:0;align-items:stretch}
+  .modal{max-width:none;max-height:none;height:100%;border-radius:0}
+  .statusline{padding:24px 12px 22px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
-  <symbol id="fin-gear" viewBox="0 0 400 400">
-    <g fill="none" stroke="currentColor" stroke-width="2.2">
-      <rect x="191" y="16" width="18" height="36" rx="2"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(30 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(60 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(90 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(120 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(150 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(180 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(210 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(240 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(270 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(300 200 200)"/>
-      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(330 200 200)"/>
-      <circle cx="200" cy="200" r="150"/>
-      <circle cx="200" cy="200" r="128"/>
-      <circle cx="200" cy="200" r="64"/>
-      <circle cx="200" cy="200" r="42"/>
-      <g stroke-width="8">
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(0 200 200)"/>
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(60 200 200)"/>
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(120 200 200)"/>
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(180 200 200)"/>
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(240 200 200)"/>
-        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(300 200 200)"/>
-      </g>
-    </g>
-  </symbol>
-</svg>
-
-<header class="site-head" id="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="Витрина систем автоматизации, на главную">
-      <span class="brand-mark" aria-hidden="true">AI</span>
-      <span class="brand-domain">ai-deryabin.ru</span>
-    </a>
-    <a class="btn-outline head-back" href="/showcase/">← Все прототипы</a>
-
-    <nav class="head-nav" aria-label="Разделы витрины">
-      <a href="#top" aria-current="true">3D-витрина</a>
-      <a href="#configurator">Контур под нишу</a>
-      <a href="#process">Этапы работы</a>
-      <a href="#pilot">Пилот</a>
-    </nav>
-
-    <div class="head-badge">
-      <span class="head-badge-dot" aria-hidden="true"></span>
-      <span class="head-badge-txt">
-        <strong>Витрина прототипов</strong>
-        <span>Лист 01 / Демо-образец</span>
-      </span>
-    </div>
-
-    <button class="head-burger" type="button" id="burger-btn" aria-expanded="false" aria-controls="mobile-nav">Меню</button>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="/showcase/">← Все прототипы</a>
+    <span class="brand">Инженерная витрина</span>
+    <span class="spacer"></span>
+    <button class="btn btn-quiet" type="button" id="btn-reset" aria-label="Сбросить демо" title="Сбросить демо">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span class="btn-reset-text">Сбросить демо</span>
+    </button>
+    <a class="btn btn-outline-acc" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a>
   </div>
-
-  <nav class="head-mnav" id="mobile-nav" hidden aria-label="Мобильная навигация">
-    <a href="/showcase/">← Все прототипы</a>
-    <a href="#top">3D-витрина <span>01</span></a>
-    <a href="#configurator">Контур под нишу <span>02</span></a>
-    <a href="#process">Этапы работы <span>03</span></a>
-    <a href="#pilot">Пилот <span>04</span></a>
-  </nav>
 </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-bg" aria-hidden="true">
-      <svg class="gear gear-1" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
-      <svg class="gear gear-2" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
-      <svg class="gear gear-3" viewBox="0 0 400 400"><use href="#fin-gear"/></svg>
-      <svg class="guides" viewBox="0 0 1440 820" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M-20 680 L590 -30" vector-effect="non-scaling-stroke"/>
-        <path d="M1460 650 L870 -30" vector-effect="non-scaling-stroke"/>
-        <path d="M1020 840 L1180 510 H1350" vector-effect="non-scaling-stroke"/>
-        <circle cx="1180" cy="510" r="3.5" vector-effect="non-scaling-stroke"/>
-        <path d="M110 730 H410" vector-effect="non-scaling-stroke"/>
-        <circle cx="410" cy="730" r="3.5" vector-effect="non-scaling-stroke"/>
-      </svg>
-      <span class="scale-stamp">М 1:10</span>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="hero-status">Демо-прототип · данные вымышленные, 6 кейсов, 4 ниши</p>
+    <h1 id="hero-title">ИИ-автоматизация для бизнеса</h1>
+    <p class="lead">Рабочие интерфейсы для заявок, документов, каталогов и данных. Выберите задачу, соберите состав пилота и отправьте бриф: срок и модули видны сразу.</p>
+    <div class="hero-actions">
+      <a class="btn btn-acc" href="#constructor" id="hero-cta">Собрать контур</a>
+      <span class="hero-note">Кейсы ниже, конструктор и бриф на этой странице</span>
     </div>
+    <div class="niche-chips" role="group" aria-label="Что автоматизируем: выберите нишу">
+      <span class="chips-label">Что автоматизируем:</span>
+      <button class="niche-chip" type="button" data-niche-chip="service" aria-pressed="true">Сервис и онлайн-запись</button>
+      <button class="niche-chip" type="button" data-niche-chip="build" aria-pressed="false">Стройка и акты КС-2/КС-3</button>
+      <button class="niche-chip" type="button" data-niche-chip="b2b" aria-pressed="false">Оптовый каталог и заказы</button>
+      <button class="niche-chip" type="button" data-niche-chip="ai" aria-pressed="false">Данные и ИИ-секретарь</button>
+    </div>
+  </section>
 
-    <div class="wrap hero-in">
-      <h1 class="hero-title" id="hero-title">
-        <span class="hero-title-accent">ИИ-</span>автоматизация<br>для бизнеса
-      </h1>
+  <section class="section wrap" id="cases" aria-labelledby="cases-title">
+    <div class="sec-head">
+      <h2 id="cases-title">Кейсы: что уже собрано</h2>
+      <p>6 примеров с рабочими экранами. Откройте разбор: задача, что умеет решение и состав работ.</p>
+    </div>
+    <div class="cases-grid" id="cases-grid"></div>
+  </section>
 
-      <p class="hero-sub">
-        <span>Аудит процессов и данных</span><i>//</i>
-        <span>Прототип и демо до старта</span><i>//</i>
-        <span>Интерфейсы, админ-панели и ИИ-агенты</span>
-      </p>
-
-      <div class="carousel" data-carousel role="region" aria-roledescription="карусель" aria-label="Интерактивная 3D-витрина систем">
-        <h2 class="sr-only">Примеры интерфейсов и рабочих систем</h2>
-        <div class="carousel-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки систем. Листайте мышью, стрелками или кнопками ниже">
-          <ul class="carousel-track" data-track>
-            <li class="carousel-slide" data-idx="0">
-              <article class="ring-card ring-card--dark" data-card-idx="0">
-                <div class="ring-bar">
-                  <span>01 / Заявки и запись</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Демо-пример</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/nyrecord.webp" alt="Интерфейс онлайн-записи для 5 сервисных ниш" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Онлайн-запись (5 ниш)</h3>
-                  <p>Выбор услуги, свободного окна и мгновенная передача карточки заявки администратору.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="0">Открыть разбор</button>
-                    <span>01</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li class="carousel-slide" data-idx="1">
-              <article class="ring-card" data-card-idx="1">
-                <div class="ring-bar">
-                  <span>02 / Документы и учёт</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Демо-пример</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/ks-hero.webp" alt="Личный кабинет КС-2 и КС-3 со сметой и проверкой актов" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Кабинет КС-2 / КС-3</h3>
-                  <p>Загрузка сметы и актов, сверка расхождений и сборка пакета документов под печать A4.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="1">Открыть разбор</button>
-                    <span>02</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li class="carousel-slide" data-idx="2">
-              <article class="ring-card" data-card-idx="2">
-                <div class="ring-bar">
-                  <span>03 / Отраслевой портал</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Рабочий кейс</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/arsenal-main.webp" alt="Корпоративный портал Арсенал с каталогом продукции" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Портал «Арсенал»</h3>
-                  <p>Отраслевой каталог продукции, фильтрация по задачам производства и сбор заявок.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="2">Открыть разбор</button>
-                    <span>03</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li class="carousel-slide" data-idx="3">
-              <article class="ring-card" data-card-idx="3">
-                <div class="ring-bar">
-                  <span>04 / Сбор данных</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Демо-пример</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/parser.webp" alt="Интерфейс парсеров данных с фильтрами и выгрузкой CSV" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Парсеры и реестры</h3>
-                  <p>Сбор прайсов, тендеров и каталогов в единую таблицу с фильтрами и выгрузкой таблиц.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="3">Открыть разбор</button>
-                    <span>04</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li class="carousel-slide" data-idx="4">
-              <article class="ring-card" data-card-idx="4">
-                <div class="ring-bar">
-                  <span>05 / Автоаудит</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Демо-пример</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/audit-live.webp" alt="Отчёт автоматического аудита сайта с 12 проверками" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Аудит ссылки за 60 сек</h3>
-                  <p>Автоматическая проверка сайта или канала по 12 критериям с выгрузкой плана исправлений.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="4">Открыть разбор</button>
-                    <span>05</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-
-            <li class="carousel-slide" data-idx="5">
-              <article class="ring-card" data-card-idx="5">
-                <div class="ring-bar">
-                  <span>06 / Локальный ИИ</span>
-                  <span class="ring-status"><i aria-hidden="true"></i>Демо-пример</span>
-                </div>
-                <div class="ring-shot">
-                  <img src="./assets/shots/ai.webp" alt="Контур локального ИИ-ассистента для бизнес-процессов" width="1280" height="800">
-                </div>
-                <div class="ring-body">
-                  <h3>Локальный ИИ-контур</h3>
-                  <p>ИИ-секретарь и база регламентов на сервере компании без передачи данных во внешние облака.</p>
-                  <div class="ring-foot">
-                    <button class="ring-open" type="button" data-open-case="5">Открыть разбор</button>
-                    <span>06</span>
-                  </div>
-                </div>
-              </article>
-            </li>
-          </ul>
+  <section class="section wrap" id="constructor" aria-labelledby="cfg-section-title">
+    <div class="sec-head">
+      <h2 id="cfg-section-title">Соберите контур пилота</h2>
+      <p>Выберите нишу и модули. Срок считается открыто: база плюс выбранные модули.</p>
+    </div>
+    <div class="cfg">
+      <div class="panel cfg-flow">
+        <div class="cfg-head">
+          <h3 id="cfg-niche-title">Сервис и онлайн-запись</h3>
+          <span class="cfg-code" id="cfg-niche-code">Схема A-01 / Демо-расчёт</span>
         </div>
+        <ol class="flow-list" id="cfg-flow"></ol>
+      </div>
 
-        <div class="carousel-ctrl">
-          <div class="ctrl-arrows">
-            <button class="ctrl-btn" type="button" data-prev aria-label="Предыдущий прототип">
-              <svg aria-hidden="true"><use href="#i-prev"/></svg>
-            </button>
-            <span class="ctrl-count" data-count>01 / 06</span>
-            <button class="ctrl-btn" type="button" data-next aria-label="Следующий прототип">
-              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            </button>
-            <button class="ctrl-btn" type="button" data-pause aria-pressed="false" aria-label="Пауза вращения">
-              <svg data-icon-pause aria-hidden="true"><use href="#i-pause"/></svg>
-              <svg data-icon-play hidden aria-hidden="true"><use href="#i-play"/></svg>
-            </button>
-          </div>
+      <div class="panel cfg-summary">
+        <div class="sum-line"><span>Модулей выбрано: <strong id="cfg-count">3</strong></span><span>Срок пилота: <strong id="cfg-days">7 дн.</strong></span></div>
+        <p class="sum-formula" id="cfg-formula">База 3 дн. + модули 4 дн. = 7 дн.</p>
+        <ul class="outputs" id="cfg-outputs"></ul>
+      </div>
 
-          <div class="ctrl-ticks" data-ticks role="group" aria-label="Выбор прототипа"></div>
-
-          <div class="ctrl-cta-wrap">
-            <a class="btn-primary" href="#configurator">
-              <span>Собрать контур</span>
-              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </div>
+      <div class="panel cfg-modules">
+        <div class="niche-tabs" role="tablist" aria-label="Ниша конструктора">
+          <button class="niche-tab" type="button" role="tab" id="cfg-tab-service" aria-selected="true" data-niche-tab="service">Сервис и онлайн-запись</button>
+          <button class="niche-tab" type="button" role="tab" id="cfg-tab-build" aria-selected="false" data-niche-tab="build" tabindex="-1">Стройка и акты КС-2/КС-3</button>
+          <button class="niche-tab" type="button" role="tab" id="cfg-tab-b2b" aria-selected="false" data-niche-tab="b2b" tabindex="-1">Оптовый каталог и заказы</button>
+          <button class="niche-tab" type="button" role="tab" id="cfg-tab-ai" aria-selected="false" data-niche-tab="ai" tabindex="-1">Данные и ИИ-секретарь</button>
         </div>
-
-        <div class="sheetline" aria-hidden="true">
-          <span>Лист 01 / Витрина систем автоматизации</span>
-          <span>Режим: 3D-кольцо + живой разбор карточек</span>
-          <span>Нижний Новгород / Удалённо</span>
+        <p class="modules-title" id="modules-title">Подключаемые модули контура</p>
+        <div class="module-list" id="module-list" role="group" aria-labelledby="modules-title"></div>
+        <div class="cfg-actions">
+          <button class="btn" id="apply-to-brief" type="button">Перенести состав в бриф</button>
+          <span class="cfg-hint" id="cfg-hint"></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="configurator" aria-labelledby="cfg-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head-body">
-          <h2 id="cfg-title">Соберите контур автоматизации под вашу нишу</h2>
-          <p class="sec-lead">Выберите сценарий и отметьте нужные модули. Схема движения заявки и ориентир по сроку пилота пересчитываются на экране сразу.</p>
+  <section class="section wrap" id="brief" aria-labelledby="brief-title">
+    <div class="sec-head">
+      <h2 id="brief-title">Бриф для отправки</h2>
+      <p>Проверьте текст, укажите отрасль и отправьте в Telegram или скопируйте.</p>
+    </div>
+    <div class="brief-box">
+      <div class="panel">
+        <div class="brief-chips" role="group" aria-label="Тип задачи">
+          <button class="brief-chip" type="button" aria-pressed="true" data-brief-topic="Админ-панель и учёт заявок">Админ-панель и заявки</button>
+          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Онлайн-запись и ИИ-секретарь">Онлайн-запись + ИИ</button>
+          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Автоматизация документов и реестров">Документы и таблицы</button>
+          <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Интеграция по API и дашборд руководителя">Интеграции и дашборд</button>
         </div>
-        <span class="sec-num">02 / Контур</span>
+        <label class="brief-label" for="brief-industry">Отрасль или короткое описание процесса</label>
+        <input class="brief-input" id="brief-industry" type="text" autocomplete="off" placeholder="Например: автосервис, стройка, опт, клиника">
       </div>
-
-      <div class="niche-tabs" role="tablist" aria-label="Выбор бизнес-ниши">
-        <button class="niche-tab" type="button" role="tab" id="niche-tab-service" aria-controls="cfg-panel" tabindex="0" aria-selected="true" data-niche="service">Сервис и онлайн-запись</button>
-        <button class="niche-tab" type="button" role="tab" id="niche-tab-build" aria-controls="cfg-panel" tabindex="-1" aria-selected="false" data-niche="build">Стройка и акты КС-2/КС-3</button>
-        <button class="niche-tab" type="button" role="tab" id="niche-tab-b2b" aria-controls="cfg-panel" tabindex="-1" aria-selected="false" data-niche="b2b">Оптовый каталог и заказы</button>
-        <button class="niche-tab" type="button" role="tab" id="niche-tab-ai" aria-controls="cfg-panel" tabindex="-1" aria-selected="false" data-niche="ai">Данные и ИИ-секретарь</button>
-      </div>
-
-      <div class="config-grid" id="cfg-panel" role="tabpanel" aria-labelledby="niche-tab-service">
-        <div class="blueprint-card">
-          <div class="flow-header">
-            <h3 id="cfg-niche-title">Сервис и онлайн-запись</h3>
-            <span class="flow-meta" id="cfg-niche-code">Схема A-01 / Демо-расчёт</span>
-          </div>
-
-          <ol class="arch-flow" id="cfg-flow" aria-label="Цепочка обработки данных"></ol>
-
-          <p class="modules-title">Подключаемые модули контура (отметьте нужные):</p>
-          <div class="modules-list" id="cfg-modules"></div>
+      <div class="panel brief-result">
+        <p class="brief-preview" id="brief-preview" aria-live="polite"></p>
+        <div class="brief-actions">
+          <button class="btn" id="copy-brief" type="button">Скопировать бриф</button>
+          <a class="btn btn-acc" id="send-brief" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Отправить бриф в Telegram</a>
         </div>
-
-        <aside class="summary-card" aria-label="Итог выбранного контура">
-          <div class="summary-top">
-            <span>Сводка пилота</span>
-            <span id="cfg-tag">Ориентир</span>
-          </div>
-
-          <div class="summary-metrics">
-            <div class="metric-box">
-              <span class="metric-label">Модулей выбрано</span>
-              <span class="metric-val" id="cfg-mod-count">3</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-label">Срок пилота</span>
-              <span class="metric-val" id="cfg-days">5 дн</span>
-            </div>
-          </div>
-
-          <ul class="deliverables" id="cfg-deliverables"></ul>
-
-          <p class="summary-note">Оценка ориентировочная для демонстрации архитектуры. Точный состав и срок фиксируются после аудита ваших входных данных и процессов.</p>
-
-          <button class="btn-outline btn-outline--on-dark" type="button" id="apply-to-brief">Перенести состав в бриф</button>
-        </aside>
+        <p class="brief-note">Кнопка открывает чат Telegram с готовым черновиком. Отправляет сообщение только человек.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="process" aria-labelledby="proc-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head-body">
-          <h2 id="proc-title">Работа полным циклом без разрыва между идеей и запуском</h2>
-          <p class="sec-lead">От разбора узкого места в текущих таблицах и чатах до рабочего интерфейса, обучения сотрудников и сопровождения.</p>
-        </div>
-        <span class="sec-num">03 / Цикл</span>
-      </div>
-
-      <ol class="process-grid">
-        <li class="step-card">
-          <h3>Аудит процесса</h3>
-          <p>Фиксируем, где теряются заявки, сколько времени съедает ручной ввод и какие источники данных уже есть.</p>
-          <span class="step-num">01</span>
-        </li>
-        <li class="step-card">
-          <h3>Прототип и демо</h3>
-          <p>Показываем рабочий экран и логику на ваших реальных примерах документов или заявок до старта основной разработки.</p>
-          <span class="step-num">02</span>
-        </li>
-        <li class="step-card">
-          <h3>Внедрение</h3>
-          <p>Собираем интерфейс, админ-панель, связки по API и ИИ-модули в единый контур с логами и резервированием.</p>
-          <span class="step-num">03</span>
-        </li>
-        <li class="step-card">
-          <h3>Обучение команды</h3>
-          <p>Проводим короткий разбор с администраторами и менеджерами, передаём инструкции и понятные регламенты.</p>
-          <span class="step-num">04</span>
-        </li>
-        <li class="step-card">
-          <h3>Поддержка</h3>
-          <p>Контролируем стабильность интеграций, дорабатываем отчёты и подключаем новые сценарии по мере роста задач.</p>
-          <span class="step-num">05</span>
-        </li>
-      </ol>
+  <section class="section wrap" id="process" aria-labelledby="process-title">
+    <div class="sec-head">
+      <h2 id="process-title">Как работаем</h2>
+      <p>Пять шагов от разбора процесса до поддержки, без разрыва между прототипом и запуском.</p>
     </div>
-  </section>
-
-  <section class="section" id="pilot" aria-labelledby="pilot-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head-body">
-          <h2 id="pilot-title">Быстрый конструктор брифа для пилота</h2>
-          <p class="sec-lead">Отметьте задачу и укажите отрасль: получите готовое сообщение для отправки, чтобы быстро перейти к предметному аудиту.</p>
-        </div>
-        <span class="sec-num">04 / Пилот</span>
-      </div>
-
-      <div class="pilot-box">
-        <div>
-          <div class="brief-chips" role="group" aria-label="Тип задачи">
-            <button class="brief-chip" type="button" aria-pressed="true" data-brief-topic="Админ-панель и учёт заявок">Админ-панель и заявки</button>
-            <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Онлайн-запись и ИИ-секретарь">Онлайн-запись + ИИ</button>
-            <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Автоматизация документов и реестров">Документы и таблицы</button>
-            <button class="brief-chip" type="button" aria-pressed="false" data-brief-topic="Интеграция по API и дашборд руководителя">Интеграции и дашборд</button>
-          </div>
-
-          <label class="sr-only" for="brief-niche-input">Отрасль или короткое описание процесса</label>
-          <input class="brief-input" id="brief-niche-input" type="text" placeholder="Укажите отрасль (например: автосервис, стройка, опт, клиника)">
-        </div>
-
-        <div>
-          <div class="brief-preview" id="brief-preview" aria-live="polite">Задача: Админ-панель и учёт заявок. Нужен аудит текущего процесса и демонстрация прототипа на рабочих данных.</div>
-          <div class="brief-actions">
-            <button class="btn-outline" type="button" id="copy-brief-btn">Скопировать бриф</button>
-            <span class="brief-status" id="brief-status" aria-live="polite"></span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ol class="steps">
+      <li class="step"><h3>1. Аудит процесса</h3><p>Фиксируем, где теряются заявки и сколько времени занимает ручной ввод.</p></li>
+      <li class="step"><h3>2. Прототип и демо</h3><p>Показываем рабочий экран на ваших примерах документов или заявок.</p></li>
+      <li class="step"><h3>3. Внедрение</h3><p>Собираем интерфейс, панель, связки по API и ИИ-модули в единый контур.</p></li>
+      <li class="step"><h3>4. Обучение команды</h3><p>Проводим короткий разбор с сотрудниками и передаём регламенты.</p></li>
+      <li class="step"><h3>5. Поддержка</h3><p>Контролируем интеграции, дорабатываем отчёты и подключаем новые сценарии.</p></li>
+    </ol>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-in">
-    <span>Витрина прототипов / Архитектурный стандарт ai-deryabin.ru</span>
-    <span>Демо-образец №01 / 2026</span>
-  </div>
+<footer class="statusline">
+  <span>Демо-прототип · данные вымышленные, 6 кейсов, 4 ниши</span>
+  <span>Инженерная витрина ai-deryabin.ru</span>
 </footer>
 
-<div class="modal-backdrop" id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-dialog">
+<div class="modal-backdrop" id="case-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-head">
-      <span class="modal-meta" id="modal-meta">01 / Демо-пример</span>
-      <button class="modal-close" type="button" id="modal-close-btn" aria-label="Закрыть окно">&times;</button>
+      <span class="modal-meta" id="modal-meta"></span>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Закрыть разбор кейса">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
     <div class="modal-body">
-      <div class="modal-img-wrap">
-        <img id="modal-img" src="./assets/shots/nyrecord.webp" alt="Превью интерфейса">
-      </div>
-      <div class="modal-details">
-        <h3 id="modal-title">Онлайн-запись (5 ниш)</h3>
-        <div class="modal-row">
-          <span>Боль процесса</span>
-          <p id="modal-pain"></p>
-        </div>
-        <div class="modal-row">
-          <span>Инженерное решение</span>
-          <p id="modal-solution"></p>
-        </div>
-        <div class="modal-row">
-          <span>Состав контура</span>
-          <p id="modal-stack"></p>
-        </div>
-      </div>
+      <img id="modal-img" src="./assets/shots/nyrecord.webp" alt="Превью интерфейса кейса" width="1280" height="800">
+      <h2 id="modal-title"></h2>
+      <div class="modal-block"><h3>Задача</h3><p id="modal-pain"></p></div>
+      <div class="modal-block"><h3>Что умеет решение</h3><p id="modal-solution"></p></div>
+      <div class="modal-block"><h3>Состав</h3><p id="modal-stack"></p></div>
+      <div class="modal-cta"><a class="btn btn-acc" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить похожую задачу</a></div>
     </div>
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (() => {
-  "use strict";
-
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  /* ── Header scroll & mobile menu ───────────────────────── */
-  const head = document.getElementById("site-head");
-  const syncHead = () => head.classList.toggle("is-stuck", window.scrollY > 14);
-  syncHead();
-  window.addEventListener("scroll", syncHead, { passive: true });
-
-  const burger = document.getElementById("burger-btn");
-  const mnav = document.getElementById("mobile-nav");
-  if (burger && mnav) {
-    const setMenu = (open, returnFocus) => {
-      mnav.hidden = !open;
-      burger.setAttribute("aria-expanded", String(open));
-      if (open) mnav.querySelector("a").focus({ preventScroll: true });
-      else if (returnFocus) burger.focus({ preventScroll: true });
-    };
-    burger.addEventListener("click", () => setMenu(mnav.hidden, true));
-    mnav.addEventListener("click", (e) => {
-      if (e.target.closest("a")) setMenu(false, true);
-    });
-    document.addEventListener("click", (e) => {
-      if (!mnav.hidden && !head.contains(e.target)) setMenu(false, false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !mnav.hidden) setMenu(false, true);
-    });
-    window.addEventListener("resize", () => {
-      if (!mnav.hidden && window.innerWidth > 1120) setMenu(false, false);
-    });
-  }
-
-  /* ── Case Inspector Data & Modal ───────────────────────── */
   const CASES = [
     {
       meta: "01 / Заявки и запись / Демо-пример",
       title: "Онлайн-запись для 5 сервисных ниш",
       img: "./assets/shots/nyrecord.webp",
+      alt: "Интерфейс онлайн-записи для 5 сервисных ниш",
       pain: "Клиенты пишут в разные мессенджеры, администратор вручную сверяет расписание и теряет обращения вне рабочего времени.",
       solution: "Единый интерфейс выбора услуги, мастера и свободного слота с мгновенной отправкой структурированной заявки в админ-панель и Telegram.",
       stack: "Адаптивный интерфейс записи, валидация слотов, карточка клиента, уведомление администратору."
@@ -2209,6 +363,7 @@ html.is-locked {
       meta: "02 / Документы и учёт / Демо-пример",
       title: "Личный кабинет КС-2 / КС-3",
       img: "./assets/shots/ks-hero.webp",
+      alt: "Личный кабинет КС-2 и КС-3 со сметой и проверкой актов",
       pain: "Сметчики и прорабы тратят часы на ручную сверку актов, исправление формул в Excel и подгонку форм под печать A4.",
       solution: "Локальное рабочее пространство: загрузка сметы, автоматическая проверка расхождений и сборка готового комплекта актов.",
       stack: "Парсер Excel-смет, контроль итогов, печатные шаблоны A4, журнал версий."
@@ -2217,6 +372,7 @@ html.is-locked {
       meta: "03 / Отраслевой портал / Рабочий кейс",
       title: "Корпоративный портал «Арсенал»",
       img: "./assets/shots/arsenal-main.webp",
+      alt: "Корпоративный портал Арсенал с каталогом продукции",
       pain: "Техническому покупателю сложно быстро подобрать промышленный продукт по параметрам и получить спецификацию без десятка звонков.",
       solution: "Структурированный каталог с подбором по отрасли, карточками характеристик и прямой формой запроса расчёта.",
       stack: "Каталог продукции, отраслевая фильтрация, быстрые заявки, мобильная адаптация."
@@ -2225,6 +381,7 @@ html.is-locked {
       meta: "04 / Сбор данных / Демо-пример",
       title: "Парсеры и реестры данных",
       img: "./assets/shots/parser.webp",
+      alt: "Интерфейс парсеров данных с фильтрами и выгрузкой CSV",
       pain: "Мониторинг прайсов, тендеров и каталогов вручную занимает рабочие дни и быстро устаревает.",
       solution: "Модуль регулярного сбора данных из открытых источников с очисткой дублей, фильтрами и выгрузкой в CSV/Excel.",
       stack: "Сборщик данных, нормализация таблицы, фильтры поиска, экспорт по расписанию."
@@ -2233,6 +390,7 @@ html.is-locked {
       meta: "05 / Автоаудит / Демо-пример",
       title: "Аудит ссылки за 60 секунд",
       img: "./assets/shots/audit-live.webp",
+      alt: "Отчёт автоматического аудита сайта с 12 проверками",
       pain: "Перед запуском рекламы или обновлением витрины ошибки в скорости, метаданных и формах часто остаются незамеченными.",
       solution: "Автоматический сканер проверяет ресурс по 12 инженерным пунктам и формирует понятный отчёт с приоритетами правок.",
       stack: "HTTP/HTML-инспектор, 12 автоматических проверок, сводная оценка, выгрузка отчёта."
@@ -2241,363 +399,13 @@ html.is-locked {
       meta: "06 / Локальный ИИ / Демо-пример",
       title: "Локальный ИИ-контур на сервере",
       img: "./assets/shots/ai.webp",
+      alt: "Контур локального ИИ-ассистента для бизнес-процессов",
       pain: "Компании нужны ответы по внутренней базе регламентов и черновики писем, но передавать документы во внешние сервисы нельзя.",
       solution: "Закрытый ИИ-ассистент на инфраструктуре заказчика с поиском по базе знаний, логами и обязательным контролем человека.",
       stack: "Поиск по внутренним документам, черновики ответов, ролевой доступ, аудит действий."
     }
   ];
 
-  const modal = document.getElementById("case-modal");
-  const modalMeta = document.getElementById("modal-meta");
-  const modalTitle = document.getElementById("modal-title");
-  const modalImg = document.getElementById("modal-img");
-  const modalPain = document.getElementById("modal-pain");
-  const modalSolution = document.getElementById("modal-solution");
-  const modalStack = document.getElementById("modal-stack");
-  const modalClose = document.getElementById("modal-close-btn");
-
-  const modalDialog = modal.querySelector(".modal-dialog");
-  const pageParts = [head, document.getElementById("top"), document.querySelector(".site-foot")];
-  let modalOpener = null;
-
-  const setPageLocked = (locked) => {
-    const barWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.paddingRight = locked && barWidth > 0 ? barWidth + "px" : "";
-    document.documentElement.classList.toggle("is-locked", locked);
-    pageParts.forEach((el) => {
-      el.inert = locked;
-      if (locked) el.setAttribute("aria-hidden", "true");
-      else el.removeAttribute("aria-hidden");
-    });
-  };
-
-  const openModal = (idx, opener) => {
-    const wasHidden = modal.hidden;
-    if (wasHidden) modalOpener = opener || document.activeElement;
-    const item = CASES[idx] || CASES[0];
-    modalMeta.textContent = item.meta;
-    modalTitle.textContent = item.title;
-    modalImg.src = item.img;
-    modalImg.alt = item.title;
-    modalPain.textContent = item.pain;
-    modalSolution.textContent = item.solution;
-    modalStack.textContent = item.stack;
-    modal.hidden = false;
-    modalDialog.scrollTop = 0;
-    if (window.__carousel) window.__carousel.setHold("modal", true);
-    if (wasHidden) setPageLocked(true);
-    modalClose.focus();
-  };
-
-  const closeModal = () => {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    setPageLocked(false);
-    if (modalOpener && modalOpener.isConnected) modalOpener.focus({ preventScroll: true });
-    modalOpener = null;
-    if (window.__carousel) window.__carousel.setHold("modal", false);
-  };
-
-  modalClose.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (modal.hidden) return;
-    if (e.key === "Escape") closeModal();
-    if (e.key === "Tab") {
-      const items = Array.from(modal.querySelectorAll("a[href], button:not(:disabled), input:not(:disabled), [tabindex='0']"));
-      const pos = items.indexOf(document.activeElement);
-      const next = (pos + (e.shiftKey ? -1 : 1) + items.length) % items.length;
-      e.preventDefault();
-      items[pos === -1 ? 0 : next].focus();
-    }
-  });
-
-  /* ── True 3D Ring Carousel (ai-deryabin.ru physics) ────── */
-  const carousel = document.querySelector("[data-carousel]");
-  if (carousel) {
-    const viewport = carousel.querySelector("[data-viewport]");
-    const track = carousel.querySelector("[data-track]");
-    const slides = Array.from(track.children);
-    const countEl = carousel.querySelector("[data-count]");
-    const prevBtn = carousel.querySelector("[data-prev]");
-    const nextBtn = carousel.querySelector("[data-next]");
-    const pauseBtn = carousel.querySelector("[data-pause]");
-    const pauseIc = pauseBtn.querySelector("[data-icon-pause]");
-    const playIc = pauseBtn.querySelector("[data-icon-play]");
-    const ticksEl = carousel.querySelector("[data-ticks]");
-    const n = slides.length;
-    const STEP_DEG = 360 / n;
-    const TWO_PI = 2 * Math.PI;
-    const SPEED_DEG_PER_MS = STEP_DEG / 6500;
-
-    let spin = 0;
-    let activeIdx = 0;
-    let R = 470;
-    let spinRAF = null;
-    let animRAF = null;
-    let lastTs = null;
-    let dragging = false;
-    let dragStartX = 0;
-    let dragStartSpin = 0;
-    let movedPx = 0;
-    let dragDx = 0;
-    let animTarget = 0;
-    let pausedByUser = false;
-    const holds = new Set();
-    const tickBtns = [];
-    const openBtns = slides.map((s) => s.querySelector(".ring-open"));
-
-    const pad = (v) => String(v).padStart(2, "0");
-
-    slides.forEach((_, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "ctrl-tick";
-      b.setAttribute("aria-label", "Показать прототип " + (i + 1));
-      b.addEventListener("click", () => goToIndex(i));
-      ticksEl.appendChild(b);
-      tickBtns.push(b);
-    });
-
-    const calcRadius = () => {
-      const w = slides[0].offsetWidth || 280;
-      const mult = window.innerWidth > 900 ? 1.12 : 0.96;
-      return Math.max(220, (w * mult) / Math.sin(TWO_PI / n));
-    };
-
-    const angularSteps = (i, deg) => {
-      const a = i * STEP_DEG;
-      const diff = (((a + deg) % 360) + 540) % 360 - 180;
-      return Math.abs(diff) / STEP_DEG;
-    };
-
-    const indexForDeg = (deg) => {
-      const norm = ((-deg % 360) + 360) % 360;
-      return Math.round(norm / STEP_DEG) % n;
-    };
-
-    const syncIndicators = (idx) => {
-      activeIdx = idx;
-      countEl.textContent = pad(idx + 1) + " / " + pad(n);
-      tickBtns.forEach((b, i) => {
-        if (i === idx) b.setAttribute("aria-current", "true");
-        else b.removeAttribute("aria-current");
-      });
-    };
-
-    const renderAt = (deg) => {
-      spin = deg;
-      R = calcRadius();
-      track.style.transform = "translateZ(" + (-R).toFixed(1) + "px) rotateY(" + deg.toFixed(3) + "deg)";
-      const front = indexForDeg(deg);
-
-      slides.forEach((slide, i) => {
-        const dist = angularSteps(i, deg);
-        const a = i * STEP_DEG;
-        const hidden = dist >= 1.85;
-        slide.classList.toggle("is-active", i === front);
-        if (i !== front && slide.contains(document.activeElement)) viewport.focus({ preventScroll: true });
-        openBtns[i].tabIndex = i === front ? 0 : -1;
-        if (slide.inert !== hidden) slide.inert = hidden;
-        slide.setAttribute("aria-hidden", String(hidden));
-        if (hidden) {
-          slide.style.opacity = "0";
-          slide.style.pointerEvents = "none";
-          return;
-        }
-        slide.style.pointerEvents = "auto";
-        const t = Math.min(1, dist);
-        const scale = 1 - t * t * (3 - 2 * t) * 0.13 - Math.max(0, dist - 1) * 0.08;
-        const yaw = -Math.sin(((deg + a) * Math.PI) / 180) * 20;
-        slide.style.transform =
-          "translate(-50%,-50%) rotateY(" + a.toFixed(2) + "deg) " +
-          "translateZ(" + R.toFixed(1) + "px) " +
-          "rotateY(" + (yaw - deg - a).toFixed(3) + "deg) " +
-          "scale(" + scale.toFixed(3) + ")";
-        const side = Math.min(1, dist);
-        const fade = Math.max(0, (dist - 1.15) / 0.7);
-        const opacity = Math.max(0, (1 - side * side * 0.06) * (1 - fade * fade));
-        slide.style.opacity = opacity.toFixed(3);
-        slide.style.zIndex = String(Math.round((n - dist) * 10));
-      });
-
-      syncIndicators(front);
-    };
-
-    const stopSpin = () => {
-      if (spinRAF !== null) cancelAnimationFrame(spinRAF);
-      spinRAF = null;
-      lastTs = null;
-      viewport.classList.remove("is-spin");
-    };
-
-    const stopAnim = () => {
-      if (animRAF !== null) cancelAnimationFrame(animRAF);
-      animRAF = null;
-    };
-
-    const stepSpin = (now) => {
-      spinRAF = requestAnimationFrame(stepSpin);
-      if (lastTs === null) { lastTs = now; return; }
-      const dt = Math.min(60, Math.max(0, now - lastTs));
-      lastTs = now;
-      renderAt(spin - dt * SPEED_DEG_PER_MS);
-    };
-
-    const startSpin = () => {
-      if (motionQuery.matches || pausedByUser || holds.size || animRAF !== null || dragging || spinRAF !== null) return;
-      viewport.classList.add("is-spin");
-      spinRAF = requestAnimationFrame(stepSpin);
-    };
-
-    const setHold = (reason, active) => {
-      if (active) holds.add(reason);
-      else holds.delete(reason);
-      if (holds.size) stopSpin();
-      else startSpin();
-    };
-
-    const animateTo = (targetDeg, durationMs = 520) => {
-      stopSpin();
-      stopAnim();
-      animTarget = targetDeg;
-      if (motionQuery.matches) {
-        renderAt(targetDeg);
-        return;
-      }
-      const startDeg = spin;
-      const delta = targetDeg - startDeg;
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / durationMs);
-        const ease = 1 - Math.pow(1 - p, 3);
-        renderAt(startDeg + delta * ease);
-        if (p < 1) {
-          animRAF = requestAnimationFrame(tick);
-        } else {
-          animRAF = null;
-          startSpin();
-        }
-      };
-      animRAF = requestAnimationFrame(tick);
-    };
-
-    const goDelta = (dir) => {
-      const currentSlot = Math.round((animRAF !== null ? animTarget : spin) / STEP_DEG);
-      animateTo((currentSlot - dir) * STEP_DEG);
-    };
-
-    const goToIndex = (targetIdx) => {
-      let targetDeg = -targetIdx * STEP_DEG;
-      while (targetDeg - spin > 180) targetDeg -= 360;
-      while (targetDeg - spin < -180) targetDeg += 360;
-      animateTo(targetDeg);
-    };
-
-    prevBtn.addEventListener("click", () => goDelta(-1));
-    nextBtn.addEventListener("click", () => goDelta(1));
-
-    const setPaused = (paused) => {
-      pausedByUser = Boolean(paused);
-      pauseBtn.setAttribute("aria-pressed", String(pausedByUser));
-      pauseIc.toggleAttribute("hidden", pausedByUser);
-      playIc.toggleAttribute("hidden", !pausedByUser);
-      if (pausedByUser) stopSpin();
-      else startSpin();
-    };
-    pauseBtn.addEventListener("click", () => setPaused(!pausedByUser));
-
-    const syncMotion = () => {
-      const reduced = motionQuery.matches;
-      pauseBtn.disabled = reduced;
-      pauseBtn.setAttribute("aria-label", reduced ? "Автовращение отключено настройками системы" : "Пауза вращения");
-      if (reduced) stopSpin();
-      else startSpin();
-    };
-
-    viewport.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") setHold("hover", true);
-    });
-    viewport.addEventListener("pointerleave", () => setHold("hover", false));
-
-    /* Вращение ждёт, пока фокус на карточке или управлении с клавиатуры */
-    carousel.addEventListener("focusin", (e) => {
-      const onControl = !pauseBtn.contains(e.target) && e.target.matches(":focus-visible");
-      setHold("focus", track.contains(e.target) || onControl);
-    });
-    carousel.addEventListener("focusout", (e) => {
-      if (!carousel.contains(e.relatedTarget)) setHold("focus", false);
-    });
-
-    viewport.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      dragging = true;
-      dragStartX = e.clientX;
-      dragStartSpin = spin;
-      movedPx = 0;
-      dragDx = 0;
-      stopSpin();
-      stopAnim();
-      viewport.classList.add("is-drag");
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - dragStartX;
-      dragDx = dx;
-      movedPx = Math.max(movedPx, Math.abs(dx));
-      renderAt(dragStartSpin + dx * 0.22);
-    });
-
-    const endDrag = (cancelled) => {
-      if (!dragging) return;
-      dragging = false;
-      viewport.classList.remove("is-drag");
-      let nearestSlot = Math.round(spin / STEP_DEG);
-      if (!cancelled && Math.abs(dragDx) > 40 && nearestSlot === Math.round(dragStartSpin / STEP_DEG)) {
-        nearestSlot += Math.sign(dragDx);
-      }
-      animateTo(nearestSlot * STEP_DEG, 340);
-    };
-    window.addEventListener("pointerup", () => endDrag(false));
-    window.addEventListener("pointercancel", () => endDrag(true));
-
-    viewport.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); goDelta(-1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); goDelta(1); }
-    });
-
-    carousel.querySelectorAll("[data-card-idx]").forEach((card) => {
-      card.addEventListener("click", (e) => {
-        if (movedPx > 8 && e.detail !== 0) { e.preventDefault(); return; }
-        const idx = Number(card.getAttribute("data-card-idx"));
-        if (idx !== activeIdx) {
-          goToIndex(idx);
-        } else {
-          openModal(idx, openBtns[idx]);
-        }
-      });
-    });
-
-    window.addEventListener("resize", () => renderAt(spin));
-
-    renderAt(0);
-    syncMotion();
-    if (motionQuery.addEventListener) motionQuery.addEventListener("change", syncMotion);
-
-    window.__carousel = {
-      setAngle: (deg) => { stopSpin(); stopAnim(); renderAt(deg); },
-      getAngle: () => spin,
-      setPaused,
-      setHold,
-      openCase: openModal,
-      closeCase: closeModal
-    };
-  }
-
-  /* ── Interactive Niche Configurator ────────────────────── */
   const NICHES = {
     service: {
       title: "Сервис и онлайн-запись",
@@ -2669,191 +477,332 @@ html.is-locked {
     }
   };
 
-  let currentNiche = "service";
-  let onConfigChange = null;
-  const cfgPanel = document.getElementById("cfg-panel");
-  const cfgTitle = document.getElementById("cfg-niche-title");
-  const cfgCode = document.getElementById("cfg-niche-code");
-  const cfgFlow = document.getElementById("cfg-flow");
-  const cfgModules = document.getElementById("cfg-modules");
-  const cfgModCount = document.getElementById("cfg-mod-count");
-  const cfgDays = document.getElementById("cfg-days");
-  const cfgDeliverables = document.getElementById("cfg-deliverables");
-  const nicheTabs = Array.from(document.querySelectorAll("[data-niche]"));
+  const TOPIC_DEFAULT = "Админ-панель и учёт заявок";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const renderSummary = () => {
-    const data = NICHES[currentNiche];
-    const active = data.modules.filter((m) => m.on);
-    const totalDays = data.baseDays + active.reduce((acc, m) => acc + m.days, 0);
-    cfgModCount.textContent = String(active.length);
-    cfgDays.textContent = totalDays + " дн";
-    document.getElementById("apply-to-brief").disabled = !active.length;
-    if (onConfigChange) onConfigChange();
-    cfgDeliverables.innerHTML = "";
-    if (!active.length) {
-      const li = document.createElement("li");
-      li.textContent = "Выберите хотя бы один модуль для расчёта состава пилота.";
-      cfgDeliverables.appendChild(li);
-      return;
+  function defaultChecks() {
+    const result = {};
+    for (const [key, niche] of Object.entries(NICHES)) {
+      result[key] = {};
+      for (const m of niche.modules) result[key][m.id] = m.on;
     }
-    active.forEach((m) => {
-      const li = document.createElement("li");
-      li.textContent = m.out;
-      cfgDeliverables.appendChild(li);
-    });
+    return result;
+  }
+
+  const state = {
+    niche: "service",
+    checks: defaultChecks(),
+    briefMode: "topic",
+    topic: TOPIC_DEFAULT,
+    industry: "",
+    applied: null,
+    modalIndex: null,
+    modalOpener: null
   };
 
-  const renderNiche = (key) => {
-    currentNiche = key;
-    const data = NICHES[key];
-    cfgTitle.textContent = data.title;
-    cfgCode.textContent = data.code;
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2800);
+  }
 
-    nicheTabs.forEach((t) => {
-      const selected = t.getAttribute("data-niche") === key;
-      t.setAttribute("aria-selected", String(selected));
-      t.tabIndex = selected ? 0 : -1;
-      if (selected) cfgPanel.setAttribute("aria-labelledby", t.id);
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderCases() {
+    const grid = $("cases-grid");
+    grid.innerHTML = CASES.map((c, i) => `
+      <article class="case-card">
+        <figure class="case-media">
+          <img src="${c.img}" alt="${esc(c.alt)}" width="1280" height="800" loading="lazy">
+        </figure>
+        <div class="case-body">
+          <p class="case-meta">${c.meta}</p>
+          <h3 class="case-title">${c.title}</h3>
+          <p class="case-desc">${c.solution}</p>
+          <button type="button" class="btn case-open" data-case="${i}" aria-haspopup="dialog">Открыть разбор</button>
+        </div>
+      </article>
+    `).join("");
+    grid.querySelectorAll(".case-open").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(Number(btn.getAttribute("data-case")), btn));
     });
+  }
 
-    cfgFlow.innerHTML = "";
-    data.flow.forEach((node) => {
-      const li = document.createElement("li");
-      li.className = "arch-node";
-      li.innerHTML =
-        '<span class="arch-node-step">' + node.s + "</span>" +
-        "<strong>" + node.t + "</strong>" +
-        "<span>" + node.d + "</span>";
-      cfgFlow.appendChild(li);
+  function selectedModules(nicheKey) {
+    const niche = NICHES[nicheKey];
+    return niche.modules.filter((m) => state.checks[nicheKey][m.id]);
+  }
+
+  function renderNicheMeta() {
+    const niche = NICHES[state.niche];
+    $("cfg-niche-title").textContent = niche.title;
+    $("cfg-niche-code").textContent = niche.code;
+    $("cfg-flow").innerHTML = niche.flow.map((f) => `
+      <li class="flow-step">
+        <span class="flow-s">${f.s}</span>
+        <span class="flow-t">${f.t}</span>
+        <span class="flow-d">${f.d}</span>
+      </li>
+    `).join("");
+    document.querySelectorAll("[data-niche-chip]").forEach((b) => {
+      b.setAttribute("aria-pressed", b.getAttribute("data-niche-chip") === state.niche ? "true" : "false");
     });
+    document.querySelectorAll("[data-niche-tab]").forEach((b) => {
+      const on = b.getAttribute("data-niche-tab") === state.niche;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
 
-    cfgModules.innerHTML = "";
-    data.modules.forEach((mod, idx) => {
-      const label = document.createElement("label");
-      label.className = "mod-item" + (mod.on ? " is-on" : "");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.checked = mod.on;
+  function renderModules() {
+    const niche = NICHES[state.niche];
+    const list = $("module-list");
+    list.innerHTML = niche.modules.map((m) => {
+      const checked = state.checks[state.niche][m.id];
+      return `
+        <label class="module">
+          <input type="checkbox" data-module="${m.id}"${checked ? " checked" : ""}>
+          <span class="module-box" aria-hidden="true"></span>
+          <span class="module-text">
+            <span class="module-name">${m.name} <span class="module-days">(+${m.days} дн.)</span></span>
+            <span class="module-out">${m.out}</span>
+          </span>
+        </label>`;
+    }).join("");
+    list.querySelectorAll("input[data-module]").forEach((input) => {
       input.addEventListener("change", () => {
-        data.modules[idx].on = input.checked;
-        label.classList.toggle("is-on", input.checked);
+        state.checks[state.niche][input.getAttribute("data-module")] = input.checked;
         renderSummary();
       });
-      const copy = document.createElement("span");
-      copy.className = "mod-copy";
-      copy.innerHTML = "<strong>" + mod.name + "</strong><span>+" + mod.days + " дн к пилоту</span>";
-      label.appendChild(input);
-      label.appendChild(copy);
-      cfgModules.appendChild(label);
     });
+  }
 
+  function renderSummary() {
+    const niche = NICHES[state.niche];
+    const chosen = selectedModules(state.niche);
+    const modDays = chosen.reduce((s, m) => s + m.days, 0);
+    const total = niche.baseDays + modDays;
+    $("cfg-count").textContent = String(chosen.length);
+    $("cfg-days").textContent = `${total} дн.`;
+    $("cfg-formula").textContent = `Срок: база ${niche.baseDays} дн. + модули ${modDays} дн. = ${total} дн.`;
+    $("cfg-outputs").innerHTML = chosen.length
+      ? chosen.map((m) => `<li>${m.out}</li>`).join("")
+      : `<li>Модули не выбраны: отметьте нужные пункты или перенесите готовый состав.</li>`;
+    $("apply-to-brief").disabled = chosen.length === 0;
+    $("cfg-hint").textContent = chosen.length ? "" : "Выберите хотя бы один модуль для расчёта состава пилота.";
+  }
+
+  function selectNiche(key, opts = {}) {
+    if (!NICHES[key]) return;
+    state.niche = key;
+    renderNicheMeta();
+    renderModules();
     renderSummary();
-  };
-
-  nicheTabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => renderNiche(tab.getAttribute("data-niche")));
-    tab.addEventListener("keydown", (e) => {
-      const last = nicheTabs.length - 1;
-      let next;
-      if (e.key === "ArrowRight") next = i === last ? 0 : i + 1;
-      else if (e.key === "ArrowLeft") next = i === 0 ? last : i - 1;
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = last;
-      else return;
-      e.preventDefault();
-      renderNiche(nicheTabs[next].getAttribute("data-niche"));
-      nicheTabs[next].focus();
-    });
-  });
-
-  renderNiche("service");
-
-  /* ── Pilot Brief Builder ───────────────────────────────── */
-  const briefChips = Array.from(document.querySelectorAll("[data-brief-topic]"));
-  const briefInput = document.getElementById("brief-niche-input");
-  const briefPreview = document.getElementById("brief-preview");
-  const copyBriefBtn = document.getElementById("copy-brief-btn");
-  const briefStatus = document.getElementById("brief-status");
-  const applyToBrief = document.getElementById("apply-to-brief");
-  let activeTopic = "Админ-панель и учёт заявок";
-  let extraModulesLine = "";
-
-  const updateBrief = () => {
-    const nicheText = briefInput.value.trim();
-    const parts = ["Задача: " + activeTopic + "."];
-    if (nicheText) parts.push("Отрасль: " + nicheText + ".");
-    if (extraModulesLine) parts.push("Модули: " + extraModulesLine + ".");
-    parts.push("Нужен аудит процесса и демонстрация прототипа на рабочих данных.");
-    briefPreview.textContent = parts.join(" ");
-  };
-
-  briefChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      onConfigChange = null;
-      activeTopic = chip.getAttribute("data-brief-topic");
-      extraModulesLine = "";
-      briefChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-      updateBrief();
-    });
-  });
-
-  briefInput.addEventListener("input", updateBrief);
-
-  let statusTimer = null;
-  const showBriefStatus = (text) => {
-    clearTimeout(statusTimer);
-    briefStatus.textContent = text;
-    statusTimer = setTimeout(() => { briefStatus.textContent = ""; }, 2600);
-  };
-
-  /* После переноса бриф следует за конфигуратором, пока не выбрана другая задача */
-  const syncBriefFromConfig = () => {
-    const data = NICHES[currentNiche];
-    activeTopic = data.title;
-    extraModulesLine = data.modules.filter((m) => m.on).map((m) => m.name).join(", ");
-    updateBrief();
-  };
-
-  applyToBrief.addEventListener("click", () => {
-    onConfigChange = syncBriefFromConfig;
-    briefChips.forEach((c) => c.setAttribute("aria-pressed", "false"));
-    syncBriefFromConfig();
-    showBriefStatus("Состав перенесён");
-    copyBriefBtn.focus({ preventScroll: true });
-    document.getElementById("pilot").scrollIntoView({ behavior: motionQuery.matches ? "auto" : "smooth" });
-  });
-
-  const copyText = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (_) {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.className = "sr-only";
-      area.style.position = "fixed";
-      area.style.top = "0";
-      document.body.appendChild(area);
-      area.focus({ preventScroll: true });
-      area.select();
-      let copied = false;
-      try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
-      area.remove();
-      copyBriefBtn.focus({ preventScroll: true });
-      return copied;
+    if (opts.scroll) {
+      $("constructor").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
     }
-  };
+  }
 
-  copyBriefBtn.addEventListener("click", async () => {
-    if (await copyText(briefPreview.textContent)) {
-      showBriefStatus("Бриф скопирован");
+  function briefText() {
+    const ind = state.industry.trim();
+    if (state.briefMode === "constructor" && state.applied) {
+      const a = state.applied;
+      const parts = [
+        `Задача: ${a.title}.`,
+        `Модули (${a.count}): ${a.names.join("; ")}.`,
+        `Срок: ${a.days} дн.`
+      ];
+      if (ind) parts.push(`Отрасль: ${ind}.`);
+      return parts.join(" ");
+    }
+    const parts = [
+      `Задача: ${state.topic}.`,
+      "Нужен аудит текущего процесса и демонстрация прототипа на рабочих данных."
+    ];
+    if (ind) parts.push(`Отрасль: ${ind}.`);
+    return parts.join(" ");
+  }
+
+  function renderBrief() {
+    const text = briefText();
+    $("brief-preview").textContent = text;
+    $("send-brief").href = `https://t.me/Deryabin_ai?text=${encodeURIComponent(text)}`;
+    document.querySelectorAll("[data-brief-topic]").forEach((chip) => {
+      const active = state.briefMode === "topic" && chip.getAttribute("data-brief-topic") === state.topic;
+      chip.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {
+      // fallback below
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function resetDemo() {
+    state.niche = "service";
+    state.checks = defaultChecks();
+    state.briefMode = "topic";
+    state.topic = TOPIC_DEFAULT;
+    state.industry = "";
+    state.applied = null;
+    $("brief-industry").value = "";
+    $("copy-brief").textContent = "Скопировать бриф";
+    closeModal(false);
+    selectNiche("service");
+    renderBrief();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    showToast("Демо сброшено к исходным данным");
+  }
+
+  function openModal(idx, opener) {
+    const item = CASES[idx] || CASES[0];
+    state.modalIndex = idx;
+    state.modalOpener = opener || null;
+    $("modal-meta").textContent = item.meta;
+    $("modal-title").textContent = item.title;
+    $("modal-img").src = item.img;
+    $("modal-img").alt = item.alt;
+    $("modal-pain").textContent = item.pain;
+    $("modal-solution").textContent = item.solution;
+    $("modal-stack").textContent = item.stack;
+    $("case-modal").hidden = false;
+    document.querySelector(".topbar").inert = true;
+    $("main").inert = true;
+    document.querySelector(".statusline").inert = true;
+    document.body.style.overflow = "hidden";
+    $("modal-close").focus({ preventScroll: true });
+  }
+
+  function closeModal(returnFocus = true) {
+    const modal = $("case-modal");
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.querySelector(".topbar").inert = false;
+    $("main").inert = false;
+    document.querySelector(".statusline").inert = false;
+    document.body.style.overflow = "";
+    const opener = state.modalOpener;
+    state.modalIndex = null;
+    state.modalOpener = null;
+    if (returnFocus && opener && document.contains(opener)) opener.focus();
+  }
+
+  document.querySelectorAll("[data-niche-chip]").forEach((btn) => {
+    btn.addEventListener("click", () => selectNiche(btn.getAttribute("data-niche-chip"), { scroll: true }));
+  });
+  document.querySelectorAll("[data-niche-tab]").forEach((tab, i, tabs) => {
+    tab.addEventListener("click", () => selectNiche(tab.getAttribute("data-niche-tab")));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+      selectNiche(next.getAttribute("data-niche-tab"));
+      next.focus();
+    });
+  });
+
+  $("apply-to-brief").addEventListener("click", () => {
+    const niche = NICHES[state.niche];
+    const chosen = selectedModules(state.niche);
+    if (!chosen.length) {
+      showToast("Выберите хотя бы один модуль");
       return;
     }
-    window.getSelection().selectAllChildren(briefPreview);
-    showBriefStatus("Текст выделен, скопируйте его вручную");
+    const days = niche.baseDays + chosen.reduce((s, m) => s + m.days, 0);
+    state.briefMode = "constructor";
+    state.applied = { niche: state.niche, title: niche.title, names: chosen.map((m) => m.name), count: chosen.length, days };
+    renderBrief();
+    $("brief").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    showToast("Состав перенесён в бриф");
   });
 
-  updateBrief();
+  document.querySelectorAll("[data-brief-topic]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.briefMode = "topic";
+      state.topic = chip.getAttribute("data-brief-topic");
+      renderBrief();
+    });
+  });
+
+  $("brief-industry").addEventListener("input", (e) => {
+    state.industry = e.target.value;
+    renderBrief();
+  });
+
+  $("copy-brief").addEventListener("click", async () => {
+    const btn = $("copy-brief");
+    const ok = await copyText($("brief-preview").textContent);
+    if (ok) {
+      btn.textContent = "Скопировано";
+      showToast("Бриф скопирован в буфер обмена");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { btn.textContent = "Скопировать бриф"; }, 2000);
+    } else {
+      btn.textContent = "Не удалось скопировать";
+      showToast("Не удалось скопировать автоматически: выделите текст брифа");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { btn.textContent = "Скопировать бриф"; }, 2400);
+    }
+  });
+  let copyTimer = null;
+
+  $("btn-reset").addEventListener("click", resetDemo);
+  $("modal-close").addEventListener("click", () => closeModal(true));
+  $("case-modal").addEventListener("click", (e) => {
+    if (e.target === $("case-modal")) closeModal(true);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (state.modalIndex == null) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      const modal = document.querySelector("#case-modal .modal");
+      const items = [...modal.querySelectorAll("button, a[href], input")].filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  renderCases();
+  selectNiche("service");
+  renderBrief();
 })();
 </script>
 </body>

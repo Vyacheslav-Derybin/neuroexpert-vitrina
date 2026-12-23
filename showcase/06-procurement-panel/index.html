@@ -3,359 +3,411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Панель снабженца / Сверка КП и комплектации</title>
-<meta name="description" content="Демо-прототип панели снабженца: заявки из 1С, КП поставщиков из закрытой папки, локальная сверка отличий комплектации и черновик выбора поставщика для Google Sheets.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#1e2320">
+<title>Панель снабженца: сверка КП по заявке 1С № 418-З</title>
+<meta name="description" content="Демо-прототип: сверка коммерческих предложений, решение снабженца и выгрузка сводки.">
+<link rel="icon" href="data:,">
 <style>
-/* Hallmark · genre: industrial-flow · idea: Procurement control panel that turns 1C requests and closed-folder quotes into one supplier comparison sheet with local model checks and a human decision · posture: crisp · nav: slate-bar · footer: console-statusline · copy: verbatim */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · architectural stone (#ecefe9) with slate header (#182024) and single ochre accent (#a34b08); live supplier rows with spec-difference highlighting, total-with-purchase recalculation, and Google Sheets export proof */
-
-@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2"); }
-@font-face { font-family: "Onest"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2"); }
-@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2"); }
-
-:root {
-  color-scheme: light;
-  --bg: #f2efe7;
-  --surface: #fbf9f4;
-  --surface-alt: #e7e3d8;
-  --bar: #1e2320;
-  --on-bar: #f4f5f1;
-  --on-bar-muted: #b6b9ae;
-  --ink: #1b1f1d;
-  --ink-2: #3d4641;
-  --muted: #5b655e;
-  --line: #d9d2c3;
-  --line-strong: #b4ac99;
-  --acc: #9a4a0b;
-  --acc-hover: #7e3b08;
-  --acc-soft: #f8ecdc;
-  --acc-bd: #e9c8a0;
-  --ok-bg: #e8f2e6;
-  --ok-fg: #1f5a34;
-  --ok-bd: #b8d8bf;
-  --warn-bg: #f8eedb;
-  --warn-fg: #7a4a09;
-  --warn-bd: #e6cc9c;
-  --err-bg: #fbe9e6;
-  --err-fg: #941d17;
-  --err-bd: #edb9b4;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --shadow-toast: 0 10px 28px rgba(27, 31, 29, 0.28);
-  --fade-end: rgba(251, 249, 244, 0);
-  --font-display: "Unbounded", "Onest", sans-serif;
-  --font-body: "Onest", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", Consolas, monospace;
+/* Hallmark · genre: industrial-flow · idea: procurement control panel with full quote comparison flow · posture: crisp · nav: slate-bar · footer: statusline */
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{
+  color-scheme:light;
+  --bg:#f2efe7;--surface:#fbf9f4;--surface-alt:#e7e3d8;
+  --bar:#1e2320;--on-bar:#f4f5f1;--on-bar-muted:#b6b9ae;--bar-hover:#343b37;
+  --ink:#1b1f1d;--ink-2:#3d4641;--muted:#5b655e;
+  --line:#d9d2c3;--line-strong:#b4ac99;
+  --acc:#9a4a0b;--acc-hover:#7e3b08;--acc-soft:#f8ecdc;--acc-bd:#e9c8a0;--on-acc:#ffffff;
+  --ok-bg:#e8f2e6;--ok-fg:#1f5a34;--ok-bd:#b8d8bf;
+  --warn-bg:#f8eedb;--warn-fg:#7a4a09;--warn-bd:#e6cc9c;
+  --err-bg:#fbe9e6;--err-fg:#941d17;--err-bd:#edb9b4;
+  --scrim:rgba(27,31,29,.5);--shadow:0 10px 28px rgba(27,31,29,.28);
+  --font-display:"Unbounded","Onest",sans-serif;
+  --font-body:"Onest","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
 }
+html{overflow-x:clip}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font-body)}
+h1,h2,p,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--font-display);font-weight:700;text-wrap:balance}
+h1{font-size:24px;line-height:1.22}
+h2{font-size:14px;line-height:1.4}
+.num{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.sub{display:block;font-size:12px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-*, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: clip; background-color: var(--bg); color: var(--ink); }
-body { margin: 0; overflow-x: clip; width: 100%; min-height: 100vh; display: flex; flex-direction: column; background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.48; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { text-wrap: balance; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-button:disabled, [aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
-.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 20px; }
+.bar{background:var(--bar);color:var(--on-bar);border-bottom:2px solid var(--acc)}
+.bar-in,main{max-width:1320px;margin:0 auto;padding:0 20px}
+.bar-in{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:4px 16px}
+.brand b{display:block;font:700 14px/1.3 var(--font-display)}
+.brand span{font-size:12px;color:var(--on-bar-muted)}
+.bar nav{display:flex;gap:8px;flex:none}
+.bar a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--on-bar-muted);border-radius:8px;color:var(--on-bar);font-size:13px;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+.bar a.cta{border-color:var(--acc);background:var(--acc)}
+.bar a:hover{background:var(--bar-hover)}
+.bar a.cta:hover{background:var(--acc-hover)}
+.bar a:focus-visible{outline-color:var(--on-bar)}
 
-.topbar { background-color: var(--bar); color: var(--on-bar); border-bottom: 2px solid var(--acc); }
-.topbar-inner { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; flex-wrap: wrap; }
-.brand-name { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
-.brand-sub { font-size: 12px; color: var(--on-bar-muted); }
-.topbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.topbar a:focus-visible, .topbar button:focus-visible { outline-color: var(--on-bar); }
-.btn-primary { min-height: 40px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--acc); background-color: var(--acc); color: var(--surface); font-family: var(--font-body); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; }
-.btn-primary:hover { background-color: var(--acc-hover); border-color: var(--acc-hover); }
-.btn-primary:active { opacity: 0.9; }
-.btn-primary[aria-pressed="true"] { background-color: var(--surface); color: var(--acc-hover); border-color: var(--acc-bd); }
-.btn-ghost { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--on-bar-muted); color: var(--on-bar); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color 0.16s ease, background-color 0.16s ease; }
-.btn-ghost:hover { border-color: var(--on-bar); background-color: var(--bar); }
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px;padding-bottom:32px}
+.lead{margin-top:8px;color:var(--ink-2)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.step{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;font-size:13px;color:var(--muted);white-space:nowrap}
+.step.is-active{background:var(--acc-soft);border-color:var(--acc-bd);color:var(--acc-hover);font-weight:600}
+.step.is-done{color:var(--ok-fg)}
+.step.is-done.is-active{background:var(--ok-bg);border-color:var(--ok-bd)}
+.step.is-done::before{content:"";width:5px;height:9px;margin:-3px 2px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
-.main { flex: 1 0 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
-.intro { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
-.intro-copy { max-width: 840px; }
-.intro h1 { font-family: var(--font-display); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.22; font-weight: 700; margin-bottom: 8px; }
-.intro-lead { font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 72ch; }
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.sums{display:grid;grid-template-columns:repeat(3,1fr)}
+.sums div{padding:12px 16px}
+.sums div+div{border-left:1px solid var(--line)}
+.sums dt{font-size:12px;color:var(--muted)}
+.sums dd{font-size:15px;white-space:normal}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.compare .head{padding:12px 16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
 
-.flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.step-card {
-  padding: 16px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--line);
-  background-color: var(--surface);
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+button{min-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px/1.3 var(--font-body);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+button:hover{background:var(--surface-alt)}
+button:active{border-color:var(--ink)}
+.diff-filter{border-radius:20px;border-color:var(--line)}
+.diff-filter .num{margin-left:2px}
+.diff-filter[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-hover)}
+.primary,[data-pick][aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.primary:hover,[data-pick][aria-pressed=true]:hover{background:var(--acc-hover)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary:disabled:hover{background:var(--acc)}
+#btn-refresh[aria-busy=true]{cursor:progress;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:8px 12px;text-align:left;font-size:12px;font-weight:500;color:var(--muted)}
+td{padding:12px;border-top:1px solid var(--line)}
+#sup-table{border-top:1px solid var(--line)}
+#sup-table td:first-child,#sup-table th:first-child{border-left:3px solid transparent;padding-left:13px}
+#sup-table .num{font-size:14px}
+#sup-table .file{font-size:12px;color:var(--muted);white-space:normal;overflow-wrap:anywhere;display:block}
+#sup-table b{font-size:14px;font-weight:600}
+tr[data-diff="1"]{background:color-mix(in srgb,var(--warn-bg) 60%,var(--surface))}
+tr[data-diff="1"] td:first-child{border-left-color:var(--acc)!important}
+#sup-table .is-picked{background:var(--acc-soft);outline:2px solid var(--acc);outline-offset:-2px}
+.badge{display:inline-block;padding:3px 8px;border:1px solid;border-radius:6px;font-size:12px;font-weight:500;line-height:1.35}
+.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-bd)}
+.err{background:var(--err-bg);color:var(--err-fg);border-color:var(--err-bd)}
+.mark{margin-bottom:4px}
+.is-loading td *{color:transparent!important;border-color:transparent!important;background:var(--surface-alt)!important;border-radius:4px}
+
+.final{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.final>section{padding:16px}
+#draft-box{background:var(--acc-soft);border-color:var(--acc-bd)}
+#draft-text{margin-top:12px;max-width:76ch;font-size:13px;line-height:1.55;color:var(--ink-2)}
+#draft-status{background:var(--surface);color:var(--acc-hover);border-color:var(--acc-bd)}
+#draft-status.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.export{display:grid;gap:8px;align-content:start}
+.export p{font-size:12px;color:var(--muted)}
+#export-hint{color:var(--ink-2)}
+#export-result{color:var(--ok-fg);white-space:normal}
+#export-result:empty{display:none}
+#btn-export{width:100%;min-height:44px;font-size:14px}
+#btn-export.is-done{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-fg);cursor:default}
+
+#export-modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:12px;background:var(--scrim);overflow:auto}
+.em-box{display:grid;gap:12px;width:100%;max-width:560px;padding:16px 20px 20px;background:var(--surface);border-radius:12px;box-shadow:var(--shadow)}
+.em-box .head{flex-wrap:nowrap}
+.em-box p{font-size:13px;color:var(--ink-2)}
+.em-box table{border:1px solid var(--line)}
+.em-box th{background:var(--surface-alt);color:var(--ink-2)}
+.em-box th,.em-box td{padding:8px 10px}
+#em-close{flex:none;width:40px;padding:0;font-size:20px;border-color:transparent}
+.acts{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px}
+#em-confirm{min-height:44px}
+#toast{position:fixed;left:50%;bottom:20px;z-index:20;width:max-content;max-width:min(560px,calc(100vw - 24px));padding:12px 16px;border-radius:10px;background:var(--bar);color:var(--on-bar);font-size:13px;box-shadow:var(--shadow);opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:860px){
+  #sup-table th:nth-child(1){width:18%}
+  #sup-table th:nth-child(3){width:15%}
+  #sup-table th:nth-child(5){width:28%}
+  #sup-table :is(th,td):is(:nth-child(2),:nth-child(3)){text-align:right}
+  #sup-table :is(th,td):nth-child(4){padding-left:24px}
 }
-.step-card.is-local { border-color: var(--acc-bd); background-color: var(--acc-soft); }
-.step-no { font-size: 12px; font-weight: 700; color: var(--acc); }
-.step-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; line-height: 1.3; }
-.step-desc { font-size: 12.5px; color: var(--ink-2); }
-
-.panel { background-color: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
-.panel-head { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.panel-title { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
-.panel-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-.panel-tools { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
-.export-box { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.export-note { max-width: 40ch; font-size: 12px; line-height: 1.4; color: var(--muted); }
-.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); background-color: var(--surface-alt); }
-.summary-item { padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
-.summary-item:last-child { border-right: 0; }
-.summary-label { font-size: 12px; color: var(--muted); }
-.summary-value { font-family: var(--font-mono); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-.scroll-hint { display: none; }
-.tbl-shell { position: relative; }
-.tbl-wrap { width: 100%; overflow-x: auto; }
-.tbl-wrap:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { text-align: left; padding: 12px; background-color: var(--surface); color: var(--ink-2); font-size: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-tbody tr { transition: background-color 0.16s ease; }
-tbody tr[data-diff="1"].is-diff { background-color: var(--warn-bg); }
-tbody tr.is-picked { box-shadow: inset 3px 0 0 var(--acc); }
-th.r, td.r { text-align: right; white-space: nowrap; }
-.cell-sub { font-size: 12px; color: var(--muted); }
-.badge { display: inline-flex; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
-.b-ok { background-color: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
-.b-warn { background-color: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
-.b-err { background-color: var(--err-bg); color: var(--err-fg); border-color: var(--err-bd); }
-.pick { min-height: 40px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background-color: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: border-color 0.16s ease, background-color 0.16s ease; }
-.pick:hover { border-color: var(--acc); background-color: var(--acc-soft); }
-.pick[aria-pressed="true"] { background-color: var(--acc); border-color: var(--acc); color: var(--surface); }
-.draft-box { padding: 16px; background-color: var(--acc-soft); border-top: 1px solid var(--acc-bd); font-size: 13px; color: var(--ink); display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 8px 24px; align-items: start; }
-.draft-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.draft-box p { line-height: 1.5; max-width: 72ch; }
-
-.statusline { background-color: var(--surface); color: var(--muted); border-top: 1px solid var(--line); padding: 8px 0; font-size: 12px; }
-.statusline-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.status-group { display: flex; gap: 16px; flex-wrap: wrap; }
-
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: min(560px, calc(100vw - 24px)); padding: 12px 16px; border-radius: var(--r-md); background-color: var(--bar); color: var(--on-bar); font-size: 13px; line-height: 1.4; box-shadow: var(--shadow-toast); z-index: 20; }
-.toast[hidden] { display: none; }
-
-@media (max-width: 980px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .summary { grid-template-columns: 1fr; } .summary-item { border-right: 0; border-bottom: 1px solid var(--line); } .summary-item:last-child { border-bottom: 0; } .draft-box { grid-template-columns: 1fr; } }
-@media (max-width: 560px) {
-  .wrap { padding-inline: 12px; }
-  .flow-grid { grid-template-columns: 1fr; }
-  .intro { gap: 8px; }
-  .topbar-actions { gap: 8px; }
-  .btn-ghost, .btn-primary { min-height: 40px; }
-  .scroll-hint { display: block; padding: 8px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); border-bottom: 1px solid var(--line); background-color: var(--surface); }
-  .tbl-shell::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 24px; background: linear-gradient(to left, var(--surface), var(--fade-end)); pointer-events: none; transition: opacity 0.16s ease; }
-  .tbl-shell.is-end::after { opacity: 0; }
-  th, td { padding: 8px 12px; }
+@media(max-width:859.98px){
+  .bar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .final{grid-template-columns:minmax(0,1fr)}
+  #sup-table,#sup-table tbody{display:block}
+  #sup-table{border:0}
+  #sup-table thead,.em-box thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #sup-table tbody{display:grid;gap:12px;padding:0 12px 12px}
+  #sup-table tr{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px}
+  #sup-table tr[data-diff="1"]{border-color:var(--warn-bd);border-left:3px solid var(--acc)}
+  #sup-table td,#sup-table td:first-child{display:block;padding:0;border:0;grid-column:1/-1;order:4}
+  #sup-table td:first-child{order:0}
+  #sup-table td:nth-child(2){order:1;grid-column:1}
+  #sup-table td:nth-child(4){order:2;grid-column:2}
+  #sup-table td:nth-child(3){order:3}
+  #sup-table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted)}
+  #sup-table td:nth-child(2) .num{font-size:20px}
+  #sup-table [data-pick]{width:100%;min-height:44px}
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media(max-width:560px){
+  .bar-in,main{padding-left:12px;padding-right:12px}
+  .bar nav{width:100%}
+  .bar a{flex:1;justify-content:center;padding:0 8px}
+  main{padding-top:16px}
+  h1{font-size:20px}
+  .steps{gap:4px}
+  .step{min-height:32px;padding:0 8px;gap:4px;font-size:12px}
+  .sums{grid-template-columns:1fr}
+  .sums div{padding:8px 12px}
+  .sums div+div{border-left:0;border-top:1px solid var(--line)}
+  .sums dd{font-size:14px}
+  .compare .head{padding:12px}
+  .diff-filter{padding:0 12px}
+  .em-box{padding:12px 16px 16px}
+  .em-box table,.em-box tbody,.em-box tr{display:block}
+  .em-box td{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .em-box td:first-child{border-top:0}
+  .em-box td::before{content:attr(data-label);color:var(--muted)}
+  .acts button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div>
-      <div class="brand-name">Панель снабженца</div>
-      <div class="brand-sub">1С (заявки) и Яндекс Диск (КП) → локальная модель → Google Sheets</div>
-    </div>
-    <div class="topbar-actions">
-      <a class="btn-ghost" href="/showcase/">Все прототипы</a>
-      <button type="button" class="btn-primary" id="btn-toggle-diff" aria-pressed="false">Показать отличия</button>
-    </div>
+<div id="page">
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><b>Панель снабженца</b><span>1С (заявки) и Яндекс Диск (КП) → локальная модель → Google Sheets</span></div>
+    <nav aria-label="Ссылки"><a class="back-link" href="/showcase/">← Все прототипы</a><a class="cta" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a></nav>
   </div>
 </header>
-
-<main class="main wrap">
-  <section class="intro" aria-labelledby="page-title">
-    <div class="intro-copy">
-      <h1 id="page-title">Сверка коммерческих предложений и комплектации до выбора поставщика</h1>
-      <p class="intro-lead">Заявки отдела закупок из 1С и КП поставщиков из закрытой папки сводятся в одну таблицу. Локальная модель находит скрытые отличия комплектации, считает итог с дозакупкой и оставляет финальное решение снабженцу.</p>
-    </div>
-  </section>
-
-  <section class="flow-grid" aria-label="Схема потока данных">
-    <article class="step-card">
-      <div class="step-no">Шаг 01 / 1С</div>
-      <h2 class="step-title">Заявки и номенклатура</h2>
-      <p class="step-desc">Забираем заявки отделов, артикулы, количество и обязательную комплектацию через HTTP/OData или выгрузку 1С.</p>
-    </article>
-    <article class="step-card">
-      <div class="step-no">Шаг 02 / Яндекс Диск</div>
-      <h2 class="step-title">КП поставщиков в закрытой папке</h2>
-      <p class="step-desc">Читаем Excel, PDF и Word по API Яндекс Диска, извлекаем цены, сроки поставки, НДС и состав предложения.</p>
-    </article>
-    <article class="step-card is-local">
-      <div class="step-no">Шаг 03 / Ollama, локально</div>
-      <h2 class="step-title">Сверка внутри контура</h2>
-      <p class="step-desc">Локальная модель сопоставляет позиции с 1С, находит отличия в комплектации и формирует черновик выбора. Данные не уходят во внешние ИИ.</p>
-    </article>
-    <article class="step-card">
-      <div class="step-no">Шаг 04 / Google Sheets</div>
-      <h2 class="step-title">Сравнительная таблица</h2>
-      <p class="step-desc">Отдел закупок получает сводку с подсветкой рисков и обоснованием. Утверждение поставщика остаётся за человеком.</p>
-    </article>
-  </section>
-
-  <section class="panel" aria-labelledby="table-title">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title" id="table-title">Сравнительная таблица закупок · заявка 1С № 418-З</h2>
-        <p class="panel-sub">Позиция: компрессор винтовой 15 кВт с осушителем и ресивером 500 л, 2 шт.</p>
-      </div>
-      <div class="panel-tools">
-        <div class="export-box">
-          <button type="button" class="pick" id="btn-export" aria-describedby="export-note">Выгрузить сводку в Google Sheets</button>
-          <p class="export-note" id="export-note">Демо: локальная имитация выгрузки, без отправки в Google Sheets</p>
-        </div>
-        <span class="badge b-ok">Финальное решение за снабженцем</span>
-      </div>
-    </div>
-
-    <div class="summary" aria-label="Сводка по предложениям">
-      <div class="summary-item">
-        <span class="summary-label">Минимум по цене</span>
-        <span class="summary-value" id="sum-min">785 000 ₽ · без осушителя</span>
-      </div>
-      <div class="summary-item">
-        <span class="summary-label">Полная комплектация</span>
-        <span class="summary-value" id="sum-full">842 000 ₽ · 7 дней</span>
-      </div>
-      <div class="summary-item">
-        <span class="summary-label">Выбор снабженца</span>
-        <span class="summary-value" id="sum-pick">пока не утверждён</span>
-      </div>
-    </div>
-
-    <p class="scroll-hint" id="table-hint">Сравнительная таблица шире экрана: прокрутите её вправо, чтобы увидеть все колонки.</p>
-    <div class="tbl-shell">
-      <div class="tbl-wrap" role="region" aria-label="Сравнительная таблица поставщиков" aria-describedby="table-hint" tabindex="0">
-        <table>
-        <thead>
-          <tr>
-            <th scope="col">Поставщик и файл КП</th>
-            <th scope="col" class="r">Цена с НДС</th>
-            <th scope="col" class="r">Срок</th>
-            <th scope="col">Отличия в комплектации, которые нашла модель</th>
-            <th scope="col">Черновик оценки</th>
-            <th scope="col">Решение</th>
-          </tr>
-        </thead>
-        <tbody id="sup-tbody">
-          <tr data-diff="0" data-supplier="promteh" data-total="842000">
-            <td><strong>ООО «ПромТехСнаб» (демо)</strong><div class="cell-sub">KP_PromTeh_12.pdf</div></td>
-            <td class="r num"><strong>842 000 ₽</strong></td>
-            <td class="r num">7 дн.</td>
-            <td>Полное соответствие заявке 1С: осушитель, ресивер 500 л и комплект фильтров включены.</td>
-            <td><span class="badge b-ok">Рекомендован №1</span></td>
-            <td><button type="button" class="pick" data-pick="promteh" aria-pressed="false">Утвердить</button></td>
-          </tr>
-          <tr data-diff="1" data-supplier="energo" data-total="879000">
-            <td><strong>ТД «ЭнергоМаш» (демо)</strong><div class="cell-sub">KP_Energo_v2.xlsx</div></td>
-            <td class="r num">785 000 ₽</td>
-            <td class="r num">10 дн.</td>
-            <td><strong>Внимание:</strong> цена ниже на 57 000 ₽, но в КП отсутствует осушитель воздуха, его придётся докупать за 94 000 ₽.</td>
-            <td><span class="badge b-err">Неполная комплектация</span></td>
-            <td><button type="button" class="pick" data-pick="energo" aria-pressed="false">Утвердить</button></td>
-          </tr>
-          <tr data-diff="1" data-supplier="industry" data-total="896000">
-            <td><strong>ООО «Индустрия-Плюс» (демо)</strong><div class="cell-sub">Offer_IndPlus.docx</div></td>
-            <td class="r num">896 000 ₽</td>
-            <td class="r num">14 дн.</td>
-            <td>Комплектация полная, но ресивер 300 л вместо 500 л и срок поставки вдвое дольше.</td>
-            <td><span class="badge b-warn">Замена ресивера, дороже</span></td>
-            <td><button type="button" class="pick" data-pick="industry" aria-pressed="false">Утвердить</button></td>
-          </tr>
-        </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="draft-box" aria-live="polite">
-      <div class="draft-head">
-        <strong>Черновик выбора (Ollama)</strong>
-        <span class="badge b-ok" id="draft-status">Ожидает решения снабженца</span>
-      </div>
-      <p id="draft-text">При внешне низкой цене ТД «ЭнергоМаш» итоговая стоимость с дозакупкой осушителя составит 879 000 ₽. Оптимальный вариант по полной комплектации и сроку: ООО «ПромТехСнаб»: 842 000 ₽, 7 дней. В Google Sheets выгружается только согласованная сводка, коммерческие файлы остаются в закрытом контуре.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="statusline">
-  <div class="wrap statusline-inner">
-    <div class="status-group">
-      <span>Демо-прототип панели снабженца</span>
-      <span>Данные вымышленные</span>
-      <span>КП остаются в закрытом контуре</span>
-    </div>
-    <div class="status-group">
-      <span class="num">ai-deryabin.ru</span>
-      <span>Экспонат #06 (панель снабженца)</span>
-    </div>
+<main>
+  <div>
+    <h1>Сверка КП · заявка 1С <span class="nw">№ 418-З</span></h1>
+    <p class="lead">Компрессор винтовой 15 кВт с осушителем и ресивером 500 л, 2 шт. Три КП из закрытой папки, финальное решение за снабженцем. Демо-данные вымышленные.</p>
   </div>
-</footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <nav aria-label="Этапы закупки">
+    <ol class="steps" aria-label="Этапы закупки">
+      <li class="step is-done" data-step="1">1. Заявка 1С</li>
+      <li class="step is-done" data-step="2">2. КП: 3 файла</li>
+      <li class="step is-done" data-step="3">3. Сверка: 2 отличия</li>
+      <li class="step is-active" data-step="4" aria-current="step">4. Решение</li>
+      <li class="step" data-step="5">5. Выгрузка</li>
+    </ol>
+  </nav>
+
+  <dl class="panel sums">
+    <div><dt>Минимум по цене</dt><dd class="num" id="sum-min">785 000 ₽ · без осушителя</dd></div>
+    <div><dt>Полная комплектация</dt><dd class="num" id="sum-full">842 000 ₽ · 7 дней</dd></div>
+    <div><dt>Выбор снабженца</dt><dd class="num" id="sum-pick">пока не утверждён</dd></div>
+  </dl>
+
+  <section class="panel compare" aria-labelledby="cmp-title">
+    <div class="head">
+      <h2 id="cmp-title">Сравнительная таблица закупок · заявка 1С <span class="nw">№ 418-З</span></h2>
+      <div class="tools">
+        <div class="tools" role="group" aria-label="Фильтр КП">
+          <button type="button" class="diff-filter" data-diff-filter="all" aria-pressed="true">Все <span class="num">3</span></button>
+          <button type="button" class="diff-filter" data-diff-filter="diff" aria-pressed="false">С отличиями <span class="num">2</span></button>
+          <button type="button" class="diff-filter" data-diff-filter="ok" aria-pressed="false">Полное соответствие <span class="num">1</span></button>
+        </div>
+        <button type="button" id="btn-refresh">Обновить КП</button>
+      </div>
+    </div>
+    <table id="sup-table" aria-labelledby="cmp-title">
+      <thead><tr><th scope="col">Поставщик и файл КП</th><th scope="col">Цена с НДС</th><th scope="col">Итог с дозакупкой</th><th scope="col">Срок</th><th scope="col">Отличия в комплектации</th><th scope="col">Оценка</th><th scope="col">Решение</th></tr></thead>
+      <tbody>
+        <tr data-supplier="promteh" data-diff="0" data-total="842000">
+          <td><b id="n-promteh">ООО «ПромТехСнаб»</b><span class="num file">KP_PromTeh_12.pdf</span></td>
+          <td data-label="Цена с НДС"><span class="num">842 000 ₽</span></td>
+          <td data-label="Итог с дозакупкой"><span class="num">842 000 ₽</span></td>
+          <td data-label="Срок"><span class="num">7 дн.</span></td>
+          <td><span>Полное соответствие заявке 1С: осушитель, ресивер 500 л и комплект фильтров включены</span></td>
+          <td><span class="badge ok">Рекомендован №1</span></td>
+          <td><button type="button" data-pick="promteh" aria-pressed="false" aria-describedby="n-promteh">Утвердить</button></td>
+        </tr>
+        <tr data-supplier="energo" data-diff="1" data-total="879000">
+          <td><b id="n-energo">ТД «ЭнергоМаш»</b><span class="num file">KP_Energo_v2.xlsx</span></td>
+          <td data-label="Цена с НДС"><span class="num">785 000 ₽</span></td>
+          <td data-label="Итог с дозакупкой"><span class="num">879 000 ₽</span><span class="sub">+ дозакупка осушителя <span class="nw">94 000 ₽</span></span></td>
+          <td data-label="Срок"><span class="num">10 дн.</span></td>
+          <td><span class="badge warn mark">Отличие</span><br><span>Цена ниже на 57 000 ₽, но в КП отсутствует осушитель воздуха: дозакупка 94 000 ₽</span></td>
+          <td><span class="badge err">Неполная комплектация</span></td>
+          <td><button type="button" data-pick="energo" aria-pressed="false" aria-describedby="n-energo">Утвердить</button></td>
+        </tr>
+        <tr data-supplier="industry" data-diff="1" data-total="896000">
+          <td><b id="n-industry">ООО «Индустрия-Плюс»</b><span class="num file">Offer_IndPlus.docx</span></td>
+          <td data-label="Цена с НДС"><span class="num">896 000 ₽</span></td>
+          <td data-label="Итог с дозакупкой"><span class="num">896 000 ₽</span></td>
+          <td data-label="Срок"><span class="num">14 дн.</span></td>
+          <td><span class="badge warn mark">Отличие</span><br><span>Комплектация полная, но ресивер 300 л вместо 500 л и срок поставки вдвое дольше</span></td>
+          <td><span class="badge warn">Замена ресивера, дороже</span></td>
+          <td><button type="button" data-pick="industry" aria-pressed="false" aria-describedby="n-industry">Утвердить</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="final">
+    <section class="panel" id="draft-box" aria-labelledby="draft-title">
+      <div class="head"><h2 id="draft-title">Черновик выбора (Ollama)</h2><span class="badge" id="draft-status">Ожидает решения снабженца</span></div>
+      <p id="draft-text">При внешне низкой цене ТД «ЭнергоМаш» итоговая стоимость с дозакупкой осушителя составит 879 000 ₽. Оптимальный вариант по полной комплектации и сроку: ООО «ПромТехСнаб»: 842 000 ₽, 7 дней. В Google Sheets выгружается только согласованная сводка, коммерческие файлы остаются в закрытом контуре.</p>
+    </section>
+    <section class="panel export" aria-labelledby="export-title">
+      <div class="head"><h2 id="export-title">Выгрузка в Google Sheets</h2><button type="button" id="btn-reset">Новая сверка</button></div>
+      <p id="export-hint">Сначала утвердите поставщика</p>
+      <button type="button" class="primary" id="btn-export" aria-describedby="export-note" aria-disabled="true" disabled>Выгрузить сводку в Google Sheets</button>
+      <div class="num" id="export-result" aria-live="polite"></div>
+      <p id="export-note">Демо: локальная имитация выгрузки, без отправки в Google Sheets</p>
+    </section>
+  </div>
+</main>
+</div>
+
+<div id="export-modal" role="dialog" aria-modal="true" aria-labelledby="em-title" aria-describedby="em-text" hidden>
+  <div class="em-box">
+    <div class="head"><h2 id="em-title">Предпросмотр выгрузки в Google Sheets</h2><button type="button" id="em-close" aria-label="Закрыть">×</button></div>
+    <p id="em-text"></p>
+    <table>
+      <thead><tr><th scope="col">Заявка</th><th scope="col">Поставщик</th><th scope="col">Сумма</th><th scope="col">Срок</th><th scope="col">Дата</th></tr></thead>
+      <tbody><tr><td class="num" data-label="Заявка">418-З</td><td data-label="Поставщик" id="em-name"></td><td class="num" data-label="Сумма" id="em-total"></td><td class="num" data-label="Срок" id="em-term"></td><td class="num" data-label="Дата" id="em-date"></td></tr></tbody>
+    </table>
+    <p>Лист «Сводка закупок», 1 строка. Файлы КП не покидают контур.</p>
+    <div class="acts"><button type="button" id="em-cancel">Отмена</button><button type="button" class="primary" id="em-confirm">Подтвердить выгрузку</button></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
-  const rows = [...document.querySelectorAll("#sup-tbody tr")];
-  const toggle = document.getElementById("btn-toggle-diff");
-  const pickButtons = [...document.querySelectorAll("[data-pick]")];
-  const sumPick = document.getElementById("sum-pick");
-  const draftStatus = document.getElementById("draft-status");
-  const draftText = document.getElementById("draft-text");
-  const toast = document.getElementById("toast");
-  const toastTimer = { id: 0 };
-
-  const showToast = (message) => {
-    toast.textContent = message;
-    toast.hidden = false;
-    window.clearTimeout(toastTimer.id);
-    toastTimer.id = window.setTimeout(() => { toast.hidden = true; }, 3000);
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const S = {
+    promteh: {name: 'ООО «ПромТехСнаб»', total: '842 000 ₽', term: '7 дней', text: '842 000 ₽, 7 дней, полная комплектация по заявке 1С.'},
+    energo: {name: 'ТД «ЭнергоМаш»', total: '879 000 ₽', term: '10 дней', text: '785 000 ₽ плюс дозакупка осушителя 94 000 ₽, итог 879 000 ₽, 10 дней.'},
+    industry: {name: 'ООО «Индустрия-Плюс»', total: '896 000 ₽', term: '14 дней', text: '896 000 ₽, 14 дней; ресивер 300 л вместо 500 л требует отдельного согласования.'}
   };
+  const draft = $('#draft-text').textContent, modal = $('#export-modal'), exp = $('#btn-export'), refresh = $('#btn-refresh');
+  let pick = null, done = '', filter = 'all', timer, busy = false;
 
-  toggle.addEventListener("click", () => {
-    const on = toggle.getAttribute("aria-pressed") !== "true";
-    toggle.setAttribute("aria-pressed", String(on));
-    toggle.textContent = on ? "Скрыть отличия" : "Показать отличия";
-    rows.forEach((row) => row.classList.toggle("is-diff", on && row.dataset.diff === "1"));
-  });
+  Object.entries({table: 'table', 'thead,tbody': 'rowgroup', tr: 'row', th: 'columnheader', td: 'cell'})
+    .forEach(([sel, role]) => $$(sel).forEach(e => e.setAttribute('role', role)));
 
-  const drafts = {
-    promteh: "Утверждено снабженцем: ООО «ПромТехСнаб», 842 000 ₽, 7 дней, полная комплектация по заявке 1С.",
-    energo: "Утверждено снабженцем: ТД «ЭнергоМаш», 785 000 ₽ плюс дозакупка осушителя 94 000 ₽, итог 879 000 ₽, 10 дней.",
-    industry: "Утверждено снабженцем: ООО «Индустрия-Плюс», 896 000 ₽, 14 дней; ресивер 300 л вместо 500 л требует отдельного согласования."
-  };
+  const date = () => new Date().toLocaleDateString('ru-RU', {day: '2-digit', month: '2-digit', year: 'numeric'});
+  const time = () => new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
 
-  pickButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.pick;
-      pickButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
-      rows.forEach((row) => row.classList.toggle("is-picked", row.dataset.supplier === id));
-      const row = rows.find((r) => r.dataset.supplier === id);
-      const supplier = row.querySelector("td strong").textContent;
-      const total = Number(row.dataset.total).toLocaleString("ru-RU") + " ₽";
-      sumPick.textContent = supplier.replace(" (демо)", "") + " · " + total;
-      draftStatus.textContent = "Выбор утверждён снабженцем";
-      draftStatus.className = "badge b-ok";
-      draftText.textContent = drafts[id];
-      showToast("Выбор зафиксирован: " + supplier.replace(" (демо)", "") + ". Сводка готова к выгрузке.");
+  function toast(text) {
+    const t = $('#toast');
+    t.textContent = text;
+    t.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(() => t.classList.remove('is-on'), 3000);
+  }
+
+  function render() {
+    const s = S[pick], cur = s ? 5 : 4;
+    $$('[data-supplier]').forEach(r => {
+      r.classList.toggle('is-picked', r.dataset.supplier === pick);
+      r.hidden = filter !== 'all' && (r.dataset.diff === '1') !== (filter === 'diff');
     });
-  });
+    $$('[data-pick]').forEach(b => {
+      const on = b.dataset.pick === pick;
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Утверждён' : 'Утвердить';
+    });
+    $$('[data-diff-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.diffFilter === filter));
+    $$('.step').forEach(e => {
+      const n = +e.dataset.step;
+      e.classList.toggle('is-done', n < cur || !!done);
+      e.classList.toggle('is-active', n === cur);
+      n === cur ? e.setAttribute('aria-current', 'step') : e.removeAttribute('aria-current');
+    });
+    $('[data-step="5"]').textContent = done ? '5. Выгрузка готова' : '5. Выгрузка';
+    $('#sum-pick').textContent = s ? `${s.name} · ${s.total}` : 'пока не утверждён';
+    $('#draft-status').textContent = done ? 'Выгружено в Google Sheets (демо)' : s ? 'Выбор утверждён снабженцем' : 'Ожидает решения снабженца';
+    $('#draft-status').classList.toggle('ok', !!s);
+    $('#draft-text').textContent = s ? `Утверждено снабженцем: ${s.name}, ${s.text}` : draft;
+    $('#export-hint').textContent = s ? `К выгрузке: ${s.name}, ${s.total}` : 'Сначала утвердите поставщика';
+    $('#export-hint').hidden = !!done;
+    $('#export-result').textContent = done;
+    exp.disabled = !s;
+    exp.setAttribute('aria-disabled', !s || !!done);
+    exp.classList.toggle('is-done', !!done);
+    exp.textContent = done ? 'Выгружено в Google Sheets (демо)' : 'Выгрузить сводку в Google Sheets';
+  }
 
-  document.getElementById("btn-export").addEventListener("click", () => {
-    showToast("Демо: выгрузка сводки из 3 КП показана локально, в Google Sheets ничего не отправлено.");
-  });
+  function openModal() {
+    const s = S[pick];
+    if (!s || done) return;
+    $('#em-text').textContent = `Заявка 1С № 418-З, 3 КП. Выбранный поставщик: ${s.name}, итог ${s.total}.`;
+    $('#em-name').textContent = s.name;
+    $('#em-total').textContent = s.total;
+    $('#em-term').textContent = s.term;
+    $('#em-date').textContent = date();
+    modal.hidden = false;
+    $('#page').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    $('#em-close').focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    $('#page').inert = false;
+    document.documentElement.style.overflow = '';
+    exp.focus();
+  }
 
-  const tblWrap = document.querySelector(".tbl-wrap");
-  const tblShell = document.querySelector(".tbl-shell");
-  const syncTableFade = () => {
-    tblShell.classList.toggle("is-end", tblWrap.scrollLeft + tblWrap.clientWidth >= tblWrap.scrollWidth - 2);
+  $$('[data-pick]').forEach(b => b.onclick = () => {
+    const id = b.dataset.pick;
+    if (id === pick) return toast(`Уже утверждён: ${S[id].name}.`);
+    pick = id;
+    done = '';
+    render();
+    toast(`Выбор зафиксирован: ${S[id].name}. Сводка готова к выгрузке.`);
+  });
+  $$('[data-diff-filter]').forEach(b => b.onclick = () => { filter = b.dataset.diffFilter; render(); });
+  $('#btn-reset').onclick = () => {
+    pick = null; done = ''; filter = 'all';
+    render();
+    toast('Новая сверка готова: выбор сброшен');
   };
-  tblWrap.addEventListener("scroll", syncTableFade, { passive: true });
-  window.addEventListener("resize", syncTableFade);
-  syncTableFade();
+  refresh.onclick = () => {
+    if (busy) return;
+    const body = $('#sup-table tbody');
+    const load = on => {
+      busy = on;
+      body.inert = on;
+      body.classList.toggle('is-loading', on);
+      refresh.setAttribute('aria-busy', on);
+      refresh.textContent = on ? 'Обновляю КП…' : 'Обновить КП';
+    };
+    load(true);
+    setTimeout(() => { load(false); toast('КП обновлены: 3 файла, отличия пересчитаны'); }, 500);
+  };
+  exp.onclick = openModal;
+  $('#em-close').onclick = $('#em-cancel').onclick = closeModal;
+  $('#em-confirm').onclick = () => {
+    done = `Выгружено (демо) · ${date()} ${time()}`;
+    render();
+    closeModal();
+    toast('Демо: сводка по заявке 418-З выгружена в Google Sheets (локальная имитация), файлы КП не отправлялись');
+  };
+  modal.onclick = e => { if (e.target === modal) closeModal(); };
+  document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    if (e.key === 'Tab') {
+      const f = [...modal.querySelectorAll('button')], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  render();
 })();
 </script>
 </body>

@@ -46,7 +46,7 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261217a">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261223a">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <style>
 /* Recommended package + portrait framing */
@@ -154,6 +154,80 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 /* title-build.js owns the reveal; a second timer caused a mid-build flash. */
 document.documentElement.classList.add("fin-js");
 </script>
+
+<style>
+#tasks {
+  padding-top: 32px;
+}
+.fin-hero-cta .fin-contact-btn {
+  white-space: nowrap;
+}
+.fin-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.fin-task {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 44px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color .16s var(--ease), background-color .16s var(--ease);
+}
+.fin-task:hover {
+  background: var(--paper);
+  border-color: var(--accent);
+}
+.fin-task:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fin-task-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.fin-task h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.fin-task p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fin-task-go {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.fin-tasks-all {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .fin-tasks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .fin-tasks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -281,7 +355,7 @@ document.documentElement.classList.add("fin-js");
       <span>Демо до оплаты</span><i>//</i>
       <span>Интерфейс, CRM, ИИ-агенты и обслуживание</span>
     </p>
-    <p class="fin-hero-cta"><a class="fin-contact-btn" href="#contacts">Начать с аудита и демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="fin-hero-cta"><a class="fin-contact-btn" href="#tasks">Выбрать задачу и открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 
     <div class="fin-carousel" data-carousel data-start="3" role="region" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
       <h2 class="sr-only">Работы, демо и инструменты</h2>
@@ -408,6 +482,50 @@ document.documentElement.classList.add("fin-js");
         <span>Нижний Новгород</span>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section class="fin-sec" id="tasks" aria-labelledby="tasks-title">
+  <div class="fin-wrap">
+    <div class="fin-sec-head">
+      <h2 id="tasks-title">Выберите задачу: живой прототип откроется сразу</h2>
+      <span class="fin-sec-num">Задачи / 6 прототипов</span>
+      <p class="fin-sec-lead">Нажмите на свою задачу и пройдите рабочий сценарий целиком на демо-данных: без регистрации и без оплаты. Все шесть прототипов собраны в одной витрине.</p>
+    </div>
+    <div class="fin-tasks-grid">
+      <a class="fin-task" href="/showcase/04-service-booking-ai/">
+        <h3>Онлайн-запись и ИИ-секретарь</h3>
+        <p>Расписание, чат с клиентом, подтверждение записи и журнал без потерянных заявок.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+      <a class="fin-task" href="/showcase/01-orders-hub/">
+        <h3>Заявки, фильтры и канбан</h3>
+        <p>Очередь заявок из разных каналов, статусы, карточка заявки и черновик ответа.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+      <a class="fin-task" href="/showcase/03-stroyka-ks-panel/">
+        <h3>Сверка сметы и КС-2/КС-3</h3>
+        <p>Расхождения по объёмам и ценам, исправления, протокол, выгрузка CSV и печать A4.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+      <a class="fin-task" href="/showcase/06-procurement-panel/">
+        <h3>Сверка КП и выбор поставщика</h3>
+        <p>Заявка из 1С, три КП, отличия комплектации, решение снабженца и выгрузка сводки.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+      <a class="fin-task" href="/showcase/05-executive-kpi-dashboard/">
+        <h3>Пульт директора: KPI и API</h3>
+        <p>Выручка, маржа, юнит-экономика каналов, синхронизация API и сводка в Telegram.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+      <a class="fin-task" href="/showcase/02-engineering-vitrine/">
+        <h3>Инженерная витрина и пилот</h3>
+        <p>Направления, кейсы с экранами решений и конструктор пилота с бюджетом и брифом.</p>
+        <span class="fin-task-go">Открыть демо</span>
+      </a>
+    </div>
+    <p class="fin-tasks-all"><a class="fin-go" href="/showcase/">Все прототипы на одной странице <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -772,10 +890,10 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-about">
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
-          <video autoplay muted loop playsinline preload="metadata" poster="/assets/avatar-main-poster-v2.jpg" width="1080" height="1440" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар">
+          <video muted playsinline preload="none" poster="/assets/avatar-main-poster-v2.jpg" width="1080" height="1440" disablepictureinpicture aria-label="Вячеслав Дерябин — видео-аватар">
             <source src="/assets/avatar-main-hq.mp4" type="video/mp4">
           </video>
-          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук видео-аватара" title="Включить звук">
+          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить приветствие видео-аватара" title="Включить приветствие">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg>
             <span data-avatar-sound-label>Включить звук</span>
           </button>
@@ -936,7 +1054,7 @@ document.documentElement.classList.add("fin-js");
 <script src="/assets/design/title-build.js?v=20261215b" defer></script>
 <script src="/assets/design/final.js?v=20261216b" defer></script>
 <script src="/assets/design/reviews.js?v=3" defer></script>
-<script src="/assets/agent/agent.js?v=20261219a" defer></script>
+<script src="/assets/agent/agent.js?v=20261223a" defer></script>
 <script>
 (function(){
   var f=document.querySelector(".fin-portrait"); if(!f) return;
@@ -945,48 +1063,53 @@ document.documentElement.classList.add("fin-js");
   var sub=f.querySelector("[data-avatar-subs]");
   var mq=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
   var cues=[
-    {s:0,e:2.85,t:"Привет! Я цифровой ассистент Вячеслава."},
-    {s:2.85,e:4.85,t:"Опишите задачу в чате или ниже —"},
-    {s:4.85,e:6.8,t:"за минуту соберу понятный план,"},
-    {s:6.8,e:10.2,t:"бюджет и покажу живое демо ещё до оплаты."}
+    {s:0,e:4.6,t:"Привет! Я цифровой ассистент Вячеслава, выберите задачу справа."},
+    {s:4.6,e:10.0,t:"За минуту соберу понятный план, бюджет и покажу живое демо ещё до оплаты."}
   ];
-  function setLabel(on){
+  var firstText=cues[0].t;
+  function setLabel(state){
     if(!btn) return;
-    btn.setAttribute("aria-pressed", on?"true":"false");
-    btn.setAttribute("aria-label", on?"Выключить звук видео-аватара":"Включить звук видео-аватара");
-    btn.setAttribute("title", on?"Выключить звук":"Включить звук");
-    var lab=btn.querySelector("[data-avatar-sound-label]"); if(lab) lab.textContent=on?"Выключить звук":"Включить звук";
-    var w=btn.querySelectorAll(".snd-waves"); for(var i=0;i<w.length;i++) w[i].style.display=on?"":"none";
-    var o=btn.querySelectorAll(".snd-off"); for(var j=0;j<o.length;j++) o[j].style.display=on?"none":"";
+    var playing=state==="playing", pausedMid=state==="paused", ended=state==="ended";
+    btn.setAttribute("aria-pressed", playing?"true":"false");
+    var label=playing?"Пауза":(pausedMid?"Продолжить приветствие":(ended?"Повторить приветствие":"Включить приветствие"));
+    btn.setAttribute("aria-label", label+" видео-аватара");
+    btn.setAttribute("title", label);
+    var lab=btn.querySelector("[data-avatar-sound-label]"); if(lab) lab.textContent=label;
+    var w=btn.querySelectorAll(".snd-waves"); for(var i=0;i<w.length;i++) w[i].style.display=playing?"":"none";
+    var o=btn.querySelectorAll(".snd-off"); for(var j=0;j<o.length;j++) o[j].style.display=playing?"none":"";
   }
   function syncSub(){
     if(!sub) return;
-    var t=v.currentTime, text=cues[cues.length-1].t;
+    if(v.ended){ sub.textContent=firstText; return; }
+    var t=v.currentTime, text=cues[0].t;
     for(var i=0;i<cues.length;i++){ if(t>=cues[i].s && t<cues[i].e){ text=cues[i].t; break; } }
     if(sub.textContent!==text) sub.textContent=text;
   }
-  setLabel(false);
+  v.muted=false;
+  v.volume=1;
+  setLabel("idle");
   syncSub();
   v.addEventListener("timeupdate", syncSub);
   v.addEventListener("seeked", syncSub);
-  if(mq&&mq.matches){
-    v.autoplay=false; v.pause();
-  } else {
-    v.muted=false; v.volume=1;
-    var p=v.play();
-    if(p&&p.then){
-      p.then(function(){ setLabel(true); }).catch(function(){ v.muted=true; setLabel(false); v.play().catch(function(){}); });
-    } else { setLabel(true); }
-  }
+  v.addEventListener("play", function(){ setLabel("playing"); });
+  v.addEventListener("pause", function(){
+    if(!v.ended) setLabel(v.currentTime>0?"paused":"idle");
+  });
+  v.addEventListener("ended", function(){
+    v.pause();
+    syncSub();
+    setLabel("ended");
+  });
   function toggle(){
-    var turnOn=v.muted;
-    v.muted=!turnOn;
-    if(turnOn){
+    if(v.ended){ v.currentTime=0; }
+    if(v.paused){
+      v.muted=false;
       v.volume=1;
       var pr=v.play();
-      if(pr&&pr.catch){ pr.catch(function(){ v.muted=true; setLabel(false); }); }
+      if(pr&&pr.catch){ pr.catch(function(){ setLabel(v.currentTime>0?"paused":"idle"); }); }
+    } else {
+      v.pause();
     }
-    setLabel(turnOn);
   }
   if(btn){ btn.addEventListener("click", function(e){ e.stopPropagation(); toggle(); }); }
   v.addEventListener("click", toggle);

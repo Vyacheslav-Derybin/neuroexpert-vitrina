@@ -3,1416 +3,479 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Пульт директора / Управленческие KPI и API-интеграции</title>
-<meta name="description" content="Демо-прототип управленческого дашборда руководителя: выручка, маржа, юнит-экономика каналов, живой SVG-график, статус API-коннекторов 1С/CRM/Банк и утренний ИИ-брифинг.">
+<title>Пульт директора: KPI, каналы и ИИ-брифинг</title>
+<meta name="description" content="Демо-прототип пульта директора: выручка и маржа, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг в Telegram.">
+<link rel="icon" href="data:,">
 <style>
-/* Hallmark · genre: institutional-fintech · idea: Clean Nordic executive KPI dashboard and API sync console on pale cool paper with deep navy topbar and single royal cobalt accent · posture: crisp · nav: navy-utility-bar · footer: console-statusline · copy: verbatim */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · pale slate-paper (#eef1f6) paired with deep navy header (#121826) and single high-contrast cobalt CTA (#1c4ed8); strict 4px spacing scale, token-only palette, live SVG revenue/margin chart, interactive API sync and AI executive digest */
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Onest";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("./assets/fonts/onest-300700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-cyrillic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/unbounded-400800-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-:root {
-  color-scheme: light;
-  --bg: #eef1f6;
-  --surface: #f9fafc;
-  --surface-alt: #e4e9f2;
-  --surface-hover: #f1f4f9;
-  --bar: #121826;
-  --bar-2: #1c2538;
-  --bar-hover: #283550;
-  --bar-line: #2d3a54;
-  --bar-ghost: rgba(240, 244, 252, 0.08);
-  --on-bar: #f0f4fc;
-  --on-bar-muted: #9eb0cc;
-  --bar-mark-fg: #8cb4ff;
-
-  --ink: #131926;
-  --ink-2: #414d63;
-  --muted: #58657d;
-  --line: #d4dce8;
-  --line-strong: #b2bfd4;
-
-  --acc: #1c4ed8;
-  --acc-hover: #173fb2;
-  --acc-active: #12328f;
-  --acc-soft: #e8effd;
-  --acc-soft-fg: #173da6;
-  --acc-soft-bd: #b8cdfa;
-  --chart-bar: #c7d7fa;
-  --chart-bar-active: #1c4ed8;
-  --chart-line: #0f766e;
-
-  --ok-bg: #e6f4ec;
-  --ok-fg: #135a33;
-  --ok-bd: #b5dec6;
-  --ok-dot: #1f9d5a;
-
-  --warn-bg: #fcf4e2;
-  --warn-fg: #824f08;
-  --warn-bd: #e9cf9a;
-  --warn-dot: #d98218;
-
-  --err-bg: #fcebec;
-  --err-fg: #991f24;
-  --err-bd: #efb8bc;
-
-  --tg-bg: #162133;
-  --tg-bubble: #1f2e45;
-  --tg-line: #2f4261;
-
-  --backdrop: rgba(18, 24, 38, 0.52);
-  --shadow-lg: 0 26px 56px -22px rgba(18, 24, 38, 0.38);
-
-  --r-sm: 6px;
-  --r-md: 10px;
-  --font-display: "Unbounded", "Onest", sans-serif;
-  --font-body: "Onest", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", Consolas, monospace;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  overflow-x: clip;
-  background-color: var(--bg);
-  color: var(--ink);
-  scrollbar-color: var(--line-strong) var(--bg);
-}
-
-body {
-  margin: 0;
-  overflow-x: clip;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.48;
-  caret-color: var(--acc);
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background-color: var(--acc);
-  color: var(--surface);
-}
-
-h1, h2, h3, h4, p {
-  margin: 0;
-}
-
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-
-button:disabled,
-input:disabled,
-select:disabled,
-[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.tab-num {
-  font-variant-numeric: tabular-nums;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 1380px;
-  margin-inline: auto;
-  padding-inline: 20px;
-}
-
-/* Topbar */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background-color: var(--bar);
-  color: var(--on-bar);
-  border-bottom: 2px solid var(--acc);
-}
-
-.topbar-inner {
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 8px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-sm);
-  background-color: var(--bar-2);
-  border: 1px solid var(--bar-line);
-  color: var(--bar-mark-fg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--on-bar);
-  white-space: nowrap;
-}
-
-.brand-sub {
-  font-size: 11px;
-  color: var(--on-bar-muted);
-  white-space: nowrap;
-}
-
-.nav-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bar-2);
-  border: 1px solid var(--bar-line);
-  border-radius: var(--r-sm);
-  padding: 4px;
-}
-
-.nav-tab {
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--on-bar-muted);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.nav-tab:hover {
-  color: var(--on-bar);
-  background-color: var(--bar-ghost);
-}
-
-.nav-tab.is-active {
-  background-color: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.nav-badge {
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  padding: 0 8px;
-  min-height: 18px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: 4px;
-  background-color: var(--warn-bg);
-  color: var(--warn-fg);
-}
-
-.nav-badge.is-ok {
-  background-color: var(--ok-bg);
-  color: var(--ok-fg);
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.period-switch {
-  display: inline-flex;
-  gap: 4px;
-  background-color: var(--bar-2);
-  border: 1px solid var(--bar-line);
-  border-radius: var(--r-sm);
-  padding: 4px;
-}
-
-.period-btn {
-  min-height: 28px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--on-bar-muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.period-btn.is-active {
-  background-color: var(--bar-hover);
-  color: var(--on-bar);
-}
-
-/* Single Primary CTA recipe */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 0 16px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--acc);
-  background-color: var(--acc);
-  color: var(--surface);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--acc-hover);
-  border-color: var(--acc-hover);
-}
-
-.btn-primary:active {
-  background-color: var(--acc-active);
-}
-
-.btn-sec {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line-strong);
-  background-color: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
-}
-
-.btn-sec:hover {
-  background-color: var(--surface-hover);
-  border-color: var(--ink-2);
-}
-
-/* Main */
-.main {
-  flex: 1 0 auto;
-  padding: 12px 0 20px;
-}
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.kpi-card {
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.kpi-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.kpi-label {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.kpi-delta {
-  font-size: 11.5px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  padding: 0 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.kpi-delta.is-up {
-  background-color: var(--ok-bg);
-  color: var(--ok-fg);
-}
-
-.kpi-delta.is-warn {
-  background-color: var(--warn-bg);
-  color: var(--warn-fg);
-}
-
-.kpi-val {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.kpi-sub {
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-/* Views */
-.view-pane {
-  display: none;
-}
-
-.view-pane.is-active {
-  display: block;
-}
-
-.dash-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-
-.left-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.panel {
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
-}
-
-.panel-head {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.panel-title {
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.panel-sub {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-/* SVG Chart */
-.chart-body {
-  padding: 12px 16px 16px;
-}
-
-.chart-legend {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-.leg-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.leg-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.leg-rev {
-  background-color: var(--acc);
-}
-
-.leg-margin {
-  background-color: var(--chart-line);
-}
-
-.chart-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.chart-focus {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border-radius: var(--r-sm);
-  background-color: var(--surface-hover);
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-}
-
-/* Tables */
-.tbl-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.data-table th {
-  text-align: left;
-  padding: 8px 12px;
-  background-color: var(--surface-alt);
-  color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-
-.data-table td {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: middle;
-}
-
-.data-table th.r,
-.data-table td.r {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.data-table tbody tr.is-click {
-  cursor: pointer;
-  transition: background-color 120ms ease;
-}
-
-.data-table tbody tr.is-click:hover {
-  background-color: var(--surface-hover);
-}
-
-.st-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-
-.st-ok {
-  background-color: var(--ok-bg);
-  color: var(--ok-fg);
-  border-color: var(--ok-bd);
-}
-
-.st-warn {
-  background-color: var(--warn-bg);
-  color: var(--warn-fg);
-  border-color: var(--warn-bd);
-}
-
-.st-acc {
-  background-color: var(--acc-soft);
-  color: var(--acc-soft-fg);
-  border-color: var(--acc-soft-bd);
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.dot-ok {
-  background-color: var(--ok-dot);
-}
-
-.dot-warn {
-  background-color: var(--warn-dot);
-}
-
-/* Compact API Health Side Panel */
-.api-list {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.api-row {
-  padding: 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background-color: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.api-row.is-warn {
-  border-color: var(--warn-bd);
-  background-color: var(--warn-bg);
-}
-
-.api-row-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.api-name {
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.api-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.api-foot {
-  padding: 12px;
-  border-top: 1px solid var(--line);
-  background-color: var(--surface-hover);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-/* API Full View */
-.api-full-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
-  gap: 12px;
-}
-
-.log-box {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 420px;
-  overflow-y: auto;
-}
-
-.log-entry {
-  padding: 8px 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background-color: var(--bg);
-  font-size: 12.5px;
-}
-
-.log-time {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
-/* AI Executive Digest View */
-.digest-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-
-.insight-list {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.insight-card {
-  padding: 12px 16px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background-color: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.insight-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.insight-title {
-  font-weight: 700;
-  font-size: 13.5px;
-}
-
-.tg-preview {
-  margin: 16px;
-  padding: 16px;
-  border-radius: var(--r-md);
-  background-color: var(--tg-bg);
-  color: var(--on-bar);
-  border: 1px solid var(--tg-line);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tg-bubble {
-  padding: 12px 16px;
-  border-radius: var(--r-sm);
-  background-color: var(--tg-bubble);
-  color: var(--on-bar);
-  border: 1px solid var(--tg-line);
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: pre-line;
-}
-
-/* Drawer */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  background-color: var(--backdrop);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
-
-.drawer-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  width: 100%;
-  max-width: 440px;
-  background-color: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  transform: translateX(102%);
-  transition: transform 200ms ease;
-}
-
-.drawer.is-open {
-  transform: translateX(0);
-}
-
-.drawer-head {
-  padding: 16px 20px;
-  background-color: var(--bar);
-  color: var(--on-bar);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.drawer-title {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.drawer-sub {
-  font-size: 12px;
-  color: var(--on-bar-muted);
-  margin-top: 4px;
-}
-
-.drawer-close {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--bar-line);
-  background-color: var(--bar-2);
-  color: var(--on-bar);
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.drawer-body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.metric-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.metric-tile {
-  padding: 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background-color: var(--bg);
-}
-
-.metric-k {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.metric-v {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 500;
-  margin-top: 4px;
-}
-
-.rec-box {
-  padding: 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--acc-soft-bd);
-  background-color: var(--acc-soft);
-  color: var(--acc-soft-fg);
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-
-/* Toast */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 44px;
-  transform: translateX(-50%) translateY(16px);
-  z-index: 60;
-  padding: 8px 16px;
-  border-radius: var(--r-sm);
-  background-color: var(--bar);
-  color: var(--on-bar);
-  border: 1px solid var(--acc);
-  font-size: 13px;
-  font-weight: 500;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.toast.is-show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Footer */
-.statusline {
-  background-color: var(--surface);
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  padding: 8px 0;
-  font-size: 12px;
-}
-
-.statusline-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.status-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.status-item {
-  padding-right: 12px;
-  border-right: 1px solid var(--line);
-}
-
-.status-item:last-child {
-  padding-right: 0;
-  border-right: none;
-}
-
-@media (max-width: 1080px) {
-  .dash-grid,
-  .api-full-grid,
-  .digest-grid {
-    grid-template-columns: 1fr;
-  }
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 780px) {
-  .topbar-inner {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .topbar-right {
-    width: 100%;
-    justify-content: space-between;
-  }
-}
-
-@media (max-width: 560px) {
-  .wrap {
-    padding-inline: 12px;
-  }
-  .nav-tabs {
-    width: 100%;
-  }
-  .nav-tab {
-    flex: 1 1 0;
-    justify-content: center;
-    padding: 0 4px;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .topbar-right {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .period-switch {
-    justify-content: space-between;
-  }
-  .period-btn {
-    flex: 1 1 0;
-  }
-  .kpi-val {
-    font-size: 17px;
-  }
-  .status-item {
-    padding-right: 0;
-    border-right: none;
-  }
-}
-
-/* Доступность, навигация и мобильные размеры */
-.brand-sub,
-.nav-badge,
-.kpi-delta,
-.st-badge,
-.log-time,
-.metric-k {
-  font-size: 12px;
-}
-
-a:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-
-.topbar :focus-visible,
-.drawer-head :focus-visible,
-.tg-preview :focus-visible {
-  outline-color: var(--bar-mark-fg);
-}
-
-.tbl-wrap:focus-visible,
-.log-box:focus-visible {
-  outline-offset: -2px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  margin-bottom: 8px;
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 4px;
-}
-
-.back-link:hover {
-  color: var(--acc);
-  text-decoration: underline;
-}
-
-.period-btn:hover {
-  background-color: var(--bar-ghost);
-  color: var(--on-bar);
-}
-
-.period-btn.is-active:hover,
-.drawer-close:hover {
-  background-color: var(--bar-hover);
-}
-
-.ch-link {
-  min-height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-
-.ch-link:hover,
-tr.is-click:hover .ch-link {
-  color: var(--acc);
-  text-decoration: underline;
-}
-
-.chart-bar {
-  cursor: pointer;
-}
-
-.chart-bar:hover .bar-hit {
-  fill: var(--acc-soft);
-  fill-opacity: 0.6;
-}
-
-.chart-bar:focus-visible {
-  outline: none;
-}
-
-.chart-bar:focus-visible .bar-hit {
-  stroke: var(--acc);
-  stroke-width: 2;
-}
-
-.chart-svg polyline,
-.chart-svg circle {
-  pointer-events: none;
-}
-
-.toast {
-  width: max-content;
-  max-width: calc(100vw - 24px);
-}
-
-html.is-locked {
-  overflow: hidden;
-}
-
-@media (max-width: 780px) {
-  .nav-tab,
-  .period-btn,
-  .btn-primary,
-  .btn-sec,
-  .ch-link,
-  .back-link {
-    min-height: 40px;
-  }
-  .drawer-close {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-  }
-}
-
-@media (max-width: 560px) {
-  .topbar {
-    position: static;
-  }
-  .nav-badge {
-    padding: 0 4px;
-  }
-  .kpi-top {
-    flex-wrap: wrap;
-  }
-  .tg-preview .btn-primary {
-    white-space: normal;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
+/* Hallmark · genre: institutional-saas · idea: clean light executive control panel with KPI summary, channel economics, API sync console and AI Telegram digest · posture: crisp · nav: light-topbar · footer: statusline */
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";src:url(./assets/fonts/unbounded-400800-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-400-cyrillic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-cyrillic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{
+  color-scheme:light;
+  --bg-page:#F6F6F4;
+  --bg-surface:#FEFEFD;
+  --bg-subtle:#EFEFEC;
+  --border-subtle:#E1E3E0;
+  --border-strong:#C6CAC6;
+  --text-primary:#14171A;
+  --text-secondary:#454D57;
+  --text-muted:#626B76;
+  --on-accent:#FEFEFD;
+  --accent:#2B52C9;
+  --accent-hover:#2344AB;
+  --accent-soft:#EBF0FD;
+  --accent-soft-border:#C4D2F7;
+  --chart-bar:#BDCCF3;
+  --chart-bar-hover:#9AB1EA;
+  --chart-line:#0F6B62;
+  --status-success:#18753C;
+  --status-success-bg:#E8F3EC;
+  --status-success-border:#BCDEC8;
+  --status-warning:#9A5B0B;
+  --status-warning-bg:#FBF3E3;
+  --status-warning-border:#E9D1A3;
+  --status-danger:#A32222;
+  --status-danger-bg:#FBECEC;
+  --status-danger-border:#EDC0C0;
+  --scrim:rgba(20,23,26,.42);
+  --shadow-float:0 8px 24px -16px rgba(16,20,28,.24);
+  --font-display:"Unbounded","Onest",sans-serif;
+  --font-body:"Onest","Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+}
+html{overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;overflow-x:clip;background:var(--bg-page);color:var(--text-primary);font:400 14px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font:600 24px/1.25 var(--font-display);text-wrap:balance}
+h2{font:600 16px/1.35 var(--font-body);text-wrap:balance}
+h3{font:600 15px/1.4 var(--font-body)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{display:block;font-size:12px;line-height:1.4;color:var(--text-muted);font-weight:400}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
+
+.topbar{background:var(--bg-surface);border-bottom:1px solid var(--border-subtle)}
+.bar-in{min-height:60px;display:flex;align-items:center;gap:12px}
+.back-link{display:inline-flex;align-items:center;min-height:40px;color:var(--text-secondary);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.back-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.back-link:active{color:var(--accent-hover)}
+.brand{flex:0 1 auto;min-width:0;padding-left:12px;border-left:1px solid var(--border-subtle);line-height:1.3}
+.brand b{display:block;font:600 14px/1.3 var(--font-display);white-space:nowrap}
+.brand span{display:block;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-left:auto;padding:4px;background:var(--bg-subtle);border-radius:8px}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.tab:hover{background:var(--bg-surface);color:var(--text-primary)}
+.tab:active{background:var(--border-subtle)}
+.tab[aria-selected="true"]{background:var(--bg-surface);border-color:var(--accent-soft-border);color:var(--accent);font-weight:600}
+.tab-badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border:1px solid var(--status-warning-border);border-radius:999px;background:var(--status-warning-bg);color:var(--status-warning);font:500 12px/1.35 var(--font-mono);font-variant-numeric:tabular-nums}
+.tab-badge.is-ok{background:var(--status-success-bg);border-color:var(--status-success-border);color:var(--status-success)}
+.want{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-left:8px;padding:0 16px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-surface);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.want:hover{background:var(--accent-soft)}
+.want:active{border-color:var(--accent-hover);color:var(--accent-hover)}
+
+.main{padding-top:16px;padding-bottom:32px;display:grid;gap:12px;align-content:start}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.lead{margin-top:4px;max-width:680px;font-size:13px;color:var(--text-secondary)}
+.period-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.period-label{font-size:12px;color:var(--text-muted)}
+.period-switch{display:inline-flex}
+.period-btn{min-height:40px;margin-left:-1px;padding:0 16px;border:1px solid var(--border-strong);border-radius:0;background:var(--bg-surface);color:var(--text-secondary);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.period-btn:first-child{margin-left:0;border-radius:8px 0 0 8px}
+.period-btn:last-child{border-radius:0 8px 8px 0}
+.period-btn:hover{background:var(--bg-subtle);color:var(--text-primary)}
+.period-btn:active{background:var(--border-subtle)}
+.period-btn[aria-pressed="true"]{position:relative;z-index:1;background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+.view{display:grid;gap:12px}
+.panel{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:12px 20px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.panel-sub{margin-top:4px;font-size:12px;line-height:1.4;color:var(--text-muted)}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{display:grid;gap:4px;min-width:0;padding:8px 16px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px}
+.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.kpi-label{font-size:12px;font-weight:500;line-height:1.35;color:var(--text-muted)}
+.kpi-delta{flex:none;font-family:var(--font-mono);font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap;color:var(--text-secondary)}
+.kpi-delta.ok{color:var(--status-success)}
+.kpi-delta.warn{color:var(--status-warning)}
+.kpi-val{font-family:var(--font-mono);font-size:24px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-sub{font-size:12px;line-height:1.4;color:var(--text-muted)}
+
+.api-compact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+.api-compact-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.api-compact-status{font-size:13px;font-weight:600}
+.api-compact-sub{font-size:12px;color:var(--text-muted)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--status-warning)}
+.dot.ok{background:var(--status-success)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font-size:13px;font-weight:500;line-height:1.3;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--bg-subtle);border-color:var(--text-muted)}
+.btn:active{background:var(--border-subtle)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.primary:active{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.primary:disabled,.btn.primary:disabled:hover{background:var(--accent);border-color:var(--accent);opacity:.45}
+.btn.wide{width:100%}
+.btn.accent-outline{border-color:var(--accent);color:var(--accent);background:var(--bg-surface)}
+.btn.accent-outline:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn.is-sent,.btn.is-sent:disabled{background:var(--status-success-bg);border-color:var(--status-success-border);color:var(--status-success);opacity:1}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-subtle);color:var(--text-secondary);font-size:12px;font-weight:500;line-height:1.4;white-space:nowrap}
+.badge.ok{background:var(--status-success-bg);border-color:var(--status-success-border);color:var(--status-success)}
+.badge.warn{background:var(--status-warning-bg);border-color:var(--status-warning-border);color:var(--status-warning)}
+.badge.accent{background:var(--accent-soft);border-color:var(--accent-soft-border);color:var(--accent)}
+
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.leg{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary)}
+.leg-bar{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--chart-bar)}
+.leg-line{display:inline-block;width:16px;height:2px;background:var(--chart-line)}
+.chart-wrap{width:100%;min-width:0}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+#kpi-chart text{font-family:var(--font-mono);font-size:12px;fill:var(--text-muted)}
+#kpi-chart .bar-label{font-family:var(--font-body);font-weight:500;fill:var(--text-muted)}
+#kpi-chart .bar-label.is-active{fill:var(--text-primary);font-weight:600}
+#kpi-chart .bar-group{cursor:pointer}
+#kpi-chart .bar-group:not([aria-pressed="true"]):hover .bar{fill:var(--chart-bar-hover)}
+#kpi-chart .bar-group:focus-visible{outline:none}
+#kpi-chart .bar-group:focus-visible .bar{stroke:var(--accent);stroke-width:2}
+.chart-detail{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--bg-subtle);font-size:13px;line-height:1.45;color:var(--text-secondary)}
+.chart-detail strong{color:var(--text-primary);font-weight:600}
+
+.tbl-wrap{width:100%;overflow-x:auto;border-radius:8px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{padding:8px 12px;text-align:left;font-size:12px;font-weight:500;line-height:1.35;color:var(--text-muted);background:var(--bg-subtle);white-space:nowrap}
+.data-table th:first-child{border-radius:8px 0 0 8px}
+.data-table th:last-child{border-radius:0 8px 8px 0}
+.data-table td{padding:4px 12px;border-top:1px solid var(--border-subtle);vertical-align:middle}
+.data-table tbody tr:first-child td{border-top:0}
+.data-table .r{text-align:right}
+.data-table strong{font-weight:600}
+#econ-tbody tr[data-ch-id]{cursor:pointer;transition:background-color .15s}
+#econ-tbody tr[data-ch-id]:hover{background:var(--bg-subtle)}
+.ch-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0;border:0;background:transparent;color:var(--text-primary);font-size:13px;font-weight:600;text-align:left}
+.ch-link:hover{color:var(--accent)}
+.ch-link:active{color:var(--accent-hover)}
+.chev{flex:none;font-size:16px;line-height:1;color:var(--text-muted)}
+.btn.retry{margin-top:8px}
+
+.log{display:grid}
+.log-item{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--border-subtle)}
+.log-item:first-child{padding-top:0;border-top:0}
+.log-item:last-child{padding-bottom:0}
+.log-time{font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
+.log-text{font-size:13px;line-height:1.45;color:var(--text-secondary)}
+
+.view-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.view-head h2{font-size:18px}
+.view-head .panel-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.view-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.api-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.digest-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start}
+.insights{display:grid}
+.insight{padding:12px 0;border-top:1px solid var(--border-subtle)}
+.insight:first-child{padding-top:0;border-top:0}
+.insight-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.insight p{font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.tg-preview{margin-bottom:12px;padding:12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-subtle);font-size:13px;line-height:1.55;color:var(--text-secondary);white-space:pre-wrap;overflow-wrap:anywhere}
+.note{margin-top:8px;font-size:12px;line-height:1.4;color:var(--text-muted)}
+.cta-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--accent-soft);border-color:var(--accent-soft-border)}
+.cta-banner p{font-size:13px;line-height:1.45;color:var(--text-secondary)}
+.cta-banner strong{color:var(--text-primary)}
+
+.statusline{border-top:1px solid var(--border-subtle);background:var(--bg-surface)}
+.status-in{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:8px;padding-bottom:8px;font-size:12px;color:var(--text-muted)}
+.status-in p{margin:0}
+
+#drawer-backdrop{position:fixed;inset:0;z-index:20;background:var(--scrim)}
+#drawer{position:fixed;inset:0 0 0 auto;z-index:21;width:420px;max-width:100%;padding:20px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg-surface);box-shadow:var(--shadow-float)}
+.dr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dr-head h2{font-size:18px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);transition:background-color .15s,border-color .15s}
+.icon-btn:hover{background:var(--bg-subtle)}
+.icon-btn:active{background:var(--border-subtle)}
+#dr-body{display:grid;gap:16px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{display:grid;gap:4px;min-width:0;padding:12px;border-radius:8px;background:var(--bg-subtle)}
+.metric span{font-size:12px;color:var(--text-muted)}
+.metric strong{font-family:var(--font-mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec{display:grid;gap:8px;padding:12px;border:1px solid var(--accent-soft-border);border-radius:8px;background:var(--accent-soft);font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.rec strong{color:var(--text-primary);font-weight:600}
+.rec-meta{font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
+
+#toast{position:fixed;left:50%;bottom:20px;z-index:30;width:max-content;max-width:calc(100% - 32px);padding:12px 16px;border-radius:8px;background:var(--text-primary);color:var(--bg-surface);font-size:13px;line-height:1.4;text-align:center;box-shadow:var(--shadow-float);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%);transition:opacity .2s}
+#toast.is-on{opacity:1;visibility:visible}
+
+@media(max-width:1000px){
+  .bar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{display:none}
+  .tabs{order:3;width:100%;margin-left:0}
+  .tab{flex:1}
+  .want{margin-left:auto}
+  .api-grid,.digest-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .panel{padding:12px}
+  .chart-panel{padding:12px}
+  .api-compact{padding:12px}
+  .period-label{display:none}
+  .period-group{width:100%}
+  .period-switch{display:flex;width:100%}
+  .period-btn{flex:1;padding:0 8px}
+  .panel-head{margin-bottom:8px}
+  .data-table,.data-table tbody{display:block;width:100%}
+  .data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .data-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;margin:0 0 12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-surface)}
+  .data-table tr:last-child{margin-bottom:0}
+  .data-table td{display:block;padding:0;border:0;text-align:left}
+  .data-table td.r{text-align:left}
+  .data-table td::before{content:attr(data-l);display:block;font-size:12px;line-height:1.35;font-weight:400;color:var(--text-muted)}
+  .data-table td:first-child{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid var(--border-subtle)}
+  .data-table td:first-child::before{display:none}
+  #econ-table td:nth-child(4){grid-column:1/-1}
+  #api-table td:last-child{grid-column:1/-1}
+  .tbl-wrap{overflow-x:visible}
+  .data-table tbody tr:first-child td{border-top:0}
+  #econ-tbody tr[data-ch-id]{cursor:pointer}
+  .metrics{grid-template-columns:1fr 1fr}
+  .cta-banner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+  .main{padding-top:16px;padding-bottom:24px}
+  h1{font-size:20px}
+  .tabs{padding:4px;gap:4px}
+  .tab{padding:0 8px;gap:4px;font-size:12px}
+  .tab-badge{padding:2px 4px}
+  .back-link,.want{font-size:12px}
+  .want{padding:0 12px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kpi{padding:12px}
+  .kpi-val{font-size:18px}
+  .view-head h2{font-size:16px}
+  .view-actions{width:100%}
+  .view-actions .btn{flex:1}
+  .chart-detail{padding:8px}
+  .metrics{grid-template-columns:1fr}
+  .metric strong{font-size:13px}
+  #drawer{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
+<div id="page">
 <header class="topbar">
-  <div class="wrap topbar-inner">
+  <div class="wrap bar-in">
+    <a class="back-link" href="/showcase/">← Все прототипы</a>
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-          <path d="M4 20V10"/>
-          <path d="M10 20V4"/>
-          <path d="M16 20V13"/>
-          <path d="M22 20H2"/>
-        </svg>
-      </span>
-      <span class="brand-text">
-        <span class="brand-name">Пульт директора</span>
-        <span class="brand-sub">Управленческие KPI и API-интеграции</span>
-      </span>
+      <b>Пульт директора</b>
+      <span>Выручка, каналы и ИИ-брифинг</span>
     </div>
-
-    <nav class="nav-tabs" aria-label="Разделы дашборда">
-      <button type="button" class="nav-tab is-active" data-view="overview" aria-current="true">
-        Сводка KPI
-      </button>
-      <button type="button" class="nav-tab" data-view="apis">
-        Интеграции API <span class="nav-badge" id="nav-api-badge">4/5</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="digest">
-        ИИ-брифинг
-      </button>
+    <nav class="tabs" role="tablist" aria-label="Разделы пульта">
+      <button type="button" class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="view-overview" data-view="overview">Сводка KPI</button>
+      <button type="button" class="tab" id="tab-apis" role="tab" aria-selected="false" aria-controls="view-apis" data-view="apis">Интеграции API <span class="tab-badge" id="nav-api-badge">4/5</span></button>
+      <button type="button" class="tab" id="tab-digest" role="tab" aria-selected="false" aria-controls="view-digest" data-view="digest">ИИ-брифинг</button>
     </nav>
-
-    <div class="topbar-right">
-      <div class="period-switch" role="group" aria-label="Выбор периода">
-        <button type="button" class="period-btn" aria-pressed="false" data-period="7d">7 дней</button>
-        <button type="button" class="period-btn is-active" aria-pressed="true" data-period="30d">30 дней</button>
-        <button type="button" class="period-btn" aria-pressed="false" data-period="90d">Квартал</button>
-      </div>
-      <button type="button" class="btn-primary" id="btn-sync-all">Синхронизировать API</button>
-    </div>
+    <a class="want" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a>
   </div>
 </header>
 
-<main class="main">
-  <div class="wrap">
-    <a class="back-link" href="/showcase/">← Все прототипы</a>
-    <section class="kpi-grid" id="kpi-grid" aria-label="Главные показатели бизнеса"></section>
-
-    <!-- VIEW 1: EXECUTIVE OVERVIEW -->
-    <section class="view-pane is-active" id="view-overview">
-      <div class="dash-grid">
-        <div class="left-stack">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h1 class="panel-title" id="chart-title">Динамика выручки и чистой маржи</h1>
-                <p class="panel-sub">Нажмите на любой столбец, чтобы увидеть детализацию периода</p>
-              </div>
-              <div class="chart-legend">
-                <span class="leg-item"><span class="leg-dot leg-rev"></span>Выручка</span>
-                <span class="leg-item"><span class="leg-dot leg-margin"></span>Чистая маржа</span>
-              </div>
-            </div>
-            <div class="chart-body">
-              <svg class="chart-svg" id="kpi-chart" viewBox="0 0 760 190" role="group" aria-label="График выручки и маржи, столбцы выбираются клавишами Enter и Пробел"></svg>
-              <div class="chart-focus" id="chart-focus" aria-live="polite"></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title">Юнит-экономика по каналам продаж</h2>
-                <p class="panel-sub">Клик по строке открывает карточку канала и рекомендацию ИИ-аналитика</p>
-              </div>
-              <span class="st-badge st-acc" id="econ-period-badge">30 дней</span>
-            </div>
-            <div class="tbl-wrap" role="region" aria-label="Таблица юнит-экономики по каналам" tabindex="0">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Канал привлечения</th>
-                    <th class="r">Лиды</th>
-                    <th class="r">Сделки</th>
-                    <th class="r">Выручка</th>
-                    <th class="r">CAC</th>
-                    <th class="r">ROMI</th>
-                  </tr>
-                </thead>
-                <tbody id="econ-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Контур API-интеграций</h2>
-              <p class="panel-sub">Автообмен без ручных выгрузок Excel</p>
-            </div>
-            <span class="st-badge st-warn" id="side-api-status">1 задержка</span>
-          </div>
-          <div class="api-list" id="side-api-list"></div>
-          <div class="api-foot">
-            <span style="font-size:12px;color:var(--muted);" id="last-sync-txt">Последний обмен: 17:12</span>
-            <button type="button" class="btn-sec" id="btn-open-apis">Журнал API</button>
-          </div>
-        </div>
+<main class="wrap main">
+  <div class="page-head">
+    <div>
+      <h1>Пульт директора</h1>
+      <p class="lead">Выручка, маржа, каналы продаж и API-коннекторы в одном окне. <span id="header-period">Период: 30 дней</span>.</p>
+    </div>
+    <div class="period-group">
+      <span class="period-label" id="period-label">Период</span>
+      <div class="period-switch" role="group" aria-labelledby="period-label">
+        <button type="button" class="period-btn" data-period="7d" aria-pressed="false">7 дней</button>
+        <button type="button" class="period-btn" data-period="30d" aria-pressed="true">30 дней</button>
+        <button type="button" class="period-btn" data-period="90d" aria-pressed="false">90 дней</button>
       </div>
-    </section>
-
-    <!-- VIEW 2: API MONITOR -->
-    <section class="view-pane" id="view-apis">
-      <div class="api-full-grid">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Подключённые коннекторы 1С, CRM, Банк и Telegram</h2>
-              <p class="panel-sub">Мониторинг задержек, вебхуков и объёма синхронизированных записей</p>
-            </div>
-            <button type="button" class="btn-sec" id="btn-back-overview">К сводке KPI</button>
-          </div>
-          <div class="tbl-wrap" role="region" aria-label="Таблица API-коннекторов" tabindex="0">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Система и назначение</th>
-                  <th>Режим</th>
-                  <th class="r">Задержка</th>
-                  <th class="r">Записей / сутки</th>
-                  <th>Статус</th>
-                </tr>
-              </thead>
-              <tbody id="api-full-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Лента событий обмена</h2>
-              <p class="panel-sub">Аудит всех запусков синхронизации</p>
-            </div>
-          </div>
-          <div class="log-box" id="api-log-box" role="region" aria-label="Лента событий обмена" tabindex="0"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: AI EXECUTIVE DIGEST -->
-    <section class="view-pane" id="view-digest">
-      <div class="digest-grid">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Выводы ИИ-аналитика: <span id="digest-period">30 дней</span></h2>
-              <p class="panel-sub">Автоматический поиск аномалий в марже, дебиторке и конверсии</p>
-            </div>
-            <button type="button" class="btn-sec" id="btn-digest-back">К сводке KPI</button>
-          </div>
-          <div class="insight-list" id="insight-list"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title">Утренняя сводка в Telegram (08:30)</h2>
-              <p class="panel-sub">Предпросмотр сообщения для собственника</p>
-            </div>
-          </div>
-          <div class="tg-preview">
-            <div class="tg-bubble" id="tg-digest-text"></div>
-            <button type="button" class="btn-primary" id="btn-send-digest">Отправить сводку в Telegram (демо)</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
+
+  <section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="kpi-grid" id="kpi-grid" aria-label="Главные показатели бизнеса"></div>
+
+    <section class="panel api-compact" id="api-compact" aria-label="Статус API-контура">
+      <div class="api-compact-main">
+        <span class="dot" id="api-compact-dot" aria-hidden="true"></span>
+        <p class="api-compact-status"><strong id="api-compact-status" aria-live="polite">4/5 онлайн · 1 задержка</strong></p>
+        <p class="api-compact-sub" id="api-compact-sub">1С, 840 мс · последний обмен 17:12</p>
+      </div>
+      <button type="button" class="btn" id="btn-open-apis">Открыть интеграции</button>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="chart-title">Динамика выручки и чистой маржи · 30 дней</h2>
+          <p class="panel-sub">Нажмите на столбец или выберите его клавишами Enter и Пробел. Ось: тысячи рублей.</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="leg"><i class="leg-bar"></i>Выручка</span>
+          <span class="leg"><i class="leg-line"></i>Чистая маржа</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg class="chart" id="kpi-chart" viewBox="0 0 760 170" role="group" aria-label="График выручки и чистой маржи за период, столбцы выбираются клавишами Enter и Пробел"></svg>
+      </div>
+      <p class="chart-detail" id="chart-detail" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="econ-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="econ-title">Каналы продаж · 30 дней</h2>
+          <p class="panel-sub">Нажмите на канал, чтобы открыть выручку, затраты, конверсию и рекомендацию ИИ.</p>
+        </div>
+      </div>
+      <div class="tbl-wrap" role="region" aria-label="Юнит-экономика каналов" tabindex="0">
+        <table class="data-table" id="econ-table">
+          <thead>
+            <tr>
+              <th scope="col">Канал</th>
+              <th scope="col" class="r">Лиды</th>
+              <th scope="col" class="r">Сделки</th>
+              <th scope="col" class="r">Выручка</th>
+              <th scope="col" class="r">CAC</th>
+              <th scope="col" class="r">ROMI</th>
+            </tr>
+          </thead>
+          <tbody id="econ-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="view" id="view-apis" role="tabpanel" aria-labelledby="tab-apis" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Интеграции API</h2>
+        <p class="panel-sub">Мониторинг коннекторов и ручная синхронизация. <span class="badge warn" id="api-status-badge" aria-live="polite">1 задержка</span></p>
+      </div>
+      <div class="view-actions">
+        <button type="button" class="btn" id="btn-back-api">К сводке KPI</button>
+        <button type="button" class="btn primary" id="btn-sync">Синхронизировать API</button>
+      </div>
+    </div>
+    <div class="api-grid">
+      <section class="panel" aria-labelledby="api-table-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="api-table-title">Подключённые коннекторы</h2>
+            <p class="panel-sub">1С, CRM, банк, Telegram и склад</p>
+          </div>
+        </div>
+        <div class="tbl-wrap" role="region" aria-label="Таблица API-коннекторов" tabindex="0">
+          <table class="data-table" id="api-table">
+            <thead>
+              <tr>
+                <th scope="col">Система и назначение</th>
+                <th scope="col">Режим</th>
+                <th scope="col" class="r">Задержка</th>
+                <th scope="col" class="r">Записей / сутки</th>
+                <th scope="col">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="api-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="log-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="log-title">Лента событий обмена</h2>
+            <p class="panel-sub">Аудит запусков синхронизации</p>
+          </div>
+        </div>
+        <div class="log" id="api-log" role="region" aria-label="Лента событий обмена" tabindex="0"></div>
+      </section>
+    </div>
+    <div class="panel cta-banner" id="sync-cta" hidden>
+      <p><strong>Контур интеграций в норме.</strong> Все 5 коннекторов синхронизированы. Такой же контур собираем под вашу 1С, систему управления клиентами и банк.</p>
+      <a class="btn accent-outline" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+    </div>
+  </section>
+
+  <section class="view" id="view-digest" role="tabpanel" aria-labelledby="tab-digest" hidden>
+    <div class="view-head">
+      <div>
+        <h2 id="digest-title">Выводы ИИ-аналитика · 30 дней</h2>
+        <p class="panel-sub">Автоматический поиск аномалий в марже, дебиторке и конверсии.</p>
+      </div>
+      <div class="view-actions">
+        <button type="button" class="btn" id="btn-back-digest">К сводке KPI</button>
+      </div>
+    </div>
+    <div class="digest-grid">
+      <section class="panel" aria-label="Выводы ИИ-аналитика за выбранный период">
+        <div class="insights" id="insights"></div>
+      </section>
+      <section class="panel" aria-labelledby="tg-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="tg-title">Утренняя сводка в Telegram (08:30)</h2>
+            <p class="panel-sub" id="tg-period">Период: 30 дней · предпросмотр для собственника</p>
+          </div>
+        </div>
+        <div class="tg-preview" id="tg-preview"></div>
+        <button type="button" class="btn primary wide" id="btn-send-digest">Отправить в Telegram</button>
+        <p class="note" id="send-note">Демо: реальная отправка не выполняется, сообщение остаётся в прототипе.</p>
+      </section>
+    </div>
+    <div class="panel cta-banner" id="digest-cta" hidden>
+      <p><strong>Сводка сформирована.</strong> Настроим утренний ИИ-брифинг с вашими показателями и доставкой в Telegram.</p>
+      <a class="btn accent-outline" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+    </div>
+  </section>
 </main>
 
 <footer class="statusline">
-  <div class="wrap statusline-inner">
-    <div class="status-group">
-      <span class="status-item">Демо-прототип управленческого дашборда</span>
-      <span class="status-item">Данные вымышленные</span>
-      <span class="status-item">Единый контур: 1С, CRM, Банк, Telegram</span>
-    </div>
-    <div class="status-group">
-      <span class="status-item num">ai-deryabin.ru</span>
-      <span class="status-item">Экспонат #05</span>
-    </div>
+  <div class="wrap status-in">
+    <p>Демо-прототип · данные вымышленные</p>
+    <p>ai-deryabin.ru · экспонат 05</p>
   </div>
 </footer>
-
-<div class="drawer-backdrop" id="drawer-backdrop"></div>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-hidden="true" inert>
-  <div class="drawer-head">
-    <div>
-      <h2 class="drawer-title" id="dr-title">Канал</h2>
-      <div class="drawer-sub" id="dr-sub">Детализация юнит-экономики</div>
-    </div>
-    <button type="button" class="drawer-close" id="dr-close" aria-label="Закрыть">×</button>
-  </div>
-  <div class="drawer-body" id="dr-body"></div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="drawer-backdrop" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-describedby="dr-sub" hidden>
+  <div class="dr-head">
+    <div>
+      <h2 id="dr-title">Канал</h2>
+      <p class="panel-sub" id="dr-sub"></p>
+    </div>
+    <button type="button" class="icon-btn" id="dr-close" aria-label="Закрыть">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <div id="dr-body"></div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const PERIODS = {
     "7d": {
       label: "7 дней",
       kpi: [
-        { label: "Выручка по оплатам", val: 1480000, delta: "+9.4%", up: true, sub: "План недели выполнен на 104%" },
-        { label: "Чистая маржа", val: 468000, up: true, sub: "+1.8 п.п. к прошлой неделе" },
-        { label: "Средний цикл сделки", val: "4.2 дн", raw: true, cut: 0.6, up: true, sub: "Ускорение после авто-КП" },
-        { label: "Просроченная дебиторка", val: 195000, count: 2, up: false, sub: "Контроль сроков по 1С" }
+        { label: "Выручка по оплатам", val: 1480000, delta: "+9.4%", tone: "ok", sub: "План недели выполнен на 104%" },
+        { label: "Чистая маржа", val: 468000, delta: null, tone: "plain", sub: "+1.8 п.п. к прошлой неделе" },
+        { label: "Средний цикл сделки", val: "4.2 дн", raw: true, cut: 0.6, delta: null, tone: "ok", sub: "Ускорение после авто-КП" },
+        { label: "Просроченная дебиторка", val: 195000, count: 2, delta: null, tone: "warn", sub: "Контроль сроков по 1С" }
       ],
       series: [
         { label: "Пн", rev: 185, margin: 58 },
@@ -1433,16 +496,16 @@ html.is-locked {
     "30d": {
       label: "30 дней",
       kpi: [
-        { label: "Выручка по оплатам", val: 6420000, delta: "+14.2%", up: true, sub: "План месяца: 6 100 000 ₽ (105%)" },
-        { label: "Чистая маржа", val: 2054000, up: true, sub: "+2.4 п.п. к прошлому месяцу" },
-        { label: "Средний цикл сделки", val: "4.6 дн", raw: true, cut: 1.1, up: true, sub: "Автосбор заявок и КП в CRM" },
-        { label: "Просроченная дебиторка", val: 410000, count: 3, up: false, sub: "Автоуведомления клиентам включены" }
+        { label: "Выручка по оплатам", val: 6420000, delta: "+14.2%", tone: "ok", sub: "План месяца: 6 100 000 ₽ (105%)" },
+        { label: "Чистая маржа", val: 2054000, delta: null, tone: "plain", sub: "+2.4 п.п. к прошлому месяцу" },
+        { label: "Средний цикл сделки", val: "4.6 дн", raw: true, cut: 1.1, delta: null, tone: "ok", sub: "Автосбор заявок и КП в CRM" },
+        { label: "Просроченная дебиторка", val: 410000, count: 3, delta: null, tone: "warn", sub: "Автоуведомления клиентам включены" }
       ],
       series: [
-        { label: "Нед 1", rev: 1320, margin: 410 },
-        { label: "Нед 2", rev: 1490, margin: 472 },
-        { label: "Нед 3", rev: 1680, margin: 545 },
-        { label: "Нед 4", rev: 1930, margin: 627 }
+        { label: "Неделя 1", rev: 1320, margin: 410 },
+        { label: "Неделя 2", rev: 1490, margin: 472 },
+        { label: "Неделя 3", rev: 1680, margin: 545 },
+        { label: "Неделя 4", rev: 1930, margin: 627 }
       ],
       channels: [
         { id: "tg", name: "Telegram-витрина и ИИ", leads: 182, deals: 54, rev: 2380000, cost: 195000, rec: "ИИ-квалификация помогает не терять заявки, канал стоит масштабировать." },
@@ -1452,12 +515,12 @@ html.is-locked {
       ]
     },
     "90d": {
-      label: "Квартал",
+      label: "90 дней",
       kpi: [
-        { label: "Выручка по оплатам", val: 18450000, delta: "+21.8%", up: true, sub: "Рост квартал к кварталу +3.3 млн ₽" },
-        { label: "Чистая маржа", val: 5810000, up: true, sub: "Операционные расходы в лимите" },
-        { label: "Средний цикл сделки", val: "4.9 дн", raw: true, cut: 1.8, up: true, sub: "Сквозная воронка CRM + 1С" },
-        { label: "Просроченная дебиторка", val: 410000, count: 3, asShare: true, up: true, sub: "Снижена с 5.1% в начале квартала" }
+        { label: "Выручка по оплатам", val: 18450000, delta: "+21.8%", tone: "ok", sub: "Рост квартал к кварталу +3.3 млн ₽" },
+        { label: "Чистая маржа", val: 5810000, delta: null, tone: "plain", sub: "Операционные расходы в лимите" },
+        { label: "Средний цикл сделки", val: "4.9 дн", raw: true, cut: 1.8, delta: null, tone: "ok", sub: "Сквозная воронка CRM + 1С" },
+        { label: "Просроченная дебиторка", val: 410000, count: 3, asShare: true, delta: null, tone: "warn", sub: "Снижена с 5.1% в начале квартала" }
       ],
       series: [
         { label: "Окт", rev: 5420, margin: 1680 },
@@ -1477,56 +540,53 @@ html.is-locked {
     period: "30d",
     view: "overview",
     focusIdx: 3,
-    drawerChannelId: null,
+    drawerId: null,
+    opener: null,
+    syncing: false,
+    sentPeriod: null,
     lastSync: "17:12",
     apis: [
-      { id: "1c", name: "1С:Предприятие", purpose: "Счета, оплаты и дебиторка", mode: "Webhook + Cron", latency: "840 мс", records: 1420, status: "warn", note: "Очередь 14 документов (повтор через 2 мин)" },
-      { id: "crm", name: "Битрикс24 / CRM", purpose: "Сделки, этапы и менеджеры", mode: "REST API", latency: "145 мс", records: 3860, status: "ok", note: "Синхронизация в норме" },
-      { id: "bank", name: "Банк-клиент API", purpose: "Выписки ДДС и поступления", mode: "Polling 5 мин", latency: "210 мс", records: 412, status: "ok", note: "Остатки сверены с 1С" },
-      { id: "tg", name: "Telegram + ИИ-бот", purpose: "Входящие лиды и брифинг", mode: "Webhook", latency: "92 мс", records: 965, status: "ok", note: "Ошибок доставки 0" },
-      { id: "erp", name: "Склад / ERP", purpose: "Резервы и отгрузки", mode: "REST API", latency: "185 мс", records: 780, status: "ok", note: "Актуально на 17:12" }
+      { id: "1c", short: "1С", name: "1С:Предприятие", purpose: "Счета, оплаты и дебиторка", mode: "Webhook + Cron", latency: "840 мс", records: 1420, status: "warn", note: "Очередь 14 документов (повтор через 2 мин)" },
+      { id: "crm", short: "CRM", name: "Битрикс24 / CRM", purpose: "Сделки, этапы и менеджеры", mode: "REST API", latency: "145 мс", records: 3860, status: "ok", note: "Синхронизация в норме" },
+      { id: "bank", short: "Банк", name: "Банк-клиент API", purpose: "Выписки ДДС и поступления", mode: "Polling 5 мин", latency: "210 мс", records: 412, status: "ok", note: "Остатки сверены с 1С" },
+      { id: "tg", short: "Telegram", name: "Telegram + ИИ-бот", purpose: "Входящие лиды и брифинг", mode: "Webhook", latency: "92 мс", records: 965, status: "ok", note: "Ошибок доставки 0" },
+      { id: "erp", short: "Склад", name: "Склад / ERP", purpose: "Резервы и отгрузки", mode: "REST API", latency: "185 мс", records: 780, status: "ok", note: "Актуально на 17:12" }
     ],
     logs: [
       { at: "17:12:04", text: "Банк-клиент API: загружены 18 платежей на 642 000 ₽, сверка с 1С пройдена." },
       { at: "17:10:19", text: "Битрикс24 / CRM: обновлены 42 сделки и пересчитан ROMI по 4 каналам." },
-      { at: "17:06:51", text: "1С:Предприятие: задержка ответа 840 мс — 14 документов поставлены в автоповтор." },
+      { at: "17:06:51", text: "1С:Предприятие: задержка ответа 840 мс, 14 документов поставлены в автоповтор." },
       { at: "08:30:00", text: "ИИ-брифинг: утренняя сводка руководителя доставлена в Telegram (0 ошибок)." }
-    ],
-    syncing: false,
-    sendLocked: false
+    ]
   };
 
-  const fmtRub = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
-  const fmtNum = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n));
+  const fmtNum = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const fmtRub = n => `${fmtNum(n)} ₽`;
   const pct = (part, total) => ((part / Math.max(1, total)) * 100).toFixed(1);
   const plural = (n, one, few, many) => {
-    const d = n % 10;
-    const h = n % 100;
+    const d = n % 10, h = n % 100;
     if (d === 1 && h !== 11) return one;
     return d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
   };
-
-  // Демо-часы: продолжают время журнала с 17:22:08
   const bootAt = Date.now();
   const demoTime = () => {
     const s = (17 * 3600 + 22 * 60 + 8 + Math.floor((Date.now() - bootAt) / 1000)) % 86400;
-    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":");
+    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":");
   };
 
-  // Единый источник KPI, графика, каналов, выводов ИИ и текста Telegram
   function computePeriod(periodId) {
     const raw = PERIODS[periodId];
     const [rev, margin, cycle, debt] = raw.kpi;
     const countText = `${debt.count} ${plural(debt.count, "счёт", "счёта", "счетов")}`;
     const debtShare = pct(debt.val, rev.val);
     const kpi = [
-      rev,
-      { ...margin, delta: `${pct(margin.val, rev.val)}%` },
-      { ...cycle, delta: `−${cycle.cut.toFixed(1)} дн` },
-      { ...debt, delta: debt.asShare ? `${debtShare}% выр.` : countText }
+      { label: rev.label, value: fmtRub(rev.val), delta: rev.delta, tone: rev.tone, sub: rev.sub },
+      { label: margin.label, value: fmtRub(margin.val), delta: `${pct(margin.val, rev.val)}%`, tone: margin.tone, sub: margin.sub },
+      { label: cycle.label, value: cycle.val, delta: `−${cycle.cut.toFixed(1)} дн`, tone: cycle.tone, sub: cycle.sub },
+      { label: debt.label, value: fmtRub(debt.val), delta: debt.asShare ? `${debtShare}% выр.` : countText, tone: debt.tone, sub: debt.asShare ? `${countText} · ${debt.sub.charAt(0).toLowerCase()}${debt.sub.slice(1)}` : debt.sub }
     ];
 
-    const base = raw.channels.map((c) => ({
+    const base = raw.channels.map(c => ({
       ...c,
       romi: Math.round(((c.rev - c.cost) / c.cost) * 100),
       cac: Math.round(c.cost / Math.max(1, c.deals)),
@@ -1534,11 +594,11 @@ html.is-locked {
       conv: pct(c.deals, c.leads),
       share: pct(c.rev, rev.val)
     }));
-    const maxBy = (key) => base.reduce((best, c) => (c[key] > best[key] ? c : best));
+    const maxBy = key => base.reduce((best, c) => (c[key] > best[key] ? c : best));
     const romiLeader = maxBy("romi");
     const revLeader = maxBy("rev");
     const costly = maxBy("cac");
-    const channels = base.map((c) => {
+    const channels = base.map(c => {
       let lead = `Средний чек ${fmtRub(c.avgCheck)}. `;
       if (c.id === romiLeader.id) lead = `Лучший ROMI периода: ${c.romi}%. `;
       else if (c.id === revLeader.id) lead = `Лидер по выручке: ${c.share}% оборота. Максимальный ROMI у канала «${romiLeader.name}»: ${romiLeader.romi}%. `;
@@ -1550,112 +610,119 @@ html.is-locked {
     const cacText = costly.id === romiLeader.id ? "" : ` Это в ${(costly.cac / romiLeader.cac).toFixed(1)} раза ниже, чем у канала «${costly.name}».`;
     const revText = revLeader.id === romiLeader.id ? "" : ` Больше всего выручки принёс канал «${revLeader.name}»: ${revLeader.share}% при ROMI ${revLeader.romi}%.`;
     const insights = [
-      { tag: "Точка роста", badgeCls: "st-ok", title: `Лидер по ROMI: «${romiLeader.name}», ${romiLeader.romi}%`, text: `Доля канала в выручке ${romiLeader.share}%, CAC ${fmtRub(romiLeader.cac)}.${cacText}${revText} ${romiLeader.rec}` },
-      { tag: "Контроль ДДС", badgeCls: "st-warn", title: `Просроченная дебиторка: ${countText} на ${fmtRub(debt.val)}`, text: `Это ${debtShare}% выручки периода. Данные подтянуты из 1С и банковской выписки. Рекомендуется отправить автонапоминание с актом сверки.` },
-      { tag: "Оптимизация", badgeCls: "st-acc", title: `Цикл сделки сократился на ${cycle.cut.toFixed(1)} дня`, text: `Средний цикл: ${cycle.val}. Авточерновики КП ускоряют ответ менеджеров. Конверсия из лида в сделку по всем каналам: ${pct(deals, leads)}% (${fmtNum(deals)} из ${fmtNum(leads)}).` }
+      { tag: "Точка роста", badgeCls: "ok", title: `Лидер по ROMI: «${romiLeader.name}», ${romiLeader.romi}%`, text: `Доля канала в выручке ${romiLeader.share}%, CAC ${fmtRub(romiLeader.cac)}.${cacText}${revText} ${romiLeader.rec}` },
+      { tag: "Контроль ДДС", badgeCls: "warn", title: `Просроченная дебиторка: ${countText} на ${fmtRub(debt.val)}`, text: `Это ${debtShare}% выручки периода. Данные подтянуты из 1С и банковской выписки. Рекомендуется отправить автонапоминание с актом сверки.` },
+      { tag: "Оптимизация", badgeCls: "accent", title: `Цикл сделки сократился на ${cycle.cut.toFixed(1)} дня`, text: `Средний цикл: ${cycle.val}. Авточерновики КП ускоряют ответ менеджеров. Конверсия из лида в сделку по всем каналам: ${pct(deals, leads)}% (${fmtNum(deals)} из ${fmtNum(leads)}).` }
     ];
-    return { label: raw.label, series: raw.series, kpi, channels, romiLeader, revLeader, countText, insights };
+    return { label: raw.label, series: raw.series, kpi, channels, romiLeader, revLeader, countText, debtCount: debt.count, debtShare, insights };
   }
 
+  let toastTimer = 0;
   function showToast(msg) {
-    const el = document.getElementById("toast");
+    const el = $("#toast");
     el.textContent = msg;
-    el.classList.add("is-show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("is-show"), 2600);
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 2800);
   }
 
   function renderKPI() {
     const p = computePeriod(state.period);
-    document.getElementById("kpi-grid").innerHTML = p.kpi.map((k) => `
-      <div class="kpi-card">
+    $("#kpi-grid").innerHTML = p.kpi.map(k => `
+      <article class="kpi">
         <div class="kpi-top">
           <span class="kpi-label">${k.label}</span>
-          <span class="kpi-delta ${k.up ? "is-up" : "is-warn"}">${k.delta}</span>
+          <span class="kpi-delta ${k.tone === "ok" ? "ok" : k.tone === "warn" ? "warn" : ""}">${k.delta}</span>
         </div>
-        <div class="kpi-val">${k.raw ? k.val : fmtRub(k.val)}</div>
+        <div class="kpi-val">${k.value}</div>
         <div class="kpi-sub">${k.sub}</div>
-      </div>
-    `).join("");
-
-    document.querySelectorAll(".period-btn").forEach((b) => {
+      </article>`).join("");
+    $$(".period-btn").forEach(b => {
       const active = b.getAttribute("data-period") === state.period;
-      b.classList.toggle("is-active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    document.getElementById("econ-period-badge").textContent = p.label;
+    $("#header-period").textContent = `Период: ${p.label}`;
+  }
+
+  function axisLabel(v) {
+    if (v === 0) return "0";
+    if (v >= 1000) {
+      const m = v / 1000;
+      return `${Number.isInteger(m) ? m : m.toFixed(1).replace(".", ",")}М`;
+    }
+    return `${Math.round(v)}К`;
+  }
+
+  function niceStep(max) {
+    const rawStep = max / 3;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const mult = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10];
+    const pick = mult.find(m => m * mag >= rawStep) || 10;
+    return pick * mag;
   }
 
   function renderChart() {
     const p = computePeriod(state.period);
     const data = p.series;
     if (state.focusIdx >= data.length) state.focusIdx = data.length - 1;
-
-    const svg = document.getElementById("kpi-chart");
-    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 760);
+    const svg = $("#kpi-chart");
+    const wrapW = Math.round(svg.parentElement.getBoundingClientRect().width) || 760;
+    const W = Math.max(260, wrapW);
     const narrow = W < 520;
-    const H = narrow ? 220 : 190;
-    const padL = narrow ? 46 : 48;
-    const padR = narrow ? 4 : 20;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const padT = 18;
-    const padB = 28;
+    const H = narrow ? 180 : 140;
+    const padL = 44;
+    const padR = narrow ? 4 : 16;
+    const padT = 8;
+    const padB = 26;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-    const maxRev = Math.max(...data.map((d) => d.rev)) * 1.15;
+    const maxRev = Math.max(...data.map(d => d.rev));
+    const stepVal = niceStep(maxRev);
+    const gridMax = stepVal * 3;
     const step = plotW / data.length;
-    const barW = Math.min(58, step * 0.44);
+    const barW = Math.min(56, step * 0.44);
 
     let gridSvg = "";
     for (let i = 0; i <= 3; i++) {
       const y = padT + (plotH * i) / 3;
-      const val = Math.round(maxRev * (1 - i / 3));
-      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3" />`;
-      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12" font-family="IBM Plex Mono, monospace">${val}к</text>`;
+      const val = gridMax * (1 - i / 3);
+      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${axisLabel(val)}</text>`;
     }
 
     let barsSvg = "";
     const linePts = [];
     data.forEach((d, idx) => {
       const cx = padL + step * idx + step / 2;
-      const bh = (d.rev / maxRev) * plotH;
+      const bh = (d.rev / gridMax) * plotH;
       const by = padT + plotH - bh;
       const isFocus = idx === state.focusIdx;
-      const fill = isFocus ? "var(--chart-bar-active)" : "var(--chart-bar)";
-
+      const fill = isFocus ? "var(--accent)" : "var(--chart-bar)";
       barsSvg += `
-        <g class="chart-bar" data-bar-idx="${idx}" tabindex="0" role="button" aria-pressed="${isFocus}" aria-label="${d.label}: выручка ${fmtRub(d.rev * 1000)}, чистая маржа ${fmtRub(d.margin * 1000)}">
-          <rect class="bar-hit" x="${(cx - step / 2).toFixed(1)}" y="${padT - 8}" width="${step.toFixed(1)}" height="${H - padT + 6}" rx="4" fill="transparent" />
-          <rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" />
-          <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${isFocus ? "var(--ink)" : "var(--muted)"}" font-size="12" font-weight="${isFocus ? "700" : "500"}" font-family="Onest, sans-serif">${d.label}</text>
-        </g>
-      `;
-
-      const my = padT + plotH - (d.margin / maxRev) * plotH;
-      linePts.push([cx, my]);
+        <g class="bar-group" data-bar-idx="${idx}" tabindex="0" role="button" aria-pressed="${isFocus}" aria-label="${d.label} (${p.label}): выручка ${fmtRub(d.rev * 1000)}, чистая маржа ${fmtRub(d.margin * 1000)}">
+          <rect class="bar-hit" x="${(cx - step / 2).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${(plotH + padB).toFixed(1)}" fill="transparent"/>
+          <rect class="bar" x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}"/>
+          <text class="bar-label${isFocus ? " is-active" : ""}" x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${d.label}</text>
+        </g>`;
+      linePts.push([cx, padT + plotH - (d.margin / gridMax) * plotH]);
     });
-
     const polyStr = linePts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
     const dotsSvg = linePts.map(([x, y], idx) => `
-      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${idx === state.focusIdx ? 5.5 : 4}" fill="var(--chart-line)" stroke="var(--surface)" stroke-width="2" />
-    `).join("");
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${idx === state.focusIdx ? 5.5 : 4}" fill="var(--chart-line)" stroke="var(--bg-surface)" stroke-width="2"/>`).join("");
 
-    svg.innerHTML = `
-      ${gridSvg}
-      ${barsSvg}
-      <polyline points="${polyStr}" fill="none" stroke="var(--chart-line)" stroke-width="2.5" stroke-linejoin="round" />
-      ${dotsSvg}
-    `;
+    svg.innerHTML = `${gridSvg}${barsSvg}<polyline points="${polyStr}" fill="none" stroke="var(--chart-line)" stroke-width="2.5" stroke-linejoin="round"/>${dotsSvg}`;
 
-    svg.querySelectorAll("[data-bar-idx]").forEach((g) => {
+    svg.querySelectorAll("[data-bar-idx]").forEach(g => {
       const selectBar = () => {
         state.focusIdx = Number(g.getAttribute("data-bar-idx"));
         renderChart();
-        svg.querySelector(`[data-bar-idx="${state.focusIdx}"]`).focus({ preventScroll: true });
+        const next = svg.querySelector(`[data-bar-idx="${state.focusIdx}"]`);
+        if (next) next.focus({ preventScroll: true });
       };
       g.addEventListener("click", selectBar);
-      g.addEventListener("keydown", (e) => {
+      g.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           selectBar();
@@ -1665,197 +732,169 @@ html.is-locked {
 
     const cur = data[state.focusIdx];
     const marginPct = ((cur.margin / cur.rev) * 100).toFixed(1);
-    document.getElementById("chart-focus").innerHTML = `
-      <span>Выбран отрезок: <strong>${cur.label} (${p.label})</strong></span>
-      <span>Выручка: <strong class="num">${fmtRub(cur.rev * 1000)}</strong></span>
-      <span>Чистая маржа: <strong class="num">${fmtRub(cur.margin * 1000)} (${marginPct}%)</strong></span>
-    `;
+    $("#chart-title").textContent = `Динамика выручки и чистой маржи · ${p.label}`;
+    $("#chart-detail").innerHTML = `Выбран отрезок: <strong>${cur.label} (${p.label})</strong> · Выручка <strong class="num">${fmtRub(cur.rev * 1000)}</strong> · Чистая маржа <strong class="num">${fmtRub(cur.margin * 1000)} (${marginPct}%)</strong>`;
   }
 
-  function renderEconomics() {
+  function renderEcon() {
     const p = computePeriod(state.period);
-    const tbody = document.getElementById("econ-tbody");
-    tbody.innerHTML = p.channels.map((ch) => {
-      const cac = ch.cac;
-      return `
-        <tr class="is-click" data-ch-id="${ch.id}">
-          <td><button type="button" class="ch-link" aria-haspopup="dialog" aria-label="${ch.name}: открыть карточку канала">${ch.name}</button></td>
-          <td class="r num">${fmtNum(ch.leads)}</td>
-          <td class="r num">${fmtNum(ch.deals)}</td>
-          <td class="r num"><strong>${fmtRub(ch.rev)}</strong></td>
-          <td class="r num">${fmtRub(cac)}</td>
-          <td class="r"><span class="st-badge ${ch.romi >= 600 ? "st-ok" : "st-warn"} num">${ch.romi}%</span></td>
-        </tr>
-      `;
-    }).join("");
-
-    tbody.querySelectorAll("[data-ch-id]").forEach((tr) => {
+    $("#econ-title").textContent = `Каналы продаж · ${p.label}`;
+    const tbody = $("#econ-tbody");
+    tbody.innerHTML = p.channels.map(ch => `
+      <tr data-ch-id="${ch.id}">
+        <td data-l="Канал"><button type="button" class="ch-link" aria-haspopup="dialog" aria-label="${ch.name}: открыть детали канала"><span>${ch.name}</span><span class="chev" aria-hidden="true">›</span></button></td>
+        <td data-l="Лиды" class="r num">${fmtNum(ch.leads)}</td>
+        <td data-l="Сделки" class="r num">${fmtNum(ch.deals)}</td>
+        <td data-l="Выручка" class="r num"><strong>${fmtRub(ch.rev)}</strong></td>
+        <td data-l="CAC" class="r num">${fmtRub(ch.cac)}</td>
+        <td data-l="ROMI" class="r"><span class="badge ${ch.romi >= 600 ? "ok" : "warn"} num">${ch.romi}%</span></td>
+      </tr>`).join("");
+    tbody.querySelectorAll("tr[data-ch-id]").forEach(tr => {
       tr.addEventListener("click", () => {
-        state.drawerChannelId = tr.getAttribute("data-ch-id");
-        renderDrawer();
+        openDrawer(tr.getAttribute("data-ch-id"), tr.querySelector(".ch-link"));
       });
     });
   }
 
   function renderApis() {
-    const okCount = state.apis.filter((a) => a.status === "ok").length;
+    const okCount = state.apis.filter(a => a.status === "ok").length;
     const warnCount = state.apis.length - okCount;
-    const badge = document.getElementById("nav-api-badge");
-    badge.textContent = `${okCount}/${state.apis.length}`;
-    badge.classList.toggle("is-ok", warnCount === 0);
+    const warnLabel = `${warnCount} ${plural(warnCount, "задержка", "задержки", "задержек")}`;
+    const tabBadge = $("#nav-api-badge");
+    tabBadge.textContent = `${okCount}/${state.apis.length}`;
+    tabBadge.classList.toggle("is-ok", warnCount === 0);
 
-    const sideBadge = document.getElementById("side-api-status");
-    sideBadge.textContent = warnCount === 0 ? "Все 5 в норме" : `${warnCount} задержка`;
-    sideBadge.className = `st-badge ${warnCount === 0 ? "st-ok" : "st-warn"}`;
-    document.getElementById("last-sync-txt").textContent = state.syncing ? "Идёт синхронизация..." : `Последний обмен: ${state.lastSync}`;
+    const statusBadge = $("#api-status-badge");
+    statusBadge.textContent = warnCount === 0 ? "0 задержек" : warnLabel;
+    statusBadge.className = `badge ${warnCount === 0 ? "ok" : "warn"}`;
 
-    document.getElementById("side-api-list").innerHTML = state.apis.map((a) => `
-      <div class="api-row${a.status === "warn" ? " is-warn" : ""}">
-        <div class="api-row-top">
-          <span class="api-name">${a.name}</span>
-          <span class="st-badge ${a.status === "ok" ? "st-ok" : "st-warn"}">
-            <span class="dot ${a.status === "ok" ? "dot-ok" : "dot-warn"}"></span>
-            ${a.status === "ok" ? "Онлайн" : "Задержка"}
-          </span>
-        </div>
-        <div class="api-meta">
-          <span>${a.purpose}</span>
-          <span class="num">${a.latency}</span>
-        </div>
-      </div>
-    `).join("");
+    $("#api-compact-status").textContent = `${okCount}/5 онлайн · ${warnCount === 0 ? "0 задержек" : warnLabel}`;
+    const warnApi = state.apis.find(a => a.status !== "ok");
+    $("#api-compact-sub").textContent = warnCount === 0
+      ? `Все коннекторы в норме · последний обмен ${state.lastSync}`
+      : `${warnApi.short}, ${warnApi.latency} · последний обмен ${state.lastSync}`;
+    const dot = $("#api-compact-dot");
+    dot.classList.toggle("ok", warnCount === 0);
 
-    document.getElementById("api-full-tbody").innerHTML = state.apis.map((a) => `
-      <tr>
-        <td><strong>${a.name}</strong><div style="font-size:12px;color:var(--muted);">${a.purpose}</div></td>
-        <td>${a.mode}</td>
-        <td class="r num">${a.latency}</td>
-        <td class="r num">${fmtNum(a.records)}</td>
-        <td><span class="st-badge ${a.status === "ok" ? "st-ok" : "st-warn"}">${a.status === "ok" ? "Синхронизирован" : a.note}</span></td>
-      </tr>
-    `).join("");
+    $("#api-tbody").innerHTML = state.apis.map(a => `
+      <tr data-api-id="${a.id}">
+        <td data-l="Система"><strong>${a.name}</strong><span class="sub">${a.purpose}</span></td>
+        <td data-l="Режим">${a.mode}</td>
+        <td data-l="Задержка" class="r num">${a.latency}</td>
+        <td data-l="Записей / сутки" class="r num">${fmtNum(a.records)}</td>
+        <td data-l="Статус"><span class="badge ${a.status === "ok" ? "ok" : "warn"}">${a.status === "ok" ? "Онлайн" : "Задержка"}</span><span class="sub">${a.note}</span>${a.status !== "ok" ? `<button type="button" class="btn retry" data-retry="${a.id}">Повторить</button>` : ""}</td>
+      </tr>`).join("");
+    $$("[data-retry]").forEach(b => {
+      b.addEventListener("click", syncApisNow);
+      if (state.syncing) b.disabled = true;
+    });
 
-    document.getElementById("api-log-box").innerHTML = state.logs.map((l) => `
-      <div class="log-entry">
-        <div class="log-time">${l.at}</div>
-        <div>${l.text}</div>
-      </div>
-    `).join("");
+    $("#api-log").innerHTML = state.logs.map(l => `
+      <div class="log-item">
+        <span class="log-time">${l.at}</span>
+        <span class="log-text">${l.text}</span>
+      </div>`).join("");
   }
 
   function renderDigest() {
     const p = computePeriod(state.period);
-    document.getElementById("digest-period").textContent = p.label;
-    document.getElementById("insight-list").innerHTML = p.insights.map((ins) => `
-      <div class="insight-card">
+    $("#digest-title").textContent = `Выводы ИИ-аналитика · ${p.label}`;
+    $("#tg-period").textContent = `Период: ${p.label} · предпросмотр для собственника`;
+    $("#insights").innerHTML = p.insights.map(ins => `
+      <article class="insight">
         <div class="insight-head">
-          <span class="insight-title">${ins.title}</span>
-          <span class="st-badge ${ins.badgeCls}">${ins.tag}</span>
+          <h3>${ins.title}</h3>
+          <span class="badge ${ins.badgeCls}">${ins.tag}</span>
         </div>
-        <p style="font-size:12.5px;color:var(--ink-2);">${ins.text}</p>
-      </div>
-    `).join("");
+        <p>${ins.text}</p>
+      </article>`).join("");
 
-    document.getElementById("tg-digest-text").textContent = [
+    $("#tg-preview").textContent = [
       `Утренняя сводка руководителя (${p.label})`,
-      ``,
-      `Выручка по оплатам: ${fmtRub(p.kpi[0].val)} (${p.kpi[0].delta})`,
-      `Чистая маржа: ${fmtRub(p.kpi[1].val)} (${p.kpi[1].delta})`,
-      `Средний цикл сделки: ${p.kpi[2].val} (${p.kpi[2].delta})`,
-      `Просроченная дебиторка: ${fmtRub(p.kpi[3].val)} (${p.countText})`,
-      ``,
-      `Главный фокус дня:`,
+      "",
+      `Выручка по оплатам: ${fmtRub(PERIODS[state.period].kpi[0].val)} (${p.kpi[0].delta})`,
+      `Чистая маржа: ${fmtRub(PERIODS[state.period].kpi[1].val)} (${p.kpi[1].delta})`,
+      `Средний цикл сделки: ${p.kpi[2].value} (${p.kpi[2].delta})`,
+      `Просроченная дебиторка: ${fmtRub(PERIODS[state.period].kpi[3].val)} (${p.countText})`,
+      "",
+      "Главный фокус дня:",
       `1. Лидер по ROMI: «${p.romiLeader.name}», ${p.romiLeader.romi}%.`,
       `2. Лидер по выручке: «${p.revLeader.name}», ${p.revLeader.share}% при ROMI ${p.revLeader.romi}%.`,
       `3. Проверить просрочку в 1С: ${p.countText}.`,
-      `4. Коннекторы API: ${state.apis.filter((a) => a.status === "ok").length}/${state.apis.length} в норме.`
+      `4. Коннекторы API: ${state.apis.filter(a => a.status === "ok").length}/${state.apis.length} в норме.`
     ].join("\n");
+
+    const sent = state.sentPeriod === state.period;
+    const sendBtn = $("#btn-send-digest");
+    sendBtn.disabled = sent;
+    sendBtn.textContent = sent ? "Отправлено (демо)" : "Отправить в Telegram";
+    sendBtn.classList.toggle("is-sent", sent);
+    $("#digest-cta").hidden = !sent;
   }
 
-  function setDrawerOpen(open) {
-    const root = document.documentElement;
-    const dr = document.getElementById("drawer");
-    const gap = window.innerWidth - root.clientWidth;
-    if (open && !root.classList.contains("is-locked") && gap > 0) document.body.style.paddingRight = `${gap}px`;
-    if (!open) document.body.style.paddingRight = "";
-    root.classList.toggle("is-locked", open);
-    document.getElementById("drawer-backdrop").classList.toggle("is-open", open);
-    dr.classList.toggle("is-open", open);
-    dr.inert = !open;
-    dr.setAttribute("aria-hidden", String(!open));
-    document.querySelectorAll(".topbar, .main, .statusline").forEach((el) => { el.inert = open; });
-    if (open) document.getElementById("dr-close").focus({ preventScroll: true });
-  }
-
-  function renderDrawer() {
-    if (!state.drawerChannelId) {
-      setDrawerOpen(false);
-      return;
-    }
-
+  function openDrawer(id, opener) {
     const p = computePeriod(state.period);
-    const ch = p.channels.find((c) => c.id === state.drawerChannelId);
+    const ch = p.channels.find(c => c.id === id);
     if (!ch) return;
-
-    const { conv, avgCheck, cac } = ch;
-
-    document.getElementById("dr-title").textContent = ch.name;
-    document.getElementById("dr-sub").textContent = `Юнит-экономика за период: ${p.label}`;
-    document.getElementById("dr-body").innerHTML = `
-      <div class="metric-grid">
-        <div class="metric-tile"><div class="metric-k">Выручка канала</div><div class="metric-v">${fmtRub(ch.rev)}</div></div>
-        <div class="metric-tile"><div class="metric-k">Затраты на привлечение</div><div class="metric-v">${fmtRub(ch.cost)}</div></div>
-        <div class="metric-tile"><div class="metric-k">Конверсия лид в сделку</div><div class="metric-v">${conv}%</div></div>
-        <div class="metric-tile"><div class="metric-k">Средний чек</div><div class="metric-v">${fmtRub(avgCheck)}</div></div>
+    state.drawerId = id;
+    state.opener = opener || null;
+    $("#dr-title").textContent = ch.name;
+    $("#dr-sub").textContent = `Юнит-экономика за период: ${p.label}`;
+    $("#dr-body").innerHTML = `
+      <div class="metrics">
+        <div class="metric"><span>Выручка канала</span><strong>${fmtRub(ch.rev)}</strong></div>
+        <div class="metric"><span>Затраты на привлечение</span><strong>${fmtRub(ch.cost)}</strong></div>
+        <div class="metric"><span>Конверсия лид в сделку</span><strong>${ch.conv}%</strong></div>
+        <div class="metric"><span>Средний чек</span><strong>${fmtRub(ch.avgCheck)}</strong></div>
       </div>
-      <div class="rec-box">
-        <strong>Рекомендация ИИ-аналитика (ROMI ${ch.romi}%, CAC ${fmtRub(cac)}):</strong><br>
-        ${ch.rec}
+      <div class="rec">
+        <strong>Рекомендация ИИ-аналитика</strong>
+        <span class="rec-meta">ROMI ${ch.romi}% · CAC ${fmtRub(ch.cac)}</span>
+        <p>${ch.rec}</p>
       </div>
-      <button type="button" class="btn-primary" id="btn-dr-to-digest">Открыть ИИ-брифинг дня</button>
-    `;
-
-    document.getElementById("btn-dr-to-digest").addEventListener("click", () => {
+      <button type="button" class="btn wide" id="btn-dr-digest">Открыть ИИ-брифинг</button>`;
+    $("#btn-dr-digest").addEventListener("click", () => {
       closeDrawer(false);
       goView("digest");
     });
-
-    setDrawerOpen(true);
+    $("#drawer").hidden = false;
+    $("#drawer-backdrop").hidden = false;
+    $("#page").inert = true;
+    document.documentElement.style.overflow = "hidden";
+    $("#dr-close").focus({ preventScroll: true });
   }
 
   function closeDrawer(restore = true) {
-    const id = state.drawerChannelId;
-    if (!id) return;
-    state.drawerChannelId = null;
-    renderDrawer();
-    if (restore) {
-      const opener = document.querySelector(`[data-ch-id="${id}"] .ch-link`);
-      if (opener) opener.focus({ preventScroll: true });
-    }
+    if (!state.drawerId) return;
+    const opener = state.opener;
+    state.drawerId = null;
+    state.opener = null;
+    $("#drawer").hidden = true;
+    $("#drawer-backdrop").hidden = true;
+    $("#page").inert = false;
+    document.documentElement.style.overflow = "";
+    if (restore && opener) opener.focus({ preventScroll: true });
   }
 
   function syncApisNow() {
-    if (state.syncing) {
-      showToast("Синхронизация уже идёт, дождитесь завершения");
-      return;
-    }
+    if (state.syncing) return;
     state.syncing = true;
-    const btn = document.getElementById("btn-sync-all");
-    btn.setAttribute("aria-disabled", "true");
+    const btn = $("#btn-sync");
+    btn.disabled = true;
     btn.setAttribute("aria-busy", "true");
-    btn.textContent = "Синхронизация...";
-    renderApis();
-    showToast(`Демо: синхронизируем коннекторы (${state.apis.length})`);
+    btn.textContent = "Синхронизация…";
+    $$("[data-retry]").forEach(b => { b.disabled = true; });
+    showToast("Синхронизация API: проверяем 5 коннекторов…");
     setTimeout(finishSync, 1200);
   }
 
   function finishSync() {
-    const btn = document.getElementById("btn-sync-all");
-    btn.removeAttribute("aria-disabled");
+    state.syncing = false;
+    const btn = $("#btn-sync");
+    btn.disabled = false;
     btn.removeAttribute("aria-busy");
     btn.textContent = "Синхронизировать API";
-    state.syncing = false;
-    const oneC = state.apis.find((a) => a.id === "1c");
+    const oneC = state.apis.find(a => a.id === "1c");
     const restored = Boolean(oneC) && oneC.status !== "ok";
     if (restored) {
       oneC.status = "ok";
@@ -1868,94 +907,98 @@ html.is-locked {
     state.logs.unshift({
       at,
       text: restored
-        ? "Ручная синхронизация: 1С:Предприятие восстановлен (162 мс), загружены 14 документов, все 5 коннекторов онлайн."
+        ? "Ручная синхронизация: 1С:Предприятие восстановлено (162 мс), загружены 14 документов, все 5 коннекторов онлайн."
         : "Ручная синхронизация: новых документов нет, все 5 коннекторов онлайн."
     });
     renderApis();
     renderDigest();
-    showToast("Демо: все 5 API-коннекторов синхронизированы (1С, CRM, Банк, TG, ERP)");
+    $("#sync-cta").hidden = false;
+    showToast(restored ? "Все 5 API-коннекторов синхронизированы" : "Синхронизация завершена: новых документов нет");
   }
 
-  function switchView(v) {
+  function setView(v) {
     state.view = v;
-    document.querySelectorAll(".nav-tab").forEach((t) => {
-      const active = t.getAttribute("data-view") === v;
-      t.classList.toggle("is-active", active);
-      if (active) t.setAttribute("aria-current", "true");
-      else t.removeAttribute("aria-current");
-    });
-    document.querySelectorAll(".view-pane").forEach((p) => {
-      p.classList.toggle("is-active", p.id === "view-" + v);
-    });
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.getAttribute("data-view") === v)));
+    $$(".view").forEach(sec => { sec.hidden = sec.id !== `view-${v}`; });
     renderAll();
   }
 
   function goView(v) {
-    switchView(v);
-    document.querySelector(`.nav-tab[data-view="${v}"]`).focus();
+    setView(v);
+    const tab = $(`.tab[data-view="${v}"]`);
+    if (tab) tab.focus();
   }
 
   function renderAll() {
     renderKPI();
     renderChart();
-    renderEconomics();
+    renderEcon();
     renderApis();
     renderDigest();
   }
 
-  document.querySelectorAll(".nav-tab").forEach((t) => {
-    t.addEventListener("click", () => {
-      closeDrawer();
-      switchView(t.getAttribute("data-view"));
+  $$(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      closeDrawer(false);
+      setView(tab.getAttribute("data-view"));
+    });
+    tab.addEventListener("keydown", e => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const tabs = $$(".tab");
+      let i = tabs.indexOf(tab);
+      if (e.key === "ArrowLeft") i = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "ArrowRight") i = (i + 1) % tabs.length;
+      if (e.key === "Home") i = 0;
+      if (e.key === "End") i = tabs.length - 1;
+      tabs[i].focus();
+      setView(tabs[i].getAttribute("data-view"));
     });
   });
 
-  document.querySelectorAll(".period-btn").forEach((b) => {
-    b.addEventListener("click", () => {
-      state.period = b.getAttribute("data-period");
-      state.focusIdx = PERIODS[state.period].series.length - 1;
-      closeDrawer();
+  $$(".period-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-period");
+      if (next === state.period) return;
+      state.period = next;
+      state.focusIdx = PERIODS[next].series.length - 1;
+      closeDrawer(false);
       renderAll();
-      showToast(`Период переключён: ${PERIODS[state.period].label}`);
     });
   });
 
-  document.getElementById("btn-sync-all").addEventListener("click", syncApisNow);
-  document.getElementById("btn-open-apis").addEventListener("click", () => goView("apis"));
-  document.getElementById("btn-back-overview").addEventListener("click", () => goView("overview"));
-  document.getElementById("btn-digest-back").addEventListener("click", () => goView("overview"));
-  document.getElementById("btn-send-digest").addEventListener("click", (e) => {
-    if (state.sendLocked) return;
-    const btn = e.currentTarget;
+  $("#btn-open-apis").addEventListener("click", () => goView("apis"));
+  $("#btn-sync").addEventListener("click", syncApisNow);
+  $("#btn-back-api").addEventListener("click", () => goView("overview"));
+  $("#btn-back-digest").addEventListener("click", () => goView("overview"));
+  $("#btn-send-digest").addEventListener("click", () => {
+    if (state.sentPeriod === state.period) return;
     const label = computePeriod(state.period).label;
-    state.sendLocked = true;
-    btn.setAttribute("aria-disabled", "true");
-    setTimeout(() => {
-      state.sendLocked = false;
-      btn.removeAttribute("aria-disabled");
-    }, 2000);
+    state.sentPeriod = state.period;
     state.logs.unshift({
       at: demoTime(),
-      text: `ИИ-брифинг (демо): сводка сформирована, период: ${label}. Реальная отправка в Telegram не выполнялась.`
+      text: `ИИ-брифинг (демо): сводка за ${label} сформирована, реальная отправка в Telegram не выполнялась.`
     });
     renderApis();
-    showToast(`Демо: сводка готова (${label}), в Telegram ничего не отправлено`);
+    renderDigest();
+    showToast(`Сводка за ${label} отправлена (демо)`);
   });
 
-  document.getElementById("dr-close").addEventListener("click", closeDrawer);
-  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (e) => {
-    if (!state.drawerChannelId) return;
+  $("#dr-close").addEventListener("click", () => closeDrawer(true));
+  $("#drawer-backdrop").addEventListener("click", () => closeDrawer(true));
+  document.addEventListener("keydown", e => {
+    if (!state.drawerId) return;
     if (e.key === "Escape") {
-      closeDrawer();
+      e.preventDefault();
+      closeDrawer(true);
       return;
     }
     if (e.key !== "Tab") return;
-    const dr = document.getElementById("drawer");
-    const items = [...dr.querySelectorAll("button:not(:disabled), a[href]")];
-    const first = items[0];
-    const last = items[items.length - 1];
-    const inside = dr.contains(document.activeElement);
+    const drawer = $("#drawer");
+    const items = [...drawer.querySelectorAll("button:not(:disabled), a[href]")];
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    const inside = drawer.contains(document.activeElement);
     if (e.shiftKey && (!inside || document.activeElement === first)) {
       e.preventDefault();
       last.focus();
@@ -1975,11 +1018,19 @@ html.is-locked {
 
   window.__exec = {
     computePeriod,
-    setPeriod: (per) => { closeDrawer(); state.period = per; state.focusIdx = PERIODS[per].series.length - 1; renderAll(); },
-    switchView,
+    setPeriod: per => {
+      closeDrawer(false);
+      state.period = per;
+      state.focusIdx = PERIODS[per].series.length - 1;
+      renderAll();
+    },
+    switchView: setView,
     syncApisNow,
-    openChannel: (id) => { state.drawerChannelId = id; renderDrawer(); },
-    closeDrawer
+    openChannel: id => {
+      const tr = document.querySelector(`[data-ch-id="${id}"]`);
+      openDrawer(id, tr && tr.querySelector(".ch-link"));
+    },
+    closeDrawer: () => closeDrawer(true)
   };
 
   renderAll();
