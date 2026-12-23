@@ -29,7 +29,7 @@
 <meta name="geo.region" content="RU-NIZ">
 <meta name="geo.placename" content="Нижний Новгород">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#eff1f4">
+<meta name="theme-color" content="#f8f8fa">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -38,7 +38,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Автоматизация бизнеса и ИИ","description":"Онлайн-запись, CRM, Telegram-боты, парсеры данных, документы и внедрение ИИ для сервисного бизнеса и стройки.","url":"https://ai-deryabin.ru/","provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"}},"areaServed":"Россия","serviceType":["Онлайн-запись","Telegram-бот","CRM","ИИ-секретарь","Автоматизация бизнеса","Парсинг данных","Аудит сайта"],"offers":[{"@type":"Offer","name":"Комплект Старт","price":"55000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Бизнес","price":"90000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Под ключ","price":"130000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"}]}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
-<link rel="preload" as="image" fetchpriority="high" href="/assets/shots-02/nyrecord-768.webp?v=4" imagesrcset="/assets/shots-02/nyrecord-480.webp?v=4 480w, /assets/shots-02/nyrecord-768.webp?v=4 768w, /assets/shots-02/nyrecord.webp?v=4 1280w" imagesizes="(max-width: 700px) 72vw, 368px">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
 <style>
 /* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
  * inline guard layer: focus ring, horizontal containment, press states
@@ -49,6 +49,7 @@ a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261223a">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <style>
 /* Recommended package + portrait framing */
@@ -249,80 +250,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 document.documentElement.classList.add("fin-js");
 </script>
 
-<style>
-#tasks {
-  padding-top: 32px;
-}
-.fin-hero-cta .fin-contact-btn {
-  white-space: nowrap;
-}
-.fin-tasks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.fin-task {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 44px;
-  padding: 20px;
-  color: var(--ink);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  text-decoration: none;
-  transition: border-color .16s var(--ease), background-color .16s var(--ease);
-}
-.fin-task:hover {
-  background: var(--paper);
-  border-color: var(--accent);
-}
-.fin-task:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.fin-task-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-ink);
-}
-.fin-task h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 16px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-.fin-task p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.fin-task-go {
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-.fin-tasks-all {
-  margin: 16px 0 0;
-  font-size: 14px;
-}
-@media (max-width: 900px) {
-  .fin-tasks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 620px) {
-  .fin-tasks-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Для каких ниш подходит автоматизация?","acceptedAnswer":{"@type":"Answer","text":"Сервисный бизнес: барбершопы и салоны красоты, автосервисы и шиномонтаж, фотостудии, стоматологии и клиники, учебные центры и частные преподаватели. Производство и снабжение: сметы, КС-2/КС-3, прайс-листы поставщиков, сверки и отчёты. Для каждого направления есть рабочее демо: онлайн-запись, парсеры данных, КС-2/КС-3, смета в Excel и технический аудит."}},{"@type":"Question","name":"Что входит в полный цикл?","acceptedAnswer":{"@type":"Answer","text":"Аудит процессов и данных → бесплатное демо одного сценария → договор и внедрение (интерфейс для клиента, админ-панель, CRM, ИИ-агенты, секретари и поддержка клиентов, интеграции) → обучение команды → договор на обслуживание с SLA. Можно начать с одного модуля и добавлять остальные позже: все работают с одной базой."}},{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7-10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2-3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3-4 недели. По отдельности: ИИ-ассистент в Telegram: от 15 000 ₽, промо-страница: от 20 000 ₽ за 3-5 дней, парсинг: от 8 000 ₽, ИИ-секретарь и агенты: от 35 000 ₽. Внедрение ИИ: пилот от 70 000 ₽. Обслуживание по договору: от 3 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"С чего начать?","acceptedAnswer":{"@type":"Answer","text":"С бесплатного аудита процесса и демо одного сценария. Если нужны онлайн-запись и заявки без потерь: берите «Старт». Если нужны история клиентов, напоминания и отчёты: «Бизнес». Если нужны ИИ-секретарь, агенты и интеграции: «Под ключ». Узкую задачу (парсинг, смета, КС-2/КС-3, ИИ-секретарь) можно взять отдельным модулем и расширить позже."}},{"@type":"Question","name":"Чьи права на код?","acceptedAnswer":{"@type":"Answer","text":"При заказе под ключ исходный код передаётся вам вместе с результатом; детали прав фиксируем в договоре. Правки после сдачи: 14 дней бесплатно, дальше обслуживание по договору или смета."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50%, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}},{"@type":"Question","name":"Чем внедрение ИИ отличается от ИИ-секретаря?","acceptedAnswer":{"@type":"Answer","text":"ИИ-секретарь и агент поддержки отвечают клиентам по открытому прайсу и правилам. Внедрение ИИ в процесс работает с внутренними данными компании: документами, базой клиентов, перепиской. Поэтому там только локальные модели, база знаний с источниками, права доступа и журнал запросов. Начинаем с аудита одного процесса, стоимость фиксируем в договоре."}},{"@type":"Question","name":"Можно начать с одного направления?","acceptedAnswer":{"@type":"Answer","text":"Да. Онлайн-запись, ИИ-секретарь, агент поддержки, парсеры или КС-2/КС-3 работают отдельно и расширяются до полной связки с CRM и обслуживанием по договору."}}]}</script>
+<link rel="stylesheet" href="/assets/design/home-glass.css?v=20261223a">
 </head>
 <body>
 
@@ -416,212 +345,335 @@ document.documentElement.classList.add("fin-js");
 <div class="wf-sheet">
   <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
-<section class="fin-hero" aria-labelledby="fin-title">
-  <div class="fin-hero-bg" aria-hidden="true">
-    <div class="fin-motion">
-      <svg class="fin-gear g1" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
-      <svg class="fin-gear g2" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
-      <svg class="fin-gear g3" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
-      <span class="fin-sheen"></span>
-      <span class="fin-mote" style="--mx:18%;--my:64%;--mdx:26px;--mdy:-16px;--mdur:23s;--mdelay:-4s"></span>
-      <span class="fin-mote" style="--mx:72%;--my:22%;--mdx:-22px;--mdy:20px;--mdur:31s;--mdelay:-11s"></span>
-      <span class="fin-mote" style="--mx:84%;--my:71%;--mdx:-30px;--mdy:-24px;--mdur:27s;--mdelay:-2s"></span>
-      <span class="fin-mote" style="--mx:34%;--my:30%;--mdx:18px;--mdy:26px;--mdur:35s;--mdelay:-17s"></span>
-      <span class="fin-mote" style="--mx:56%;--my:82%;--mdx:-16px;--mdy:-20px;--mdur:29s;--mdelay:-8s"></span>
-      <span class="fin-mote" style="--mx:9%;--my:26%;--mdx:24px;--mdy:14px;--mdur:33s;--mdelay:-13s"></span>
-    </div>
-    <svg class="fin-guides" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-      <path d="M-30 720 640 -40" vector-effect="non-scaling-stroke"/>
-      <path d="M1470 680 880 -40" vector-effect="non-scaling-stroke"/>
-      <path d="M1000 920 1180 560 H1340" vector-effect="non-scaling-stroke"/>
-      <path d="M1180 560 l-6 -10 m6 10 -10 6" vector-effect="non-scaling-stroke"/>
-      <circle cx="1180" cy="560" r="3.5" vector-effect="non-scaling-stroke"/>
-      <path d="M140 800 H430" vector-effect="non-scaling-stroke"/>
-      <circle cx="430" cy="800" r="3.5" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <span class="fin-dim d3">М 1:10</span>
-  </div>
+<section class="fin-hero hg-hero" aria-labelledby="fin-title">
   <div class="fin-hero-living" aria-hidden="true"></div>
+  <svg class="hg-hero-arc" viewBox="0 0 900 520" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hg-arc-grad" x1="60" y1="470" x2="860" y2="110" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#df5500" stop-opacity="0"/>
+        <stop offset=".35" stop-color="#df5500" stop-opacity=".8"/>
+        <stop offset=".72" stop-color="#ff9700" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#ffb24d" stop-opacity=".12"/>
+      </linearGradient>
+    </defs>
+    <path d="M60 470 C 250 260, 520 96, 860 110" stroke="url(#hg-arc-grad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M150 504 C 340 328, 580 206, 836 196" stroke="rgba(33,52,84,.08)" stroke-width="1" stroke-linecap="round"/>
+  </svg>
 
-  <div class="fin-wrap fin-hero-in">
+  <div class="fin-wrap fin-hero-in hg-hero-in">
+    <p class="hg-intro"><span class="hg-intro-dot" aria-hidden="true"></span>ИИ-автоматизация · демо до оплаты</p>
     <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
+    <p class="hg-sub">Аудит процессов и данных, бесплатное демо до оплаты и внедрение под ключ: интерфейс для клиента, CRM, ИИ-агенты и обслуживание.</p>
+    <div class="hg-hero-actions">
+      <a class="hg-btn hg-btn--primary" href="/app/?start=audit">Аудит за 60 секунд <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="hg-btn hg-btn--glass" href="#tasks">Выбрать задачу</a>
+    </div>
+    <ul class="hg-hero-notes" aria-label="Условия старта">
+      <li>Демо до оплаты</li>
+      <li>Без регистрации</li>
+      <li>Ответ в Telegram</li>
+    </ul>
+  </div>
+</section>
 
-    <p class="fin-sub">
-      <span>Аудит процессов и данных</span><i>//</i>
-      <span>Демо до оплаты</span><i>//</i>
-      <span>Интерфейс, CRM, ИИ-агенты и обслуживание</span>
-    </p>
-    <p class="fin-hero-cta"><a class="fin-contact-btn" href="#tasks">Выбрать задачу и открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+<section class="hg-carousel-sec" id="tasks" aria-labelledby="tasks-title">
+  <div class="hg-wrap">
+    <div class="hg-sec-head">
+      <p class="hg-intro"><span class="hg-intro-dot" aria-hidden="true"></span>01 · Выберите задачу</p>
+      <h2 class="hg-sec-title" id="tasks-title">Восемь сценариев: откройте и проверьте сами</h2>
+      <p class="hg-sec-lead">Каждая карточка: один продукт и одно действие. Демо работают на тестовых данных: без регистрации и оплаты.</p>
+    </div>
 
-    <div class="fin-carousel" data-carousel data-start="3" role="region" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
-      <h2 class="sr-only">Работы, демо и инструменты</h2>
+    <div class="hg-carousel" data-hg-carousel role="region" aria-roledescription="карусель" aria-label="Восемь продуктов и демо: выберите задачу">
+      <div class="hg-viewport" data-hg-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками влево и вправо, свайпом или кнопками-тиками">
+        <ul class="hg-track" data-hg-track>
 
-      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками, мышью или свайпом">
-        <ul class="fin-track" data-track>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 8: Арсенал">
-            <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
-              <div class="fin-bar"><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
-              <div class="fin-shot"><img src="/assets/shots-02/arsenal-main-v2.webp?v=1" srcset="/assets/shots-02/arsenal-main-v2-480.webp 480w, /assets/shots-02/arsenal-main-v2-768.webp 768w, /assets/shots-02/arsenal-main-v2.webp?v=1 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Арсенал: главная страница — подбор материала по отрасли" width="1280" height="800" loading="lazy" decoding="async"><img class="fin-shot-pip" src="/assets/shots-02/arsenal-catalog-v2.webp" srcset="/assets/shots-02/arsenal-catalog-v2-480.webp 480w, /assets/shots-02/arsenal-catalog-v2.webp 768w" sizes="184px" alt="Арсенал: каталог продукции" width="768" height="480" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Арсенал</h3>
-                <p>Корпоративный портал: каталог, подбор по отрасли и заявки для поставщика химии.</p>
-                <span class="fin-go">Смотреть кейс <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <li class="hg-slide" id="slide-01" data-hg-slide="0" role="group" aria-roledescription="слайд" aria-label="1 из 8: Аудит ссылки за 60 секунд">
+            <article class="hg-card hg-card--audit">
+              <div class="hg-stage hg-stage--audit">
+                <div class="hg-audit" data-hg-audit>
+                  <label class="hg-audit-cap" for="hg-audit-url">Ссылка на сайт или канал</label>
+                  <div class="hg-audit-row">
+                    <input class="hg-audit-input" id="hg-audit-url" data-hg-audit-input type="text" inputmode="url" autocomplete="url" placeholder="example.ru" aria-describedby="hg-audit-hint">
+                    <button class="hg-audit-btn" type="button" data-hg-audit-run aria-controls="hg-report-01" aria-expanded="false">Показать отчёт</button>
+                  </div>
+                  <p class="hg-audit-hint" id="hg-audit-hint" data-hg-audit-hint>2 клика: вставьте ссылку и нажмите «Показать отчёт».</p>
+                  <div class="hg-report" id="hg-report-01" data-hg-report hidden aria-live="polite">
+                    <div class="hg-report-head">
+                      <span class="hg-report-score" aria-hidden="true">B</span>
+                      <div><b data-hg-audit-domain>example.ru</b><span>Демо-отчёт / 12 блоков / 60 секунд</span></div>
+                    </div>
+                    <ul class="hg-report-list">
+                      <li><i aria-hidden="true"></i>Скорость загрузки 3,1 с, цель до 1,8 с</li>
+                      <li><i aria-hidden="true"></i>На первом экране нет формы заявки</li>
+                      <li><i aria-hidden="true"></i>Не настроены цели и уведомления в Telegram</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Блог">
-            <a class="fin-card" href="/blog/">
-              <div class="fin-bar"><b>04 статьи</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/blog.webp" srcset="/assets/shots-02/blog-480.webp 480w, /assets/shots-02/blog-768.webp 768w, /assets/shots-02/blog.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Статьи" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Блог</h3>
-                <p>Автоматизация, ИИ и разборы на рабочих примерах.</p>
-                <span class="fin-go">Читать <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 8: Приложение КС-2 / КС-3">
-            <article class="fin-card">
-              <div class="fin-bar"><b class="fin-live2">Обновлено</b></div>
-              <a class="fin-shot-link" href="/demo/ks/" aria-label="Приложение КС-2 / КС-3: личный кабинет, смета и акты">
-                <div class="fin-shot"><img src="/assets/shots-02/ks-hero.webp?v=3" srcset="/assets/shots-02/ks-hero-480.webp?v=3 480w, /assets/shots-02/ks-hero-768.webp?v=3 768w, /assets/shots-02/ks-hero.webp?v=3 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="КС-2 / КС-3: смета, акты и документы проекта в личном кабинете" width="1280" height="800" loading="lazy" decoding="async"></div>
-              </a>
-              <div class="fin-body">
-                <h3>КС-2 / КС-3</h3>
-                <p>Загрузил смету и акты, получил готовый комплект по образцам заказчика: проверка, печать A4, всё локально. 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
-                <p class="fin-go-row"><a class="fin-go" href="/tools/ks23/">Подробнее о приложении <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-              </div>
-            </article>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 8: Онлайн-запись">
-            <a class="fin-card" href="/demo/ny-record/">
-              <div class="fin-bar"><b>Демо</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/nyrecord.webp?v=4" srcset="/assets/shots-02/nyrecord-480.webp?v=4 480w, /assets/shots-02/nyrecord-768.webp?v=4 768w, /assets/shots-02/nyrecord.webp?v=4 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Демо онлайн-записи: 5 ниш с выбором услуги и времени" width="1280" height="800" loading="eager" decoding="async" fetchpriority="high"></div>
-              <div class="fin-body">
-                <h3>Онлайн-запись</h3>
-                <p>Демо для 5 ниш: клиент выбирает услугу и время, заявка уходит администратору.</p>
-                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 8: Парсеры данных">
-            <a class="fin-card" href="/tools/parser/">
-              <div class="fin-bar"><b>Парсеры</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/parser.webp?v=5" srcset="/assets/shots-02/parser-480.webp?v=5 480w, /assets/shots-02/parser-768.webp?v=5 768w, /assets/shots-02/parser.webp?v=5 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Парсеры данных: 5 ниш, таблица с фильтрами и CSV" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Парсеры данных</h3>
-                <p>5 ниш: маркетплейсы, тендеры, прайсы, контакты, отзывы. Поиск, фильтры и CSV.</p>
-                <span class="fin-go">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 8: Arbarea Mobile">
-            <a class="fin-card" href="/portfolio/#arbarea">
-              <div class="fin-bar"><b>PWA</b></div>
-              <div class="fin-shot"><img src="/assets/case-arbarea.webp?v=1" srcset="/assets/case-arbarea-480.webp 480w, /assets/case-arbarea-768.webp 768w, /assets/case-arbarea.webp?v=1 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Arbarea Mobile</h3>
-                <p>Каталог, оплата в Т-Банк, доставка на карте и ИИ-консультант.</p>
-                <span class="fin-go">Смотреть кейс <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит">
-            <article class="fin-card">
-              <div class="fin-bar"><b>Аудит</b></div>
-              <a class="fin-shot-link" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener" aria-label="Аудит: открыть сервис проверки">
-                <div class="fin-shot"><img src="/assets/shots-02/audit-live.webp?v=4" srcset="/assets/shots-02/audit-live-480.webp?v=4 480w, /assets/shots-02/audit-live-768.webp?v=4 768w, /assets/shots-02/audit-live.webp?v=4 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Аудит сайта: отчёт с 12 проверками" width="1280" height="800" loading="lazy" decoding="async"></div>
-              </a>
-              <div class="fin-body">
-                <h3>Аудит ссылки за 60 сек</h3>
-                <p>Сайт, Telegram-канал или бот: оценка, главные дыры и план из 3 шагов. Демо бесплатно, полный ZIP-отчёт: 500 ₽.</p>
-                <p class="fin-go-row"><a class="fin-go" href="/app/?start=audit">Проверить ссылку <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">01</span><span class="hg-kind">Аудит · 60 секунд</span></div>
+                <h3 class="hg-title">Аудит ссылки за 60 секунд</h3>
+                <p class="hg-desc">Вставьте ссылку на сайт или Telegram-канал: оценка, главные находки и план из трёх шагов. Демо-отчёт бесплатно.</p>
+                <p class="hg-feature">Оценка A-F, 3 находки, полный отчёт 500 ₽</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/app/?start=audit">Проверить ссылку <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                  <span class="hg-hint">2 клика до отчёта</span>
+                </div>
               </div>
             </article>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 8: Внедрение ИИ в бизнес-процессы">
-            <a class="fin-card" href="/ai/">
-              <div class="fin-bar"><b>Локально</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/ai.webp" srcset="/assets/shots-02/ai-480.webp 480w, /assets/shots-02/ai-768.webp 768w, /assets/shots-02/ai.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Внедрение ИИ" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Локальный ИИ</h3>
-                <p>Локальные модели на вашем сервере. Решение за человеком.</p>
-                <span class="fin-go">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <li class="hg-slide" id="slide-02" data-hg-slide="1" role="group" aria-roledescription="слайд" aria-label="2 из 8: Пульт заявок">
+            <article class="hg-card hg-card--orders">
+              <div class="hg-stage hg-stage--orders">
+                <div class="hg-orders">
+                  <div class="hg-orders-top">
+                    <span class="hg-live"><i aria-hidden="true"></i>Живой экран</span>
+                    <span class="hg-orders-count">8 заявок → 1 очередь</span>
+                  </div>
+                  <div class="hg-orders-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+                  <div class="hg-orders-panel">
+                    <div class="hg-order">
+                      <span class="hg-order-av" aria-hidden="true">А</span>
+                      <span class="hg-order-main"><b>Анна, сайт</b><span>монтаж кровли · 2 мин назад</span></span>
+                      <span class="hg-order-status">Новая</span>
+                    </div>
+                    <div class="hg-order">
+                      <span class="hg-order-av" aria-hidden="true">И</span>
+                      <span class="hg-order-main"><b>Игорь, Telegram</b><span>смета на ремонт · 9 мин назад</span></span>
+                      <span class="hg-order-status">В работе</span>
+                    </div>
+                    <div class="hg-order" data-hg-state="done">
+                      <span class="hg-order-av" aria-hidden="true">М</span>
+                      <span class="hg-order-main"><b>Мария, сайт</b><span>замер потолка · 14 мин назад</span></span>
+                      <span class="hg-order-status">Готово</span>
+                    </div>
+                  </div>
+                  <div class="hg-orders-queuebar" aria-hidden="true"><i></i></div>
+                </div>
               </div>
-            </a>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">02</span><span class="hg-kind">Прототип 01 · заявки</span></div>
+                <h3 class="hg-title">Пульт заявок: одна очередь</h3>
+                <p class="hg-desc">Заявки из сайта, Telegram и звонков собираются в одну очередь: статусы, ответственный, черновик ответа и контроль сроков.</p>
+                <p class="hg-feature">8 заявок → 1 очередь · ответ в срок</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/showcase/01-orders-hub/">Открыть прототип <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-03" data-hg-slide="2" role="group" aria-roledescription="слайд" aria-label="3 из 8: Онлайн-запись и ИИ-секретарь">
+            <article class="hg-card hg-card--booking">
+              <div class="hg-stage hg-stage--booking">
+                <div class="hg-chat">
+                  <div class="hg-chat-head">
+                    <span class="hg-chat-av" aria-hidden="true">ИИ</span>
+                    <span class="hg-chat-who"><b>ИИ-секретарь</b><span>онлайн · отвечает сразу</span></span>
+                  </div>
+                  <div class="hg-chat-log">
+                    <p class="hg-bubble"><span>Клиент</span>Хочу записаться на стрижку в субботу</p>
+                    <p class="hg-bubble hg-bubble--ai"><span>ИИ-секретарь</span>Есть окно в 14:30 и в 17:00, какое удобнее?</p>
+                    <p class="hg-bubble hg-bubble--ok"><span>Подтверждение</span>Суббота, 14:30, слот занят, напоминание отправлено</p>
+                  </div>
+                  <div class="hg-chat-progress" aria-hidden="true"><i></i></div>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">03</span><span class="hg-kind">Прототип 04 · запись</span></div>
+                <h3 class="hg-title">Онлайн-запись и ИИ-секретарь</h3>
+                <p class="hg-desc">Клиент пишет в чат или выбирает слот сам: секретарь предлагает свободное время, подтверждает запись и шлёт напоминание.</p>
+                <p class="hg-feature">Клиент → слот → подтверждение · без звонков</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/showcase/04-service-booking-ai/">Записаться в демо <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-04" data-hg-slide="3" role="group" aria-roledescription="слайд" aria-label="4 из 8: КС-2 и КС-3 из сметы">
+            <article class="hg-card hg-card--ks">
+              <div class="hg-stage hg-stage--ks">
+                <div class="hg-ks">
+                  <div class="hg-ks-before">
+                    <span class="hg-ks-cap">Смета</span>
+                    <div class="hg-ks-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <span class="hg-ks-sum">1 245 000 ₽</span>
+                  </div>
+                  <div class="hg-ks-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                  <div class="hg-ks-after">
+                    <span class="hg-ks-cap">Комплект</span>
+                    <div class="hg-ks-docs"><span>КС-2</span><span>КС-3</span><span>А4</span></div>
+                    <span class="hg-ks-ok">Готово к печати</span>
+                  </div>
+                  <div class="hg-ks-tariff"><b>1 490 ₽/мес</b><span>7 дней бесплатно</span></div>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">04</span><span class="hg-kind">КС-2 / КС-3 · смета</span></div>
+                <h3 class="hg-title">КС-2 / КС-3 из сметы</h3>
+                <p class="hg-desc">Загрузите смету и получите готовый комплект актов и форм по образцам заказчика: проверка, печать A4, всё локально.</p>
+                <p class="hg-feature">Смета → комплект, 7 дней бесплатно, 1 490 ₽/мес</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/tools/ks23/">Попробовать 7 дней <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-05" data-hg-slide="4" role="group" aria-roledescription="слайд" aria-label="5 из 8: Инженерная витрина B2B">
+            <article class="hg-card hg-card--pilot">
+              <div class="hg-stage hg-stage--pilot">
+                <div class="hg-pilot" data-hg-pilot>
+                  <div class="hg-pilot-row">
+                    <span class="hg-pilot-step" id="hg-pilot-niche">Ниша</span>
+                    <div class="hg-pilot-opts" role="group" aria-labelledby="hg-pilot-niche">
+                      <button class="hg-opt is-on" type="button" data-hg-niche data-hg-price="90" data-hg-term="3 недели" aria-pressed="true">Стройка</button>
+                      <button class="hg-opt" type="button" data-hg-niche data-hg-price="120" data-hg-term="4 недели" aria-pressed="false">Производство</button>
+                      <button class="hg-opt" type="button" data-hg-niche data-hg-price="70" data-hg-term="2 недели" aria-pressed="false">Сервис</button>
+                    </div>
+                  </div>
+                  <div class="hg-pilot-row">
+                    <span class="hg-pilot-step" id="hg-pilot-modules">Модули</span>
+                    <div class="hg-pilot-opts" role="group" aria-labelledby="hg-pilot-modules">
+                      <button class="hg-opt is-on" type="button" data-hg-module data-hg-price="15" aria-pressed="true">Витрина</button>
+                      <button class="hg-opt" type="button" data-hg-module data-hg-price="25" aria-pressed="false">Калькулятор</button>
+                      <button class="hg-opt" type="button" data-hg-module data-hg-price="20" aria-pressed="false">Заявки</button>
+                    </div>
+                  </div>
+                  <div class="hg-pilot-result">
+                    <div class="hg-pilot-res"><span>Срок</span><b data-hg-pilot-term>3 недели</b></div>
+                    <div class="hg-pilot-res hg-pilot-res--price"><span>Ориентир</span><b data-hg-pilot-price>от 105 000 ₽</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">05</span><span class="hg-kind">Прототип 02 · витрина B2B</span></div>
+                <h3 class="hg-title">Инженерная витрина B2B</h3>
+                <p class="hg-desc">Направления, кейсы и конструктор пилота: выберите нишу и модули: срок и ориентир бюджета пересчитаются сразу.</p>
+                <p class="hg-feature">Ниша → модули → срок → цена · демо-расчёт</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/showcase/02-engineering-vitrine/">Собрать пилот <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-06" data-hg-slide="5" role="group" aria-roledescription="слайд" aria-label="6 из 8: Пульт директора KPI">
+            <article class="hg-card hg-card--kpi">
+              <div class="hg-stage hg-stage--kpi">
+                <div class="hg-kpi" data-hg-kpi>
+                  <div class="hg-kpi-top">
+                    <div class="hg-kpi-val"><span>Выручка · демо-данные</span><b data-hg-kpi-val>4,82 млн ₽</b></div>
+                    <div class="hg-kpi-seg" role="group" aria-label="Период графика">
+                      <button type="button" data-hg-period="7" aria-pressed="false">7 дней</button>
+                      <button type="button" class="is-on" data-hg-period="30" aria-pressed="true">30 дней</button>
+                      <button type="button" data-hg-period="90" aria-pressed="false">90 дней</button>
+                    </div>
+                  </div>
+                  <svg class="hg-kpi-chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path class="hg-kpi-grid" d="M0 30 H320 M0 60 H320 M0 90 H320"/>
+                    <path class="hg-kpi-area" data-hg-kpi-area d="M0 84 C15 84 30 80 45 78 C60 76 75 66 90 66 C105 66 120 74 135 72 C150 70 165 56 180 56 C195 56 210 62 225 60 C240 58 255 44 270 42 C285 40 305 40 320 38 L320 112 L0 112 Z"/>
+                    <path class="hg-kpi-line" data-hg-kpi-line d="M0 84 C15 84 30 80 45 78 C60 76 75 66 90 66 C105 66 120 74 135 72 C150 70 165 56 180 56 C195 56 210 62 225 60 C240 58 255 44 270 42 C285 40 305 40 320 38"/>
+                    <circle class="hg-kpi-dot" cx="316" cy="38" r="3"/>
+                  </svg>
+                  <p class="hg-kpi-brief"><span>ИИ-брифинг · демо-данные</span><span class="hg-kpi-brief-txt" data-hg-kpi-brief>За 30 дней маржа канала «сайт» выросла на 6 п.п.; Telegram даёт 18% заявок.</span></p>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">06</span><span class="hg-kind">Прототип 05 · KPI</span></div>
+                <h3 class="hg-title">Пульт директора: KPI</h3>
+                <p class="hg-desc">Выручка, маржа и каналы на одном экране: переключайте 7, 30 и 90 дней: график, цифры и ИИ-брифинг обновятся.</p>
+                <p class="hg-feature">Живой график 7/30/90 · ИИ-брифинг</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/showcase/05-executive-kpi-dashboard/">Открыть пульт <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-07" data-hg-slide="6" role="group" aria-roledescription="слайд" aria-label="7 из 8: Парсеры и смета">
+            <article class="hg-card hg-card--parse">
+              <div class="hg-stage hg-stage--parse">
+                <div class="hg-parse" data-hg-parse>
+                  <div class="hg-parse-top">
+                    <div class="hg-parse-filters" role="group" aria-label="Фильтр таблицы">
+                      <button type="button" class="is-on" data-hg-filter="all" aria-pressed="true">Все</button>
+                      <button type="button" data-hg-filter="tender" aria-pressed="false">Тендеры</button>
+                      <button type="button" data-hg-filter="price" aria-pressed="false">Прайсы</button>
+                    </div>
+                    <button type="button" class="hg-csv" data-hg-csv aria-label="Выгрузить видимые строки в CSV">CSV · <span data-hg-csv-n>6</span></button>
+                  </div>
+                  <div class="hg-parse-table" role="table" aria-label="Пример выгрузки парсера">
+                    <div class="hg-parse-tr hg-parse-th" role="row"><span role="columnheader">Источник</span><span role="columnheader">Тип</span><span role="columnheader">Цена</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="tender"><span role="cell">Тендер №4412</span><span role="cell">Тендер</span><span role="cell">2,4 млн ₽</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="tender"><span role="cell">Тендер №4408</span><span role="cell">Тендер</span><span role="cell">1,8 млн ₽</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="price"><span role="cell">Прайс «ХимТорг»</span><span role="cell">Прайс</span><span role="cell">18 400 ₽</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="price"><span role="cell">Прайс «СтройБаза»</span><span role="cell">Прайс</span><span role="cell">12 900 ₽</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="tender"><span role="cell">Тендер №4401</span><span role="cell">Тендер</span><span role="cell">3,1 млн ₽</span></div>
+                    <div class="hg-parse-tr" role="row" data-hg-row="price"><span role="cell">Прайс «Метизы»</span><span role="cell">Прайс</span><span role="cell">7 600 ₽</span></div>
+                  </div>
+                  <p class="hg-parse-status" data-hg-parse-status aria-live="polite">Показано 6 из 6 строк · фильтр по типу</p>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">07</span><span class="hg-kind">Парсеры · смета</span></div>
+                <h3 class="hg-title">Парсеры и смета</h3>
+                <p class="hg-desc">Сбор прайсов, тендеров и смет в одну таблицу: фильтр по типу, проверка источника и выгрузка в CSV в один клик.</p>
+                <p class="hg-feature">Таблица с фильтром → CSV · источник в каждой строке</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/tools/parser/">Открыть пример <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="hg-slide" id="slide-08" data-hg-slide="7" role="group" aria-roledescription="слайд" aria-label="8 из 8: Портфолио-кейс Арсенал">
+            <article class="hg-card hg-card--case">
+              <div class="hg-stage hg-stage--case">
+                <div class="hg-case">
+                  <figure class="hg-case-frame">
+                    <img src="/assets/shots-02/arsenal-main-v2.webp" srcset="/assets/shots-02/arsenal-main-v2-480.webp 480w, /assets/shots-02/arsenal-main-v2-768.webp 768w, /assets/shots-02/arsenal-main-v2.webp 1280w" sizes="(max-width: 760px) 86vw, 520px" alt="Арсенал: главная страница корпоративного портала — подбор материала по отрасли" width="1280" height="800" loading="lazy" decoding="async">
+                  </figure>
+                  <div class="hg-case-info"><span>Продакшн</span><b>arsenalcom.ru</b><span>каталог, подбор по отрасли, заявки</span></div>
+                </div>
+              </div>
+              <div class="hg-body">
+                <div class="hg-topline"><span class="hg-num">08</span><span class="hg-kind">Портфолио · кейс</span></div>
+                <h3 class="hg-title">Портфолио-кейс «Арсенал»</h3>
+                <p class="hg-desc">Корпоративный портал для поставщика промышленной химии: каталог, подбор материала по отрасли и заявки. Работает в продакшене.</p>
+                <p class="hg-feature">Реальный запуск · arsenalcom.ru</p>
+                <div class="hg-actions">
+                  <a class="hg-go" href="/portfolio/">Смотреть кейс <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </article>
           </li>
 
         </ul>
       </div>
 
-      <div class="fin-ctrl">
-        <div class="fin-arrows">
-          <button class="fin-arrow" type="button" data-prev aria-label="Предыдущая работа"><svg aria-hidden="true"><use href="#i-arrow" style="transform:rotate(180deg);transform-origin:12px 12px"/></svg></button>
-          <span class="fin-count" data-count aria-live="polite">01 / 08</span>
-          <button class="fin-arrow" type="button" data-next aria-label="Следующая работа"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <div class="hg-ctrl">
+        <div class="hg-arrows">
+          <button class="hg-arrow hg-arrow--prev" type="button" data-hg-prev aria-label="Предыдущий слайд"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <span class="hg-count" data-hg-count aria-live="polite">01 / 08</span>
+          <button class="hg-arrow" type="button" data-hg-next aria-label="Следующий слайд"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <button class="hg-arrow hg-pause" type="button" data-hg-autoplay aria-pressed="false" aria-label="Включить автопрокрутку" title="Включить автопрокрутку"><svg data-ic="play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><svg data-ic="pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></button>
         </div>
-        <div class="fin-ticks" data-ticks role="group" aria-label="Выбор слайда"></div>
+        <div class="hg-ticks" role="group" aria-label="Выбор слайда">
+          <button class="hg-tick" type="button" data-hg-tick="0" aria-label="Слайд 1: Аудит ссылки за 60 секунд" aria-current="true">01</button>
+          <button class="hg-tick" type="button" data-hg-tick="1" aria-label="Слайд 2: Пульт заявок" aria-current="false">02</button>
+          <button class="hg-tick" type="button" data-hg-tick="2" aria-label="Слайд 3: Онлайн-запись и ИИ-секретарь" aria-current="false">03</button>
+          <button class="hg-tick" type="button" data-hg-tick="3" aria-label="Слайд 4: КС-2 / КС-3 из сметы" aria-current="false">04</button>
+          <button class="hg-tick" type="button" data-hg-tick="4" aria-label="Слайд 5: Инженерная витрина B2B" aria-current="false">05</button>
+          <button class="hg-tick" type="button" data-hg-tick="5" aria-label="Слайд 6: Пульт директора KPI" aria-current="false">06</button>
+          <button class="hg-tick" type="button" data-hg-tick="6" aria-label="Слайд 7: Парсеры и смета" aria-current="false">07</button>
+          <button class="hg-tick" type="button" data-hg-tick="7" aria-label="Слайд 8: Портфолио-кейс Арсенал" aria-current="false">08</button>
+        </div>
       </div>
-
-      <div class="fin-sheetline" aria-hidden="true">
-        <span>Лист 01 / Главная</span>
-        <span>56.3269° N / 44.0959° E</span>
-        <span>Нижний Новгород</span>
-      </div>
     </div>
-  </div>
-</section>
-
-
-<section class="fin-sec" id="tasks" aria-labelledby="tasks-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="tasks-title">Выберите задачу: живой прототип откроется сразу</h2>
-      <span class="fin-sec-num">Задачи / 6 прототипов</span>
-      <p class="fin-sec-lead">Нажмите на свою задачу и пройдите рабочий сценарий целиком на демо-данных: без регистрации и без оплаты. Все шесть прототипов собраны в одной витрине.</p>
-    </div>
-    <div class="fin-tasks-grid">
-      <a class="fin-task" href="/showcase/04-service-booking-ai/">
-        <h3>Онлайн-запись и ИИ-секретарь</h3>
-        <p>Расписание, чат с клиентом, подтверждение записи и журнал без потерянных заявок.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-      <a class="fin-task" href="/showcase/01-orders-hub/">
-        <h3>Заявки, фильтры и канбан</h3>
-        <p>Очередь заявок из разных каналов, статусы, карточка заявки и черновик ответа.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-      <a class="fin-task" href="/showcase/03-stroyka-ks-panel/">
-        <h3>Сверка сметы и КС-2/КС-3</h3>
-        <p>Расхождения по объёмам и ценам, исправления, протокол, выгрузка CSV и печать A4.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-      <a class="fin-task" href="/showcase/06-procurement-panel/">
-        <h3>Сверка КП и выбор поставщика</h3>
-        <p>Заявка из 1С, три КП, отличия комплектации, решение снабженца и выгрузка сводки.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-      <a class="fin-task" href="/showcase/05-executive-kpi-dashboard/">
-        <h3>Пульт директора: KPI и API</h3>
-        <p>Выручка, маржа, юнит-экономика каналов, синхронизация API и сводка в Telegram.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-      <a class="fin-task" href="/showcase/02-engineering-vitrine/">
-        <h3>Инженерная витрина и пилот</h3>
-        <p>Направления, кейсы с экранами решений и конструктор пилота с бюджетом и брифом.</p>
-        <span class="fin-task-go">Открыть демо</span>
-      </a>
-    </div>
-    <p class="fin-tasks-all"><a class="fin-go" href="/showcase/">Все прототипы на одной странице <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -646,14 +698,14 @@ document.documentElement.classList.add("fin-js");
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-site"/></svg></span></div>
         <h3>Интерфейс для клиента</h3>
         <p>Клиент сам выбирает услугу, дату и время: в веб-интерфейсе, мобильной версии или Telegram. Слоты, код брони, подтверждение, напоминания, предоплата против неявок и защита от двойной записи.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> рабочий интерфейс на вашем домене и инструкцию. <a href="/demo/ny-record/">Открыть демо записи</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> рабочий интерфейс на вашем домене и инструкцию.</p>
       </article>
 
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span></div>
         <h3>Админ-панель</h3>
         <p>Расписание, статусы записей, услуги и цены, смены сотрудников. Права доступа по ролям: администратор видит своё, владелец видит всё.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/demo/ny-record/">Демо записи с админкой</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий.</p>
       </article>
 
       <article class="fin-svc">
@@ -1040,7 +1092,7 @@ document.documentElement.classList.add("fin-js");
       </details>
       <details>
         <summary>Что входит в полный цикл?</summary>
-        <p>Аудит процессов и данных → бесплатное демо одного сценария → договор и внедрение (интерфейс для клиента, админ-панель, CRM, ИИ-агенты, секретари и поддержка клиентов, интеграции) → обучение команды → договор на обслуживание с SLA. Можно начать с одного модуля и добавлять остальные позже: все работают с одной базой.</p>
+        <p>Аудит процессов и данных → бесплатное демо одного сценария → договор и внедрение (интерфейс для клиента, админ-панель, <strong>CRM</strong>, ИИ-агенты, секретари и поддержка клиентов, интеграции) → обучение команды → договор на обслуживание с SLA. Можно начать с одного модуля и добавлять остальные позже: все работают с одной базой.</p>
       </details>
       <details>
         <summary>Что такое аудит и демо до оплаты?</summary>
@@ -1145,17 +1197,18 @@ document.documentElement.classList.add("fin-js");
 
 <noscript>
   <style>
-   .fin-viewport{height:auto!important;perspective:none!important}
-   .fin-track{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:16px!important}
-   .fin-slide{position:static!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important}
-   .fin-card{height:100%!important}
-   .fin-ctrl{display:none!important}
+   .hg-viewport{overflow:visible!important}
+   .hg-track{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:16px!important;transform:none!important}
+   .hg-slide{flex:none!important;width:auto!important;padding:0!important}
+   .hg-card{height:100%!important}
+   .hg-ctrl{display:none!important}
   </style>
 </noscript>
 
 <script src="/assets/design/title-build.js?v=20261215b" defer></script>
 <script src="/assets/design/final.js?v=20261216b" defer></script>
 <script src="/assets/design/reviews.js?v=3" defer></script>
+<script src="/assets/design/home-glass.js?v=20261223a" defer></script>
 <script src="/assets/agent/agent.js?v=20261223a" defer></script>
 <script>
 (function(){
