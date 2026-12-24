@@ -322,6 +322,92 @@
   color: var(--agw-ok);
 }
 
+/* ── Сфера бизнеса: редактируемый чип ──────────────────────────────────── */
+
+.agw-sector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--agw-pad-x) var(--sp-3);
+  border-bottom: 1px solid var(--agw-line);
+  background: var(--agw-surface);
+}
+
+.agw-sector-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 4px 6px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--agw-line-2);
+  border-radius: 999px;
+  background: var(--agw-soft);
+  color: var(--agw-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.agw-sector-chip:hover {
+  border-color: var(--agw-accent);
+  color: var(--agw-accent-deep);
+}
+
+.agw-sector-tag {
+  color: var(--agw-ink-2);
+  font-weight: 500;
+}
+
+.agw-sector-val {
+  color: var(--agw-accent-deep);
+  overflow-wrap: anywhere;
+}
+
+.agw-sector-edit {
+  color: var(--agw-accent-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--agw-line-2);
+  text-underline-offset: 2px;
+}
+
+.agw-sector-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.agw-sector-opt {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--agw-line-2);
+  border-radius: 999px;
+  background: var(--agw-surface);
+  color: var(--agw-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.agw-sector-opt:hover {
+  border-color: var(--agw-accent);
+  background: var(--agw-soft);
+  color: var(--agw-accent-deep);
+}
+
+.agw-sector-opt.is-active {
+  border-color: var(--agw-accent);
+  background: var(--agw-accent);
+  color: var(--agw-on-accent);
+}
+
 /* ── Тело и виды ─────────────────────────────────────────────────────────── */
 
 .agw-body {
@@ -514,6 +600,10 @@
   grid-template-columns: var(--agw-face-s) minmax(0, 1fr);
   column-gap: var(--sp-3);
   align-items: start;
+}
+
+.agw-msg--agent.agw-msg--noface {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .agw-msg-face {
@@ -709,7 +799,7 @@
 }
 
 .agw-notice {
-  margin-top: var(--sp-2);
+  min-width: 0;
   padding: var(--sp-3);
   border: 1px solid var(--agw-danger);
   border-radius: var(--r);
@@ -717,6 +807,50 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--agw-ink);
+  overflow-wrap: anywhere;
+}
+
+.agw-notice-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.agw-notice-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.agw-notice-actions .agw-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.agw-notice-btn:disabled,
+.agw-notice-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.agw-fallback {
+  display: inline-block;
+  margin: var(--sp-2) 0 0;
+  padding: 2px 10px;
+  border: 1px solid var(--agw-line-2);
+  border-radius: 999px;
+  background: var(--agw-surface);
+  font-family: var(--ff);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--agw-ink-2);
 }
 
 /* ── Поле ввода и подвал ────────────────────────────────────────────────── */
