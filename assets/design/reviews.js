@@ -98,7 +98,7 @@
       document.body.appendChild(link);
       link.click();
       link.remove();
-      setStatus("Telegram открыт: прикрепите фото или видео к сообщению.");
+      setStatus("Открыт черновик в Telegram: проверьте текст, прикрепите фото или видео и отправьте сами.");
     });
   }
 
@@ -216,6 +216,8 @@
         img.alt = "Фото проекта" + (clean(item.project) ? ": " + clean(item.project) : "");
         img.loading = "lazy";
         img.decoding = "async";
+        img.width = 480;
+        img.height = 640;
         link.appendChild(img);
         media.appendChild(link);
       });

@@ -2,6 +2,11 @@
   "use strict";
   const config = document.currentScript;
   const query = new URLSearchParams(location.search);
+  const packages = new Map([
+    ["start", "Старт"],
+    ["business", "Бизнес"],
+    ["turnkey", "Под ключ"]
+  ]);
   const products = new Map([
     ["01-orders-hub", "Собрать заявки из разных каналов в одном окне"],
     ["02-engineering-vitrine", "Подобрать состав и срок пилота для компании"],
@@ -114,6 +119,12 @@
     else if (slug) description.value = slug.replace(/[\u0000-\u001f]/g," ").slice(0,180);
     const source = field("source").value;
     if (products.has(slug)) field("source").value = source + "?task=" + slug;
+    const pkgSlug = (query.get("package") || "").toLowerCase();
+    const pkgField = field("package");
+    if (pkgField && packages.has(pkgSlug)) {
+      pkgField.value = pkgSlug;
+      if (!products.has(slug)) field("source").value = source + "?package=" + pkgSlug;
+    }
     campaign.forEach((value,key) => {
       const input = document.createElement("input");
       input.type = "hidden"; input.name = key; input.value = value;
@@ -145,14 +156,21 @@
       if (!form.reportValidity() || !field("consent").checked) return;
       busy = true;
       const label = form.dataset.label;
+      const currentPkg = pkgField ? pkgField.value : "";
+      const pkgLabel = packages.get(currentPkg) || "";
+      const descriptionText = description.value.trim();
+      const taskText = pkgLabel ? "Комплект «" + pkgLabel + "». " + descriptionText : descriptionText;
       const payload = {
+        agent:"main",
         name:field("name").value.trim(), contact:field("contact").value.trim(),
-        task:description.value.trim(), url:field("url").value.trim(),
-        source:field("source").value, utm:Object.fromEntries(campaign), consent:true
+        task:taskText, url:field("url").value.trim(),
+        source:field("source").value, page:location.pathname + location.hash,
+        package:pkgLabel || undefined,
+        utm:Object.fromEntries(campaign), consent:true,
+        hp:field("hp") ? field("hp").value : ""
       };
       submit.disabled = true;
       form.setAttribute("aria-busy","true");
-      fallback.hidden = true;
       output.removeAttribute("data-error");
       output.textContent = "Отправляю заявку…";
       track("lead_submit",label);
@@ -172,7 +190,6 @@
       } catch {
         output.setAttribute("data-error","");
         output.textContent = "Не удалось подтвердить отправку. Проверьте соединение или напишите Вячеславу в Telegram.";
-        fallback.hidden = false;
         track("lead_error",label);
       } finally {
         clearTimeout(timer);
@@ -202,14 +219,14 @@
         await new Promise((resolve,reject) => {
           const css = document.createElement("link");
           css.rel = "stylesheet";
-          css.href = "/assets/agent/agent.css?v=20261223b";
+          css.href = "/assets/agent/agent.css?v=20261224a";
           css.onload = resolve;
           css.onerror = reject;
           document.head.append(css);
         });
         await new Promise((resolve,reject) => {
           const script = document.createElement("script");
-          script.src = "/assets/agent/agent.js?v=20261223b";
+          script.src = "/assets/agent/agent.js?v=20261224a";
           script.onload = resolve;
           script.onerror = reject;
           document.head.append(script);
@@ -273,7 +290,7 @@
       root.classList.toggle("sn-clear",blocking);
     };
     const schedule = () => {if (!frame) frame = requestAnimationFrame(update);};
-    const targets = "main a,main button,main input,main textarea,main select,main summary,.sn-foot a,.sn-lead label,.sn-lead button,.sn-lead input,.sn-lead textarea,.sn-lead a";
+    const targets = "main a,main button,main input,main textarea,main select,main summary,.sn-foot a,.sn-lead label,.sn-lead button,.sn-lead input,.sn-lead textarea,.sn-lead select,.sn-lead a,#sn-result,#sn-fallback";
     for (const control of document.querySelectorAll(targets)) observer.observe(control);
     const refresh = new MutationObserver(records => {
       for (const record of records) {
@@ -285,7 +302,7 @@
       }
       schedule();
     });
-    refresh.observe(document.body,{childList:true,subtree:true});
+    refresh.observe(document.body,{childList:true,subtree:true,characterData:true});
     addEventListener("scroll",schedule,{passive:true});
     addEventListener("resize",schedule,{passive:true});
     const resize = new ResizeObserver(schedule);
@@ -305,6 +322,7 @@
     lead();
     prepareLinks();
     lazyAgent();
+    protectControls(document.querySelector(".agw.sn-deferred"));
     if (document.readyState === "complete") protectControls();
     else window.addEventListener("load",() => protectControls(),{once:true});
   }

@@ -404,12 +404,12 @@ setTimeout(function () {
         { name: "Камуфляж седины", meta: "40 мин · тонирование", price: "1 800 ₽" }
       ],
       slots: [
-        { day: "Сегодня", time: "18:00" },
-        { day: "Завтра", time: "12:30" },
-        { day: "Завтра", time: "15:00", taken: true },
-        { day: "Пн", time: "10:00" },
-        { day: "Ср", time: "14:30" },
-        { day: "Пт", time: "11:00" }
+        { inDays: 0, time: "18:00" },
+        { inDays: 1, time: "12:30" },
+        { inDays: 1, time: "15:00", taken: true },
+        { inDays: 2, time: "10:00" },
+        { inDays: 3, time: "14:30" },
+        { inDays: 5, time: "11:00" }
       ]
     },
     auto: {
@@ -423,12 +423,12 @@ setTimeout(function () {
         { name: "Компьютерная диагностика", meta: "40 мин · сканер", price: "1 500 ₽" }
       ],
       slots: [
-        { day: "Сегодня", time: "16:00" },
-        { day: "Завтра", time: "09:00" },
-        { day: "Завтра", time: "13:00", taken: true },
-        { day: "Вт", time: "11:00" },
-        { day: "Чт", time: "15:00" },
-        { day: "Сб", time: "10:00" }
+        { inDays: 0, time: "16:00" },
+        { inDays: 1, time: "09:00" },
+        { inDays: 1, time: "13:00", taken: true },
+        { inDays: 2, time: "11:00" },
+        { inDays: 3, time: "15:00" },
+        { inDays: 5, time: "10:00" }
       ]
     },
     photo: {
@@ -442,12 +442,12 @@ setTimeout(function () {
         { name: "Контент-съёмка для бренда", meta: "2 часа · 30 кадров", price: "8 000 ₽" }
       ],
       slots: [
-        { day: "Сегодня", time: "17:00" },
-        { day: "Завтра", time: "11:00" },
-        { day: "Завтра", time: "14:00", taken: true },
-        { day: "Ср", time: "10:30" },
-        { day: "Пт", time: "16:00" },
-        { day: "Вс", time: "12:00" }
+        { inDays: 0, time: "17:00" },
+        { inDays: 1, time: "11:00" },
+        { inDays: 1, time: "14:00", taken: true },
+        { inDays: 2, time: "10:30" },
+        { inDays: 4, time: "16:00" },
+        { inDays: 6, time: "12:00" }
       ]
     },
     dental: {
@@ -461,12 +461,12 @@ setTimeout(function () {
         { name: "Лечение кариеса", meta: "90 мин · анестезия", price: "7 500 ₽" }
       ],
       slots: [
-        { day: "Сегодня", time: "19:00" },
-        { day: "Завтра", time: "10:00" },
-        { day: "Завтра", time: "16:30", taken: true },
-        { day: "Вт", time: "09:30" },
-        { day: "Чт", time: "12:00" },
-        { day: "Сб", time: "11:00" }
+        { inDays: 0, time: "19:00" },
+        { inDays: 1, time: "10:00" },
+        { inDays: 1, time: "16:30", taken: true },
+        { inDays: 2, time: "09:30" },
+        { inDays: 3, time: "12:00" },
+        { inDays: 5, time: "11:00" }
       ]
     },
     tutor: {
@@ -480,20 +480,20 @@ setTimeout(function () {
         { name: "Подготовка к ОГЭ", meta: "60 мин · индивидуально", price: "2 200 ₽" }
       ],
       slots: [
-        { day: "Сегодня", time: "18:30" },
-        { day: "Завтра", time: "15:00" },
-        { day: "Завтра", time: "17:00", taken: true },
-        { day: "Пн", time: "16:00" },
-        { day: "Ср", time: "18:00" },
-        { day: "Сб", time: "12:00" }
+        { inDays: 0, time: "18:30" },
+        { inDays: 1, time: "15:00" },
+        { inDays: 1, time: "17:00", taken: true },
+        { inDays: 2, time: "16:00" },
+        { inDays: 3, time: "18:00" },
+        { inDays: 5, time: "12:00" }
       ]
     }
   };
 
   var $ = function (id) { return document.getElementById(id); };
   var tabs = [].slice.call(document.querySelectorAll(".ob-tab"));
-  var STORAGE_KEY = "ob-demo-booked-v1";
-  var state = { niche: "barber", service: 0, slot: null, booked: false };
+  var STORAGE_KEY = "ob-demo-booked-v2";
+  var state = { niche: "barber", service: 0, slot: null, booked: false, list: [] };
   var occupancy = loadOccupancy();
 
   function loadOccupancy() {
@@ -510,9 +510,42 @@ setTimeout(function () {
     try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(occupancy)); } catch (e) {}
   }
 
-  function bookedOf(nicheId, index) {
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmtDate(d) { return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1); }
+  function dateKey(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function slotKey(d, time) { return dateKey(d) + "T" + time; }
+
+  function parseTime(value) {
+    var parts = String(value || "00:00").split(":");
+    return { h: Number(parts[0]) || 0, m: Number(parts[1]) || 0 };
+  }
+
+  function buildSchedule(nicheId) {
+    var data = NICHES[nicheId];
+    if (!data) return [];
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var items = [];
+    data.slots.forEach(function (base) {
+      var t = parseTime(base.time);
+      var date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Number(base.inDays || 0), t.h, t.m, 0, 0);
+      if (date.getTime() <= now.getTime()) return;
+      items.push({
+        key: slotKey(date, pad2(t.h) + ":" + pad2(t.m)),
+        date: date,
+        time: pad2(t.h) + ":" + pad2(t.m),
+        taken: !!base.taken,
+        capacity: base.capacity,
+        master: base.master
+      });
+    });
+    items.sort(function (a, b) { return a.date.getTime() - b.date.getTime(); });
+    return items;
+  }
+
+  function bookedOf(nicheId, key) {
     var map = occupancy[nicheId];
-    var n = map ? Number(map[String(index)]) : 0;
+    var n = map ? Number(map[String(key)]) : 0;
     return isFinite(n) && n > 0 ? Math.floor(n) : 0;
   }
 
@@ -521,15 +554,13 @@ setTimeout(function () {
     return isFinite(c) && c >= 1 ? Math.floor(c) : 1;
   }
 
-  function remainingOf(nicheId, slot, index) {
+  function remainingOf(nicheId, slot) {
     if (slot.taken) return 0;
-    return Math.max(0, capacityOf(slot) - bookedOf(nicheId, index));
+    return Math.max(0, capacityOf(slot) - bookedOf(nicheId, slot.key));
   }
 
   function freeCount(nicheId) {
-    var data = NICHES[nicheId];
-    if (!data) return 0;
-    return data.slots.filter(function (slot, i) { return remainingOf(nicheId, slot, i) > 0; }).length;
+    return buildSchedule(nicheId).filter(function (slot) { return remainingOf(nicheId, slot) > 0; }).length;
   }
 
   function freeLabel(n) {
@@ -545,32 +576,25 @@ setTimeout(function () {
     $("ob-badge").textContent = freeLabel(freeCount(state.niche));
   }
 
-  var WEEKDAY = { "Вс": 0, "Пн": 1, "Вт": 2, "Ср": 3, "Чт": 4, "Пт": 5, "Сб": 6 };
-
-  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-  function fmtDate(d) { return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1); }
-
-  function dayLabel(day) {
+  var WEEKDAY = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  function dayLabel(date) {
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    if (day === "Сегодня") return "Сегодня " + fmtDate(today);
-    if (day === "Завтра") {
-      var tomorrow = new Date(today);
-      tomorrow.setDate(today.getDate() + 1);
-      return "Завтра " + fmtDate(tomorrow);
+    var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    var sameYear = date.getFullYear() !== today.getFullYear();
+    var label = fmtDate(date) + (sameYear ? "." + date.getFullYear() : "");
+    if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth() && date.getDate() === today.getDate()) {
+      return "Сегодня " + label;
     }
-    if (Object.prototype.hasOwnProperty.call(WEEKDAY, day)) {
-      var diff = (WEEKDAY[day] - today.getDay() + 7) % 7;
-      if (diff === 0) diff = 7;
-      var d = new Date(today);
-      d.setDate(today.getDate() + diff);
-      return day + " " + fmtDate(d);
+    if (date.getFullYear() === tomorrow.getFullYear() && date.getMonth() === tomorrow.getMonth() && date.getDate() === tomorrow.getDate()) {
+      return "Завтра " + label;
     }
-    return day;
+    return WEEKDAY[date.getDay()] + " " + label;
   }
 
-  function slotNote(nicheId, slot, index, remaining) {
-    var parts = [dayLabel(slot.day)];
+  function slotNote(nicheId, slot) {
+    var remaining = remainingOf(nicheId, slot);
+    var parts = [dayLabel(slot.date)];
     if (slot.master) parts.push(slot.master);
     var cap = capacityOf(slot);
     if (remaining <= 0) parts.push("занято");
@@ -581,7 +605,7 @@ setTimeout(function () {
   function renderNiche(id) {
     var data = NICHES[id];
     if (!data) return;
-    state = { niche: id, service: 0, slot: null, booked: false };
+    state = { niche: id, service: 0, slot: null, booked: false, list: [] };
     tabs.forEach(function (tab) {
       var on = tab.getAttribute("data-niche") === id;
       tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -622,24 +646,34 @@ setTimeout(function () {
   }
 
   function renderSlots() {
-    var data = NICHES[state.niche];
+    var list = buildSchedule(state.niche);
+    state.list = list;
     var box = $("ob-slots");
     box.innerHTML = "";
-    data.slots.forEach(function (slot, i) {
-      var remaining = remainingOf(state.niche, slot, i);
+    if (!list.length) {
+      var empty = document.createElement("p");
+      empty.className = "ob-hint";
+      empty.textContent = "Свободных окон на ближайшие дни нет. Нажмите «Сбросить демо».";
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (slot) {
+      var remaining = remainingOf(state.niche, slot);
       var occupied = remaining <= 0;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ob-slot";
       btn.disabled = occupied;
       if (occupied) btn.setAttribute("aria-disabled", "true");
-      btn.setAttribute("aria-pressed", state.slot === i ? "true" : "false");
+      btn.setAttribute("aria-pressed", state.slot === slot.key ? "true" : "false");
+      btn.dataset.date = dateKey(slot.date);
+      btn.dataset.time = slot.time;
       btn.innerHTML = "<b></b><small></small>";
       btn.querySelector("b").textContent = slot.time;
-      btn.querySelector("small").textContent = slotNote(state.niche, slot, i, remaining);
+      btn.querySelector("small").textContent = slotNote(state.niche, slot);
       btn.addEventListener("click", function () {
         if (occupied) return;
-        state.slot = i;
+        state.slot = slot.key;
         hideConfirm();
         renderSlots();
       });
@@ -679,9 +713,19 @@ setTimeout(function () {
         : "<b>Выберите услугу и свободное время.</b>";
       return;
     }
-    var index = state.slot;
-    var slot = data.slots[index];
-    var remaining = remainingOf(state.niche, slot, index);
+    var slot = null;
+    for (var i = 0; i < state.list.length; i++) {
+      if (state.list[i].key === state.slot) { slot = state.list[i]; break; }
+    }
+    if (!slot) {
+      state.slot = null;
+      renderSlots();
+      updateBadge();
+      box.hidden = false;
+      box.innerHTML = "<b>Это время уже прошло. Выберите другое окно.</b>";
+      return;
+    }
+    var remaining = remainingOf(state.niche, slot);
     if (remaining <= 0) {
       state.slot = null;
       renderSlots();
@@ -694,11 +738,11 @@ setTimeout(function () {
     var cap = capacityOf(slot);
     var left = remaining - 1;
     if (!occupancy[state.niche]) occupancy[state.niche] = {};
-    occupancy[state.niche][String(index)] = bookedOf(state.niche, index) + 1;
+    occupancy[state.niche][slot.key] = bookedOf(state.niche, slot.key) + 1;
     saveOccupancy();
     var code = randomCode(data.prefix);
     var html = "Запись подтверждена:<br><b></b> · <b></b><br>Услуга: <b></b>";
-    var values = [dayLabel(slot.day) + " · " + slot.time, data.kicker.split(" · ")[0], svc.name + " · " + svc.price];
+    var values = [dayLabel(slot.date) + " · " + slot.time, data.kicker.split(" · ")[0], svc.name + " · " + svc.price];
     if (slot.master) {
       html += "<br>Мастер: <b></b>";
       values.push(slot.master);

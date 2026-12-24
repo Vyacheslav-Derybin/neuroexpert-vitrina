@@ -528,6 +528,37 @@ body { overflow-x: clip; margin: 0; }
     lastCaseIndex: 0
   };
 
+  const STATE_KEY = "ev-demo-state-v1";
+  function saveState() {
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        niche: state.niche, checks: state.checks, briefMode: state.briefMode,
+        topic: state.topic, industry: state.industry, applied: state.applied, calcClock: state.calcClock
+      }));
+    } catch (e) {}
+  }
+  function restoreState() {
+    try {
+      const raw = sessionStorage.getItem(STATE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !NICHES[data.niche]) return;
+      const checks = defaultChecks();
+      Object.keys(NICHES).forEach((key) => {
+        NICHES[key].modules.forEach((m) => {
+          if (data.checks && data.checks[key] && typeof data.checks[key][m.id] === "boolean") checks[key][m.id] = data.checks[key][m.id];
+        });
+      });
+      state.niche = data.niche;
+      state.checks = checks;
+      if (data.briefMode === "constructor" || data.briefMode === "topic") state.briefMode = data.briefMode;
+      if (typeof data.topic === "string" && data.topic) state.topic = data.topic;
+      if (typeof data.industry === "string") state.industry = data.industry.slice(0, 200);
+      if (data.applied && typeof data.applied === "object") state.applied = data.applied;
+      if (typeof data.calcClock === "number" && isFinite(data.calcClock)) state.calcClock = Math.abs(Math.floor(data.calcClock)) % 1440;
+    } catch (e) {}
+  }
+
   let toastTimer = null;
   let copyTimer = null;
   let flashTimer = null;
@@ -644,6 +675,7 @@ body { overflow-x: clip; margin: 0; }
     renderFlow(calc);
     renderModules(calc);
     renderSummary();
+    saveState();
   }
 
   function selectNiche(key, focusChip) {
@@ -707,6 +739,7 @@ body { overflow-x: clip; margin: 0; }
       const active = state.briefMode === "topic" && chip.getAttribute("data-brief-topic") === state.topic;
       chip.setAttribute("aria-pressed", String(active));
     });
+    saveState();
   }
 
   async function copyText(text) {
@@ -822,6 +855,7 @@ body { overflow-x: clip; margin: 0; }
   }
 
   function resetDemo(keepAi) {
+    try { sessionStorage.removeItem(STATE_KEY); } catch (e) {}
     state.niche = "service";
     state.checks = defaultChecks();
     state.briefMode = "topic";
@@ -1142,6 +1176,8 @@ body { overflow-x: clip; margin: 0; }
     });
   });
 
+  restoreState();
+  if (typeof state.industry === "string" && state.industry) briefIndustry.value = state.industry;
   renderCases();
   renderAll();
   renderBrief();

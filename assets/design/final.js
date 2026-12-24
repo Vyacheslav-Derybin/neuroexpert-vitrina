@@ -54,7 +54,7 @@
     };
     burger.addEventListener("click", () => setMenu(mnav.hidden));
     mnav.addEventListener("click", (e) => {
-      if (e.target.closest("a")) setMenu(false);
+      if (e.target.closest("a, button")) setMenu(false);
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !mnav.hidden) {
@@ -133,6 +133,35 @@
       // Непрерывный ход: 8 карточек за 56 секунд. Скорость в градусах/мс.
       const speed = STEP_DEG / 7000;
       const links = slides.map(slide => slide.querySelector('a'));
+      const loadSlideImages = (slide) => {
+        if (!slide) return;
+        slide.querySelectorAll("img[data-src], img[data-srcset]").forEach((img) => {
+          if (img.dataset.srcset) {
+            img.srcset = img.dataset.srcset;
+            img.removeAttribute("data-srcset");
+          }
+          if (img.dataset.src) {
+            img.src = img.dataset.src;
+            img.removeAttribute("data-src");
+          }
+        });
+      };
+      const hydrateNeighborhood = (center, immediate) => {
+        if (!n) return;
+        const run = () => {
+          const indexes = [center, (center - 1 + n) % n, (center + 1) % n];
+          indexes.forEach((i) => {
+            const slide = slides[i];
+            if (!slide) return;
+            const primary = slide.querySelector(".fin-shot img");
+            if (primary) primary.fetchPriority = i === center ? "high" : "low";
+            loadSlideImages(slide);
+          });
+        };
+        if (immediate) run();
+        else if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 1400 });
+        else setTimeout(run, 320);
+      };
       const concealed = new Array(n);
       const lastOpacity = new Array(n);
       const lastZ = new Array(n);
@@ -238,7 +267,10 @@
           }
         });
 
-        front = activeIdx;
+        if (front !== activeIdx) {
+          front = activeIdx;
+          hydrateNeighborhood(activeIdx, false);
+        }
         if (activeIdx !== index) {
           index = activeIdx;
           syncIndicators();
@@ -525,6 +557,7 @@
           if (first) {
             first = false;
             applyTrack(spin);
+            hydrateNeighborhood(index, true);
             viewport.classList.add("is-in");
             spinStart();
           }
@@ -623,6 +656,36 @@
     const msg = "Здравствуйте, Вячеслав! Пишу по задаче с ai-deryabin.ru" + (window.location.pathname || "/");
     a.href += (a.href.indexOf("?") === -1 ? "?" : "&") + "text=" + encodeURIComponent(msg);
   });
+
+  /* ── Пауза фоновых анимаций вне экрана и в фоновой вкладке ── */
+  const hero = document.querySelector(".fin-hero");
+  if (hero) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        const en = entries[entries.length - 1];
+        if (en) hero.classList.toggle("is-paused", !en.isIntersecting);
+      }, { threshold: 0 }).observe(hero);
+    }
+    const syncHidden = () => document.documentElement.classList.toggle("is-page-hidden", document.hidden);
+    document.addEventListener("visibilitychange", syncHidden);
+    syncHidden();
+  }
+
+  /* ── Прямой переход к якорю открывает свёрнутый конструктор или форму отзыва ── */
+  const openHashDetails = () => {
+    const hash = location.hash;
+    if (hash === "#contacts" || hash === "#brief-fold") {
+      const fold = document.querySelector("[data-brief-fold]");
+      if (fold) fold.open = true;
+    }
+    if (hash === "#review-form") {
+      const form = document.querySelector("#review-form");
+      const fold = form && form.closest("details");
+      if (fold) fold.open = true;
+    }
+  };
+  openHashDetails();
+  window.addEventListener("hashchange", openHashDetails);
 
   /* ── Живые блоки: spotlight за курсором, мягкий tilt с инерцией, reveal ── */
 

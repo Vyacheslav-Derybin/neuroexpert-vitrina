@@ -49,8 +49,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <link rel="stylesheet" href="/assets/design/contacts.css?v=20261217a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Контакты","item":"https://ai-deryabin.ru/contacts/"}]}</script>
-<link rel="stylesheet" href="/assets/design/site-nav.css">
-<script defer src="/assets/design/site-nav.js"></script>
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<script defer src="/assets/design/site-nav.js?v=20261224a"></script>
 </head>
 <body>
 
@@ -77,6 +77,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
 <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
 <a href="/contacts/" data-event="cta_click" data-label="Контакты" aria-current="page">Контакты</a>
+<a href="#lead" data-agw-open="main" data-event="cta_click" data-label="Чат с агентом">Чат с агентом</a>
  </nav>
  <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
  </div>
@@ -102,15 +103,17 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
  <input type="hidden" name="source" value="/contacts/">
  <input type="hidden" name="task" value="">
  <label class="sn-hp" aria-hidden="true">Не заполняйте<input name="hp" tabindex="-1" autocomplete="off"></label>
- <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
- <label>Telegram, телефон или почта<input name="contact" required minlength="3" maxlength="160" placeholder="@username"></label>
- <label class="sn-span">Задача<textarea name="description" rows="3" required minlength="3" maxlength="1500" placeholder="Что вы хотите изменить в работе?"></textarea></label>
+ <label>Telegram, телефон или почта<input name="contact" required minlength="3" maxlength="160" placeholder="@username, телефон или почта" autocomplete="tel"></label>
+ <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться"></label>
+ <label class="sn-span">Задача<textarea name="description" rows="3" required minlength="3" maxlength="1500" aria-describedby="sn-task-hint" placeholder="Что вы хотите автоматизировать?"></textarea></label>
+ <p class="sn-hint sn-span" id="sn-task-hint">Например, хочу собирать заявки с сайта и из Telegram в одном окне</p>
+ <label class="sn-span">Комплект (необязательно)<select name="package" id="sn-package" autocomplete="off"><option value="">Не выбран</option><option value="start">Старт</option><option value="business">Бизнес</option><option value="turnkey">Под ключ</option></select></label>
  <label class="sn-span">Ссылка на сайт (необязательно)<input type="url" name="url" placeholder="https://" maxlength="1000" autocomplete="url"></label>
  <label class="sn-span sn-consent"><input type="checkbox" required name="consent"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
  <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button></div>
  </form>
  <p id="sn-result" role="status" tabindex="-1" aria-live="polite"></p>
- <div id="sn-fallback" hidden><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать в Telegram" target="_blank" rel="noopener">Написать в Telegram</a></div>
+ <div id="sn-fallback" class="sn-fallback"><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать Вячеславу в Telegram" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a></div>
 </section>
 <section class="fin-sec" id="channels">
   <div class="fin-wrap">

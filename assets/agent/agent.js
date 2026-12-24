@@ -266,6 +266,7 @@
   var compactHits = [];
   var compactMedia = [];
   var compactFallbackQueued = false;
+  var scheduleAvoid = null;
 
   function launchLabel(p) {
     return state.agent === "main" ? "Открыть чат с агентом Вячеслава" : "Открыть чат: " + p.launchName;
@@ -347,6 +348,45 @@
       compactFallback();
     }
     syncCompact();
+  }
+
+  function setupAvoid() {
+    if (!ui.root || !ui.launch) return;
+    var frame = 0;
+    var update = function () {
+      frame = 0;
+      if (!ui.root.isConnected) return;
+      if (state.open) {
+        ui.root.classList.remove("is-avoid");
+        return;
+      }
+      var rect = ui.launch.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var controls = document.querySelectorAll("[data-pause],[data-prev],[data-next],.fin-tick,.fin-ctrl button,.fin-ctrl a");
+      var avoid = false;
+      for (var i = 0; i < controls.length; i++) {
+        var r = controls[i].getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.right > rect.left - 4 && r.left < rect.right + 4 && r.bottom > rect.top - 4 && r.top < rect.bottom + 4) {
+          avoid = true;
+          break;
+        }
+      }
+      ui.root.classList.toggle("is-avoid", avoid);
+    };
+    scheduleAvoid = function () {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", scheduleAvoid, { passive: true });
+    window.addEventListener("resize", scheduleAvoid);
+    window.addEventListener("orientationchange", scheduleAvoid);
+    document.addEventListener("visibilitychange", scheduleAvoid);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleAvoid).catch(function () {});
+    if (window.ResizeObserver) new ResizeObserver(scheduleAvoid).observe(document.body);
+    if (window.MutationObserver) new MutationObserver(scheduleAvoid).observe(document.body, { childList: true, subtree: true });
+    scheduleAvoid();
+    setTimeout(scheduleAvoid, 300);
+    setTimeout(scheduleAvoid, 1200);
   }
 
   function profile() {
@@ -524,6 +564,7 @@
     applyProfile();
     showView("home");
     setupCompact();
+    setupAvoid();
   }
 
   function applyProfile() {
@@ -589,6 +630,7 @@
     state.lastFocus = document.activeElement;
     state.open = true;
     ui.root.dataset.state = "open";
+    ui.root.classList.remove("is-avoid");
     ui.launch.hidden = true;
     ui.launch.setAttribute("aria-expanded", "true");
     ui.panel.hidden = false;
@@ -607,13 +649,10 @@
     ui.panel.hidden = true;
     ui.launch.hidden = false;
     ui.launch.setAttribute("aria-expanded", "false");
-    if (state.lastFocus && typeof state.lastFocus.focus === "function") {
-      try {
-        state.lastFocus.focus({ preventScroll: true });
-      } catch (_) {
-        state.lastFocus.focus();
-      }
-    } else {
+    if (scheduleAvoid) scheduleAvoid();
+    try {
+      ui.launch.focus({ preventScroll: true });
+    } catch (_) {
       ui.launch.focus();
     }
   }
