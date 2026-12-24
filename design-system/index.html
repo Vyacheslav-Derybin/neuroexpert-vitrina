@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f5f8">
+<meta name="robots" content="noindex,nofollow">
+<title>Дизайн-система Дерябина — компоненты и образцы</title>
+<meta name="description" content="Служебная страница образцов дизайн-системы витрины: токены, компоненты, состояния и асинхронные сценарии.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
+<script defer src="/assets/design/dy-behavior.js"></script>
+</head>
+<body class="dy-doc">
+<a class="dy-skip" href="#main">Перейти к содержанию</a>
+
+<svg class="dy-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="dy-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="dy-i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="dy-i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="dy-i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="dy-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  <symbol id="dy-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="dy-i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="dy-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="dy-i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="dy-i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="dy-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="dy-i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="dy-i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></symbol>
+  <symbol id="dy-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="dy-i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="dy-i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="dy-i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="dy-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header class="dy-header">
+  <div class="dy-container dy-header__inner">
+    <a class="dy-brand" href="#tokens"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+    <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="dy-doc-nav" aria-expanded="false" aria-label="Открыть меню" data-dy-nav-toggle>
+      <svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg>
+    </button>
+    <nav class="dy-nav" id="dy-doc-nav" aria-label="Разделы страницы">
+      <a class="dy-nav__link" href="#tokens">Токены</a>
+      <a class="dy-nav__link" href="#buttons">Кнопки</a>
+      <a class="dy-nav__link" href="#forms">Формы</a>
+      <a class="dy-nav__link" href="#cards">Карточки</a>
+      <a class="dy-nav__link" href="#async">Состояния</a>
+      <a class="dy-nav__link" href="#dialog">Диалог</a>
+      <a class="dy-btn dy-nav__action" href="#next-step">Обсудить задачу</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="dy-container dy-doc-main">
+
+  <header class="dy-stack dy-stack--lg">
+    <p class="dy-eyebrow">Служебная страница · noindex</p>
+    <h1 class="dy-h1">Дизайн-система: компоненты и состояния</h1>
+    <p class="dy-lead">Образцы для раздела 04 ТЗ: токены, типографика, кнопки, формы, карточки, таблицы, диалог, аккордеон и асинхронные состояния. Страница закрыта от индексации и не входит в меню и карту сайта.</p>
+    <div class="dy-cluster">
+      <span class="dy-tag dy-tag--amber">Manrope</span>
+      <span class="dy-tag">Контейнер 1248 px</span>
+      <span class="dy-tag">Шаг 4 px</span>
+      <span class="dy-tag">Кнопки и поля от 44 px</span>
+      <span class="dy-tag">Тайминги 160 / 240 / 650 ms</span>
+    </div>
+  </header>
+
+  <!-- ТОКЕНЫ -->
+  <section class="dy-doc-section" id="tokens" aria-labelledby="tokens-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">01 · Токены</p>
+        <h2 class="dy-h2" id="tokens-title">Цвет, шрифт, ритм</h2>
+        <p class="dy-lead">Все значения — в <code class="dy-code">assets/design/deryabin.tokens.css</code>. Компоненты используют только переменные.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Цвет</h3>
+        <div class="dy-grid dy-grid--auto" style="grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))">
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#f3f5f8"></span><span class="dy-swatch__name">Фон</span><span class="dy-swatch__value">#F3F5F8</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ffffff"></span><span class="dy-swatch__name">Поверхность</span><span class="dy-swatch__value">#FFFFFF</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#f9f8f6"></span><span class="dy-swatch__name">Керамика</span><span class="dy-swatch__value">#F9F8F6</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#14171c"></span><span class="dy-swatch__name">Заголовок</span><span class="dy-swatch__value">#14171C</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#3e4855"></span><span class="dy-swatch__name">Текст</span><span class="dy-swatch__value">#3E4855</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#566270"></span><span class="dy-swatch__name">Метаданные</span><span class="dy-swatch__value">#566270</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#17191e"></span><span class="dy-swatch__name">Действие</span><span class="dy-swatch__value">#17191E</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#313842"></span><span class="dy-swatch__name">Наведение</span><span class="dy-swatch__value">#313842</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#0a0c10"></span><span class="dy-swatch__name">Нажатие</span><span class="dy-swatch__value">#0A0C10</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ff7408"></span><span class="dy-swatch__name">Акцент</span><span class="dy-swatch__value">#FF7408</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#a63e00"></span><span class="dy-swatch__name">Акцент текстом</span><span class="dy-swatch__value">#A63E00</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#fff3e7"></span><span class="dy-swatch__name">Акцент фоном</span><span class="dy-swatch__value">#FFF3E7</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#284b9f"></span><span class="dy-swatch__name">Синий заголовка</span><span class="dy-swatch__value">#284B9F</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#204fa3"></span><span class="dy-swatch__name">Ссылки</span><span class="dy-swatch__value">#204FA3</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#164fc8"></span><span class="dy-swatch__name">Фокус</span><span class="dy-swatch__value">#164FC8</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#10623d"></span><span class="dy-swatch__name">Успех</span><span class="dy-swatch__value">#10623D</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ac2432"></span><span class="dy-swatch__name">Ошибка</span><span class="dy-swatch__value">#AC2432</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#758190"></span><span class="dy-swatch__name">Граница поля</span><span class="dy-swatch__value">#758190</span></div>
+        </div>
+        <p class="dy-meta">Контраст проверен программно: текст на фоне и поверхностях — от 5,69:1, крупный текст и границы — от 3,96:1, белый текст на кнопке — 17,58:1.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Типографика · Manrope</h3>
+        <div class="dy-type-row"><p class="dy-h1" style="font-size:2.5rem">Заголовок H1</p><span class="dy-type-row__meta">H1 · 32–72 px · интерлиньяж 1.12</span></div>
+        <div class="dy-type-row"><p class="dy-h2">Заголовок H2</p><span class="dy-type-row__meta">H2 · 26–46 px · 1.12</span></div>
+        <div class="dy-type-row"><p class="dy-h3">Заголовок H3</p><span class="dy-type-row__meta">H3 · 20–26 px · 1.22</span></div>
+        <div class="dy-type-row"><p class="dy-lead">Основной текст: 16–18 px, интерлиньяж 1.55.</p><span class="dy-type-row__meta">Основной · 1.55</span></div>
+        <div class="dy-type-row"><p class="dy-reading">Текст статьи: 17–19 px, интерлиньяж 1.7, колонка до 68ch.</p><span class="dy-type-row__meta">Статья · 1.7</span></div>
+        <div class="dy-type-row"><p class="dy-small">Подпись и метаданные: 14 px.</p><span class="dy-type-row__meta">Small · 14 px</span></div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Сетка, форма, движение</h3>
+        <p class="dy-small">Колонок: 4 до 767 px, 8 на 768–1199 px, 12 от 1200 px. Поля 16–48 px, межколонник 16–24 px, шаг 4 px, контейнер 1248 px.</p>
+        <div class="dy-grid" style="gap:8px" aria-hidden="true">
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ff7408"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-tag">Радиус поля 14 px</span>
+          <span class="dy-tag">Карточка 20–26 px</span>
+          <span class="dy-tag">Кнопка — капсула</span>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-btn dy-btn--primary">Кнопка</span>
+          <span class="dy-btn dy-btn--secondary">Кнопка</span>
+          <span class="dy-btn dy-btn--ghost">Кнопка</span>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-tag">160 ms — реакция</span>
+          <span class="dy-tag">240 ms — смена состояния</span>
+          <span class="dy-tag">650 ms — перелистывание</span>
+        </div>
+        <p class="dy-meta">При <code class="dy-code">prefers-reduced-motion: reduce</code> тайминги обнуляются, анимации отключаются.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КНОПКИ И ССЫЛКИ -->
+  <section class="dy-doc-section" id="buttons" aria-labelledby="buttons-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">02 · Кнопки и ссылки</p>
+        <h2 class="dy-h2" id="buttons-title">Действие, наведение, фокус, нажатие, недоступность</h2>
+        <p class="dy-lead">Основная кнопка — капсула, минимум 44 × 44 px. Текст переносится, длинные подписи не ломают сетку.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Основная · primary</h3>
+        <div class="dy-doc-row">
+          <div class="dy-doc-state"><span class="dy-doc-label">Обычное</span><button class="dy-btn dy-btn--primary" type="button">Обсудить задачу</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Наведение</span><button class="dy-btn dy-btn--primary is-hover" type="button">Обсудить задачу</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Фокус</span><button class="dy-btn dy-btn--primary is-focus" type="button">Обсудить задачу</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Нажатие</span><button class="dy-btn dy-btn--primary is-active" type="button">Обсудить задачу</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Недоступно</span><button class="dy-btn dy-btn--primary" type="button" disabled>Обсудить задачу</button></div>
+        </div>
+        <div class="dy-doc-row">
+          <button class="dy-btn dy-btn--primary" type="button" style="max-width:16rem">Обсудить задачу и получить план первого шага</button>
+          <button class="dy-btn dy-btn--icon" type="button" aria-label="Закрыть"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-x"></use></svg></button>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Вторичная · secondary</h3>
+        <div class="dy-doc-row">
+          <div class="dy-doc-state"><span class="dy-doc-label">Обычное</span><button class="dy-btn dy-btn--secondary" type="button">Смотреть демо</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Наведение</span><button class="dy-btn dy-btn--secondary is-hover" type="button">Смотреть демо</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Фокус</span><button class="dy-btn dy-btn--secondary is-focus" type="button">Смотреть демо</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Нажатие</span><button class="dy-btn dy-btn--secondary is-active" type="button">Смотреть демо</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Недоступно</span><button class="dy-btn dy-btn--secondary" type="button" disabled>Смотреть демо</button></div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Текстовая · ghost</h3>
+        <div class="dy-doc-row">
+          <div class="dy-doc-state"><span class="dy-doc-label">Обычное</span><button class="dy-btn dy-btn--ghost" type="button">Подробнее</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Наведение</span><button class="dy-btn dy-btn--ghost is-hover" type="button">Подробнее</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Фокус</span><button class="dy-btn dy-btn--ghost is-focus" type="button">Подробнее</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Нажатие</span><button class="dy-btn dy-btn--ghost is-active" type="button">Подробнее</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Недоступно</span><button class="dy-btn dy-btn--ghost" type="button" disabled>Подробнее</button></div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Ссылки</h3>
+        <div class="dy-stack">
+          <a class="dy-link" href="#buttons">Обычная ссылка в тексте</a>
+          <a class="dy-link is-hover" href="#buttons" style="color:var(--dy-ink);text-decoration-thickness:.14em">Наведение</a>
+          <a class="dy-link is-focus" href="#buttons">Фокус с обводкой</a>
+          <a class="dy-link" href="#buttons" style="color:var(--dy-action-down);text-decoration-thickness:.14em">Нажатие</a>
+          <a class="dy-link is-disabled" href="#buttons" aria-disabled="true" tabindex="-1">Недоступная ссылка</a>
+          <p class="dy-small">Длинный адрес переносится без горизонтальной прокрутки: <a class="dy-link" href="#buttons">https://ai-deryabin.ru/blog/2026/12/24/kak-proverit-zayavku-s-sayta-pered-peredachey-v-crm</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИКОНКИ -->
+  <section class="dy-doc-section" id="icons" aria-labelledby="icons-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">03 · Иконки</p>
+        <h2 class="dy-h2" id="icons-title">Контурные иконки 16 / 20 / 24 / 36 px</h2>
+        <p class="dy-lead">Иконка наследует цвет текста, декоративные скрыты от скринридеров через <code class="dy-code">aria-hidden</code>. Смысл не передаётся только цветом или одной иконкой.</p>
+      </div>
+    </div>
+    <div class="dy-doc-panel">
+      <div class="dy-doc-row" style="gap:var(--dy-s5)">
+        <span class="dy-cluster" title="arrow-right"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-arrow-right"></use></svg><span class="dy-meta">arrow-right</span></span>
+        <span class="dy-cluster" title="check"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-check"></use></svg><span class="dy-meta">check</span></span>
+        <span class="dy-cluster" title="alert"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-alert"></use></svg><span class="dy-meta">alert</span></span>
+        <span class="dy-cluster" title="info"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-info"></use></svg><span class="dy-meta">info</span></span>
+        <span class="dy-cluster" title="search"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-search"></use></svg><span class="dy-meta">search</span></span>
+        <span class="dy-cluster" title="chevron-down"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg><span class="dy-meta">chevron</span></span>
+        <span class="dy-cluster" title="retry"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-retry"></use></svg><span class="dy-meta">retry</span></span>
+        <span class="dy-cluster" title="external"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-external"></use></svg><span class="dy-meta">external</span></span>
+        <span class="dy-cluster" title="calendar"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-calendar"></use></svg><span class="dy-meta">calendar</span></span>
+        <span class="dy-cluster" title="file"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-file"></use></svg><span class="dy-meta">file</span></span>
+        <span class="dy-cluster" title="chat"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-chat"></use></svg><span class="dy-meta">chat</span></span>
+        <span class="dy-cluster" title="user"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-user"></use></svg><span class="dy-meta">user</span></span>
+        <span class="dy-cluster" title="inbox"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-inbox"></use></svg><span class="dy-meta">inbox</span></span>
+        <span class="dy-cluster" title="layers"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-layers"></use></svg><span class="dy-meta">layers</span></span>
+        <span class="dy-cluster" title="chart"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-chart"></use></svg><span class="dy-meta">chart</span></span>
+      </div>
+      <div class="dy-doc-row" style="align-items:center">
+        <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+        <svg class="dy-icon" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+        <svg class="dy-icon dy-icon--lg" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+        <svg class="dy-icon dy-icon--xl" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМЫ -->
+  <section class="dy-doc-section" id="forms" aria-labelledby="forms-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">04 · Формы</p>
+        <h2 class="dy-h2" id="forms-title">Поле, выбор, согласие</h2>
+        <p class="dy-lead">У каждого поля видимая подпись, подсказка и ошибка связаны через <code class="dy-code">aria-describedby</code> и <code class="dy-code">aria-invalid</code>. Область нажатия — не меньше 44 px.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Состояния поля</h3>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-normal">Адрес страницы <span class="dy-field__req" aria-hidden="true">*</span></label>
+          <input class="dy-field__control" id="f-normal" name="site" type="url" placeholder="https://example.ru">
+          <p class="dy-field__hint" id="f-normal-hint">Вставьте ссылку на страницу, которую нужно проверить.</p>
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-hover">Наведение</label>
+          <input class="dy-field__control is-hover" id="f-hover" name="hover" type="text" value="Поле под указателем">
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-focus">Фокус</label>
+          <input class="dy-field__control is-focus" id="f-focus" name="focus" type="text" value="Поле в фокусе">
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-error">Email <span class="dy-field__req" aria-hidden="true">*</span></label>
+          <input class="dy-field__control" id="f-error" name="email" type="email" value="почта-без-собаки" aria-invalid="true" aria-describedby="f-error-text">
+          <p class="dy-field__error" id="f-error-text"><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-alert"></use></svg><span>Ошибка: укажите email в формате name@example.ru</span></p>
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-disabled">Недоступное поле</label>
+          <input class="dy-field__control" id="f-disabled" name="disabled" type="text" value="Значение недоступно для правки" disabled>
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-textarea">Комментарий</label>
+          <textarea class="dy-field__control" id="f-textarea" name="comment" placeholder="Коротко опишите задачу"></textarea>
+          <p class="dy-field__hint">До 600 знаков. Текст сохраняется при ошибке сети.</p>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Выбор</h3>
+        <div class="dy-field">
+          <label class="dy-field__label" for="f-select">Формат материала</label>
+          <div class="dy-select-wrap">
+            <select class="dy-field__control" id="f-select" name="format">
+              <option value="">Выберите формат</option>
+              <option value="news">Новость</option>
+              <option value="review">Разбор</option>
+              <option value="case">Кейс</option>
+            </select>
+            <svg class="dy-icon dy-select-wrap__icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg>
+          </div>
+        </div>
+        <fieldset>
+          <legend class="dy-field__label">Способ связи</legend>
+          <div class="dy-choices" style="margin-top:.5rem">
+            <label class="dy-choice">
+              <input type="radio" name="dy-contact" value="telegram" checked>
+              <span class="dy-choice__body"><span class="dy-choice__title">Telegram</span><span class="dy-choice__text">Ответ в рабочем чате</span></span>
+            </label>
+            <label class="dy-choice">
+              <input type="radio" name="dy-contact" value="email">
+              <span class="dy-choice__body"><span class="dy-choice__title">Email</span><span class="dy-choice__text">Письмо на указанный адрес</span></span>
+            </label>
+            <label class="dy-choice is-focus">
+              <input type="checkbox" name="dy-copy" value="yes">
+              <span class="dy-choice__body"><span class="dy-choice__title">Фокус на карточке выбора</span><span class="dy-choice__text">Пример клавиатурного фокуса</span></span>
+            </label>
+            <label class="dy-choice">
+              <input type="checkbox" name="dy-disabled" value="no" disabled>
+              <span class="dy-choice__body"><span class="dy-choice__title">Недоступный вариант</span><span class="dy-choice__text">Нельзя выбрать</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="dy-consent">
+          <input type="checkbox" name="consent" aria-describedby="consent-hint">
+          <span>Согласен на обработку заявки. <a class="dy-link" href="/privacy.html">Политика обработки данных</a>.</span>
+        </label>
+        <p class="dy-field__hint" id="consent-hint">Без согласия кнопка отправки не сработает.</p>
+        <label class="dy-consent" style="opacity:1">
+          <input type="checkbox" name="consent-disabled" disabled>
+          <span>Недоступное согласие</span>
+        </label>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Рабочая форма: ошибка и успех</h3>
+        <form class="dy-stack" data-dy-form-demo novalidate>
+          <div class="dy-field">
+            <label class="dy-field__label" for="demo-email">Email <span class="dy-field__req" aria-hidden="true">*</span></label>
+            <input class="dy-field__control" id="demo-email" name="email" type="email" autocomplete="email" aria-describedby="demo-email-error" data-dy-form-email>
+            <p class="dy-field__error" id="demo-email-error" data-dy-form-email-error hidden><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-alert"></use></svg><span data-dy-error-text></span></p>
+          </div>
+          <label class="dy-consent">
+            <input type="checkbox" name="consent" aria-describedby="demo-consent-error" data-dy-form-consent>
+            <span>Согласен на обработку заявки. <a class="dy-link" href="/privacy.html">Политика обработки данных</a>.</span>
+          </label>
+          <p class="dy-field__error" id="demo-consent-error" data-dy-form-consent-error hidden><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-alert"></use></svg><span data-dy-error-text></span></p>
+          <button class="dy-btn dy-btn--primary" type="submit">Отправить заявку</button>
+          <div class="dy-message dy-message--ok" role="status" data-dy-form-result hidden>
+            <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+            <div class="dy-message__body"><strong class="dy-message__title">Успех: заявка принята</strong><span class="dy-message__text">Мы получили обращение и свяжемся по указанному email.</span></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- СООБЩЕНИЯ -->
+  <section class="dy-doc-section" id="messages" aria-labelledby="messages-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">05 · Сообщения</p>
+        <h2 class="dy-h2" id="messages-title">Статус всегда подписан текстом</h2>
+        <p class="dy-lead">Цвет — дополнительный признак. У каждого сообщения есть заголовок и иконка.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-message dy-message--ok" role="status">
+        <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+        <div class="dy-message__body"><strong class="dy-message__title">Готово</strong><span class="dy-message__text">Изменения сохранены. Проверка прошла успешно.</span></div>
+      </div>
+      <div class="dy-message dy-message--error" role="alert">
+        <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-alert"></use></svg>
+        <div class="dy-message__body"><strong class="dy-message__title">Ошибка</strong><span class="dy-message__text">Не удалось отправить заявку. Введённые данные сохранены — повторите попытку.</span></div>
+      </div>
+      <div class="dy-message dy-message--info" role="status">
+        <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-info"></use></svg>
+        <div class="dy-message__body"><strong class="dy-message__title">Черновик</strong><span class="dy-message__text">Заявка не отправлена. Проверьте поля и подтвердите согласие.</span></div>
+      </div>
+    </div>
+    <div class="dy-doc-panel">
+      <h3 class="dy-doc-panel__title">Статусы в таблице</h3>
+      <div class="dy-doc-row">
+        <span class="dy-status dy-status--ok">Готово</span>
+        <span class="dy-status dy-status--error">Ошибка</span>
+        <span class="dy-status dy-status--wait">Ожидает</span>
+        <span class="dy-tag dy-tag--amber">Черновик</span>
+        <span class="dy-tag dy-tag--blue">Разбор</span>
+        <span class="dy-tag dy-tag--ok">Проверено</span>
+        <span class="dy-tag dy-tag--error">Отклонено</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТОЧКИ -->
+  <section class="dy-doc-section" id="cards" aria-labelledby="cards-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">06 · Карточки</p>
+        <h2 class="dy-h2" id="cards-title">Услуга, тариф, демо, кейс, публикация</h2>
+        <p class="dy-lead">Демонстрационные тексты — примеры разметки. Стоимость и сроки не выдуманы: указано «по запросу» и «уточняется».</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <article class="dy-card dy-card--service dy-card--interactive">
+        <div class="dy-card__head">
+          <p class="dy-card__eyebrow">Услуга 01</p>
+          <span class="dy-tag dy-tag--amber">Разбор</span>
+        </div>
+        <h3 class="dy-card__title">Аудит сайта и точек потери заявок</h3>
+        <p class="dy-card__text">Проверяем путь посетителя от первого экрана до отправленной формы и показываем, где теряются обращения.</p>
+        <ul class="dy-card__list">
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Разбор первого экрана и формы</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Проверка скорости и мобильной версии</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Понятный список правок</li>
+        </ul>
+        <div class="dy-card__actions">
+          <button class="dy-btn dy-btn--primary" type="button">Обсудить задачу</button>
+          <a class="dy-btn dy-btn--secondary" href="#demo-card">Смотреть пример</a>
+        </div>
+      </article>
+
+      <article class="dy-card dy-card--tariff">
+        <div class="dy-card__head">
+          <div>
+            <p class="dy-card__eyebrow">Комплект</p>
+            <h3 class="dy-card__title">«Старт»</h3>
+          </div>
+          <span class="dy-tag">Разовый</span>
+        </div>
+        <div class="dy-card__price"><strong>по запросу</strong><span class="dy-meta">Смета после короткого разбора задачи</span></div>
+        <ul class="dy-card__list">
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Один сценарий автоматизации</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Настройка и проверка</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Инструкция для команды</li>
+        </ul>
+        <div class="dy-card__actions">
+          <button class="dy-btn dy-btn--secondary" type="button">Выбрать комплект</button>
+        </div>
+      </article>
+
+      <article class="dy-card dy-card--tariff dy-card--selected" aria-label="Комплект «Рост», выбран">
+        <div class="dy-card__head">
+          <div>
+            <p class="dy-card__eyebrow">Комплект</p>
+            <h3 class="dy-card__title">«Рост»</h3>
+          </div>
+          <span class="dy-tag dy-tag--ok">Выбран</span>
+        </div>
+        <div class="dy-card__price"><strong>по запросу</strong><span class="dy-meta">Срок и состав уточняются после брифа</span></div>
+        <ul class="dy-card__list">
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Несколько связанных сценариев</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Обучение сотрудников</li>
+          <li><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-check"></use></svg>Сопровождение после запуска</li>
+        </ul>
+        <div class="dy-card__actions">
+          <button class="dy-btn dy-btn--primary" type="button" aria-pressed="true">Комплект выбран</button>
+        </div>
+      </article>
+
+      <article class="dy-card dy-card--demo" id="demo-card">
+        <div class="dy-card__head">
+          <span class="dy-card__number">01</span>
+          <span class="dy-tag dy-tag--blue">Демо</span>
+        </div>
+        <div class="dy-card__media" aria-hidden="true"><svg class="dy-icon dy-icon--xl"><use href="#dy-i-inbox"></use></svg></div>
+        <h3 class="dy-card__title">Заявки с сайта в CRM</h3>
+        <p class="dy-card__text">Пример: заявка проходит путь от формы до ответственного менеджера и меняет статус.</p>
+        <p class="dy-card__meta">Учебные данные · без реальных контактов</p>
+        <div class="dy-card__actions">
+          <a class="dy-btn dy-btn--primary" href="#demo-card">Открыть демо</a>
+          <button class="dy-btn dy-btn--ghost" type="button">Обсудить сценарий</button>
+        </div>
+      </article>
+
+      <article class="dy-card dy-card--case">
+        <div class="dy-card__head">
+          <span class="dy-tag dy-tag--amber">Кейс · пример</span>
+        </div>
+        <h3 class="dy-card__title">Единая очередь обращений с трёх каналов</h3>
+        <p class="dy-card__text">Задача: собрать заявки из формы, мессенджера и почты в одно место, чтобы ни одна не терялась.</p>
+        <div class="dy-case__result">
+          <span>Результат</span>
+          <strong>Заявка видна ответственному сразу после отправки и не теряется при передаче.</strong>
+        </div>
+        <div class="dy-card__actions">
+          <a class="dy-btn dy-btn--secondary" href="#cards">Смотреть разбор</a>
+        </div>
+      </article>
+
+      <article class="dy-card dy-card--article">
+        <div class="dy-card__media" aria-hidden="true"><svg class="dy-icon dy-icon--xl"><use href="#dy-i-file"></use></svg></div>
+        <div class="dy-card__body">
+          <div class="dy-cluster">
+            <span class="dy-tag dy-tag--blue">Разбор</span>
+            <time class="dy-meta" datetime="2026-12-24">24.12.2026</time>
+          </div>
+          <h3 class="dy-card__title"><a class="dy-link" href="#cards" style="color:inherit;text-decoration:none">Как проверить заявку с сайта перед передачей в CRM</a></h3>
+          <p class="dy-card__text">Что проверить в форме и уведомлениях, чтобы обращение не потерялось до менеджера.</p>
+          <p class="dy-card__meta">Время чтения: 6 мин · Автор: редакция</p>
+          <div class="dy-card__actions">
+            <a class="dy-link" href="#cards">Читать разбор</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ФИЛЬТР И ТАБЛИЦА -->
+  <section class="dy-doc-section" id="filter-table" aria-labelledby="filter-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">07 · Фильтр и таблица</p>
+        <h2 class="dy-h2" id="filter-title">Лента с фильтром и широкая таблица</h2>
+        <p class="dy-lead">Фильтр — кнопки с <code class="dy-code">aria-pressed</code>; пустая выдача объясняет причину и предлагает сброс. Таблица прокручивается внутри рамки, страница — нет.</p>
+      </div>
+    </div>
+    <div class="dy-doc-panel">
+      <h3 class="dy-doc-panel__title">Фильтр ленты</h3>
+      <div class="dy-filter" id="dy-filter-demo" role="group" aria-label="Формат материалов" data-dy-filter data-dy-filter-target="#dy-filter-items" data-dy-filter-status="#dy-filter-status">
+        <button class="dy-filter__chip" type="button" aria-pressed="true" data-dy-filter-chip="all">Все <span class="dy-filter__count">4</span></button>
+        <button class="dy-filter__chip" type="button" aria-pressed="false" data-dy-filter-chip="news">Новости <span class="dy-filter__count">2</span></button>
+        <button class="dy-filter__chip" type="button" aria-pressed="false" data-dy-filter-chip="review">Разборы <span class="dy-filter__count">1</span></button>
+        <button class="dy-filter__chip" type="button" aria-pressed="false" data-dy-filter-chip="case">Кейсы <span class="dy-filter__count">1</span></button>
+        <button class="dy-filter__chip" type="button" aria-pressed="false" disabled>Архив <span class="dy-filter__count">0</span></button>
+        <button class="dy-filter__chip is-hover" type="button" aria-pressed="false" data-dy-filter-chip="none">Наведение</button>
+        <button class="dy-filter__chip is-focus" type="button" aria-pressed="false" data-dy-filter-chip="none">Фокус</button>
+        <button class="dy-filter__chip is-active" type="button" aria-pressed="false" data-dy-filter-chip="none">Нажатие</button>
+      </div>
+      <p class="dy-sr-only" id="dy-filter-status" role="status" aria-live="polite">Показано 4 из 4</p>
+      <ul class="dy-stack" id="dy-filter-items">
+        <li class="dy-doc-row" data-dy-filter-item="news"><span class="dy-tag dy-tag--blue">Новость</span><span>Изменение в правилах маркировки рекламы: что проверить на сайте</span></li>
+        <li class="dy-doc-row" data-dy-filter-item="news"><span class="dy-tag dy-tag--blue">Новость</span><span>Обновление кабинета: новый отчёт по заявкам</span></li>
+        <li class="dy-doc-row" data-dy-filter-item="review"><span class="dy-tag dy-tag--amber">Разбор</span><span>Как проверить заявку с сайта перед передачей в CRM</span></li>
+        <li class="dy-doc-row" data-dy-filter-item="case"><span class="dy-tag dy-tag--ok">Кейс</span><span>Единая очередь обращений с трёх каналов</span></li>
+      </ul>
+      <div class="dy-empty" id="dy-filter-empty" data-dy-filter-empty hidden>
+        <span class="dy-empty__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-search"></use></svg></span>
+        <h3 class="dy-empty__title">Ничего не найдено</h3>
+        <p class="dy-empty__text">По выбранному фильтру материалов нет. Сбросьте фильтр, чтобы увидеть всю ленту.</p>
+        <div class="dy-empty__actions">
+          <button class="dy-btn dy-btn--secondary" type="button" data-dy-filter-reset="dy-filter-demo">Сбросить фильтр</button>
+        </div>
+      </div>
+    </div>
+    <div class="dy-doc-panel">
+      <h3 class="dy-doc-panel__title">Таблица в рамке с прокруткой</h3>
+      <div class="dy-table-wrap" tabindex="0" role="region" aria-label="Пример таблицы, прокручивается по горизонтали">
+        <table class="dy-table">
+          <caption>Пример таблицы. Числа и адреса учебные.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Показатель</th>
+              <th scope="col">Описание</th>
+              <th scope="col" class="dy-num">Значение</th>
+              <th scope="col">Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Заявок обработано</th>
+              <td>Пример длинного описания ячейки: заявки с сайта, из мессенджера и почты попадают в одну очередь.</td>
+              <td class="dy-num">1 248</td>
+              <td><span class="dy-status dy-status--ok">Готово</span></td>
+            </tr>
+            <tr class="is-selected">
+              <th scope="row">Среднее время ответа</th>
+              <td class="dy-break">https://ai-deryabin.ru/blog/2026/12/24/kak-proverit-zayavku-s-sayta-pered-peredachey-v-crm</td>
+              <td class="dy-num">3 мин</td>
+              <td><span class="dy-status dy-status--wait">Ожидает</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Сумма по смете</th>
+              <td>Пример длинного числа и разрядов.</td>
+              <td class="dy-num">1 234 567,89 ₽</td>
+              <td><span class="dy-status dy-status--error">Ошибка</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dy-table__note">На узком экране прокручивается только таблица. Область прокрутки доступна с клавиатуры.</p>
+    </div>
+  </section>
+
+  <!-- ДИАЛОГ, АККОРДЕОН, НАВИГАЦИЯ -->
+  <section class="dy-doc-section" id="dialog" aria-labelledby="dialog-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">08 · Диалог, аккордеон, навигация</p>
+        <h2 class="dy-h2" id="dialog-title">Модальные окна, раскрытия, крошки и страницы</h2>
+        <p class="dy-lead">Escape закрывает диалог, фокус возвращается к кнопке-источнику. Аккордеон — нативный <code class="dy-code">&lt;details&gt;</code>.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Диалог</h3>
+        <div class="dy-cluster">
+          <button class="dy-btn dy-btn--primary" type="button" data-dy-dialog-open="dy-dialog-basic">Открыть диалог</button>
+          <button class="dy-btn dy-btn--secondary" type="button" data-dy-dialog-open="dy-dialog-confirm">Подтверждение</button>
+        </div>
+        <p class="dy-meta">Проверка: Tab внутри окна, Escape — закрытие, фокус возвращается на открывшую кнопку.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Заголовок раздела</h3>
+        <div class="dy-section-head">
+          <div class="dy-section-head__text">
+            <p class="dy-eyebrow">Раздел</p>
+            <h3 class="dy-h3">Заголовок раздела с пояснением</h3>
+            <p class="dy-small">Короткое описание пользы раздела и того, что внутри.</p>
+          </div>
+          <div class="dy-section-head__actions">
+            <a class="dy-btn dy-btn--secondary" href="#dialog">Действие</a>
+          </div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Аккордеон</h3>
+        <div class="dy-accordion" data-dy-accordion-exclusive>
+          <details class="dy-accordion__item" open>
+            <summary class="dy-accordion__trigger">Сколько длится разбор задачи?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg></summary>
+            <div class="dy-accordion__panel">Срок зависит от объёма. Точные даты фиксируем в переписке до начала работ.</div>
+          </details>
+          <details class="dy-accordion__item">
+            <summary class="dy-accordion__trigger">Что нужно для старта?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg></summary>
+            <div class="dy-accordion__panel">Ссылка на сайт, описание задачи и удобный канал связи.</div>
+          </details>
+          <details class="dy-accordion__item">
+            <summary class="dy-accordion__trigger">Можно ли начать с одного сценария?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg></summary>
+            <div class="dy-accordion__panel">Да, разовые задачи и комплекты различаются в подборе и смете.</div>
+          </details>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Хлебные крошки и пагинация</h3>
+        <nav class="dy-breadcrumbs" aria-label="Хлебные крошки">
+          <ol>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/blog/">Блог</a></li>
+            <li><span aria-current="page">Публикация</span></li>
+          </ol>
+        </nav>
+        <nav class="dy-pagination" aria-label="Страницы ленты">
+          <ul>
+            <li><span class="dy-page dy-page--disabled" aria-disabled="true"><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-arrow-left"></use></svg>Назад</span></li>
+            <li><a class="dy-page" href="#dialog" aria-current="page">1</a></li>
+            <li><a class="dy-page" href="#dialog">2</a></li>
+            <li><a class="dy-page" href="#dialog">3</a></li>
+            <li><a class="dy-page" href="#dialog">Вперёд<svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-arrow-right"></use></svg></a></li>
+          </ul>
+        </nav>
+        <p class="dy-meta">Пагинация — обычные ссылки, текущая страница помечена <code class="dy-code">aria-current</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- АВТОР, ИСТОЧНИК, СЛЕДУЮЩИЙ ШАГ -->
+  <section class="dy-doc-section" id="next-step" aria-labelledby="next-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">09 · Автор, источник, следующий шаг</p>
+        <h2 class="dy-h2" id="next-title">Кто отвечает и что делать дальше</h2>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Автор</h3>
+        <div class="dy-author">
+          <span class="dy-author__avatar" aria-hidden="true">ВД</span>
+          <div class="dy-author__body">
+            <span class="dy-author__name">Вячеслав Дерябин</span>
+            <span class="dy-author__role">Автор · разборы и практика автоматизации</span>
+          </div>
+        </div>
+        <div class="dy-author">
+          <span class="dy-author__avatar" aria-hidden="true"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-user"></use></svg></span>
+          <div class="dy-author__body">
+            <span class="dy-author__name">Редакция</span>
+            <span class="dy-author__role">Проверка фактов и первоисточников</span>
+          </div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Источник</h3>
+        <p class="dy-source">
+          <span class="dy-source__label">Источник:</span>
+          <a class="dy-link" href="https://example.ru/source" rel="noopener noreferrer" target="_blank">Первоисточник <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-external"></use></svg></a>
+          <span>· проверено 24.12.2026</span>
+        </p>
+        <p class="dy-small">Для новостей различайте дату события и дату публикации. Внешняя ссылка открывается в новой вкладке и имеет текстовую подпись.</p>
+      </div>
+      <div class="dy-next dy-span-12" style="grid-column:1/-1">
+        <div class="dy-next__text">
+          <h3 class="dy-next__title">Проверить свой сайт</h3>
+          <p>Короткий разбор первого экрана и формы: покажем, где теряются заявки, и какой шаг сделать первым.</p>
+        </div>
+        <div class="dy-cluster">
+          <a class="dy-btn dy-btn--primary" href="#forms">Обсудить задачу</a>
+          <a class="dy-btn dy-btn--secondary" href="#cards">Смотреть демо</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- АСИНХРОННЫЕ СОСТОЯНИЯ -->
+  <section class="dy-doc-section" id="async" aria-labelledby="async-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">10 · Асинхронные состояния</p>
+        <h2 class="dy-h2" id="async-title">Загрузка, пусто, ошибка с повтором, успех</h2>
+        <p class="dy-lead">Слот фиксированной высоты не даёт странице прыгать при смене состояния. Скелетон скрыт от скринридеров, статус объявляется текстом.</p>
+      </div>
+    </div>
+    <div class="dy-doc-panel">
+      <h3 class="dy-doc-panel__title">Интерактивный пример</h3>
+      <div data-dy-async data-dy-async-delay="900">
+        <div class="dy-cluster">
+          <button class="dy-btn dy-btn--primary" type="button" data-dy-async-action="load">Загрузить</button>
+          <button class="dy-btn dy-btn--secondary" type="button" data-dy-async-action="error">Ошибка</button>
+          <button class="dy-btn dy-btn--secondary" type="button" data-dy-async-action="empty">Пустой ответ</button>
+          <button class="dy-btn dy-btn--ghost" type="button" data-dy-async-action="reset">Сбросить</button>
+        </div>
+        <div class="dy-async-slot" aria-live="polite" aria-busy="false" style="margin-top:var(--dy-s4)">
+          <div data-dy-async-state="content">
+            <article class="dy-card">
+              <span class="dy-tag dy-tag--ok">Данные загружены</span>
+              <h4 class="dy-card__title">Пример результата</h4>
+              <p class="dy-card__text">Карточка с данными показывается после загрузки. Высота блока не меняется.</p>
+            </article>
+          </div>
+          <div data-dy-async-state="loading" hidden>
+            <div class="dy-skeleton-card" role="status" aria-label="Загрузка данных">
+              <div class="dy-skeleton dy-skeleton--pill dy-skeleton--pill"></div>
+              <div class="dy-skeleton dy-skeleton--title"></div>
+              <div class="dy-skeleton--lines">
+                <div class="dy-skeleton dy-skeleton--line"></div>
+                <div class="dy-skeleton dy-skeleton--line" style="width:88%"></div>
+                <div class="dy-skeleton dy-skeleton--line" style="width:64%"></div>
+              </div>
+              <div class="dy-skeleton dy-skeleton--media"></div>
+              <span class="dy-sr-only">Загрузка…</span>
+            </div>
+          </div>
+          <div data-dy-async-state="empty" hidden>
+            <div class="dy-empty">
+              <span class="dy-empty__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-inbox"></use></svg></span>
+              <h4 class="dy-empty__title">Записей пока нет</h4>
+              <p class="dy-empty__text">Мы ничего не нашли по этому запросу. Попробуйте изменить условия или вернуться к полному списку.</p>
+              <div class="dy-empty__actions"><button class="dy-btn dy-btn--secondary" type="button" data-dy-async-action="reset">Показать все</button></div>
+            </div>
+          </div>
+          <div data-dy-async-state="error" hidden>
+            <div class="dy-error-state" role="alert">
+              <span class="dy-error-state__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-alert"></use></svg></span>
+              <h4 class="dy-error-state__title">Ошибка: не удалось загрузить данные</h4>
+              <p class="dy-error-state__text">Проверьте подключение к сети и повторите попытку. Введённые данные сохранены.</p>
+              <div class="dy-error-state__actions"><button class="dy-btn dy-btn--primary" type="button" data-dy-async-action="retry">Повторить</button></div>
+            </div>
+          </div>
+          <div data-dy-async-state="success" hidden>
+            <div class="dy-success" role="status">
+              <span class="dy-success__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-check"></use></svg></span>
+              <h4 class="dy-success__title">Успех: данные загружены</h4>
+              <p class="dy-success__text">Повтор после ошибки сработал, результат подтверждён. Можно продолжить работу.</p>
+              <div class="dy-success__actions"><button class="dy-btn dy-btn--secondary" type="button" data-dy-async-action="content">Показать результат</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Скелетон загрузки</h3>
+        <div class="dy-skeleton-card" role="status" aria-label="Загрузка карточки">
+          <div class="dy-skeleton dy-skeleton--pill"></div>
+          <div class="dy-skeleton dy-skeleton--title"></div>
+          <div class="dy-skeleton--lines">
+            <div class="dy-skeleton dy-skeleton--line"></div>
+            <div class="dy-skeleton dy-skeleton--line" style="width:82%"></div>
+            <div class="dy-skeleton dy-skeleton--line" style="width:56%"></div>
+          </div>
+          <div class="dy-skeleton dy-skeleton--media"></div>
+          <span class="dy-sr-only">Загрузка…</span>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Пустое состояние</h3>
+        <div class="dy-empty">
+          <span class="dy-empty__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-search"></use></svg></span>
+          <h4 class="dy-empty__title">Ничего не найдено</h4>
+          <p class="dy-empty__text">По выбранному фильтру записей нет. Сбросьте фильтр или измените запрос.</p>
+          <div class="dy-empty__actions"><button class="dy-btn dy-btn--secondary" type="button">Сбросить фильтры</button></div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Ошибка с повтором</h3>
+        <div class="dy-error-state" role="alert">
+          <span class="dy-error-state__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-alert"></use></svg></span>
+          <h4 class="dy-error-state__title">Ошибка: сервер не ответил</h4>
+          <p class="dy-error-state__text">Данные не загружены. Проверьте соединение и нажмите «Повторить».</p>
+          <div class="dy-error-state__actions"><button class="dy-btn dy-btn--primary" type="button"><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-retry"></use></svg>Повторить</button></div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Подтверждённый успех</h3>
+        <div class="dy-success" role="status">
+          <span class="dy-success__icon" aria-hidden="true"><svg class="dy-icon dy-icon--lg"><use href="#dy-i-check"></use></svg></span>
+          <h4 class="dy-success__title">Успех: заявка отправлена</h4>
+          <p class="dy-success__text">Сервер подтвердил приём. Номер обращения и статус придут на указанный адрес.</p>
+          <div class="dy-success__actions"><a class="dy-btn dy-btn--secondary" href="#cards">Смотреть демо</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАПКА, ЧАТ, ДЛИННЫЕ СТРОКИ -->
+  <section class="dy-doc-section" id="layout-chat" aria-labelledby="layout-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">11 · Шапка, чат, длинные строки</p>
+        <h2 class="dy-h2" id="layout-title">Живая шапка, образец чата и стресс-текст</h2>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Чат · статичный образец</h3>
+        <div class="dy-chat" aria-label="Пример чата">
+          <div class="dy-chat__head">
+            <span class="dy-author__avatar" aria-hidden="true"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-chat"></use></svg></span>
+            <div class="dy-author__body">
+              <span class="dy-author__name">Чат витрины</span>
+              <span class="dy-author__role">Демонстрация · отвечает по скрипту</span>
+            </div>
+          </div>
+          <div class="dy-chat__log">
+            <p class="dy-chat__msg dy-chat__msg--bot">Здравствуйте. Опишите задачу или выберите готовый вопрос ниже.</p>
+            <p class="dy-chat__msg dy-chat__msg--user">Проверить ссылку: https://ai-deryabin.ru/blog/2026/12/24/kak-proverit-zayavku-s-sayta-pered-peredachey-v-crm</p>
+            <p class="dy-chat__msg dy-chat__msg--bot">Ссылка длинная, но переносится внутри сообщения и не ломает колонку.</p>
+          </div>
+          <div class="dy-chat__quick">
+            <button class="dy-filter__chip" type="button">Аудит сайта</button>
+            <button class="dy-filter__chip" type="button">Демо CRM</button>
+          </div>
+          <form class="dy-chat__form" action="#layout-chat" aria-label="Пример ввода сообщения">
+            <label class="dy-sr-only" for="chat-demo-input">Сообщение</label>
+            <input class="dy-field__control" id="chat-demo-input" type="text" placeholder="Сообщение">
+            <button class="dy-btn dy-btn--primary dy-btn--icon" type="submit" aria-label="Отправить"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-arrow-right"></use></svg></button>
+          </form>
+        </div>
+        <p class="dy-meta">Рабочий чат-виджет живёт отдельно и эту страницу не подключает.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Длинный русский текст, URL, числа</h3>
+        <p class="dy-small dy-break">Длинное слово без пробелов: электроэнцефалографический, высокотехнологичный, достопримечательность.</p>
+        <p class="dy-small dy-break"><a class="dy-link" href="#layout-chat">https://ai-deryabin.ru/showcase/automation/crm/queue/?utm_source=design-system&amp;utm_campaign=long-url-check</a></p>
+        <p class="dy-small dy-num">Числа: 1 234 567 890,12 · 99,9% · −12,5 °C · +7 900 000-00-00</p>
+        <div class="dy-table-wrap" tabindex="0" role="region" aria-label="Таблица с длинными строками">
+          <table class="dy-table" style="min-width:24rem">
+            <thead><tr><th scope="col">Строка</th><th scope="col" class="dy-num">Сумма</th></tr></thead>
+            <tbody>
+              <tr><td class="dy-break">Длинное описание услуги, которое занимает несколько строк в узкой колонке</td><td class="dy-num">1 234 567,89</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dy-meta">Проверить в браузере при масштабе 200%: текст не обрезан, горизонтальной прокрутки страницы нет.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dy-footer">
+  <div class="dy-container">
+    <div class="dy-footer__grid">
+      <div>
+        <a class="dy-brand" href="#tokens"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+        <p class="dy-meta" style="margin-top:var(--dy-s3);max-width:24rem">Дизайн-система витрины. Служебная страница образцов закрыта от индексации.</p>
+      </div>
+      <div>
+        <p class="dy-footer__title">Разделы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/">Главная</a></li>
+          <li><a class="dy-footer__link" href="/blog/">Блог</a></li>
+          <li><a class="dy-footer__link" href="/showcase/">Демо</a></li>
+          <li><a class="dy-footer__link" href="/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Документы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/privacy.html">Политика обработки данных</a></li>
+          <li><a class="dy-footer__link" href="/terms.html">Условия</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">На этой странице</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="#tokens">Токены</a></li>
+          <li><a class="dy-footer__link" href="#buttons">Кнопки</a></li>
+          <li><a class="dy-footer__link" href="#async">Состояния</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dy-footer__bottom">
+      <span>Служебная страница · noindex, nofollow</span>
+      <span>Design system · раздел 04 ТЗ</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="dy-dialog" id="dy-dialog-basic" aria-labelledby="dy-dialog-basic-title">
+  <div class="dy-dialog__head">
+    <h2 class="dy-dialog__title" id="dy-dialog-basic-title">Обсудить задачу</h2>
+    <button class="dy-icon-btn" type="button" aria-label="Закрыть диалог" data-dy-dialog-close><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-x"></use></svg></button>
+  </div>
+  <div class="dy-dialog__body">
+    <p id="dy-dialog-basic-text">Оставьте адрес страницы или коротко опишите задачу. Ответим в рабочем чате.</p>
+    <div class="dy-field">
+      <label class="dy-field__label" for="dy-dialog-site">Адрес страницы</label>
+      <input class="dy-field__control" id="dy-dialog-site" type="url" placeholder="https://example.ru">
+    </div>
+  </div>
+  <div class="dy-dialog__actions">
+    <button class="dy-btn dy-btn--secondary" type="button" data-dy-dialog-close>Отмена</button>
+    <button class="dy-btn dy-btn--primary" type="button" data-dy-dialog-close data-dy-autofocus>Продолжить</button>
+  </div>
+</dialog>
+
+<dialog class="dy-dialog" id="dy-dialog-confirm" aria-labelledby="dy-dialog-confirm-title" aria-describedby="dy-dialog-confirm-text">
+  <div class="dy-dialog__head">
+    <h2 class="dy-dialog__title" id="dy-dialog-confirm-title">Отправить заявку?</h2>
+    <button class="dy-icon-btn" type="button" aria-label="Закрыть диалог" data-dy-dialog-close><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-x"></use></svg></button>
+  </div>
+  <div class="dy-dialog__body">
+    <p id="dy-dialog-confirm-text">Проверьте адрес и согласие. После отправки заявка поступит в работу.</p>
+  </div>
+  <div class="dy-dialog__actions">
+    <button class="dy-btn dy-btn--secondary" type="button" data-dy-dialog-close data-dy-autofocus>Вернуться</button>
+    <button class="dy-btn dy-btn--primary" type="button" data-dy-dialog-close>Отправить</button>
+  </div>
+</dialog>
+
+</body>
+</html>

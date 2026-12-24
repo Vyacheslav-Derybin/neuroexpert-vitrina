@@ -1,0 +1,81 @@
+/* Дерябин / Crystal 1.0. Предлагаемые значения. Подключать один раз, до стилей компонентов.
+   Файл содержит только переменные. Для изолированного прототипа замените :root на .deryabin. */
+:root {
+  --dy-font: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --dy-code: ui-monospace, 'Cascadia Mono', monospace;
+  --dy-page: #f3f5f8;
+  --dy-paper: #ffffff;
+  --dy-ceramic: #f9f8f6;
+  --dy-ink: #14171c;
+  --dy-copy: #3e4855;
+  --dy-muted: #566270;
+  --dy-line: #dce1e8;
+  --dy-control-line: #758190;
+  --dy-action: #17191e;
+  --dy-action-hover: #313842;
+  --dy-action-down: #0a0c10;
+  --dy-on-action: #ffffff;
+  --dy-amber-art: #ff7408;
+  --dy-amber-ink: #a63e00;
+  --dy-amber-bg: #fff3e7;
+  --dy-hero-blue: #284b9f;
+  --dy-link: #204fa3;
+  --dy-focus: #164fc8;
+  --dy-ok: #10623d;
+  --dy-error: #ac2432;
+  --dy-glass: rgb(255 255 255 / 90%);
+  --dy-h1: clamp(2rem, 1.3rem + 3.8vw, 4.5rem);
+  --dy-h2: clamp(1.625rem, 1.22rem + 1.9vw, 2.875rem);
+  --dy-h3: clamp(1.25rem, 1.08rem + 0.8vw, 1.625rem);
+  --dy-body: clamp(1rem, .95rem + .24vw, 1.125rem);
+  --dy-reading: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --dy-small: .875rem;
+  --dy-leading-title: 1.12;
+  --dy-leading-copy: 1.55;
+  --dy-leading-article: 1.7;
+  --dy-s1: .25rem;
+  --dy-s2: .5rem;
+  --dy-s3: .75rem;
+  --dy-s4: 1rem;
+  --dy-s5: 1.25rem;
+  --dy-s6: 1.5rem;
+  --dy-s8: 2rem;
+  --dy-s12: 3rem;
+  --dy-s16: 4rem;
+  --dy-s24: 6rem;
+  --dy-gutter: clamp(1rem, 4vw, 3rem);
+  --dy-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --dy-section: clamp(2.5rem, 6vw, 6rem);
+  --dy-container: 78rem;
+  --dy-read-width: 68ch;
+  --dy-target: 2.75rem;
+  --dy-r-control: .875rem;
+  --dy-r-card: clamp(1.25rem, 2vw, 1.625rem);
+  --dy-r-pill: 999px;
+  --dy-shadow: inset 0 1px 2px #fff, 0 7px 22px -12px #24364e2e;
+  --dy-raised: 0 24px 44px -24px #253c5950, 0 4px 11px -5px #14213912, inset 0 1px 2px #fff;
+  --dy-ring: 0 0 0 2px #fff, 0 0 0 5px var(--dy-focus);
+  --dy-fast: 160ms;
+  --dy-change: 240ms;
+  --dy-slide: 650ms;
+  --dy-ease: cubic-bezier(.22,.74,.18,1);
+
+  /* Дополнения системы: статусные подложки, недоступное состояние, сетка, слои. */
+  --dy-ok-bg: #e8f5ee;
+  --dy-error-bg: #fdecee;
+  --dy-disabled-bg: #e7eaf0;
+  --dy-disabled-ink: #566270;
+  --dy-cols: 4;
+  --dy-z-header: 40;
+  --dy-z-dialog: 100;
+  --dy-z-skip: 200;
+}
+@media (min-width: 768px) {
+  :root { --dy-cols: 8; }
+}
+@media (min-width: 1200px) {
+  :root { --dy-cols: 12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dy-fast: 0ms; --dy-change: 0ms; --dy-slide: 0ms; }
+}

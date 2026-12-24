@@ -5,6 +5,7 @@ Disallow: /demo/ks/spike/
 Disallow: /demo/ks/cabinet/
 Disallow: /demo/ks/login/
 Disallow: /_tmp/
+Disallow: /design-system/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&fbclid
 
 # Обучающие краулеры собирают данные для моделей без поиска и ответов — им закрыто.
