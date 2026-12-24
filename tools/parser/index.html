@@ -32,99 +32,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-/* Hallmark / checked: 2026-12-16 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states */
 html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-a:active, button:active { filter: brightness(0.92); }
-button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-
-/* Парсеры: переключатель ниш и демо-таблица в стиле витрины */
-.pr-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.pr-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  min-height: 68px;
-  padding: 12px 14px;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  background: transparent;
-  border: 1.5px solid var(--frame-line);
-  border-radius: var(--r);
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
-}
-.pr-tab b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
-.pr-tab small { font-family: var(--fm); font-size: 10.5px; color: var(--ink-3); line-height: 1.3; }
-.pr-tab:hover { border-color: var(--frame-strong); transform: translateY(-2px); }
-.pr-tab[aria-selected="true"] {
-  border-color: var(--frame-strong);
-  background: var(--panel);
-  box-shadow: var(--frame-aura);
-}
-.dm { border: var(--bw-frame) solid var(--frame); background: var(--panel); border-radius: var(--r); box-shadow: var(--frame-shadow), var(--shadow-m); }
-.dm-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 0; }
-.dm-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 10px; background: var(--frame-soft); color: var(--blue-deep); }
-.dm-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.fin-sec .dm-head h2 { margin: 0 0 4px; font-family: var(--fd); font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
-.dm-sub { margin: 0; font-family: var(--fm); font-size: 11px; color: var(--ink-3); }
-.dm-head > div { min-width: 0; }
-.dm-tag { margin-left: auto; flex: none; display: inline-flex; padding: 4px 8px; font-family: var(--fm); font-size: 10.5px; font-weight: 600; color: var(--blue-deep); border: 1px solid var(--frame-line); border-radius: var(--r-pill); white-space: nowrap; }
-.dm-body { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
-.dm-body > p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
-.dbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.dq { flex: 1 1 190px; min-width: 0; padding: 12px 16px; background: var(--white); border: 1.5px solid var(--frame-line); border-radius: 999px; font-size: 15px; color: var(--ink); }
-.dq:focus { outline: 2px solid var(--frame-strong); outline-offset: 1px; }
-.dsel { padding: 12px; background: var(--white); border: 1.5px solid var(--frame-line); border-radius: 999px; font-size: 15px; color: var(--ink); max-width: 100%; }
-.dchips { display: flex; gap: 8px; flex-wrap: wrap; }
-.dchip { min-height: 30px; padding: 0 12px; border: 1.5px solid var(--frame-line); border-radius: 999px; background: var(--panel); font-family: var(--fm); font-size: 11.5px; color: var(--ink-2); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease); }
-.dchip:hover { border-color: var(--frame-strong); color: var(--ink); }
-.dchip.is-on { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
-.dtablewrap { max-height: 410px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--steel) transparent; border: 1px solid var(--frame-line); border-radius: 14px; background: var(--white); }
-.dgrid { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
-.dgrid th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 12px; font-family: var(--fm); font-weight: 500; font-size: 11px; color: var(--ink-3); background: color-mix(in srgb, var(--paper-2) 70%, var(--white)); border-bottom: 1px solid var(--frame-line); white-space: nowrap; }
-.dgrid td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.dgrid tbody tr:last-child td { border: 0; }
-.dgrid tbody tr:hover td { background: var(--paper-2); }
-.dgrid .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.dgrid .src { color: var(--ink-3); font-family: var(--fm); font-size: 11.5px; white-space: nowrap; }
-.dst { display: inline-block; font-family: var(--fm); font-size: 11px; font-weight: 600; line-height: 1.6; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
-.dst.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
-.dst.warn { background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--amber-deep); }
-.dst.bad { background: var(--danger-bg); color: var(--danger); }
-.dgrid mark { background: color-mix(in srgb, var(--blue) 20%, transparent); color: inherit; padding: 0 1px; }
-.sortable { cursor: pointer; user-select: none; }
-.sortable:hover, .sortable:focus-visible { color: var(--blue-deep); }
-.no-price { color: var(--amber-deep); }
-.dempty { padding: 24px 12px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
-.dfoot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); }
-.dfoot-act { display: flex; gap: 8px; flex-wrap: wrap; }
-.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 20px; border: 1.5px solid var(--frame); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; font-size: 13.5px; box-shadow: var(--frame-shadow); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
-.b:hover { background: var(--blue-deep); border-color: var(--frame-strong); color: var(--white); }
-.b.pri { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
-.b.pri:hover { background: var(--blue); border-color: var(--blue); }
-.pr-note { margin: 0; padding-top: 12px; border-top: 1px dashed var(--frame-line); font-family: var(--fm); font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
-@media (max-width: 980px) {
-  .pr-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .pr-tabs { grid-template-columns: 1fr 1fr; }
-  .pr-tab { min-height: 60px; padding: 10px 12px; }
-  .dm-head .dm-tag { display: none; }
-  .fin-sec .dm-head h2 { font-size: 15px; }
-  .dm-head { padding: 16px 16px 0; }
-  .dm-body { padding: 14px 16px 16px; }
-  .dfoot-act { width: 100%; }
-  .dfoot-act .b { flex: 1; }
-}
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
 <link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
@@ -139,121 +47,140 @@ setTimeout(function () {
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Парсеры данных для бизнеса: 5 ниш с демо и выгрузкой CSV","description":"Парсеры данных для маркетплейсов, тендеров, прайс-листов, контактов и отзывов: 5 демо с поиском, фильтрами, сортировкой и выгрузкой CSV. Демо до оплаты.","url":"https://ai-deryabin.ru/tools/parser/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-tools.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Инструменты","item":"https://ai-deryabin.ru/tools/"},{"@type":"ListItem","position":3,"name":"Парсеры данных для бизнеса: 5 ниш с демо и выгрузкой CSV","item":"https://ai-deryabin.ru/tools/parser/"}]}</script>
-</head>
-<body>
 
-<a class="skip" href="#main">К содержанию</a>
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
+<link rel="stylesheet" href="/assets/design/ds-tools.css?v=20261225a">
+<script src="/assets/design/ds-tools.js?v=20261225a"></script>
+<script defer src="/assets/design/dy-behavior.js"></script>
+</head>
+<body class="ds-shell ds-page">
+<a class="dy-skip" href="#main">К содержанию</a>
+<svg class="dy-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="dy-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="dy-i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="dy-i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="dy-i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="dy-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  <symbol id="dy-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="dy-i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="dy-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+<div class="ds-shell ds-shell-top" id="ds-top">
+<header class="dy-header ds-header">
+  <div class="dy-container dy-header__inner">
+    <a class="dy-brand" href="/" aria-label="Дерябин, на главную"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+    <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="ds-main-nav" aria-expanded="false" aria-label="Открыть меню" data-dy-nav-toggle>
+      <svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg>
+    </button>
+    <nav class="dy-nav" id="ds-main-nav" aria-label="Разделы сайта">
+      <a class="dy-nav__link" href="/showcase/">Решения</a>
+      <a class="dy-nav__link" href="/try/">Демо</a>
+      <a class="dy-nav__link" href="/portfolio/">Кейсы</a>
+      <a class="dy-nav__link" href="/tools/" aria-current="page">Инструменты</a>
+      <a class="dy-nav__link" href="/blog/">Блог</a>
+      <a class="dy-nav__link" href="/contacts/">Контакты</a>
+      <a class="dy-btn dy-nav__action" href="/contacts/?task=parser#lead">Хочу такой же пилот</a>
+    </nav>
+  </div>
+</header>
+<nav class="dy-container dy-breadcrumbs ds-crumbs" aria-label="Хлебные крошки">
+  <ol><li><a href="/">Главная</a></li><li><a href="/tools/">Инструменты</a></li><li aria-current="page"><span>Парсеры данных</span></li></ol>
+</nav>
+<div class="dy-container ds-back" aria-label="Навигация назад">
+  <a class="dy-link" href="/tools/">← Все инструменты</a>
+  <a class="dy-link" href="/try/">Демо и прототипы</a>
+  <a class="dy-link" href="/">На главную</a>
+</div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
 
-    <nav class="fin-nav" id="site-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/" aria-current="page">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/" aria-current="page">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/#contacts">Контакты <span>05</span></a>
-  </div>
-</header>
 
 <main id="main">
 <div class="wf-sheet">
 <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
-<section class="in-hero" aria-labelledby="parser-title">
-  <div class="fin-wrap in-hero-in">
-    <span class="fin-sec-num">Парсеры данных / 02</span>
-    <h1 class="in-title" id="parser-title">Парсеры данных для бизнеса: 5 примеров</h1>
-    <p class="in-lead">Собираем нужные данные с открытых сайтов, каталогов и API: цены конкурентов на маркетплейсах, тендеры, прайс-листы поставщиков, контакты компаний и отзывы. Выберите нишу и попробуйте поиск, фильтры и выгрузку CSV.</p>
-    <ul class="fin-chips" aria-label="Возможности">
+<section class="ds-hero" aria-labelledby="parser-title">
+  <div class="ds-container ds-hero__inner">
+    <p class="dy-eyebrow">Инструменты · Парсеры данных</p>
+    <h1 class="ds-hero__title" id="parser-title">Парсеры данных для бизнеса: 5 примеров</h1>
+    <p class="ds-hero__lead">Собираем нужные данные с открытых сайтов, каталогов и API: цены конкурентов на маркетплейсах, тендеры, прайс-листы поставщиков, контакты компаний и отзывы. Выберите нишу и попробуйте поиск, фильтры и выгрузку CSV.</p>
+    <ul class="ds-hero__tags" aria-label="Возможности">
       <li>5 ниш</li>
       <li>тестовые данные</li>
       <li>поиск и фильтры</li>
       <li>сортировка</li>
       <li>выгрузка CSV</li>
     </ul>
-    <div class="fin-contact-actions">
-      <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-      <a class="fin-contact-ghost" href="#demo">К демо <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-
-  <div class="fin-wrap">
-    <div class="fin-sheetline">
-      <span>Лист 04 / Инструменты / Парсеры</span>
-      <span>56.3269° N / 44.0959° E</span>
-      <span>Нижний Новгород</span>
+    <div class="ds-hero-actions">
+      <a class="dy-btn" href="/contacts/?task=parser#lead">Хочу такой же пилот</a>
+      <a class="dy-btn dy-btn--secondary" href="#demo">К демо</a>
+      <a class="dy-link" href="/tools/">← Все инструменты</a>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" id="demo" aria-labelledby="demo-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="demo-title">5 парсеров: попробуйте в таблице</h2>
-      <span class="fin-sec-num">01 / Демо</span>
-      <p class="fin-sec-lead">Переключайте ниши: колонки, фильтры и примеры данных меняются. Это рабочее демо на тестовых данных: поиск, фильтры, сортировка и выгрузка CSV работают прямо в браузере.</p>
+<section class="ds-section" id="demo" aria-labelledby="demo-title">
+  <div class="ds-container">
+    <div class="ds-section__head">
+      <div>
+        <p class="dy-eyebrow">01 · Демо</p>
+        <h2 class="ds-section__title" id="demo-title">5 парсеров: попробуйте в таблице</h2>
+        <p class="ds-section__lead">Переключайте ниши: колонки, фильтры и примеры данных меняются. Это рабочее демо на тестовых данных: поиск, фильтры, сортировка и выгрузка CSV работают прямо в браузере.</p>
+      </div>
     </div>
 
-    <div class="pr-tabs" id="pr-tabs" role="tablist" aria-label="Ниши парсеров"></div>
+    <div class="ds-niches" id="pr-tabs" role="tablist" aria-label="Ниши парсеров"></div>
 
-    <div class="dm fin-reveal" id="d-parser">
-      <div class="dm-head">
-        <span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h7"/><circle cx="17" cy="16" r="3.2"/><path d="m19.4 18.4 2 2"/></svg></span>
+    <div class="ds-panel" id="d-parser">
+      <div class="ds-panel__head">
         <div>
-          <h2 id="pr-title">Мониторинг цен на маркетплейсах</h2>
-          <p class="dm-sub" id="pr-sub">Wildberries и Ozon: цены, рейтинг, отзывы, остатки конкурентов</p>
+          <p class="dy-eyebrow">Демо парсера</p>
+          <h2 class="ds-panel__title" id="pr-title">Мониторинг цен на маркетплейсах</h2>
+          <p class="ds-panel__sub" id="pr-sub">Wildberries и Ozon: цены, рейтинг, отзывы, остатки конкурентов</p>
         </div>
-        <span class="dm-tag" id="pr-badge">12 строк в демо</span>
+        <span class="dy-tag dy-tag--blue" id="pr-badge">12 строк в демо</span>
       </div>
-      <div class="dm-body">
-        <p id="pr-desc">Кому: селлеры и магазины. Сравнивайте цены и наличие конкурентов по категориям, выгружайте выборку в CSV.</p>
-        <div class="dbar">
-          <input id="dq" class="dq" type="search" placeholder="Например: куртка, термос" aria-label="Поиск по строкам">
-          <select id="dsel" class="dsel" aria-label="Фильтр по категории"></select>
+      <p class="dy-small" id="pr-desc">Кому: селлеры и магазины. Сравнивайте цены и наличие конкурентов по категориям, выгружайте выборку в CSV.</p>
+      <div class="ds-toolbar">
+        <div class="dy-field">
+          <label class="ds-field__label" for="dq">Поиск по строкам</label>
+          <input id="dq" class="ds-field__control" type="search" placeholder="Например: куртка, термос" autocomplete="off">
         </div>
-        <div class="dchips" id="dchips"></div>
-        <div class="dtablewrap"><table class="dgrid">
-          <thead id="dhead"></thead>
-          <tbody id="drows"></tbody>
-        </table></div>
-        <div class="dfoot">
-          <span id="dcnt">Строк: 0</span>
-          <div class="dfoot-act">
-            <button class="b sm pri" id="dcsv" type="button">Скачать CSV</button>
-            <button class="b sm" id="dreset" type="button">Сбросить</button>
+        <div class="dy-field">
+          <label class="ds-field__label" for="dsel">Категория</label>
+          <div class="ds-select-wrap">
+            <select id="dsel" class="ds-field__control" aria-label="Фильтр по категории"></select>
+            <svg class="dy-icon ds-select-wrap__icon" aria-hidden="true"><use href="#dy-i-chevron-down"></use></svg>
           </div>
         </div>
-        <p class="pr-note">Демо: данные тестовые, реальный парсер собирает только открытые данные без персональных данных и с учётом правил источников. Формат, источники и расписание согласуем до запуска.</p>
       </div>
+      <div class="ds-filter" id="dchips" role="group" aria-label="Быстрые фильтры"></div>
+      <div class="ds-progress" id="pr-progress" hidden aria-live="polite">
+        <span class="ds-progress__bar"></span>
+        <span class="ds-progress__label">Готовим файл…</span>
+      </div>
+      <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Таблица данных парсера">
+        <table class="ds-table" id="pr-table">
+          <thead id="dhead"></thead>
+          <tbody id="drows"></tbody>
+        </table>
+      </div>
+      <div class="ds-panel__foot">
+        <p class="dy-meta" id="dcnt" role="status" aria-live="polite">Строк: 0</p>
+        <div class="ds-actions">
+          <button class="dy-btn dy-btn--small-label" id="dcsv" type="button">Скачать CSV</button>
+          <button class="dy-btn dy-btn--secondary dy-btn--small-label" id="dreset" type="button">Сбросить</button>
+        </div>
+      </div>
+      <div class="ds-message" id="pr-msg" role="status" aria-live="polite" hidden></div>
+      <p class="ds-panel__note">Демо: данные тестовые, реальный парсер собирает только открытые данные без персональных данных и с учётом правил источников. Формат, источники и расписание согласуем до запуска. Исходные строки в демо не меняются.</p>
     </div>
   </div>
 </section>
@@ -306,7 +233,7 @@ setTimeout(function () {
       <div class="fin-price-row"><span><strong>Безопасность и правила.</strong> Только открытые данные, без персональных данных и обхода защит; состав и периодичность согласуем заранее.</span><b>аккуратно</b></div>
       <p class="fin-verify-note">Демо выше — тестовые данные. В реальной работе источники и объём фиксируются до старта, чтобы не было сюрпризов по срокам и стоимости.</p>
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить задачу</a>
+        <a class="fin-contact-btn" href="/contacts/?task=parser#lead"><svg aria-hidden="true"><use href="#i-send"/></svg>Хочу такой же пилот</a>
         <a class="fin-contact-ghost" href="/tools/">Другие инструменты <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -320,7 +247,7 @@ setTimeout(function () {
       <h2 id="start-title">Нужен парсер под вашу нишу — покажу пример до оплаты</h2>
       <p class="fin-contact-lead">Опишите задачу: какие данные нужны и зачем. Соберу демо-выборку по вашей теме, покажу колонки, фильтры и формат выгрузки. Если задача не моя — скажу прямо.</p>
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="fin-contact-btn" href="/contacts/?task=parser#lead"><svg aria-hidden="true"><use href="#i-send"/></svg>Хочу такой же пилот</a>
         <a class="fin-contact-ghost" href="/tools/">Другие демо <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <p class="fin-legal">Примеры на странице — тестовые данные для демонстрации интерфейса. Сроки и стоимость зависят от источников и объёма, фиксируются до старта.</p>
@@ -331,21 +258,47 @@ setTimeout(function () {
 </div>
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
+
+
+<div class="ds-shell ds-shell-footer">
+<footer class="dy-footer ds-footer">
+  <div class="dy-container">
+    <div class="dy-footer__grid">
+      <div>
+        <p class="dy-footer__title">Разделы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/">Главная</a></li>
+          <li><a class="dy-footer__link" href="/showcase/">Решения</a></li>
+          <li><a class="dy-footer__link" href="/try/">Демо и прототипы</a></li>
+          <li><a class="dy-footer__link" href="/tools/">Инструменты</a></li>
+          <li><a class="dy-footer__link" href="/blog/">Блог</a></li>
+          <li><a class="dy-footer__link" href="/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Инструменты</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/tools/parser/">Парсеры данных</a></li>
+          <li><a class="dy-footer__link" href="/tools/ks23/">КС-2 / КС-3</a></li>
+          <li><a class="dy-footer__link" href="/tools/smeta/">Смета в Excel</a></li>
+          <li><a class="dy-footer__link" href="/demo/ny-record/">Онлайн-запись</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Документы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/privacy.html">Политика обработки данных</a></li>
+          <li><a class="dy-footer__link" href="/terms.html">Условия</a></li>
+        </ul>
+      </div>
     </div>
-    <span class="fin-foot-meta"><span>Лист 04 / Инструменты / Парсеры</span><span>56.3269° N / 44.0959° E</span></span>
+    <div class="dy-footer__bottom">
+      <span>Вячеслав Дерябин · Нижний Новгород · 2026</span>
+      <span>Демо на тестовых данных · файлы обрабатываются в браузере</span>
+    </div>
   </div>
 </footer>
-
+</div>
 <script src="/assets/design/page.js?v=20261210a" defer></script>
 <script>
 (function () {
@@ -548,6 +501,7 @@ setTimeout(function () {
   ];
 
   var $ = function (id) { return document.getElementById(id); };
+  var D = window.DSTools;
   var tabsBox = $("pr-tabs");
   var qEl = $("dq");
   var selEl = $("dsel");
@@ -555,14 +509,25 @@ setTimeout(function () {
   var headEl = $("dhead");
   var rowsEl = $("drows");
   var cntEl = $("dcnt");
+  var msgEl = $("pr-msg");
+  var progressEl = $("pr-progress");
+  var csvBtn = $("dcsv");
+  var STORAGE_KEY = "ds-parser-state-v1";
   var state = {};
+  var saved = loadSaved();
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function loadSaved() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) { return null; }
   }
-  function fmtPrice(v) {
-    return Number(v).toLocaleString("ru-RU") + " ₽";
+  function saveState() {
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
+  function esc(v) { return D.esc(v); }
+  function fmtPrice(v) { return D.money(v, 0); }
   function tokens() {
     return qEl.value.toLowerCase().split(/[,\s]+/).map(function (t) { return t.trim(); }).filter(Boolean);
   }
@@ -576,13 +541,18 @@ setTimeout(function () {
     return out;
   }
   function current() { return PARSERS.filter(function (p) { return p.id === state.niche; })[0]; }
+  function toneClass(tone) {
+    if (tone === "bad") return "dy-tag--error";
+    if (tone === "warn") return "dy-tag--amber";
+    return "dy-tag--ok";
+  }
 
   function buildTabs() {
     tabsBox.innerHTML = "";
     PARSERS.forEach(function (p, i) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pr-tab";
+      btn.className = "ds-niche";
       btn.setAttribute("role", "tab");
       btn.id = "pr-tab-" + p.id;
       btn.setAttribute("aria-controls", "d-parser");
@@ -590,24 +560,39 @@ setTimeout(function () {
       btn.innerHTML = "<b></b><small></small>";
       btn.querySelector("b").textContent = p.tab;
       btn.querySelector("small").textContent = p.tabSub;
-      btn.addEventListener("click", function () { switchNiche(p.id); });
+      btn.addEventListener("click", function () { switchNiche(p.id, true); });
       btn.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
         e.preventDefault();
-        var next = (i + (e.key === "ArrowRight" ? 1 : -1) + PARSERS.length) % PARSERS.length;
+        var next = i;
+        if (e.key === "ArrowRight") next = (i + 1) % PARSERS.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + PARSERS.length) % PARSERS.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = PARSERS.length - 1;
         tabsBox.children[next].focus();
-        switchNiche(PARSERS[next].id);
+        switchNiche(PARSERS[next].id, true);
       });
       tabsBox.appendChild(btn);
     });
   }
 
-  function switchNiche(id) {
+  function switchNiche(id, keepSaved) {
     var p = PARSERS.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
     var flags = {};
     p.flags.forEach(function (f) { flags[f.key] = !!f.default; });
-    state = { niche: id, filterVal: "", sortKey: null, sortDir: 0, flags: flags };
+    state = { niche: id, q: "", filterVal: "", sortKey: null, sortDir: 0, flags: flags };
+    if (keepSaved && saved && saved.niche === id) {
+      if (typeof saved.q === "string") state.q = saved.q;
+      if (saved.filterVal && p.filter.options.indexOf(saved.filterVal) >= 0) state.filterVal = saved.filterVal;
+      if (saved.sortKey) {
+        var sc = p.columns.filter(function (c) { return c.key === saved.sortKey && c.sortable; })[0];
+        if (sc) { state.sortKey = saved.sortKey; state.sortDir = saved.sortDir === -1 ? -1 : 1; }
+      }
+      if (saved.flags && typeof saved.flags === "object") {
+        p.flags.forEach(function (f) { if (Object.prototype.hasOwnProperty.call(saved.flags, f.key)) state.flags[f.key] = !!saved.flags[f.key]; });
+      }
+    }
     [].slice.call(tabsBox.children).forEach(function (tab) {
       var on = tab.getAttribute("data-niche") === id;
       tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -617,7 +602,7 @@ setTimeout(function () {
     $("pr-sub").textContent = p.sub;
     $("pr-desc").textContent = p.desc;
     $("pr-badge").textContent = p.rows.length + " строк в демо";
-    qEl.value = "";
+    qEl.value = state.q;
     qEl.placeholder = p.placeholder;
     selEl.innerHTML = "";
     var all = document.createElement("option");
@@ -630,10 +615,11 @@ setTimeout(function () {
       o.textContent = opt;
       selEl.appendChild(o);
     });
-    selEl.value = "";
+    selEl.value = state.filterVal;
     renderChips(p);
     renderHead(p);
     renderTable(p);
+    saveState();
   }
 
   function renderChips(p) {
@@ -641,14 +627,14 @@ setTimeout(function () {
     p.flags.forEach(function (f) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "dchip" + (state.flags[f.key] ? " is-on" : "");
+      b.className = "ds-chip";
       b.setAttribute("aria-pressed", state.flags[f.key] ? "true" : "false");
       b.textContent = f.label;
       b.addEventListener("click", function () {
         state.flags[f.key] = !state.flags[f.key];
-        b.classList.toggle("is-on", state.flags[f.key]);
         b.setAttribute("aria-pressed", state.flags[f.key] ? "true" : "false");
         renderTable(p);
+        saveState();
       });
       chipsEl.appendChild(b);
     });
@@ -658,15 +644,16 @@ setTimeout(function () {
     var tr = document.createElement("tr");
     p.columns.forEach(function (col) {
       var th = document.createElement("th");
-      if (col.type === "num" || col.type === "price" || col.type === "rating") th.className = "num";
+      th.scope = "col";
+      if (col.type === "num" || col.type === "price" || col.type === "rating") th.className = "ds-num";
       if (col.sortable) {
-        th.classList.add("sortable");
+        th.classList.add("is-sortable");
         th.tabIndex = 0;
         th.setAttribute("role", "button");
         th.setAttribute("aria-label", "Сортировать по колонке " + col.label);
+        if (state.sortKey === col.key) th.setAttribute("aria-sort", state.sortDir === 1 ? "ascending" : "descending");
         th.dataset.key = col.key;
-        var arrow = state.sortKey === col.key ? (state.sortDir === 1 ? " ↑" : " ↓") : " ↕";
-        th.textContent = col.label + arrow;
+        th.textContent = col.label;
         th.addEventListener("click", function () { toggleSort(p, col.key); });
         th.addEventListener("keydown", function (e) {
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSort(p, col.key); }
@@ -686,6 +673,7 @@ setTimeout(function () {
     else { state.sortKey = null; state.sortDir = 0; }
     renderHead(p);
     renderTable(p);
+    saveState();
   }
 
   function visibleRows(p) {
@@ -722,21 +710,21 @@ setTimeout(function () {
   function cellHtml(p, col, row, tk) {
     var v = row[col.key];
     if (col.type === "price") {
-      if (v === null || v === "") return '<span class="num no-price">нет цены</span>';
-      return '<span class="num">' + esc(fmtPrice(v)) + "</span>";
+      if (v === null || v === "") return '<span class="ds-num ds-muted">нет цены</span>';
+      return '<span class="ds-num">' + esc(fmtPrice(v)) + "</span>";
     }
     if (col.type === "rating") {
-      return '<span class="num">' + (v === null || v === "" ? "—" : Number(v).toFixed(1)) + "</span>";
+      return '<span class="ds-num">' + (v === null || v === "" ? "—" : D.number(v, 1)) + "</span>";
     }
     if (col.type === "num") {
-      return '<span class="num">' + esc(v == null ? "—" : Number(v).toLocaleString("ru-RU")) + "</span>";
+      return '<span class="ds-num">' + (v == null ? "—" : D.number(v, 0)) + "</span>";
     }
     if (col.type === "status") {
       var tone = row[col.key + "Tone"] || "ok";
-      return '<span class="dst ' + esc(tone) + '">' + esc(v) + "</span>";
+      return '<span class="dy-tag ' + toneClass(tone) + '">' + esc(v) + "</span>";
     }
     if (col.type === "mono") {
-      return '<span class="src">' + esc(v === "" || v == null ? "—" : v) + "</span>";
+      return '<span class="ds-mono">' + esc(v === "" || v == null ? "—" : v) + "</span>";
     }
     return hl(v == null ? "" : v, tk);
   }
@@ -745,7 +733,12 @@ setTimeout(function () {
     var rows = visibleRows(p);
     var tk = tokens();
     if (!rows.length) {
-      rowsEl.innerHTML = '<tr><td colspan="' + p.columns.length + '"><div class="dempty">Ничего не найдено. Снимите фильтры или измените запрос.</div></td></tr>';
+      rowsEl.innerHTML = '<tr class="ds-table__empty"><td colspan="' + p.columns.length + '">' +
+        '<div class="ds-empty">' +
+        '<div class="ds-empty__title">Ничего не найдено</div>' +
+        '<p class="ds-empty__text">Снимите быстрые фильтры или измените поисковый запрос — исходные строки демо не меняются.</p>' +
+        '<button class="dy-btn dy-btn--secondary dy-btn--small-label" type="button" data-parser-reset>Сбросить поиск и фильтры</button>' +
+        "</div></td></tr>";
     } else {
       var html = "";
       rows.forEach(function (r) {
@@ -756,46 +749,87 @@ setTimeout(function () {
       rowsEl.innerHTML = html;
     }
     var hidden = p.rows.length - rows.length;
-    cntEl.textContent = "Строк: " + rows.length + " из " + p.rows.length + (hidden ? " · скрыто фильтрами: " + hidden : "");
+    cntEl.textContent = "Показано: " + rows.length + " из " + p.rows.length + (hidden ? " · скрыто фильтрами: " + hidden : "");
+    csvBtn.setAttribute("aria-disabled", rows.length ? "false" : "true");
   }
 
-  function csvCell(v) {
-    var s = v == null ? "" : String(v);
-    if (/[;"\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  }
-
-  function download(name, text) {
-    var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-  }
-
-  qEl.addEventListener("input", function () { renderTable(current()); });
-  selEl.addEventListener("change", function () { state.filterVal = selEl.value; renderTable(current()); });
-  $("dreset").addEventListener("click", function () { switchNiche(state.niche); });
-  $("dcsv").addEventListener("click", function () {
+  function resetFilters() {
     var p = current();
     if (!p) return;
-    var rows = visibleRows(p);
-    var lines = [p.columns.map(function (c) { return csvCell(c.label); }).join(";")];
-    rows.forEach(function (r) {
-      lines.push(p.columns.map(function (c) {
-        var v = r[c.key];
-        if (c.type === "price") return v == null ? "" : String(v).replace(".", ",");
-        if (c.type === "rating") return v == null ? "" : Number(v).toFixed(1).replace(".", ",");
-        return csvCell(v);
-      }).join(";"));
-    });
-    download("parser-" + p.id + ".csv", lines.join("\r\n"));
+    qEl.value = "";
+    state.q = "";
+    state.filterVal = "";
+    selEl.value = "";
+    p.flags.forEach(function (f) { state.flags[f.key] = !!f.default; });
+    state.sortKey = null;
+    state.sortDir = 0;
+    renderChips(p);
+    renderHead(p);
+    renderTable(p);
+    saveState();
+    D.notify(msgEl, "info", "Поиск и фильтры сброшены", "Показаны все строки выбранной ниши.");
+  }
+
+  rowsEl.addEventListener("click", function (e) {
+    if (e.target.closest("[data-parser-reset]")) {
+      resetFilters();
+      qEl.focus();
+    }
   });
 
+  qEl.addEventListener("input", function () {
+    state.q = qEl.value;
+    renderTable(current());
+    saveState();
+  });
+  selEl.addEventListener("change", function () {
+    state.filterVal = selEl.value;
+    renderTable(current());
+    saveState();
+  });
+  $("dreset").addEventListener("click", function () {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    saved = null;
+    switchNiche(state.niche, false);
+    D.notify(msgEl, "info", "Демо сброшено", "Ниша вернулась к исходным строкам и фильтрам.");
+  });
+  csvBtn.addEventListener("click", function () {
+    var p = current();
+    if (!p || csvBtn.dataset.busy === "1") return;
+    var rows = visibleRows(p);
+    if (!rows.length) {
+      D.notify(msgEl, "info", "Нет строк для выгрузки", "Измените запрос или сбросьте фильтры.");
+      return;
+    }
+    csvBtn.dataset.busy = "1";
+    csvBtn.setAttribute("aria-busy", "true");
+    D.burstProgress(progressEl, "Собираем CSV…", function () {
+      var table = [p.columns.map(function (c) { return c.label; })];
+      rows.forEach(function (r) {
+        table.push(p.columns.map(function (c) {
+          var v = r[c.key];
+          if (c.type === "price") return v == null ? "" : String(v).replace(".", ",");
+          if (c.type === "rating") return v == null ? "" : Number(v).toFixed(1).replace(".", ",");
+          return v == null ? "" : String(v);
+        }));
+      });
+      try {
+        D.downloadCsv("parser-" + p.id + ".csv", table);
+        D.notify(msgEl, "ok", "CSV сохранён", "Строк в файле: " + rows.length + ". Разделитель «;», кодировка UTF-8.");
+      } catch (e) {
+        D.notify(msgEl, "error", "Не удалось сохранить файл", "Проверьте настройки загрузок браузера и повторите.");
+      }
+      csvBtn.dataset.busy = "";
+      csvBtn.removeAttribute("aria-busy");
+    });
+  });
+
+  D.offlineWatcher(msgEl);
   buildTabs();
-  switchNiche("marketplace");
+  var initial = saved && PARSERS.some(function (x) { return x.id === saved.niche; }) ? saved.niche : "marketplace";
+  switchNiche(initial, true);
 })();
+
 </script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>

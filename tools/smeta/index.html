@@ -31,48 +31,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-/* Hallmark / checked: 2026-12-11 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states */
 html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-a:active, button:active { filter: brightness(0.92); }
-button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-/* панель инструмента в теме листа */
-.dm { border: var(--bw-frame) solid var(--frame); background: var(--panel); border-radius: var(--r); box-shadow: var(--frame-shadow), var(--shadow-m); }
-.dm-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 0; }
-.dm-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 10px; background: var(--frame-soft); color: var(--blue-deep); }
-.dm-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.fin-sec .dm-head h2 { margin: 0 0 4px; font-family: var(--fd); font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
-.dm-sub { margin: 0; font-family: var(--fm); font-size: 11px; color: var(--ink-3); }
-.dm-head > div { min-width: 0; }
-@media (max-width: 560px) { .dm-head .dm-tag { display: none; } .fin-sec .dm-head h2 { font-size: 15px; } }
-.dm-tag { margin-left: auto; flex: none; display: inline-flex; padding: 4px 8px; font-family: var(--fm); font-size: 10.5px; font-weight: 600; color: var(--blue-deep); border: 1px solid var(--frame-line); border-radius: var(--r-pill); white-space: nowrap; }
-.dm-body { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
-.dm-body > p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
-.dbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 20px; border: 1.5px solid var(--frame); border-radius: 999px; background: var(--panel); color: var(--ink); font-weight: 600; font-size: 13.5px; box-shadow: var(--frame-shadow); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
-.b:hover { background: var(--blue-deep); border-color: var(--frame-strong); color: var(--white); }
-.b.pri { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
-.b.pri:hover { background: var(--blue); border-color: var(--blue); }
-.dpage { margin: 0; padding: 16px; font-family: var(--fm); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; background: var(--white); border: 1px solid var(--frame-line); border-radius: 14px; color: var(--ink-2); max-height: 260px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--steel) transparent; }
-.dswap { display: grid; gap: 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--steel) transparent; }
-.dtab { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; background: var(--white); }
-.dtab th, .dtab td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.dtab th { font-family: var(--fm); font-weight: 500; font-size: 11px; color: var(--ink-3); background: color-mix(in srgb, var(--paper-2) 70%, var(--white)); border-bottom: 1px solid var(--frame-line); }
-.dtab .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.dtab tr.flag td { background: color-mix(in srgb, var(--amber) 8%, transparent); }
-.dtab tr.dupe td { opacity: .65; }
-.dtab tr.dupe td:first-child { text-decoration: line-through; }
-.dqty { width: 72px; padding: 4px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-family: var(--fm); font-size: 13.5px; color: var(--ink); }
-.dqty:hover { border-color: var(--frame-line); }
-.dqty:focus { outline: 2px solid var(--frame-strong); outline-offset: 1px; background: var(--white); }
-.dqty.edited { border-color: var(--amber); color: var(--amber-deep); background: color-mix(in srgb, var(--amber) 10%, var(--white)); }
-.dst { display: inline-block; font-family: var(--fm); font-size: 11px; font-weight: 600; line-height: 1.6; padding: 1px 8px; border-radius: 999px; white-space: nowrap; background: color-mix(in srgb, var(--amber) 24%, transparent); color: var(--amber-deep); }
-.no-price { color: var(--amber-deep); }
-.dsum { display: flex; gap: 8px 16px; flex-wrap: wrap; font-family: var(--fm); font-size: 12px; color: var(--ink-2); }
-.dsum b { color: var(--ink); font-weight: 600; }
-.dsum .bad b { color: var(--danger); }
-.dtip { font-size: 12.5px; color: var(--amber-deep); min-height: 16px; margin: 0; }
 </style>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
 <link rel="stylesheet" href="/assets/design/final.css?v=20261211a">
@@ -87,93 +46,105 @@ setTimeout(function () {
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Смета в Excel: разбор, проверка и выгрузка онлайн","description":"Разбор сметы в Excel онлайн: контроль объёмов и сумм, пометки по позициям, выгрузка проверенной таблицы в CSV. Работает в браузере, демо до оплаты.","url":"https://ai-deryabin.ru/tools/smeta/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-tools.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Инструменты","item":"https://ai-deryabin.ru/tools/"},{"@type":"ListItem","position":3,"name":"Смета в Excel: разбор, проверка и выгрузка онлайн","item":"https://ai-deryabin.ru/tools/smeta/"}]}</script>
-</head>
-<body>
 
-<a class="skip" href="#main">К содержанию</a>
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
+<link rel="stylesheet" href="/assets/design/ds-tools.css?v=20261225a">
+<script src="/assets/design/ds-tools.js?v=20261225a"></script>
+<script defer src="/assets/design/dy-behavior.js"></script>
+</head>
+<body class="ds-shell ds-page">
+<a class="dy-skip" href="#main">К содержанию</a>
+<svg class="dy-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="dy-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="dy-i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="dy-i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="dy-i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="dy-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  <symbol id="dy-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="dy-i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="dy-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+<div class="ds-shell ds-shell-top" id="ds-top">
+<header class="dy-header ds-header">
+  <div class="dy-container dy-header__inner">
+    <a class="dy-brand" href="/" aria-label="Дерябин, на главную"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+    <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="ds-main-nav" aria-expanded="false" aria-label="Открыть меню" data-dy-nav-toggle>
+      <svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg>
+    </button>
+    <nav class="dy-nav" id="ds-main-nav" aria-label="Разделы сайта">
+      <a class="dy-nav__link" href="/showcase/">Решения</a>
+      <a class="dy-nav__link" href="/try/">Демо</a>
+      <a class="dy-nav__link" href="/portfolio/">Кейсы</a>
+      <a class="dy-nav__link" href="/tools/" aria-current="page">Инструменты</a>
+      <a class="dy-nav__link" href="/blog/">Блог</a>
+      <a class="dy-nav__link" href="/contacts/">Контакты</a>
+      <a class="dy-btn dy-nav__action" href="/contacts/?task=smeta#lead">Хочу такой же пилот</a>
+    </nav>
+  </div>
+</header>
+<nav class="dy-container dy-breadcrumbs ds-crumbs" aria-label="Хлебные крошки">
+  <ol><li><a href="/">Главная</a></li><li><a href="/tools/">Инструменты</a></li><li aria-current="page"><span>Смета в Excel</span></li></ol>
+</nav>
+<div class="dy-container ds-back" aria-label="Навигация назад">
+  <a class="dy-link" href="/tools/">← Все инструменты</a>
+  <a class="dy-link" href="/try/">Демо и прототипы</a>
+  <a class="dy-link" href="/">На главную</a>
+</div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
 
-    <nav class="fin-nav" id="site-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/" aria-current="page">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/" aria-current="page">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/#contacts">Контакты <span>05</span></a>
-  </div>
-</header>
 
 <main id="main">
 <div class="wf-sheet">
 <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
-<section class="in-hero" aria-labelledby="smeta-title">
-  <div class="fin-wrap in-hero-in">
-    <span class="fin-sec-num">Смета / 03</span>
-    <h1 class="in-title" id="smeta-title">Смета&nbsp;→ проверенная таблица</h1>
-    <p class="in-lead">Документ разобран по колонкам, объёмы можно править, строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
-    <ul class="fin-chips" aria-label="Возможности">
+<section class="ds-hero" aria-labelledby="smeta-title">
+  <div class="ds-container ds-hero__inner">
+    <p class="dy-eyebrow">Инструменты · Смета в Excel</p>
+    <h1 class="ds-hero__title" id="smeta-title">Смета → проверенная таблица</h1>
+    <p class="ds-hero__lead">Документ разобран по колонкам, объёмы можно править, строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+    <ul class="ds-hero__tags" aria-label="Возможности">
       <li>тестовые данные</li>
       <li>контроль объёмов</li>
       <li>CSV</li>
     </ul>
-    <div class="fin-contact-actions">
-      <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-      <a class="fin-contact-ghost" href="#d-est">К инструменту <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-
-  <div class="fin-wrap">
-    <div class="fin-sheetline">
-      <span>Лист 04 / Инструменты / Смета</span>
-      <span>56.3269° N / 44.0959° E</span>
-      <span>Нижний Новгород</span>
+    <div class="ds-hero-actions">
+      <a class="dy-btn" href="/contacts/?task=smeta#lead">Хочу такой же пилот</a>
+      <a class="dy-btn dy-btn--secondary" href="#d-est">К инструменту</a>
+      <a class="dy-link" href="/tools/">← Все инструменты</a>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" aria-label="Инструмент: смета в таблицу">
-  <div class="fin-wrap">
-<div class="dm fin-reveal" id="d-est">
-<div class="dm-head">
-<span class="dm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-<div><h2>Правьте объём: итог пересчитается</h2><p class="dm-sub">Разбор документа, контроль объёмов, CSV</p></div>
-<span class="dm-tag">8 позиций</span>
-</div>
-<div class="dm-body">
-<p>Раскройте таблицу и измените объём в строке: сумма, итог и расхождение с документом обновятся сразу.</p>
-<div class="dbar"><button class="b sm pri" id="dtoggle" type="button">Показать таблицу</button><button class="b sm" id="dcsv2" type="button">Скачать CSV</button><button class="b sm" id="dreset2" type="button">Сбросить правки</button></div>
-<div class="dswap">
-<pre class="dpage" id="dpage">ЛОКАЛЬНАЯ СМЕТА № 4-2026
+<section class="ds-section" aria-labelledby="smeta-tool-title">
+  <div class="ds-container">
+    <div class="ds-panel" id="d-est">
+      <div class="ds-panel__head">
+        <div>
+          <p class="dy-eyebrow">Демо · Смета в Excel</p>
+          <h2 class="ds-panel__title" id="smeta-tool-title">Правьте объём: итог пересчитается</h2>
+          <p class="ds-panel__sub">Разбор документа, контроль объёмов, выгрузка CSV</p>
+        </div>
+        <span class="dy-tag dy-tag--blue">8 позиций</span>
+      </div>
+      <p class="dy-small">Раскройте таблицу и измените объём в строке: сумма, итог и расхождение с документом обновятся сразу. Исходный документ остаётся без изменений.</p>
+      <div class="ds-actions">
+        <button class="dy-btn dy-btn--small-label" id="dtoggle" type="button" aria-expanded="false" aria-controls="dtab">Показать таблицу</button>
+        <button class="dy-btn dy-btn--secondary dy-btn--small-label" id="dcsv2" type="button">Скачать CSV</button>
+        <button class="dy-btn dy-btn--secondary dy-btn--small-label" id="dreset2" type="button">Сбросить правки</button>
+      </div>
+      <div class="ds-progress" id="sm-progress" hidden aria-live="polite">
+        <span class="ds-progress__bar"></span>
+        <span class="ds-progress__label">Готовим файл…</span>
+      </div>
+      <pre class="ds-doc" id="dpage">ЛОКАЛЬНАЯ СМЕТА № 4-2026
 на общестроительные работы
 
 1. Разработка грунта экскаватором ..... 1 240 м³
@@ -186,48 +157,30 @@ setTimeout(function () {
 
 Итого по смете: 4 812 300 ₽
 НДС не облагается</pre>
-<table class="dtab" id="dtab" hidden>
-<thead><tr><th>№</th><th>Работа</th><th class="num">Объём</th><th class="num">Цена</th><th class="num">Сумма</th><th>Источник</th><th>Проверка</th></tr></thead>
-<tbody id="destrows"></tbody>
-</table>
-</div>
-<div class="dsum" id="dsum"></div>
-<div class="dtip" id="dtip">Правьте объём в таблице, сумма и итог пересчитаются, расхождение с документом подсветится.</div>
-</div>
-</div>
+      <div class="ds-table-wrap" id="dtab" tabindex="0" role="region" aria-label="Таблица сметы" hidden>
+        <table class="ds-table" id="smeta-table">
+          <thead><tr><th scope="col">№</th><th scope="col">Работа</th><th scope="col" class="ds-num">Объём</th><th scope="col" class="ds-num">Цена</th><th scope="col" class="ds-num">Сумма</th><th scope="col">Источник</th><th scope="col">Проверка</th></tr></thead>
+          <tbody id="destrows"></tbody>
+        </table>
+      </div>
+      <div class="ds-summary" id="dsum" aria-live="polite"></div>
+      <div class="ds-message" id="sm-msg" role="status" aria-live="polite" hidden></div>
+      <p class="ds-panel__note">Правки живут только в этой вкладке. Исходный текст документа не меняется; экспорт содержит текущие объёмы и пометки.</p>
+    </div>
   </div>
 </section>
 
 </div><!-- /wf-sheet -->
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
-    </div>
-    <span class="fin-foot-meta"><span>Лист 04 / Инструменты / Смета</span><span>56.3269° N / 44.0959° E</span></span>
-  </div>
-</footer>
+
 
 <script>
-(function(){
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function download(name, text){
-  var blob = new Blob(["\ufeff" + text], { type:"text/csv;charset=utf-8" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-}
-/* ---------- смета ---------- */
+(function () {
+  "use strict";
+  var D = window.DSTools;
+  var $ = function (id) { return document.getElementById(id); };
+
   var est = [
     {n:"Разработка грунта экскаватором",q:1240,u:"м³",p:640,src:"смета 4-2026, стр. 1",issue:null},
     {n:"Устройство песчаной подсыпки",q:186,u:"м³",p:1450,src:"смета 4-2026, стр. 1",issue:null},
@@ -239,71 +192,207 @@ function download(name, text){
     {n:"Устройство полов, стяжка 70 мм",q:240,u:"м²",p:null,src:"смета 4-2026, стр. 1",issue:"noprice"}
   ];
   var DOC_TOTAL = 4812300;
-  est.forEach(function(r){ r.q0 = r.q; });
-  var estBody = document.getElementById("destrows");
-  var sumBox = document.getElementById("dsum");
-  var tip = document.getElementById("dtip");
+  est.forEach(function (r) { r.q0 = r.q; });
+
+  var estBody = $("destrows");
+  var sumBox = $("dsum");
+  var msg = $("sm-msg");
+  var progressEl = $("sm-progress");
+  var tableWrap = $("dtab");
+  var docEl = $("dpage");
+  var toggleBtn = $("dtoggle");
+  var csvBtn = $("dcsv2");
   var ISSUE_TEXT = {
-    dupe:"дубль: 186 и 184 м³",
-    qty:"объём 418 против 392 в ведомости",
-    noprice:"нет расценки → 0 ₽"
+    dupe: "дубль: 186 и 184 м³",
+    qty: "объём 418 против 392 в ведомости",
+    noprice: "нет расценки → 0 ₽"
   };
-  function money2(v){ return v.toLocaleString("ru-RU") + " ₽"; }
-  function estRender(){
-    var html = "", total = 0, flagged = 0;
-    est.forEach(function(r, i){
-      var sum = r.p === null ? 0 : r.q * r.p;
-      total += sum;
-      var issue = r.issue;
-      if (r.issue === "qty" && r.q !== r.was) issue = "edited";
-      if (issue) flagged++;
-      var mark = issue === "edited" ? "объём изменён вручную: было " + r.was : (ISSUE_TEXT[issue] || "—");
-      html += '<tr class="' + (issue ? (issue === "dupe" ? "dupe flag" : "flag") : "") + '">' +
-        "<td>" + (i + 1) + "</td>" +
-        "<td>" + esc(r.n) + "</td>" +
-        '<td class="num"><input class="dqty' + (issue === "edited" ? " edited" : "") + '" type="number" min="0" step="1" value="' + r.q + '" data-i="' + i + '" aria-label="Объём: ' + esc(r.n) + '"> ' + r.u + "</td>" +
-        '<td class="num">' + (r.p === null ? '<span class="no-price">—</span>' : money2(r.p)) + "</td>" +
-        '<td class="num">' + (sum ? money2(sum) : "—") + "</td>" +
-        "<td>" + esc(r.src) + "</td>" +
-        '<td>' + (mark === "—" ? "—" : '<span class="dst w">' + mark + "</span>") + "</td></tr>";
-    });
-    estBody.innerHTML = html;
-    var diff = total - DOC_TOTAL;
-    sumBox.innerHTML = "<span>Позиций: <b>" + est.length + "</b></span><span class=\"bad\">Помечено: <b>" + flagged + "</b></span>" +
-      "<span>Сумма: <b>" + money2(total) + "</b></span><span>В документе: <b>" + money2(DOC_TOTAL) + "</b></span>" +
-      '<span class="bad">Расхождение: <b>' + (diff > 0 ? "+" : "−") + money2(Math.abs(diff)) + "</b></span>";
-    estBody.querySelectorAll(".dqty").forEach(function(inp){
-      inp.addEventListener("input", function(){
-        var r = est[+inp.dataset.i];
-        r.q = Math.max(0, parseInt(inp.value || "0", 10));
-        estRender();
+
+  function esc(s) { return D.esc(s); }
+  function moneyAuto(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return "—";
+    return Math.abs(n - Math.round(n)) > 0.004 ? D.money(n, 2) : D.money(n, 0);
+  }
+  function rowSum(r) {
+    return r.p === null ? null : Math.round(r.q * r.p * 100) / 100;
+  }
+  function issueOf(r) {
+    if (r.issue === "qty" && r.q !== r.was) return "edited";
+    if (r.q !== r.q0 && !r.issue) return "edited";
+    return r.issue;
+  }
+  function issueLabel(issue, r) {
+    if (issue === "edited") return "объём изменён вручную: было " + D.number(r.q0, 2).replace(/[,.]0+$/, "") + " " + r.u;
+    return ISSUE_TEXT[issue] || "";
+  }
+  function flagCount() {
+    return est.filter(function (r) { return !!issueOf(r); }).length;
+  }
+
+  function rowHtml(r, i) {
+    var issue = issueOf(r);
+    var sum = rowSum(r);
+    var cls = issue ? (issue === "dupe" ? "is-dupe is-flagged" : "is-flagged") : "";
+    var label = issueLabel(issue, r);
+    return '<tr class="' + cls + '" data-row="' + i + '">' +
+      "<td>" + (i + 1) + "</td>" +
+      "<td>" + esc(r.n) + "</td>" +
+      '<td class="ds-num"><input class="ds-field__control ds-qty' + (issue === "edited" ? " is-edited" : "") + '" type="number" inputmode="decimal" min="0" step="0.01" value="' + esc(String(r.q).replace(".", ",")) + '" data-i="' + i + '" aria-label="Объём: ' + esc(r.n) + '"> <span class="dy-meta">' + esc(r.u) + "</span></td>" +
+      '<td class="ds-num">' + (r.p === null ? '<span class="ds-muted">—</span>' : moneyAuto(r.p)) + "</td>" +
+      '<td class="ds-num" data-sum="' + i + '">' + (sum === null ? '<span class="ds-muted">—</span>' : (sum ? moneyAuto(sum) : "—")) + "</td>" +
+      "<td>" + esc(r.src) + "</td>" +
+      "<td>" + (label ? '<span class="dy-tag ' + (issue === "dupe" ? "dy-tag--error" : "dy-tag--amber") + '">' + esc(label) + "</span>" : '<span class="ds-muted">—</span>') + "</td>" +
+      "</tr>";
+  }
+
+  function renderSummary() {
+    var total = 0;
+    est.forEach(function (r) { var s = rowSum(r); if (s !== null) total += s; });
+    var flagged = flagCount();
+    var diff = Math.round((total - DOC_TOTAL) * 100) / 100;
+    var diffText = (diff > 0 ? "+" : diff < 0 ? "−" : "") + moneyAuto(Math.abs(diff));
+    sumBox.innerHTML =
+      '<div class="ds-summary__item"><span class="ds-summary__label">Позиций</span><span class="ds-summary__value">' + est.length + "</span></div>" +
+      '<div class="ds-summary__item' + (flagged ? " ds-summary__item--warn" : " ds-summary__item--ok") + '"><span class="ds-summary__label">Помечено к проверке</span><span class="ds-summary__value">' + flagged + "</span></div>" +
+      '<div class="ds-summary__item"><span class="ds-summary__label">Сумма по таблице</span><span class="ds-summary__value">' + moneyAuto(total) + "</span></div>" +
+      '<div class="ds-summary__item"><span class="ds-summary__label">В документе</span><span class="ds-summary__value">' + moneyAuto(DOC_TOTAL) + "</span></div>" +
+      '<div class="ds-summary__item ' + (diff === 0 ? "ds-summary__item--ok" : "ds-summary__item--warn") + '"><span class="ds-summary__label">Расхождение с документом</span><span class="ds-summary__value">' + diffText + "</span></div>";
+  }
+
+  function updateRow(idx) {
+    var r = est[idx];
+    var tr = estBody.querySelector('tr[data-row="' + idx + '"]');
+    if (!tr) return;
+    var issue = issueOf(r);
+    var sum = rowSum(r);
+    var sumCell = tr.querySelector('[data-sum="' + idx + '"]');
+    if (sumCell) sumCell.innerHTML = sum === null ? '<span class="ds-muted">—</span>' : (sum ? moneyAuto(sum) : "—");
+    tr.classList.toggle("is-flagged", !!issue);
+    tr.classList.toggle("is-dupe", issue === "dupe");
+    var cells = tr.querySelectorAll("td");
+    if (cells[6]) {
+      var label = issue ? issueLabel(issue, r) : "";
+      cells[6].innerHTML = label ? '<span class="dy-tag ' + (issue === "dupe" ? "dy-tag--error" : "dy-tag--amber") + '">' + esc(label) + "</span>" : '<span class="ds-muted">—</span>';
+    }
+    var input = tr.querySelector(".ds-qty");
+    if (input) input.classList.toggle("is-edited", issue === "edited");
+  }
+
+  function estRender() {
+    estBody.innerHTML = est.map(rowHtml).join("");
+    estBody.querySelectorAll(".ds-qty").forEach(function (input) {
+      var idx = Number(input.getAttribute("data-i"));
+      input.addEventListener("input", function () {
+        var raw = input.value.replace(/\s/g, "").replace(",", ".");
+        var q = raw === "" ? 0 : Number(raw);
+        if (!isFinite(q) || q < 0) q = 0;
+        est[idx].q = Math.round(q * 1000) / 1000;
+        updateRow(idx);
+        renderSummary();
+        if (q < 0) D.notify(msg, "error", "Объём не может быть отрицательным", "Исправьте значение в строке " + (idx + 1) + ".");
+        else if (raw === "") D.notify(msg, "info", "Объём не указан", "Пока строка " + (idx + 1) + " считается как 0. Введите объём, чтобы пересчитать сумму.");
+        else D.notify(msg, "info", "Объём изменён", "Строка " + (idx + 1) + ": сумма и итог пересчитаны. Исходный документ не меняется.");
+      });
+      input.addEventListener("blur", function () {
+        var r = est[idx];
+        input.value = String(r.q).replace(".", ",");
       });
     });
+    renderSummary();
   }
-  document.getElementById("dtoggle").addEventListener("click", function(){
-    var t = document.getElementById("dtab"), p = document.getElementById("dpage");
-    var show = t.hidden;
-    t.hidden = !show; p.hidden = show;
-    this.textContent = show ? "Смотреть документ" : "Показать таблицу";
-    tip.textContent = show ? "Таблица собрана из документа. Проверьте помеченные строки." : "Правьте объём в таблице, сумма и итог пересчитаются.";
+
+  toggleBtn.addEventListener("click", function () {
+    var show = tableWrap.hidden;
+    tableWrap.hidden = !show;
+    docEl.hidden = show;
+    toggleBtn.textContent = show ? "Смотреть документ" : "Показать таблицу";
+    toggleBtn.setAttribute("aria-expanded", String(show));
+    if (show) {
+      tableWrap.focus();
+      D.notify(msg, "info", "Таблица собрана из документа", "Проверьте помеченные строки: объёмы можно править, итог обновится сразу.");
+    } else {
+      D.notify(msg, "info", "Показан исходный документ", "Текст сметы не изменяется при правках в таблице.");
+    }
   });
-  document.getElementById("dreset2").addEventListener("click", function(){
-    est.forEach(function(r){ r.q = r.q0; });
+
+  $("dreset2").addEventListener("click", function () {
+    est.forEach(function (r) { r.q = r.q0; });
     estRender();
-    tip.textContent = "Правки сброшены, объёмы вернулись к исходным.";
+    D.notify(msg, "ok", "Правки сброшены", "Объёмы вернулись к исходным значениям документа.");
   });
-  document.getElementById("dcsv2").addEventListener("click", function(){
-    var lines = ["№;работа;объём;ед.;цена;сумма;источник;проверка"];
-    est.forEach(function(r, i){
-      var issue = r.issue === "qty" && r.q !== r.was ? "edited" : r.issue;
-      lines.push([i + 1, r.n, r.q, r.u, r.p === null ? "" : r.p, r.p === null ? 0 : r.q * r.p, r.src, issue === "edited" ? "объём изменён вручную" : (ISSUE_TEXT[issue] || "")].join(";"));
+
+  csvBtn.addEventListener("click", function () {
+    if (csvBtn.dataset.busy === "1") return;
+    csvBtn.dataset.busy = "1";
+    csvBtn.setAttribute("aria-busy", "true");
+    D.burstProgress(progressEl, "Собираем CSV…", function () {
+      var rows = [["№", "Работа", "Объём", "Ед.", "Цена", "Сумма", "Источник", "Проверка"]];
+      est.forEach(function (r, i) {
+        var issue = issueOf(r);
+        var sum = rowSum(r);
+        rows.push([
+          String(i + 1), r.n, String(r.q).replace(".", ","), r.u,
+          r.p === null ? "" : String(r.p).replace(".", ","),
+          sum === null ? "" : String(sum).replace(".", ","),
+          r.src, issue ? issueLabel(issue, r) : ""
+        ]);
+      });
+      try {
+        D.downloadCsv("smeta.csv", rows);
+        D.notify(msg, "ok", "CSV сохранён", "Колонки, источник и пометки на месте. Строк: " + est.length + ".");
+      } catch (e) {
+        D.notify(msg, "error", "Не удалось сохранить файл", "Проверьте настройки загрузок браузера и повторите.");
+      }
+      csvBtn.dataset.busy = "";
+      csvBtn.removeAttribute("aria-busy");
     });
-    download("smeta.csv", lines.join("\r\n"));
-    tip.textContent = "CSV сохранён: колонки, источник и пометки на месте.";
   });
+
+  D.offlineWatcher(msg);
   estRender();
 })();
+
 </script>
+<div class="ds-shell ds-shell-footer">
+<footer class="dy-footer ds-footer">
+  <div class="dy-container">
+    <div class="dy-footer__grid">
+      <div>
+        <p class="dy-footer__title">Разделы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/">Главная</a></li>
+          <li><a class="dy-footer__link" href="/showcase/">Решения</a></li>
+          <li><a class="dy-footer__link" href="/try/">Демо и прототипы</a></li>
+          <li><a class="dy-footer__link" href="/tools/">Инструменты</a></li>
+          <li><a class="dy-footer__link" href="/blog/">Блог</a></li>
+          <li><a class="dy-footer__link" href="/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Инструменты</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/tools/parser/">Парсеры данных</a></li>
+          <li><a class="dy-footer__link" href="/tools/ks23/">КС-2 / КС-3</a></li>
+          <li><a class="dy-footer__link" href="/tools/smeta/">Смета в Excel</a></li>
+          <li><a class="dy-footer__link" href="/demo/ny-record/">Онлайн-запись</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Документы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/privacy.html">Политика обработки данных</a></li>
+          <li><a class="dy-footer__link" href="/terms.html">Условия</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dy-footer__bottom">
+      <span>Вячеслав Дерябин · Нижний Новгород · 2026</span>
+      <span>Демо на тестовых данных · файлы обрабатываются в браузере</span>
+    </div>
+  </div>
+</footer>
+</div>
 <script src="/assets/design/page.js?v=20261210a" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>
