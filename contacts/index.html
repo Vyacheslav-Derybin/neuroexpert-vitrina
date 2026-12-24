@@ -47,10 +47,10 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
-<link rel="stylesheet" href="/assets/design/contacts.css?v=20261217a">
+<link rel="stylesheet" href="/assets/design/contacts.css?v=20261224b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Контакты","item":"https://ai-deryabin.ru/contacts/"}]}</script>
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
-<script defer src="/assets/design/site-nav.js?v=20261224b"></script>
+<script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 </head>
 <body>
 
@@ -96,24 +96,50 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </div>
 </section>
 
-<section class="sn-lead" id="lead" aria-labelledby="sn-lead-title">
+<section class="sn-lead contacts-form" id="lead" aria-labelledby="sn-lead-title">
  <h2 id="sn-lead-title">Обсудим вашу задачу</h2>
  <p>Опишите один процесс. Я предложу, что проверить в бесплатном демо до оплаты.</p>
- <form data-sn-form data-label="Контакты" method="post" action="/api/lead">
+ <form data-sn-form data-label="Контакты" method="post" action="/api/lead" novalidate>
  <input type="hidden" name="source" value="/contacts/">
  <input type="hidden" name="task" value="">
  <label class="sn-hp" aria-hidden="true">Не заполняйте<input name="hp" tabindex="-1" autocomplete="off"></label>
- <label>Telegram, телефон или почта<input name="contact" required minlength="3" maxlength="160" placeholder="@username, телефон или почта" autocomplete="tel"></label>
- <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться"></label>
- <label class="sn-span">Задача<textarea name="description" rows="3" required minlength="3" maxlength="1500" aria-describedby="sn-task-hint" placeholder="Что вы хотите автоматизировать?"></textarea></label>
+ <label>Имя<input name="name" id="sn-name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться" aria-describedby="sn-name-err"><span class="sn-err" id="sn-name-err" hidden></span></label>
+ <label>Telegram, телефон или почта<input name="contact" id="sn-contact" required minlength="3" maxlength="160" placeholder="@username, телефон или почта" autocomplete="tel" aria-describedby="sn-contact-err"><span class="sn-err" id="sn-contact-err" hidden></span></label>
+ <label class="sn-span">Задача<textarea name="description" id="sn-description" rows="3" required minlength="3" maxlength="1500" aria-describedby="sn-task-hint sn-desc-err" placeholder="Что вы хотите автоматизировать?"></textarea><span class="sn-err" id="sn-desc-err" hidden></span></label>
  <p class="sn-hint sn-span" id="sn-task-hint">Например, хочу собирать заявки с сайта и из Telegram в одном окне</p>
- <label class="sn-span">Комплект (необязательно)<select name="package" id="sn-package" autocomplete="off"><option value="">Не выбран</option><option value="start">Старт</option><option value="business">Бизнес</option><option value="turnkey">Под ключ</option></select></label>
- <label class="sn-span">Ссылка на сайт (необязательно)<input type="url" name="url" placeholder="https://" maxlength="1000" autocomplete="url"></label>
- <label class="sn-span sn-consent"><input type="checkbox" required name="consent"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
- <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button></div>
+ <label class="sn-span sn-consent"><input type="checkbox" required name="consent" id="sn-consent" aria-describedby="sn-consent-err"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
+ <p class="sn-err sn-span" id="sn-consent-err" hidden></p>
+ <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button><span class="sn-reply">Отвечу в течение рабочего дня</span></div>
+ <details class="sn-span sn-more" id="sn-more">
+  <summary id="sn-more-sum">Дополнительно: комплект, модули, ссылка</summary>
+  <div class="sn-more-body">
+   <label>Комплект (необязательно)<select name="package" id="sn-package" autocomplete="off"><option value="">Не выбран</option><option value="start">Старт</option><option value="business">Бизнес</option><option value="turnkey">Под ключ</option></select></label>
+   <fieldset class="sn-mods">
+    <legend>Модули (необязательно)</legend>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="интерфейс онлайн-записи"><span>Онлайн-запись</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="интеграция с готовой CRM"><span>Интеграция с готовой CRM</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="разработка админки"><span>Разработка админки</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="ИИ-ассистент в Telegram"><span>ИИ-ассистент в Telegram</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="ИИ-секретарь и агент поддержки"><span>ИИ-секретарь и агент поддержки</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="парсеры данных"><span>Парсеры данных</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="КС-2/КС-3 и сметы"><span>КС-2 / КС-3 и сметы</span></label>
+    <label class="sn-mod"><input type="checkbox" name="modules" value="внедрение ИИ в бизнес-процессы"><span>Внедрение ИИ в процессы</span></label>
+   </fieldset>
+   <label class="sn-url">Ссылка на сайт (необязательно)<input type="url" name="url" id="sn-url" placeholder="site.ru или https://site.ru" maxlength="1000" autocomplete="url" aria-describedby="sn-url-err"><span class="sn-err" id="sn-url-err" hidden></span></label>
+  </div>
+ </details>
  </form>
  <p id="sn-result" role="status" tabindex="-1" aria-live="polite"></p>
- <div id="sn-fallback" class="sn-fallback"><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать Вячеславу в Telegram" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a></div>
+ <div id="sn-handoff" class="sn-handoff">
+  <p class="sn-handoff-title">Черновик сообщения</p>
+  <p class="sn-draft" id="sn-draft" aria-live="polite"></p>
+  <div class="sn-handoff-actions">
+   <a class="sn-tg-ghost" id="sn-tg-personal" href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать лично Вячеславу" target="_blank" rel="noopener">Написать лично Вячеславу</a>
+   <button type="button" class="sn-copy" id="sn-copy" data-event="cta_click" data-label="Скопировать задачу">Скопировать задачу</button>
+   <a class="sn-tg-bot" id="sn-tg-bot" href="https://t.me/ai_deryabin_bot" data-event="cta_click" data-label="Открыть бота" target="_blank" rel="noopener">Открыть бота</a>
+  </div>
+  <p class="sn-handoff-note">«Написать лично Вячеславу» открывает личный чат без готового текста: скопируйте черновик кнопкой и вставьте в сообщение. «Открыть бота» передаёт черновик автоматически. Телефон и почта в ссылку не попадают.</p>
+ </div>
 </section>
 <section class="fin-sec" id="channels">
   <div class="fin-wrap">
