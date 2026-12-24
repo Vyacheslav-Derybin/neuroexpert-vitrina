@@ -33,8 +33,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
 <style>
 /* Hallmark / checked: 2026-12-17 / genre: technical / surface: absolute */
 /* inline guard layer: focus ring, containment, press states */
@@ -43,12 +41,18 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
-<link rel="stylesheet" href="/assets/design/contacts.css?v=20261217a">
+<link rel="stylesheet" href="/assets/design/contacts.css?v=20261224b">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225a">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Политика обработки персональных данных","url":"https://ai-deryabin.ru/privacy.html","description":"Как обрабатываются данные на сайте ai-deryabin.ru: оператор, цели, хранение, удаление по запросу.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
 </head>
-<body>
+<body class="ds-page ds-docpage">
 
 <a class="skip" href="#main">К содержанию</a>
 
@@ -62,40 +66,23 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
-
-    <nav class="fin-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/contacts/">Контакты <span>05</span></a>
-  </div>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+ <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+ <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+ <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+ <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+ <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
 </header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Политика данных">Политика данных</span></li></ol></nav>
+<div class="ds-wrap ds-doc-tools no-print" role="group" aria-label="Действия с документом"><button type="button" class="dy-btn dy-btn--secondary dy-btn--sm" data-ds-print><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-print"/></svg>Печать</button><a class="dy-btn dy-btn--ghost dy-btn--sm" href="/contacts/#lead">Вернуться к форме заявки</a></div>
 
 <main id="main" class="contacts-main">
 <section class="fin-hero contacts-hero" id="top">
@@ -106,7 +93,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 <section class="fin-sec" id="doc">
   <div class="fin-wrap">
-    <article class="contacts-doc contacts-legal">
+    <article class="contacts-doc contacts-legal ds-doc">
       <p class="contacts-legal-meta">Обновлено: 11 декабря 2026 года</p>
       <h2>Оператор данных</h2>
 <p>Оператор персональных данных: Вячеслав Дерябин, самозанятый (налог на профессиональный доход), ИНН 670301543202, город Нижний Новгород.</p>
@@ -171,22 +158,16 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </section>
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="/dogovor/">Образец договора</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
-    </div>
-    <span class="fin-foot-meta"><span>Лист 02 / Документы</span><span>56.3269° N / 44.0959° E</span></span>
-  </div>
-</footer>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 
+<script>
+document.addEventListener("click", function (event) {
+  var trigger = event.target.closest("[data-ds-print]");
+  if (trigger) window.print();
+});
+</script>
+<script src="/assets/design/site-nav.js?v=20261224c" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261224a" defer></script>
 <script src="/assets/design/page.js?v=20261210a" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>

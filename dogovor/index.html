@@ -34,8 +34,6 @@
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Образец договора на автоматизацию и внедрение ИИ","url":"https://ai-deryabin.ru/dogovor/","inLanguage":"ru-RU","description":"Образец договора оказания услуг по автоматизации и внедрению ИИ и порядок работы с контрагентами.","isPartOf":{"@type":"WebSite","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"about":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","email":"mailto:neuroexpertv.d@gmail.com"}}</script>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
 <style>
 /* Hallmark / checked: 2026-12-17 / genre: technical / surface: absolute */
 /* inline guard layer: focus ring, containment, press states */
@@ -44,53 +42,43 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
-<link rel="stylesheet" href="/assets/design/contacts.css?v=20261217a">
+<link rel="stylesheet" href="/assets/design/contacts.css?v=20261224b">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225a">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 </head>
-<body class="dogovor-page">
+<body class="ds-page ds-docpage dogovor-page">
 
 <a class="skip" href="#main">К содержанию</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
-
-    <nav class="fin-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/contacts/">Контакты <span>05</span></a>
-  </div>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+ <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+ <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+ <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+ <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+ <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
 </header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Образец договора">Образец договора</span></li></ol></nav>
+<div class="ds-wrap ds-doc-tools no-print" role="group" aria-label="Действия с документом"><button type="button" class="dy-btn dy-btn--secondary dy-btn--sm" data-ds-print><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-print"/></svg>Печать</button><a class="dy-btn dy-btn--ghost dy-btn--sm" href="/contacts/#lead">Вернуться к форме заявки</a></div>
 
 <main id="main" class="contacts-main dogovor-page">
 
@@ -168,7 +156,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
       <p class="fin-sec-lead">Ниже полный образец для чтения. Поля в квадратных скобках заполняются под заказчика; ТЗ и смета вынесены в Приложение №1.</p>
     </div>
 
-    <article class="contacts-doc" id="contract-text">
+    <article class="contacts-doc ds-doc" id="contract-text">
       <h2>Договор оказания услуг № ____</h2>
       <div class="contacts-doc-meta">
         <p>г. Нижний Новгород, «__» ________ 20__ г.</p>
@@ -283,22 +271,16 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="/dogovor/">Образец договора</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
-    </div>
-    <span class="fin-foot-meta"><span>Лист 02 / Договор</span><span>56.3269° N / 44.0959° E</span></span>
-  </div>
-</footer>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 
+<script>
+document.addEventListener("click", function (event) {
+  var trigger = event.target.closest("[data-ds-print]");
+  if (trigger) window.print();
+});
+</script>
+<script src="/assets/design/site-nav.js?v=20261224c" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261224a" defer></script>
 <script src="/assets/design/page.js?v=20261210a" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>

@@ -29,20 +29,22 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
 <style>
-/* Hallmark / checked: 2026-12-10 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states */
+/* inline guard layer: focus ring, horizontal containment, press states */
 html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--dy-focus, #164fc8); outline-offset: 3px; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/final.css?v=20261212f">
 <link rel="stylesheet" href="/assets/design/workflow.css?v=3">
 <link rel="stylesheet" href="/portfolio/style.css?v=20261214b">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225a">
 <script>
 document.documentElement.classList.add("js");
 setTimeout(function () {
@@ -54,7 +56,7 @@ setTimeout(function () {
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Портфолио","url":"https://ai-deryabin.ru/portfolio/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"about":["корпоративные сайты","мобильные приложения","Telegram-боты","автоматизация документов","аудит сайта","внедрение ИИ в бизнес-процессы"],"mainEntity":{"@type":"ItemList","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Арсенал","url":"https://ai-deryabin.ru/portfolio/#arsenal"},{"@type":"ListItem","position":2,"name":"Arbarea Mobile","url":"https://ai-deryabin.ru/portfolio/#arbarea"},{"@type":"ListItem","position":3,"name":"Сверка сметы и КС-2","url":"https://ai-deryabin.ru/portfolio/#sverka"},{"@type":"ListItem","position":4,"name":"Аудит сайта","url":"https://ai-deryabin.ru/portfolio/#audit"},{"@type":"ListItem","position":5,"name":"Прайс поставщиков","url":"https://ai-deryabin.ru/portfolio/#parser"},{"@type":"ListItem","position":6,"name":"Смета","url":"https://ai-deryabin.ru/portfolio/#smeta"}]}}</script>
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 </head>
-<body>
+<body class="ds-page ds-portfolio">
 
 <a class="skip" href="#main">К содержанию</a>
 
@@ -63,40 +65,22 @@ setTimeout(function () {
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
-
-    <nav class="fin-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/" aria-current="page">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/#contacts">Контакты <span>05</span></a>
-  </div>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+ <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+ <a href="/portfolio/" data-event="cta_click" data-label="Кейсы" aria-current="page">Кейсы</a>
+ <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+ <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+ <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
 </header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Портфолио">Портфолио</span></li></ol></nav>
 
 <main id="main">
 
@@ -180,12 +164,19 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/shots-02/arsenal-main-v2.webp?v=1" srcset="/assets/shots-02/arsenal-main-v2-480.webp 480w, /assets/shots-02/arsenal-main-v2-768.webp 768w, /assets/shots-02/arsenal-main-v2.webp?v=1 1280w" sizes="(max-width: 900px) 92vw, 760px" alt="Арсенал: главная страница — подбор материала по отрасли" width="1280" height="800" loading="lazy" decoding="async" fetchpriority="high"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Промышленный поставщик герметиков, компаундов и клеев. Нужен каталог, в котором инженер находит материал по отрасли и задаче, а не листает прайс в файле.</dd></div>
-          <div><dt>Что сделано</dt><dd>Интерфейс для клиента: каталог с фильтрами и подбором по отрасли, карточки материалов, поиск. Заявки с форм собираются в базу, каталог клиент ведёт сам без разработчика.</dd></div>
-          <div><dt>Результат</dt><dd>Живой продакшн: покупатель находит материал и оставляет заявку в пару кликов, заявки не теряются между каналами. Нужен такой же результат: <a href="/#prices">комплект и цены на главной</a>.</dd></div>
+          <div><dt>Решение</dt><dd>Интерфейс для клиента: каталог с фильтрами и подбором по отрасли, карточки материалов, поиск. Заявки с форм собираются в базу, каталог клиент ведёт сам без разработчика.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Живой продакшн: покупатель находит материал и оставляет заявку в пару кликов, заявки не теряются между каналами. Нужен такой же результат: <a href="/#prices">комплект и цены на главной</a>.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Supabase</li></ul>
           <a class="pf-open" href="https://arsenalcom.ru" target="_blank" rel="noopener">Открыть портал <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=interfaces&amp;sector=general#lead">Обсудить такой портал</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
@@ -199,12 +190,19 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/case-arbarea.webp" alt="Arbarea: приложение мастерской на телефоне" width="1280" height="800" loading="lazy" decoding="async"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Продавать изделия из дерева ручной работы без маркетплейса: свой каталог, оплата и доставка.</dd></div>
-          <div><dt>Что сделано</dt><dd>Интерфейс для клиента на телефоне: каталог изделий, корзина, оплата Т-Банк, карта доставки и ИИ-консультант. Приложение открывается по ссылке и ставится на главный экран.</dd></div>
-          <div><dt>Результат</dt><dd>Работает около года: заказ проходит полный цикл без посредников, от каталога до оплаты и доставки. Про ИИ-консультанта внутри читайте в <a href="/#ai">разделе про ИИ на главной</a>.</dd></div>
+          <div><dt>Решение</dt><dd>Интерфейс для клиента на телефоне: каталог изделий, корзина, оплата Т-Банк, карта доставки и ИИ-консультант. Приложение открывается по ссылке и ставится на главный экран.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Работает около года: заказ проходит полный цикл без посредников, от каталога до оплаты и доставки. Про ИИ-консультанта внутри читайте в <a href="/#ai">разделе про ИИ на главной</a>.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>React</li><li>Vite</li><li>Supabase</li><li>Vercel</li><li>Т-Банк</li></ul>
           <a class="pf-open" href="https://arbarea-mobile-app.vercel.app/" target="_blank" rel="noopener">Открыть приложение <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=interfaces&amp;sector=general#lead">Обсудить такое приложение</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
@@ -218,12 +216,19 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/shots-02/ks-hero.webp?v=3" alt="КС-2 / КС-3: смета, акты и документы проекта в личном кабинете" width="1280" height="800" loading="lazy" decoding="async"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Сметчик вручную сверяет позиции, количества и суммы. Ошибки всплывают при оплате, когда исправлять поздно.</dd></div>
-          <div><dt>Что сделано</dt><dd>Интерфейс сверки в браузере: две таблицы рядом, расхождения по позициям, количествам и суммам подсвечены, отчёт выгружается в табличный файл. Плюс программа на Python для файлов Excel на рабочем компьютере.</dd></div>
-          <div><dt>Результат</dt><dd>Демо на шести позициях находит расхождение и две отсутствующие строки. Программа проверена на пяти позициях: два расхождения, пропуск и лишняя строка.</dd></div>
+          <div><dt>Решение</dt><dd>Интерфейс сверки в браузере: две таблицы рядом, расхождения по позициям, количествам и суммам подсвечены, отчёт выгружается в табличный файл. Плюс программа на Python для файлов Excel на рабочем компьютере.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Демо на шести позициях находит расхождение и две отсутствующие строки. Программа проверена на пяти позициях: два расхождения, пропуск и лишняя строка.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>JS</li><li>Python</li><li>pandas</li><li>openpyxl</li></ul>
           <a class="pf-open" href="/demo/ks/">Открыть приложение <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=automation&amp;sector=construction#lead">Обсудить сверку документов</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
@@ -237,12 +242,19 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/shots-02/audit-live.webp?v=4" alt="Аудит сайта: отчёт с 12 проверками" width="1280" height="800" loading="lazy" decoding="async"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Быстро понять, что не так с онлайн-точкой контакта, без недельного аудита.</dd></div>
-          <div><dt>Что сделано</dt><dd>12 проверок по домену: адрес и сертификат, заголовки безопасности, почтовые записи, поисковая оптимизация, битые ссылки. Оценка по шкале A-F и полный отчёт в PDF.</dd></div>
-          <div><dt>Результат</dt><dd>Инструмент открыт без регистрации, проверка занимает минуту. Лимит: одна проверка в день на адрес и на аккаунт.</dd></div>
+          <div><dt>Решение</dt><dd>12 проверок по домену: адрес и сертификат, заголовки безопасности, почтовые записи, поисковая оптимизация, битые ссылки. Оценка по шкале A-F и полный отчёт в PDF.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Инструмент открыт без регистрации, проверка занимает минуту. Лимит: одна проверка в день на адрес и на аккаунт.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>Python</li><li>FastAPI</li><li>httpx</li><li>dnspython</li><li>Docker</li></ul>
           <a class="pf-open" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener">Открыть инструмент <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only">, откроется в новой вкладке</span></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=audit&amp;sector=general#lead">Обсудить аудит</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
@@ -256,12 +268,19 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/case-parser.webp?v=2" alt="Парсеры данных: 5 ниш, таблица с фильтрами и выгрузкой CSV" width="1280" height="800" loading="lazy" decoding="async"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Собирать нужные данные из открытых источников и каталогов в одну чистую таблицу: цены, тендеры, прайсы, контакты, отзывы.</dd></div>
-          <div><dt>Что сделано</dt><dd>Демо пяти парсеров: переключатель ниш, поиск, фильтры, сортировка, отметка спорных позиций и выгрузка выбранных строк в CSV.</dd></div>
-          <div><dt>Результат</dt><dd>Рабочий пример на тестовых данных: таблица и CSV собираются из того, что видно на экране.</dd></div>
+          <div><dt>Решение</dt><dd>Демо пяти парсеров: переключатель ниш, поиск, фильтры, сортировка, отметка спорных позиций и выгрузка выбранных строк в CSV.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Рабочий пример на тестовых данных: таблица и CSV собираются из того, что видно на экране.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
           <a class="pf-open" href="/tools/parser/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=automation&amp;sector=general#lead">Обсудить парсер</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
@@ -275,15 +294,60 @@ setTimeout(function () {
         <figure class="pf-shot"><img src="/assets/case-smeta.webp" alt="Смета: пересчёт объёмов и итога" width="1280" height="800" loading="lazy" decoding="async"></figure>
         <dl class="pf-facts">
           <div><dt>Задача</dt><dd>Разобрать документ по колонкам и пересчитать объёмы без макросов в таблицах.</dd></div>
-          <div><dt>Что сделано</dt><dd>Интерфейс сметы: редактируемые объёмы, пересчёт строк и итога на ходу, пометка спорных позиций, выгрузка в табличный файл.</dd></div>
-          <div><dt>Результат</dt><dd>Пример на тестовых данных. Правки объёмов сразу меняют итог.</dd></div>
+          <div><dt>Решение</dt><dd>Интерфейс сметы: редактируемые объёмы, пересчёт строк и итога на ходу, пометка спорных позиций, выгрузка в табличный файл.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Пример на тестовых данных. Правки объёмов сразу меняют итог.</dd></div>
         </dl>
         <footer class="pf-foot">
           <ul class="pf-stack" aria-label="Технологии"><li>HTML</li><li>CSS</li><li>JS</li></ul>
           <a class="pf-open" href="/tools/smeta/">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="pf-next">
+            <span class="pf-next__label">Следующий шаг</span>
+            <div class="pf-next__links">
+              <a class="pf-service" href="/contacts/?service=automation&amp;sector=construction#lead">Обсудить расчёт смет</a>
+              <a class="pf-service" href="/#prices">Комплект и цены</a>
+            </div>
+          </div>
         </footer>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<section class="ds-reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="ds-wrap">
+    <div class="fin-sec-head">
+      <h2 id="reviews-title">Отзывы клиентов</h2>
+      <span class="fin-sec-num">04 / Подтверждение</span>
+      <p class="fin-sec-lead">Два проекта в продакшене, два отзыва. Сначала цитата из отзыва, ниже по запросу — текст автора полностью и оригинал.</p>
+    </div>
+
+    <div class="ds-cards ds-reviews-list">
+      <article class="ds-card ds-review">
+        <span class="ds-review__label">Цитата из отзыва</span>
+        <figure>
+          <blockquote><p>«Покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом.»</p></blockquote>
+          <figcaption>Илья Крутцов · проект «Арсенал», arsenalcom.ru · 14.12.2026</figcaption>
+        </figure>
+        <details>
+          <summary>Текст автора полностью</summary>
+          <p class="ds-review__full">Нужен был портал, где каталог работает как инструмент, а не лежит мертвым списком: фильтры, подбор продукции по отрасли и форма заявки. Получилось именно так. Покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом. Отдельно отмечу скорость правок: задачи по порталу закрывали быстро и без бесконечных согласований.</p>
+          <p class="ds-review__source"><span>Источник: отзыв клиента</span><a href="/assets/reviews/kruttcov.webp" target="_blank" rel="noopener">Оригинал: фото из отзыва</a></p>
+        </details>
+      </article>
+
+      <article class="ds-card ds-review">
+        <span class="ds-review__label">Цитата из отзыва</span>
+        <figure>
+          <blockquote><p>«Заказы теперь собираются в одном месте, а не теряются в переписках.»</p></blockquote>
+          <figcaption>Татьяна Конева · проект «Arbarea Workshop», приложение мастерской · 14.12.2026</figcaption>
+        </figure>
+        <details>
+          <summary>Текст автора полностью</summary>
+          <p class="ds-review__full">Для мастерской сделали приложение: каталог изделий из дерева, онлайн-оплата и доставка, которую клиент видит на карте. Заказы теперь собираются в одном месте, а не теряются в переписках. Удобно, что приложение открывается по ссылке на телефоне, ничего устанавливать не нужно. Клиенты стали чаще доходить до оформления заказа.</p>
+          <p class="ds-review__source"><span>Источник: отзыв клиента</span><a href="/assets/reviews/koneva.webp" target="_blank" rel="noopener">Оригинал: фото из отзыва</a></p>
+        </details>
+      </article>
     </div>
   </div>
 </section>
@@ -292,7 +356,7 @@ setTimeout(function () {
   <div class="fin-wrap">
     <div class="fin-sec-head">
       <h2 id="ai-title">Внедрение ИИ в бизнес-процессы</h2>
-      <span class="fin-sec-num">04 / Направление</span>
+      <span class="fin-sec-num">05 / Направление</span>
       <p class="fin-sec-lead">Отдельное направление, в число шести работ выше не входит: здесь подход и стек, а как это ложится на вашу компанию, показываю на разборе вашего процесса. Корпоративные и личные данные обрабатывают только локальные модели.</p>
     </div>
 
@@ -353,20 +417,10 @@ setTimeout(function () {
 
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/">Главная</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
-    </div>
-    <span class="fin-foot-meta"><span>Лист 02 / Портфолио</span><span>56.3269° N / 44.0959° E</span></span>
-  </div>
-</footer>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/ai/" data-event="cta_click" data-label="ИИ">ИИ</a><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 
+<script src="/assets/design/site-nav.js?v=20261224c" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261224a" defer></script>
 <script src="/portfolio/app.js?v=20261210b" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>

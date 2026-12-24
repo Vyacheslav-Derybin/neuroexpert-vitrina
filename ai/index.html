@@ -25,266 +25,268 @@
 <link rel="canonical" href="https://ai-deryabin.ru/ai/">
 <meta name="author" content="Вячеслав Дерябин">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#eff1f4">
+<meta name="theme-color" content="#f3f5f8">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
-<style>
-/* Hallmark / checked: 2026-12-10 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states */
-html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-a:active, button:active { filter: brightness(0.92); }
-button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-</style>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/final.css?v=20261212g">
-<link rel="stylesheet" href="/assets/design/workflow.css?v=3">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225a">
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
-<link rel="stylesheet" href="/assets/design/inner.css?v=20261210b">
-<script>
-document.documentElement.classList.add("js");
-setTimeout(function () {
-  document.querySelectorAll(".fin-reveal").forEach(function (el) { el.classList.add("is-in"); });
-}, 3000);
-</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Внедрение ИИ в бизнес-процессы","url":"https://ai-deryabin.ru/ai/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"about":["локальные языковые модели","база знаний и векторный поиск","контурные надстройки и защита данных","внедрение ИИ в бизнес-процессы"]}</script>
 </head>
-<body>
+<body class="ds-page ds-ai">
 
-<a class="skip" href="#main">К содержанию</a>
+<a class="dy-skip" href="#main">Перейти к содержанию</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
-    </a>
-
-    <nav class="fin-nav" aria-label="Разделы">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="/#contacts">Контакты</a>
-    </nav>
-
-    <a class="fin-id" href="/#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async" fetchpriority="high">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="/">Главная <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/">Инструменты <span>03</span></a>
-    <a href="/blog/">Блог <span>04</span></a>
-    <a href="/#contacts">Контакты <span>05</span></a>
-  </div>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+ <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+ <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+ <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+ <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+ <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
 </header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Внедрение ИИ">ИИ</span></li></ol></nav>
 
 <main id="main">
-<div class="wf-sheet">
-<div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
 
-<section class="in-hero" aria-labelledby="ai-title">
-  <div class="fin-wrap in-hero-in">
-    <span class="fin-sec-num">Направление / ИИ в процессы</span>
-    <h1 class="in-title" id="ai-title">Внедрение ИИ в бизнес-процессы</h1>
-    <p class="in-lead">Полный цикл внедрения ИИ в бизнес: аудит процессов и данных, демо и пилот на ваших данных, внедрение в ваш контур, обучение команды и договор на обслуживание. Корпоративные и персональные данные обрабатывают только локальные модели, а решения принимает человек.</p>
-    <ul class="fin-chips" aria-label="Условия">
+<section class="ds-hero" aria-labelledby="ai-title">
+  <div class="ds-wrap ds-hero__in">
+    <span class="dy-eyebrow">Направление · ИИ в процессы</span>
+    <h1 class="dy-h1" id="ai-title">Внедрение ИИ в бизнес-процессы</h1>
+    <p class="ds-hero__lead">Полный цикл внедрения ИИ в бизнес: аудит процессов и данных, демо и пилот на ваших данных, внедрение в ваш контур, обучение команды и договор на обслуживание. Корпоративные и персональные данные обрабатывают только локальные модели, а решения принимает человек.</p>
+    <ul class="ds-tags" aria-label="Условия">
       <li>локальные модели</li>
       <li>данные остаются у вас</li>
       <li>пилот на одном участке</li>
       <li>решение за человеком</li>
     </ul>
-    <div class="fin-contact-actions">
-      <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
-      <a class="fin-contact-ghost" href="#stack">Стек и защита <svg class="in-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-
-  <div class="fin-wrap">
-    <div class="fin-sheetline">
-      <span>Лист 05 / Внедрение ИИ</span>
-      <span>56.3269° N / 44.0959° E</span>
-      <span>Нижний Новгород</span>
+    <p class="ds-hero__money"><span>Пилот <b>от 70 000 ₽</b></span><span>Внедрение в контур <b>от 150 000 ₽</b></span><span>Договор на обслуживание <b>от 15 000 ₽/мес</b></span></p>
+    <div class="ds-actions">
+      <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+      <a class="dy-btn dy-btn--secondary" href="/contacts/?service=ai#lead">Оставить заявку</a>
+      <a class="dy-btn dy-btn--ghost" href="#stack">Стек и защита <svg class="dy-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" id="approach" aria-labelledby="approach-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="approach-title">Полный цикл: аудит → демо → внедрение → обслуживание</h2>
-      <span class="fin-sec-num">02 / Подход</span>
-      <p class="fin-sec-lead">Внедрение начинаю с аудита одного участка работы, а не с покупки нейросети. Бесплатное демо и пилот показывают пользу на ваших данных до полного внедрения.</p>
+<section class="ds-section ds-section--flush" aria-labelledby="flow-title">
+  <div class="ds-wrap">
+    <h2 class="dy-sr-only" id="flow-title">Как устроена работа</h2>
+    <ol class="ds-flow">
+      <li>
+        <span class="ds-flow__step">01 · Задача</span>
+        <p class="ds-flow__title">Где сотрудники теряют время</p>
+        <p>Смотрю процесс, документы и данные: что можно доверить ИИ, а что нельзя, и где закрытые сведения не должны уходить в облако.</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">02 · Решение</span>
+        <p class="ds-flow__title">Пилот, затем контур</p>
+        <p>Запускаю локальную модель и базу знаний на одном участке, потом переношу на ваш сервер с ролями, интеграциями и журналом.</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">03 · Подтверждение</span>
+        <p class="ds-flow__title">Результат на ваших данных</p>
+        <p>Демо и пилот показывают пользу на ваших или обезличенных данных до полной оплаты; границы и смету фиксируем в договоре.</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">04 · Следующее действие</span>
+        <p class="ds-flow__title">Опишите один процесс</p>
+        <p>Расскажите, где теряется время: скажу, что получится сделать локально, сколько это стоит и за какой срок.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="ds-section" id="approach" aria-labelledby="approach-title">
+  <div class="ds-wrap">
+    <div class="ds-section__head">
+      <span class="dy-eyebrow">02 · Подход</span>
+      <h2 class="dy-h2" id="approach-title">Полный цикл: аудит → демо → внедрение → обслуживание</h2>
+      <p class="ds-section__lead">Внедрение начинаю с аудита одного участка работы, а не с покупки нейросети. Бесплатное демо и пилот показывают пользу на ваших данных до полного внедрения.</p>
     </div>
 
-    <ol class="fin-process">
-      <li class="fin-step fin-reveal">
-        <span class="fin-step-num">Этап 01</span>
-        <h3>Аудит процессов и данных</h3>
+    <ol class="ds-cards">
+      <li class="ds-card">
+        <span class="ds-card__stage">Этап 01</span>
+        <h3 class="ds-card__title">Аудит процессов и данных</h3>
         <p>Смотрю, где сотрудники теряют время, какие данные участвуют, что можно доверить ИИ, а что нельзя. Фиксирую карту процесса и границы пилота.</p>
       </li>
-      <li class="fin-step fin-reveal">
-        <span class="fin-step-num">Этап 02</span>
-        <h3>Демо и пилот на ваших данных</h3>
+      <li class="ds-card">
+        <span class="ds-card__stage">Этап 02</span>
+        <h3 class="ds-card__title">Демо и пилот на ваших данных</h3>
         <p>Запускаю локальную модель на ваших или обезличенных данных и показываю результат до полного внедрения и оплаты остальных этапов.</p>
       </li>
-      <li class="fin-step fin-reveal">
-        <span class="fin-step-num">Этап 03</span>
-        <h3>Внедрение и обучение команды</h3>
+      <li class="ds-card">
+        <span class="ds-card__stage">Этап 03</span>
+        <h3 class="ds-card__title">Внедрение и обучение команды</h3>
         <p>Переношу на ваш сервер, подключаю базу знаний, интеграции, права доступа и журнал запросов. Обучаю сотрудников работе с системой и передаю регламенты.</p>
       </li>
-      <li class="fin-step fin-reveal">
-        <span class="fin-step-num">Этап 04</span>
-        <h3>Договор на обслуживание</h3>
+      <li class="ds-card">
+        <span class="ds-card__stage">Этап 04</span>
+        <h3 class="ds-card__title">Договор на обслуживание</h3>
         <p>Обновляю базу знаний и модель, смотрю отчёты по запросам, развиваю новые процессы по мере пользы. Объём работ и SLA фиксируем в договоре на обслуживание.</p>
       </li>
     </ol>
   </div>
 </section>
 
-<section class="fin-sec" id="stack" aria-labelledby="stack-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="stack-title">Стек и защита данных</h2>
-      <span class="fin-sec-num">03 / Стек</span>
-      <p class="fin-sec-lead">Каждый слой сначала простыми словами, рядом название технологии: видно, что будет работать и где лежат данные. Стек держу простым: меньше отдельных серверов, меньше мест, где что-то сломается.</p>
+<section class="ds-section" id="stack" aria-labelledby="stack-title">
+  <div class="ds-wrap">
+    <div class="ds-section__head">
+      <span class="dy-eyebrow">03 · Стек</span>
+      <h2 class="dy-h2" id="stack-title">Стек и защита данных</h2>
+      <p class="ds-section__lead">Каждый слой сначала простыми словами, рядом название технологии: видно, что будет работать и где лежат данные. Стек держу простым: меньше отдельных серверов, меньше мест, где что-то сломается.</p>
     </div>
 
-    <div class="fin-verify in-stack-rows fin-reveal">
-      <div class="fin-price-row"><span><strong>Локальные модели.</strong> Открытая языковая модель запускается на вашем сервере: запросы и ответы не уходят в облачные сервисы. Для пилота хватит одного простого запуска, под нагрузкой ставим серверный вариант для многих запросов сразу.</span><b>Ollama / vLLM</b></div>
-      <div class="fin-price-row"><span><strong>База знаний.</strong> Регламенты, инструкции, договоры и прайсы собираются в одну базу: ИИ отвечает по ним и показывает, из какого документа взят ответ. Векторный поиск живёт внутри вашей обычной базы данных, отдельная векторная база не нужна.</span><b>RAG / pgvector</b></div>
-      <div class="fin-price-row"><span><strong>Данные и интеграции.</strong> Клиенты, сделки и документы остаются в вашей базе. ИИ работает с CRM, таблицами, почтой и Telegram только через разрешённые операции, а не напрямую с таблицами.</span><b>PostgreSQL / API</b></div>
-      <div class="fin-price-row"><span><strong>Контурные надстройки.</strong> Правила вокруг модели: фильтр запросов и ответов, маскирование персональных данных из ответов, запрет действий без подтверждения сотрудника и список разрешённых инструментов.</span><b>Guardrails</b></div>
-      <div class="fin-price-row"><span><strong>Защита и безопасность.</strong> Доступы по ролям, журнал каждого запроса, шифрование трафика внутри контура и резервные копии. Сервер оформлен на вас, доступы мои не нужны.</span><b>роли / журнал</b></div>
-      <div class="fin-price-row"><span><strong>Запуск и сопровождение.</strong> Каждый сервис в отдельном контейнере: базу, модель и журнал можно обновить независимо. Исходный код и доступы передаю вам по договору.</span><b>Python / Docker</b></div>
-      <p class="fin-verify-note">Почему так: поиск по документам внутри PostgreSQL дешевле отдельной векторной базы и проще в резервном копировании. Ollama на пилоте дешевле и проще, vLLM подключается, когда запросов становится много.</p>
-      <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
-        <a class="fin-contact-ghost" href="#prices">Сразу к ценам</a>
-      </div>
+    <div class="ds-feature-grid">
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Локальные модели</h3><span class="ds-feature__tag">Ollama / vLLM</span></div>
+        <p>Открытая языковая модель запускается на вашем сервере: запросы и ответы не уходят в облачные сервисы. Для пилота хватит одного простого запуска, под нагрузкой ставим серверный вариант для многих запросов сразу.</p>
+      </article>
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">База знаний</h3><span class="ds-feature__tag">RAG / pgvector</span></div>
+        <p>Регламенты, инструкции, договоры и прайсы собираются в одну базу: ИИ отвечает по ним и показывает, из какого документа взят ответ. Векторный поиск живёт внутри вашей обычной базы данных, отдельная векторная база не нужна.</p>
+      </article>
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Данные и интеграции</h3><span class="ds-feature__tag">PostgreSQL / API</span></div>
+        <p>Клиенты, сделки и документы остаются в вашей базе. ИИ работает с CRM, таблицами, почтой и Telegram только через разрешённые операции, а не напрямую с таблицами.</p>
+      </article>
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Контурные надстройки</h3><span class="ds-feature__tag">Guardrails</span></div>
+        <p>Правила вокруг модели: фильтр запросов и ответов, маскирование персональных данных из ответов, запрет действий без подтверждения сотрудника и список разрешённых инструментов.</p>
+      </article>
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Защита и безопасность</h3><span class="ds-feature__tag">роли / журнал</span></div>
+        <p>Доступы по ролям, журнал каждого запроса, шифрование трафика внутри контура и резервные копии. Сервер оформлен на вас, доступы мои не нужны.</p>
+      </article>
+      <article class="ds-feature">
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Запуск и сопровождение</h3><span class="ds-feature__tag">Python / Docker</span></div>
+        <p>Каждый сервис в отдельном контейнере: базу, модель и журнал можно обновить независимо. Исходный код и доступы передаю вам по договору.</p>
+      </article>
+    </div>
+
+    <p class="ds-note">Почему так: поиск по документам внутри PostgreSQL дешевле отдельной векторной базы и проще в резервном копировании. Ollama на пилоте дешевле и проще, vLLM подключается, когда запросов становится много.</p>
+    <div class="ds-actions" style="margin-top:var(--dy-s5)">
+      <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+      <a class="dy-btn dy-btn--secondary" href="#prices">Сразу к ценам</a>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" id="data" aria-labelledby="data-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="data-title">Какие данные не уходят в облако</h2>
-      <span class="fin-sec-num">04 / Данные</span>
-      <p class="fin-sec-lead">Границу определяем вместе на разборе процесса и фиксируем в договоре до старта.</p>
+<section class="ds-section" id="data" aria-labelledby="data-title">
+  <div class="ds-wrap">
+    <div class="ds-section__head">
+      <span class="dy-eyebrow">04 · Данные</span>
+      <h2 class="dy-h2" id="data-title">Какие данные не уходят в облако</h2>
+      <p class="ds-section__lead">Границу определяем вместе на разборе процесса и фиксируем в договоре до старта.</p>
     </div>
 
-    <div class="fin-verify fin-reveal">
-      <div class="fin-verify-grid">
-        <div>
-          <h3>Только локально</h3>
-          <p class="fin-verify-sub">Закрытые данные компании и клиентов</p>
-          <ul class="fin-facts">
-            <li>Персональные данные клиентов и сотрудников</li>
-            <li>Договоры, цены закупок и себестоимость</li>
-            <li>Внутренние регламенты и служебная переписка</li>
-            <li>Базы клиентов, сделок и обращений</li>
-          </ul>
+    <div class="ds-cards">
+      <div class="ds-card">
+        <h3 class="ds-card__title">Только локально</h3>
+        <p class="dy-meta">Закрытые данные компании и клиентов</p>
+        <ul class="ds-check">
+          <li>Персональные данные клиентов и сотрудников</li>
+          <li>Договоры, цены закупок и себестоимость</li>
+          <li>Внутренние регламенты и служебная переписка</li>
+          <li>Базы клиентов, сделок и обращений</li>
+        </ul>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title">Можно в облако</h3>
+        <p class="dy-meta">Только открытое и обезличенное</p>
+        <ul class="ds-check">
+          <li>Публичные прайсы и каталоги</li>
+          <li>Тексты для соцсетей и публикаций без закрытых данных</li>
+          <li>Обезличенные вопросы без данных клиентов</li>
+          <li>Черновики писем по открытым шаблонам</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="ds-note">ИИ-секретарь в онлайн-чате работает по открытому прайсу, поэтому ему облачная модель допустима: оплату запросов берёт заказчик, с лимитом расхода. Для закрытых данных облако не использую.</p>
+  </div>
+</section>
+
+<section class="ds-section" id="prices" aria-labelledby="prices-title">
+  <div class="ds-wrap">
+    <div class="ds-section__head">
+      <span class="dy-eyebrow">05 · Стоимость</span>
+      <h2 class="dy-h2" id="prices-title">Стоимость внедрения</h2>
+      <p class="ds-section__lead">Ориентиры ниже считаем после аудита процесса и фиксируем смету в договоре до старта. Демо и пилот можно остановить после показа результата.</p>
+    </div>
+
+    <div class="ds-cards">
+      <div class="ds-card">
+        <h3 class="ds-card__title">Внедрение</h3>
+        <div class="ds-price">
+          <div class="ds-price__row"><span>Пилот: разбор процесса, локальная модель и база знаний по вашим документам, результат на ваших данных</span><b>от 70 000 ₽</b></div>
+          <div class="ds-price__row"><span>Внедрение в контур: интеграции, роли и журнал, контурные фильтры, обучение сотрудников</span><b>от 150 000 ₽</b></div>
         </div>
-        <div>
-          <h3>Можно в облако</h3>
-          <p class="fin-verify-sub">Только открытое и обезличенное</p>
-          <ul class="fin-facts">
-            <li>Публичные прайсы и каталоги</li>
-            <li>Тексты для соцсетей и публикаций без закрытых данных</li>
-            <li>Обезличенные вопросы без данных клиентов</li>
-            <li>Черновики писем по открытым шаблонам</li>
-          </ul>
+        <p class="ds-price__note">Железо для локальной модели (сервер и видеокарта) оформляется на вас и остаётся вашим. Предоплата 50%, договор, код и доступы ваши.</p>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title">Договор на обслуживание</h3>
+        <div class="ds-price">
+          <div class="ds-price__row"><span>Обслуживание по договору: обновление базы знаний и модели, отчёты по запросам, мелкие правки</span><b>от 15 000 ₽/мес</b></div>
+          <div class="ds-price__row"><span>Новые процессы и доработки в контуре</span><b>по смете</b></div>
         </div>
-      </div>
-      <p class="fin-verify-note">ИИ-секретарь в онлайн-чате работает по открытому прайсу, поэтому ему облачная модель допустима: оплату запросов берёт заказчик, с лимитом расхода. Для закрытых данных облако не использую.</p>
-    </div>
-  </div>
-</section>
-
-<section class="fin-sec" id="prices" aria-labelledby="prices-title">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2 id="prices-title">Стоимость внедрения</h2>
-      <span class="fin-sec-num">05 / Стоимость</span>
-      <p class="fin-sec-lead">Ориентиры ниже считаем после аудита процесса и фиксируем смету в договоре до старта. Демо и пилот можно остановить после показа результата.</p>
-    </div>
-
-    <div class="fin-prices">
-      <div class="fin-price-col fin-reveal">
-        <h3>Внедрение</h3>
-        <div class="fin-price-row"><span>Пилот: разбор процесса, локальная модель и база знаний по вашим документам, результат на ваших данных</span><b>от 70 000 ₽</b></div>
-        <div class="fin-price-row"><span>Внедрение в контур: интеграции, роли и журнал, контурные фильтры, обучение сотрудников</span><b>от 150 000 ₽</b></div>
-        <p class="fin-price-note">Железо для локальной модели (сервер и видеокарта) оформляется на вас и остаётся вашим. Предоплата 50%, договор, код и доступы ваши.</p>
-      </div>
-      <div class="fin-price-col fin-reveal">
-        <h3>Договор на обслуживание</h3>
-        <div class="fin-price-row"><span>Обслуживание по договору: обновление базы знаний и модели, отчёты по запросам, мелкие правки</span><b>от 15 000 ₽/мес</b></div>
-        <div class="fin-price-row"><span>Новые процессы и доработки в контуре</span><b>по смете</b></div>
-        <p class="fin-price-note">Если для открытых задач понадобится облачная модель, её запросы оплачиваются отдельно по факту и с лимитом расхода. Первые 14 дней после сдачи исправляю ошибки бесплатно.</p>
+        <p class="ds-price__note">Если для открытых задач понадобится облачная модель, её запросы оплачиваются отдельно по факту и с лимитом расхода. Первые 14 дней после сдачи исправляю ошибки бесплатно.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="fin-sec" id="start" aria-labelledby="start-title">
-  <div class="fin-wrap">
-    <div class="fin-contact fin-reveal">
-      <p class="fin-contact-kicker">Лист 05 / Внедрение ИИ / локальные модели</p>
-      <h2 id="start-title">Опишите один процесс: покажу, что можно автоматизировать</h2>
-      <p class="fin-contact-lead">Расскажите, где сотрудники теряют время и какие документы участвуют. Скажу, что получится сделать локально, сколько это стоит и за какой срок. Если задача не моя, скажу прямо.</p>
-      <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
-        <a class="fin-contact-ghost" href="mailto:neuroexpertv.d@gmail.com?subject=%D0%92%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D0%98%20%D0%B2%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B">Написать на почту</a>
+<section class="ds-section" id="start" aria-labelledby="start-title">
+  <div class="ds-wrap">
+    <div class="ds-lead-block">
+      <div class="ds-section__head" style="margin-bottom:var(--dy-s4)">
+        <span class="dy-eyebrow">06 · Следующее действие</span>
+        <h2 class="dy-h2" id="start-title">Опишите один процесс: покажу, что можно автоматизировать</h2>
+        <p class="ds-section__lead">Расскажите, где сотрудники теряют время и какие документы участвуют. Скажу, что получится сделать локально, сколько это стоит и за какой срок. Если задача не моя, скажу прямо.</p>
       </div>
-      <div class="fin-contact-links">
+      <div class="ds-actions">
+        <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+        <a class="dy-btn dy-btn--secondary" href="/contacts/?service=ai#lead">Оставить заявку</a>
+        <a class="dy-btn dy-btn--ghost" href="mailto:neuroexpertv.d@gmail.com?subject=%D0%92%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D0%98%20%D0%B2%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B">Написать на почту</a>
+      </div>
+      <p class="dy-meta" style="margin-top:var(--dy-s4)">Точная стоимость после разбора процесса, ориентиры в <a href="#prices">разделе цен выше</a> и в <a href="/#prices">общем прайсе</a>. Данные из ваших документов не публикуются и не передаются третьим лицам.</p>
+      <div class="ds-hero__money" style="margin-top:var(--dy-s4)">
         <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">@Deryabin_ai</a>
         <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
         <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
         <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
-        <a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
+        <a href="/privacy.html">Политика</a>
+        <a href="/terms.html">Условия</a>
+        <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="fin-legal">Точная стоимость после разбора процесса, ориентиры в <a href="#prices">разделе цен выше</a> и в <a href="/#prices">общем прайсе</a>. Данные из ваших документов не публикуются и не передаются третьим лицам.</p>
     </div>
   </div>
 </section>
 
-</div>
 </main>
 
-<footer class="fin-foot">
-  <div class="fin-wrap fin-foot-in">
-    <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
-    <div class="fin-foot-links">
-      <a href="/">Главная</a>
-      <a href="/portfolio/">Портфолио</a>
-      <a href="/tools/">Инструменты</a>
-      <a href="/blog/">Блог</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
-    </div>
-    <span class="fin-foot-meta"><span>Лист 05 / Внедрение ИИ</span><span>56.3269° N / 44.0959° E</span></span>
-  </div>
-</footer>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 
-<script src="/assets/design/page.js?v=20261210a" defer></script>
+<script src="/assets/design/site-nav.js?v=20261224c" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261224a" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 </body>
 </html>
