@@ -55,8 +55,8 @@
         },
         {
           title: "Парсеры и КС-2/КС-3",
-          sub: "данные, сметы, документы",
-          price: "от 5 000 ₽",
+          sub: "документ — от 5 000 ₽ · парсер — от 8 000 ₽",
+          price: "",
           ask: "Нужно собрать данные в таблицу или автоматизировать сметы и КС-2/КС-3. Что предложите и сколько стоит?",
         },
       ],
@@ -258,6 +258,9 @@
     lastFocus: null,
     initialized: false,
     compact: false,
+    sector: null,
+    sectorOpen: false,
+    lastRequest: "",
   };
 
   var ui = {};
@@ -267,6 +270,7 @@
   var compactMedia = [];
   var compactFallbackQueued = false;
   var scheduleAvoid = null;
+  var viewportBound = false;
 
   function launchLabel(p) {
     return state.agent === "main" ? "Открыть чат с агентом Вячеслава" : "Открыть чат: " + p.launchName;
@@ -389,6 +393,39 @@
     setTimeout(scheduleAvoid, 1200);
   }
 
+  function syncViewport() {
+    if (!ui.panel) return;
+    var vv = window.visualViewport;
+    var mobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+    if (state.open && mobile && vv) {
+      var keyboard = window.innerHeight - vv.height;
+      if (keyboard > 80) {
+        ui.panel.style.top = Math.round(vv.offsetTop) + "px";
+        ui.panel.style.bottom = "auto";
+        ui.panel.style.height = Math.round(vv.height) + "px";
+        return;
+      }
+    }
+    ui.panel.style.top = "";
+    ui.panel.style.bottom = "";
+    ui.panel.style.height = "";
+  }
+
+  function setupViewport() {
+    if (viewportBound) return;
+    viewportBound = true;
+    var onChange = function () {
+      syncViewport();
+      if (state.open) scrollBottom(false);
+    };
+    window.addEventListener("resize", onChange);
+    window.addEventListener("orientationchange", onChange);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onChange);
+      window.visualViewport.addEventListener("scroll", onChange);
+    }
+  }
+
   function profile() {
     return PROFILES[state.agent] || PROFILES.main;
   }
@@ -434,6 +471,15 @@
       '<span data-agw-step="1" class="is-on">01 Задача</span>' +
       '<span data-agw-step="2">02 Ориентир</span>' +
       '<span data-agw-step="3">03 Заявка</span>' +
+      "</div>" +
+      '<div class="agw-sector" data-agw-sector hidden>' +
+      '<button class="agw-sector-chip" type="button" data-agw-sector-toggle aria-expanded="false" aria-controls="agw-sector-list">' +
+      '<span class="agw-sector-tag">Мой бизнес</span>' +
+      '<span class="agw-sector-dash" aria-hidden="true">—</span>' +
+      '<span class="agw-sector-val" data-agw-sector-val></span>' +
+      '<span class="agw-sector-edit">Сменить</span>' +
+      "</button>" +
+      '<div class="agw-sector-list" id="agw-sector-list" data-agw-sector-list role="group" aria-label="Выберите сферу" hidden></div>' +
       "</div>" +
       '<div class="agw-body" data-agw-body>' +
       '<div class="agw-view" data-agw-view="home">' +
@@ -515,6 +561,10 @@
     ui.doneText = root.querySelector("[data-agw-done-text]");
     ui.doneId = root.querySelector("[data-agw-done-id]");
     ui.continueBtn = root.querySelector("[data-agw-continue]");
+    ui.sector = root.querySelector("[data-agw-sector]");
+    ui.sectorChip = root.querySelector("[data-agw-sector-toggle]");
+    ui.sectorVal = root.querySelector("[data-agw-sector-val]");
+    ui.sectorList = root.querySelector("[data-agw-sector-list]");
     ui.steps = [].slice.call(root.querySelectorAll("[data-agw-step]"));
     ui.views = {};
     [].slice.call(root.querySelectorAll("[data-agw-view]")).forEach(function (v) {
@@ -533,6 +583,24 @@
       }
     });
     ui.leadOpen.addEventListener("click", openLead);
+    ui.sectorChip.addEventListener("click", function () {
+      state.sectorOpen = !state.sectorOpen;
+      renderSector();
+    });
+    ui.sectorList.addEventListener("click", function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest("[data-agw-sector-opt]") : null;
+      if (!opt) return;
+      chooseSector(opt.getAttribute("data-agw-sector-opt"), opt.getAttribute("data-agw-sector-label"));
+    });
+    document.addEventListener("sv:sector-change", function (e) {
+      var d = (e && e.detail) || {};
+      var key = d.key ? String(d.key) : "";
+      if (!key) return;
+      chooseSector(key, d.label ? String(d.label) : "", { silent: true });
+    });
+    document.addEventListener("change", function (e) {
+      if (e.target && e.target.matches && e.target.matches("[data-sector]")) syncSectorFromPage();
+    });
     ui.leadBack.addEventListener("click", function () {
       showView(state.leadReturnView === "chat" && state.messages.length ? "chat" : state.messages.length ? "chat" : "home");
     });
@@ -562,9 +630,11 @@
     });
 
     applyProfile();
+    syncSectorFromPage();
     showView("home");
     setupCompact();
     setupAvoid();
+    setupViewport();
   }
 
   function applyProfile() {
@@ -599,7 +669,7 @@
       main.appendChild(make("span", "agw-task-title", t.title));
       main.appendChild(make("span", "agw-task-sub", t.sub));
       var side = make("span", "agw-task-side");
-      side.appendChild(make("span", "agw-task-price", t.price));
+      if (t.price) side.appendChild(make("span", "agw-task-price", t.price));
       side.appendChild(iconArrow());
       btn.appendChild(main);
       btn.appendChild(side);
@@ -608,6 +678,115 @@
       });
       ui.tasks.appendChild(btn);
     });
+  }
+
+  var SECTOR_FALLBACK = [
+    { key: "general", label: "Все сферы" },
+    { key: "services", label: "Услуги" },
+    { key: "retail", label: "Торговля" },
+    { key: "construction", label: "Строительство" },
+    { key: "production", label: "Производство" },
+    { key: "logistics", label: "Логистика" },
+    { key: "other", label: "Другое" },
+  ];
+
+  function sectorOptions() {
+    var sel = document.querySelector("[data-sector]");
+    var list = [];
+    if (sel && sel.options) {
+      for (var i = 0; i < sel.options.length; i++) {
+        var o = sel.options[i];
+        if (!o.value) continue;
+        list.push({ key: o.value, label: String(o.textContent || o.value).trim() || o.value });
+      }
+    }
+    return list.length ? list : SECTOR_FALLBACK;
+  }
+
+  function sectorLabelFor(key) {
+    var opts = sectorOptions();
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i].key === key) return opts[i].label;
+    }
+    return key;
+  }
+
+  function syncSectorFromPage() {
+    var sel = document.querySelector("[data-sector]");
+    if (!sel || !sel.value || sel.value === "general") {
+      state.sector = null;
+      state.sectorOpen = false;
+      renderSector();
+      return;
+    }
+    var label = sectorLabelFor(sel.value);
+    if (sel.value === "other") {
+      var niche = document.querySelector("[data-niche-input]");
+      var v = niche && niche.value ? String(niche.value).trim().slice(0, 80) : "";
+      if (v) label = v;
+    }
+    state.sector = { key: sel.value, label: label };
+    renderSector();
+  }
+
+  function chooseSector(key, label, opts) {
+    opts = opts || {};
+    key = String(key || "");
+    var sel = document.querySelector("[data-sector]");
+    if (!key || key === "general") {
+      state.sector = null;
+      state.sectorOpen = false;
+      if (!opts.silent && sel) {
+        sel.value = "general";
+        try {
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (_) {
+          /* ignore */
+        }
+      }
+      renderSector();
+      return;
+    }
+    state.sector = { key: key, label: label ? String(label) : sectorLabelFor(key) };
+    state.sectorOpen = false;
+    if (!opts.silent && sel && sel.value !== key) {
+      sel.value = key;
+      try {
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    renderSector();
+  }
+
+  function renderSector() {
+    if (!ui.sector) return;
+    var s = state.sector;
+    if (!s) {
+      ui.sector.hidden = true;
+      ui.sectorList.hidden = true;
+      ui.sectorChip.setAttribute("aria-expanded", "false");
+      return;
+    }
+    ui.sector.hidden = false;
+    ui.sectorVal.textContent = s.label || s.key;
+    ui.sectorChip.setAttribute("aria-expanded", state.sectorOpen ? "true" : "false");
+    ui.sectorList.hidden = !state.sectorOpen;
+    if (!state.sectorOpen) return;
+    ui.sectorList.innerHTML = "";
+    sectorOptions().forEach(function (o) {
+      var btn = make("button", "agw-sector-opt" + (o.key === s.key ? " is-active" : ""), o.label);
+      btn.type = "button";
+      btn.setAttribute("data-agw-sector-opt", o.key);
+      btn.setAttribute("data-agw-sector-label", o.label);
+      if (o.key === s.key) btn.setAttribute("aria-pressed", "true");
+      ui.sectorList.appendChild(btn);
+    });
+  }
+
+  function sectorLine() {
+    return state.sector && state.sector.label ? "Сфера: " + state.sector.label : "";
   }
 
   function setAgent(id) {
@@ -635,6 +814,8 @@
     ui.launch.setAttribute("aria-expanded", "true");
     ui.panel.hidden = false;
     ui.panel.scrollTop = 0;
+    syncSectorFromPage();
+    syncViewport();
     try {
       ui.panel.focus({ preventScroll: true });
     } catch (_) {
@@ -649,6 +830,7 @@
     ui.panel.hidden = true;
     ui.launch.hidden = false;
     ui.launch.setAttribute("aria-expanded", "false");
+    syncViewport();
     if (scheduleAvoid) scheduleAvoid();
     try {
       ui.launch.focus({ preventScroll: true });
@@ -765,6 +947,9 @@
     var body = make("div", "agw-msg-body");
     body.appendChild(make("p", "agw-msg-who", p.agentLabel));
     body.appendChild(make("p", "agw-msg-text", data.reply));
+    if (data.fallback === true) {
+      body.appendChild(make("p", "agw-fallback", "Ответ из прайса"));
+    }
     if (data.offer && data.offer.title && data.offer.price) {
       var slip = make("div", "agw-slip");
       var head = make("div", "agw-slip-head");
@@ -808,19 +993,50 @@
     scrollBottom(true);
   }
 
-  function appendNotice(text) {
-    var row = make("div", "agw-msg agw-msg--agent");
+  function appendErrorNotice(text, opts) {
+    opts = opts || {};
+    var row = make("div", "agw-msg agw-msg--agent agw-msg--noface agw-msg--notice");
     var body = make("div", "agw-msg-body");
-    var notice = make("div", "agw-notice", text + " ");
-    var link = make("a", "", "Написать Вячеславу в Telegram");
+    var notice = make("div", "agw-notice");
+    notice.appendChild(make("p", "agw-notice-text", text));
+    var actions = make("div", "agw-notice-actions");
+    if (opts.retry !== false) {
+      var retry = make("button", "agw-btn agw-notice-btn", "Повторить");
+      retry.type = "button";
+      retry.setAttribute("data-agw-retry", "");
+      retry.addEventListener("click", function () {
+        if (state.loading || !state.lastRequest) return;
+        if (row.parentNode) row.parentNode.removeChild(row);
+        sendMessage(state.lastRequest, { retry: true });
+      });
+      actions.appendChild(retry);
+    }
+    var leadBtn = make("button", "agw-btn agw-btn--ghost agw-notice-btn", "Оставить заявку");
+    leadBtn.type = "button";
+    leadBtn.addEventListener("click", openLead);
+    actions.appendChild(leadBtn);
+    var link = make("a", "agw-btn agw-btn--ghost agw-notice-btn", "Написать Вячеславу в Telegram");
     link.href = TG_OWNER;
     link.target = "_blank";
     link.rel = "noopener";
-    notice.appendChild(link);
+    actions.appendChild(link);
+    notice.appendChild(actions);
     body.appendChild(notice);
     row.appendChild(body);
     ui.log.appendChild(row);
     scrollBottom(true);
+    return row;
+  }
+
+  function disableNoticeActions() {
+    [].slice.call(ui.log.querySelectorAll(".agw-notice-btn")).forEach(function (b) {
+      if (b.tagName === "A") {
+        b.setAttribute("aria-disabled", "true");
+        b.setAttribute("tabindex", "-1");
+      } else {
+        b.disabled = true;
+      }
+    });
   }
 
   function showThinking() {
@@ -858,26 +1074,34 @@
     });
   }
 
-  function sendMessage(rawText) {
+  function sendMessage(rawText, opts) {
+    opts = opts || {};
     var text = String(rawText || "").trim();
     if (!text || state.loading) return;
     if (text.length > 1000) text = text.slice(0, 1000);
+    state.lastRequest = text;
     if (state.view !== "chat") showView("chat");
-    appendUser(text);
-    state.messages.push({ role: "user", content: text });
+    if (!opts.retry) {
+      appendUser(text);
+      state.messages.push({ role: "user", content: text });
+    }
     state.loading = true;
     ui.send.disabled = true;
     ui.input.disabled = true;
     disableChips(true);
+    disableNoticeActions();
     ui.log.setAttribute("aria-busy", "true");
     showThinking();
     updateRoute();
 
+    var sectorSelect = document.querySelector("[data-sector]");
+    var sectorKey = state.sector ? state.sector.key : sectorSelect && sectorSelect.value ? sectorSelect.value : "";
     var payload = {
       agent: state.agent,
       page: location.pathname || "/",
       messages: state.messages.slice(-8),
     };
+    if (sectorKey) payload.sector = sectorKey;
 
     fetch(API_CHAT, {
       method: "POST",
@@ -903,18 +1127,24 @@
             chips: Array.isArray(data.chips) ? data.chips : [],
             offer: data.offer || null,
             lead: data.lead === true,
+            fallback: data.fallback === true,
           };
           state.messages.push({ role: "assistant", content: reply.reply });
           appendAssistant(reply);
         } else if (result.status === 429) {
-          appendNotice("На сегодня лимит сообщений исчерпан. Напишите Вячеславу в Telegram — он ответит лично.");
+          appendErrorNotice(
+            "На сегодня лимит сообщений исчерпан. Напишите Вячеславу в Telegram — он ответит лично.",
+            { retry: false }
+          );
         } else {
-          appendNotice("Агент временно не ответил. Попробуйте ещё раз через минуту или напишите Вячеславу в Telegram.");
+          appendErrorNotice(
+            "Агент временно не ответил. Попробуйте ещё раз через минуту или напишите Вячеславу в Telegram."
+          );
         }
       })
       .catch(function () {
         removeThinking();
-        appendNotice("Нет связи с агентом. Проверьте интернет или напишите Вячеславу в Telegram.");
+        appendErrorNotice("Нет связи с агентом. Проверьте интернет или напишите Вячеславу в Telegram.");
       })
       .then(function () {
         state.loading = false;
@@ -954,7 +1184,8 @@
     var p = profile();
     state.leadReturnView = state.messages.length ? "chat" : "home";
     var form = ui.leadForm.elements;
-    if (!form.task.value.trim()) {
+    var task = String(form.task.value || "").trim();
+    if (!task) {
       var fromDialog = state.messages
         .filter(function (m) {
           return m.role === "user";
@@ -964,8 +1195,13 @@
           return m.content;
         })
         .join("\n");
-      form.task.value = (fromDialog || p.defaultTask || "").slice(0, 1000);
+      task = fromDialog || p.defaultTask || "";
     }
+    var line = sectorLine();
+    if (line && task.indexOf(line) === -1) {
+      task = (task ? task + "\n" : "") + line;
+    }
+    form.task.value = task.slice(0, 1000);
     hideLeadError();
     showView("lead");
     var first = form.name;
