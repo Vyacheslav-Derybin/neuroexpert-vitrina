@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки — Инструменты</title>
+<meta name="description" content="Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.">
+<link rel="canonical" href="https://ai-deryabin.ru/blog/news/github-kimi-k3-1-pro/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки">
+<meta property="og:description" content="Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.">
+<meta property="og:url" content="https://ai-deryabin.ru/blog/news/github-kimi-k3-1-pro/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-blog.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки">
+<meta property="og:locale" content="ru_RU">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:modified_time" content="2026-12-16">
+<meta property="article:section" content="Инструменты">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки">
+<meta name="twitter:description" content="Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-blog.jpg">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f5f8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Блог ai-deryabin.ru" href="/feed.xml">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=20261224a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки","description":"Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.","image":["https://ai-deryabin.ru/assets/og/og-blog.jpg"],"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ru-RU","articleSection":"Инструменты","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"mainEntityOfPage":"https://ai-deryabin.ru/blog/news/github-kimi-k3-1-pro/","citation":"https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://ai-deryabin.ru/blog/"},{"@type":"ListItem","position":3,"name":"Инструменты","item":"https://ai-deryabin.ru/blog/news/github-kimi-k3-1-pro/"}]}</script>
+<script defer src="/assets/design/site-nav.js?v=20261224c"></script>
+<script defer src="/assets/blog/blog-article.js?v=20261224a"></script>
+</head>
+<body class="bl-pub-page">
+<a class="skip" href="#main">К содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17.5h6"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1.4"/><path d="M5 11a8 8 0 0 1 8 8M5 6a13 13 0 0 1 13 13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+<header class="sn-head">
+ <div class="sn-box">
+  <a class="sn-mark" href="/" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+   <a href="/showcase/">Решения</a>
+   <a href="/try/">Демо</a>
+   <a href="/portfolio/">Кейсы</a>
+   <a href="/tools/">Инструменты</a>
+   <a href="/blog/" aria-current="page">Блог</a>
+   <a href="/contacts/">Контакты</a>
+  </nav>
+  <a class="sn-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/blog/">Блог</a></li><li aria-current="page"><span>Инструменты</span></li></ol></nav>
+<main id="main" class="bl-pub">
+  <article class="bl-pub-article">
+    <header class="bl-pub-head">
+      <p class="bl-kicker">Новость / Инструменты</p>
+      <h1>В GitHub Copilot добавили открытую модель Kimi K3.1 Pro для многошаговых задач разработки</h1>
+      <p class="bl-pub-lead">Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.</p>
+      <dl class="bl-pub-meta">
+      <div><dt>Автор</dt><dd>Вячеслав Дерябин</dd></div>
+      <div><dt>Тип</dt><dd>Новость</dd></div>
+      <div><dt>Событие</dt><dd><time datetime="2026-12-15">15 декабря 2026</time></dd></div>
+      <div><dt>Опубликовано</dt><dd><time datetime="2026-12-16">16 декабря 2026</time></dd></div>
+      <div><dt>Обновлено</dt><dd><time datetime="2026-12-16">16 декабря 2026</time></dd></div>
+      </dl>
+    </header>
+    
+    <aside class="bl-keypoints" aria-labelledby="bl-keypoints-title">
+      <h2 id="bl-keypoints-title">Суть и кому важно</h2>
+      <p>Kimi K3.1 Pro от Moonshot AI стала доступна в GitHub Copilot; в Business и Enterprise модель выключена по умолчанию и требует разрешения администратора.</p>
+      <p><b>Кому важно:</b> Разработчики и руководители команд, которые выбирают модели для работы с кодом.</p>
+    </aside>
+    <details class="bl-toc" open>
+      <summary>Содержание</summary>
+      <ol>
+        <li><a href="#what">Что произошло</a></li>
+        <li><a href="#why">Почему это важно</a></li>
+        <li><a href="#check">Что проверить</a></li>
+        <li><a href="#source">Первоисточник</a></li>
+      </ol>
+    </details>
+    <figure class="bl-pub-cover"><svg class="bl-cover-svg" viewBox="0 0 640 360" role="presentation" focusable="false" aria-hidden="true"><defs><linearGradient id="cggithubkimik31p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5ff"/><stop offset="1" stop-color="#fff7ee"/></linearGradient></defs><rect width="640" height="360" fill="url(#cggithubkimik31p)"/><path d="M0 120h640M0 240h640M213 0v360M427 0v360" stroke="#e4e9f2" stroke-width="1" fill="none"/><path d="M170 200C250 200 250 110 330 110M330 220c80 0 80-40 150-40" fill="none" stroke="#3a57cd" stroke-width="4" stroke-dasharray="7 7"/><rect x="58" y="156" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="86" cy="184" r="12" fill="#3a57cd"/><rect x="108" y="178" width="64" height="9" rx="4" fill="#3a57cd"/><rect x="80" y="210" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="80" y="226" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="264" y="64" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="292" cy="92" r="12" fill="#ff7c00"/><rect x="314" y="86" width="64" height="9" rx="4" fill="#14171c"/><rect x="286" y="118" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="286" y="134" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="474" y="142" width="122" height="86" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="500" cy="168" r="10" fill="#1f9d63"/><rect x="520" y="162" width="52" height="9" rx="4" fill="#1f9d63"/><rect x="496" y="192" width="76" height="8" rx="4" fill="#dfe4ee"/><rect x="496" y="208" width="52" height="8" rx="4" fill="#dfe4ee"/></svg></figure>
+    <div class="bl-prose">
+<h2 id="what">Что произошло</h2>
+<p>Moonshot AI выпустила Kimi K3.1 Pro в общий доступ в GitHub Copilot. Модель размещена на Fireworks AI, расход считается в AI Credits по тарифам Moonshot AI. Она доступна в VS Code, Visual Studio, Copilot CLI, облачном агенте, GitHub Mobile, JetBrains, Xcode и Eclipse; в Copilot Business и Enterprise включена по умолчанию только после разрешения администратора.</p>
+<h2 id="why">Почему это важно</h2>
+<p>Открытые модели становятся полноценной альтернативой проприетарным в повседневной разработке. Для компаний это ещё и вопрос выбора: какую модель пускать в код и по какой цене считать расход.</p>
+<h2 id="check">Что проверить</h2>
+<ul>
+<li>Уточните у администратора, разрешена ли модель в Copilot Business или Enterprise.</li>
+<li>Посчитайте расход в AI Credits на вашем типичном сценарии.</li>
+<li>Сравните качество на задачах команды до перевода проектов на новую модель.</li>
+</ul>
+<h2 id="source">Первоисточник</h2>
+<p><a href="https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Changelog: https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/</a></p>
+<p class="bl-verified-note"><svg class="bl-icon bl-icon-s" aria-hidden="true"><use href="#i-check"/></svg> Проверено 16 декабря 2026 по первоисточнику.</p>
+    </div>
+    <footer class="bl-pub-foot">
+      <section class="bl-next" aria-labelledby="bl-next-title">
+        <p class="bl-kicker">Следующий шаг</p>
+        <h2 id="bl-next-title">Демо и инструменты</h2>
+        <p>Посмотреть рабочие примеры автоматизации на тестовых данных.</p>
+        <div class="bl-next-actions">
+          <a class="bl-btn" href="/tools/">Демо и инструменты <svg class="bl-icon bl-icon-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="bl-btn-ghost" href="/contacts/?task=ai">Обсудить задачу</a>
+          <a class="bl-text-link" href="/#about">Проверить свой сайт</a>
+        </div>
+      </section>
+      <section class="bl-related" aria-labelledby="bl-related-title">
+  <h2 id="bl-related-title">Ещё по теме</h2>
+  <ul class="bl-related-list">
+    <li><a href="/blog/news/hf-diffusers-js/"><span class="bl-tag">Инструменты</span><span>Hugging Face выпустила Diffusers.js: генерация изображений, видео и музыки прямо в браузере</span></a></li>
+    <li><a href="/blog/news/github-copilot-computer-use/"><span class="bl-tag">ИИ-агенты и ассистенты</span><span>GitHub Copilot в облачных сессиях научился запускать приложения и работать с интерфейсом</span></a></li>
+    <li><a href="/blog/news/google-gemini-4-science/"><span class="bl-tag">Модели и исследования</span><span>Google показала, как Gemini 4 ускоряет научные исследования в Antigravity</span></a></li>
+  </ul>
+</section>
+      <p class="bl-back"><a href="/blog/"><svg class="bl-icon bl-icon-s bl-flip" aria-hidden="true"><use href="#i-arrow"/></svg> Вернуться в блог</a></p>
+    </footer>
+  </article>
+</main>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/blog/">Блог</a><a href="/try/">Все демо</a><a href="/feed.xml">RSS</a><a href="https://t.me/Deryabin_ai">Telegram</a><a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a><a href="/dogovor/">Договор</a></div></div></footer>
+</body>
+</html>
