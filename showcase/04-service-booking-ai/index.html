@@ -115,6 +115,8 @@ table{width:100%;border-collapse:collapse;text-align:left}
 .slot-btn.is-free{align-items:center;background:var(--bg-surface);border-color:var(--border-strong)}
 .slot-btn.is-free:hover,.slot-btn.is-free:active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .slot-btn.is-new{background:var(--accent-soft);border-color:var(--accent)}
+.slot-btn.is-past{background:var(--bg-subtle);border-color:transparent;color:var(--text-muted);opacity:.6;cursor:not-allowed}
+.sched-note{margin-bottom:8px}
 .badge{padding:1px 6px;border:1px solid var(--border-strong);border-radius:6px;font-size:12px;font-weight:500;color:var(--text-secondary);white-space:nowrap}
 .badge.ai{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
 .chat{display:flex;flex-direction:column;gap:12px}
@@ -243,7 +245,7 @@ h1{font-size:18px}
 <button class="seg day-btn" type="button" data-day="today"></button>
 <button class="seg day-btn" type="button" data-day="tomorrow"></button>
 </div></div>
-<p class="hint muted day-note">Демо-данные на текущую дату</p>
+<p class="muted sched-note" id="sched-note"></p>
 <p class="hint muted">Прокрутите таблицу вправо</p>
 <div class="scroll" tabindex="0" role="region" aria-labelledby="sched-title"><table id="sched-table"></table></div>
 </div>
@@ -321,8 +323,8 @@ list: [
 [7, 'm3', '10:00', 'Ольга Н.', 4, 'ai', TG], [8, 'm3', '12:00', 'Виктор Б.', 3, 'adm', OK], [9, 'm3', '16:00', 'Анна Р.', 4, 'ai', AUTO],
 [10, 'm1', '10:00', 'Павел Г.', 1, 'ai', PLAN, 'tomorrow'], [11, 'm2', '12:00', 'Ксения Д.', 2, 'ai', PLAN, 'tomorrow']],
 chats: [
-{id: 'c1', name: 'Елена К.', via: 'Telegram', draft: {m: 'm1', time: '16:00', s: 1}, seed: d => [`Добрый вечер! Можно ${d.w} попасть на чистку AirFlow после 15:30?`, `Здравствуйте, Елена! У др. Соколовой есть свободное окно ${d.w}, ${d.d}, в 16:00. Профгигиена AirFlow стоит 5 900 ₽, длительность 50 мин. Забронировать для вас?`, 'Да, отлично, записывайте на 16:00!']},
-{id: 'c2', name: 'Артём Ж.', via: 'Виджет', draft: {m: 'm2', time: '18:00', s: 3}, seed: d => [`Подскажите, есть ли ${d.w} вечернее окно на консультацию ортопеда?`, `Артём, здравствуйте! ${d.W} свободно окно в 18:00 у др. Волкова (консультация + КТ, 3 200 ₽). Подтвердить запись?`, 'Да, удобно в 18:00.']}],
+{id: 'c1', name: 'Елена К.', via: 'Telegram', draft: {m: 'm1', time: '16:00', s: 1}, seed: (d, time) => [`Добрый вечер! Можно ${d.w} попасть на чистку AirFlow после 15:30?`, `Здравствуйте, Елена! У др. Соколовой есть свободное окно ${d.w}, ${d.d}, в ${time}. Профгигиена AirFlow стоит 5 900 ₽, длительность 50 мин. Забронировать для вас?`, `Да, отлично, записывайте на ${time}!`]},
+{id: 'c2', name: 'Артём Ж.', via: 'Виджет', draft: {m: 'm2', time: '18:00', s: 3}, seed: (d, time) => [`Подскажите, есть ли ${d.w} вечернее окно на консультацию ортопеда?`, `Артём, здравствуйте! ${d.W} свободно окно в ${time} у др. Волкова (консультация + КТ, 3 200 ₽). Подтвердить запись?`, `Да, удобно в ${time}.`]}],
 scens: [
 ['s1', 'Мгновенная запись 24/7', 'ИИ отвечает в чате, подбирает свободное окно и предлагает запись.', 'Ср. ответ: 8 сек'],
 ['s2', 'Напоминание за 2 часа с подтверждением', 'Клиент получает сообщение до визита и подтверждает его одним ответом.', 'Подтверждено: 92%'],
@@ -335,7 +337,7 @@ services: [['Детейлинг-мойка + кварц', 4800, /мойк|ква
 list: [
 [201, 'm1', '10:00', 'Николай В.', 1, 'ai', TG], [202, 'm2', '12:00', 'Олег М.', 2, 'ai', AUTO],
 [203, 'm3', '14:00', 'Тимур А.', 4, 'adm', OK], [204, 'm1', '14:00', 'Светлана К.', 3, 'ai', AUTO]],
-chats: [{id: 'c10', name: 'Роман Д.', via: 'Telegram', draft: {m: 'm1', time: '16:00', s: 1}, seed: d => [`Привет! Возьмёте кроссовер ${d.w} в 16:00 на мойку с кварцем?`, `Роман, добрый день! Бокс 1 (Максим) свободен ${d.w}, ${d.d}, в 16:00. Детейлинг-мойка + кварц, 4 800 ₽. Закрепляем слот?`, 'Да, буду к 16:00.']}],
+chats: [{id: 'c10', name: 'Роман Д.', via: 'Telegram', draft: {m: 'm1', time: '16:00', s: 1}, seed: (d, time) => [`Привет! Возьмёте кроссовер ${d.w} в ${time} на мойку с кварцем?`, `Роман, добрый день! Бокс 1 (Максим) свободен ${d.w}, ${d.d}, в ${time}. Детейлинг-мойка + кварц, 4 800 ₽. Закрепляем слот?`, `Да, буду к ${time}.`]}],
 scens: [
 ['s1', 'Подбор бокса по габаритам авто', 'ИИ уточняет модель и предлагает подходящий бокс и время.', 'Ср. ответ: 7 сек'],
 ['s2', 'Фотоотчёт готовности авто', 'Клиент получает фотографии и сообщение, когда машину можно забирать.', 'Доставлено: 100%']]
@@ -347,11 +349,16 @@ D[n].list = D[n].list.map(r => book(n, r));
 D[n].scens = D[n].scens.map(([id, name, text, metric]) => ({id, name, text, metric, on: true}));
 D[n].chat = D[n].chats[0].id;
 }
-const now = new Date();
-const fmt = d => new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'short'}).format(d).replace('.', '');
+const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const mskParts = (time = Date.now()) => {
+const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(time).map(x => [x.type, x.value]));
+return {y: +p.year, mo: +p.month, d: +p.day, h: +p.hour, mi: +p.minute};
+};
+const mskLabel = (offset = 0) => { const p = mskParts(Date.now() + offset * 86400000); return `${p.d} ${MONTHS[p.mo - 1]}`; };
+const mskMinutes = () => { const p = mskParts(); return p.h * 60 + p.mi; };
 const DAYS = {
-today: {w: 'сегодня', W: 'Сегодня', d: fmt(now)},
-tomorrow: {w: 'завтра', W: 'Завтра', d: fmt(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))}
+today: {w: 'сегодня', W: 'Сегодня', d: mskLabel(0)},
+tomorrow: {w: 'завтра', W: 'Завтра', d: mskLabel(1)}
 };
 const S = {niche: 'dental', day: 'today', view: 'schedule', filter: 'all', back: '', card: null};
 const threads = {}, ids = {ai: 500, adm: 1000};
@@ -365,18 +372,28 @@ const N = () => D[S.niche];
 const master = (id, n = S.niche) => D[n].masters.find(m => m[0] === id)[1];
 const dayList = () => N().list.filter(b => b.day === S.day);
 const at = (m, time, n = S.niche) => D[n].list.find(b => b.day === S.day && b.m === m && b.time === time);
-const free = m => TIMES.filter(t => !at(m, t));
+const occupied = (m, time, day = S.day, n = S.niche) => D[n].list.some(b => b.day === day && b.m === m && b.time === time);
+const isPast = (time, day = S.day) => day === 'today' && mins(time) <= mskMinutes();
+const free = (m, day = S.day) => TIMES.filter(t => !occupied(m, t, day) && !isPast(t, day));
+const hasFree = day => N().masters.some(x => free(x[0], day).length);
 const press = (sel, key, val) => $$(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === val));
-const nearest = (m, time) => {
+const nearest = (m, time, day = S.day) => {
 const dist = t => Math.abs(mins(t) - mins(time));
 for (const id of [m, ...N().masters.map(x => x[0]).filter(x => x !== m)]) {
-const f = free(id).sort((a, b) => dist(a) - dist(b) || mins(b) - mins(a));
+const f = free(id, day).sort((a, b) => dist(a) - dist(b) || mins(b) - mins(a));
 if (f.length) return {m: id, time: f[0]};
 }
 return null;
 };
 const chatOf = (id, n = S.niche) => D[n].chats.find(c => c.id === id);
-const thread = c => threads[c.id + S.day] ||= {msgs: c.seed(DAYS[S.day]).map((text, i) => ({ai: i === 1, text})), draft: {...c.draft}, done: null};
+const thread = c => {
+if (!threads[c.id + S.day]) {
+const slot = nearest(c.draft.m, c.draft.time, S.day);
+const draft = slot ? {...slot, s: c.draft.s} : {...c.draft};
+threads[c.id + S.day] = {msgs: c.seed(DAYS[S.day], draft.time).map((text, i) => ({ai: i === 1, text})), draft, done: null};
+}
+return threads[c.id + S.day];
+};
 let toastTimer;
 const toast = t => {
 $('#toast').textContent = t;
@@ -397,12 +414,17 @@ card('Реакция ИИ в каналах', '8 сек', 'Работает 24/7
 const badge = b => `<span class="badge ${b.source}">${b.source === 'ai' ? 'ИИ' : 'Админ'}</span>`;
 function renderSched() {
 $('#sched-title').textContent = 'Расписание специалистов: ' + low(S.day);
+$('#sched-note').textContent = S.day === 'today'
+? (hasFree('today') ? 'Время указано по МСК. Прошедшие окна закрыты для записи.' : 'На сегодня свободных окон не осталось — откройте завтрашний день.')
+: 'Время указано по МСК. Открыта запись на завтра.';
 press('.day-btn', 'day', S.day);
 $('#sched-table').innerHTML = `<thead><tr><th scope="col">Время</th>${N().masters.map(m => `<th scope="col">${m[1]}<span class="muted">${m[2]}</span></th>`).join('')}</tr></thead><tbody>` +
 TIMES.map(t => `<tr><th scope="row" class="num">${t}</th>${N().masters.map(([m, name]) => {
 const b = at(m, t);
 return '<td>' + (b
 ? `<button type="button" class="slot-btn${b.fresh ? ' is-new' : ''}" data-booking-id="${b.id}"><span><b>${esc(b.client)}</b>${badge(b)}</span>${b.service}</button>`
+: isPast(t)
+? `<button type="button" class="slot-btn is-past" disabled aria-label="Время прошло, ${t}, ${name}">Прошло</button>`
 : `<button type="button" class="slot-btn is-free" data-free-master="${m}" data-free-time="${t}" aria-label="Свободно, ${t}, ${name}">Свободно</button>`) + '</td>';
 }).join('')}</tr>`).join('') + '</tbody>';
 }
@@ -414,11 +436,11 @@ t.msgs.slice(feed.children.length).forEach(m => feed.insertAdjacentHTML('beforee
 feed.scrollTop = feed.scrollHeight;
 const done = t.done && N().list.find(b => b.id === t.done), q = t.draft, sv = N().services[q.s - 1];
 const v = done || {m: q.m, time: q.time, service: sv[0], price: sv[1]};
-const busy = !done && at(q.m, q.time), alt = busy && nearest(q.m, q.time), box = $('#extract-slot');
-box.className = done ? 'is-done' : busy ? 'is-busy' : '';
-box.innerHTML = `<div><h3>${done ? 'Слот забронирован ИИ-секретарём' : busy ? 'Это окно уже занято' : 'ИИ распознал запрос на запись'}</h3><span class="num">${cap(S.day)}, ${v.time}</span></div>
+const busy = !done && occupied(q.m, q.time, S.day, S.niche), past = !done && !busy && isPast(q.time), alt = (busy || past) && nearest(q.m, q.time), box = $('#extract-slot');
+box.className = done ? 'is-done' : (busy || past) ? 'is-busy' : '';
+box.innerHTML = `<div><h3>${done ? 'Слот забронирован ИИ-секретарём' : past ? 'Это окно уже прошло' : busy ? 'Это окно уже занято' : 'ИИ распознал запрос на запись'}</h3><span class="num">${cap(S.day)}, ${v.time}</span></div>
 <div class="pair"><div><span>Специалист</span>${master(v.m)}</div><div><span>Услуга и сумма</span>${v.service}, <b class="num">${money(v.price)}</b></div></div>` +
-(done ? '' : !busy ? '<button type="button" class="btn primary tall wide" id="btn-ai-confirm">Подтвердить и занять слот через ИИ</button>'
+(done ? '' : !busy && !past ? '<button type="button" class="btn primary tall wide" id="btn-ai-confirm">Подтвердить и занять слот через ИИ</button>'
 : alt ? `<button type="button" class="btn tall wide" id="btn-ai-alt">Предложить окно ${alt.time}${alt.m === q.m ? '' : ', ' + master(alt.m)}</button>` : '<p>На эту дату свободных окон нет. Выберите другой день.</p>');
 }
 function renderRecords() {
@@ -452,7 +474,7 @@ const n = Object.keys(D).find(k => chatOf(chatId, k));
 if (!n) return null;
 const c = chatOf(chatId, n), t = thread(c), q = t.draft;
 if (t.done) return D[n].list.find(b => b.id === t.done);
-if (at(q.m, q.time, n)) { render(); return null; }
+if (occupied(q.m, q.time, S.day, n) || isPast(q.time)) { render(); return null; }
 const b = book(n, [ids.ai++, q.m, q.time, c.name, q.s, 'ai', S.day === 'today' ? AUTO : PLAN, S.day]);
 b.fresh = true;
 D[n].list.push(b);
@@ -541,7 +563,7 @@ $('#f-client').setAttribute('aria-invalid', on);
 function saveNew() {
 const name = $('#f-client').value.trim(), m = $('#f-master').value, time = $('#f-time').value;
 if (!name) { nameError(true); $('#f-client').focus(); return; }
-if (!time || at(m, time)) { toast(time ? 'Это окно уже занято' : 'У специалиста нет свободных окон'); fillTimes(); return; }
+if (!time || occupied(m, time, S.day, S.niche) || isPast(time)) { toast(time ? (isPast(time) ? 'Это время уже прошло' : 'Это окно уже занято') : 'У специалиста нет свободных окон'); fillTimes(); return; }
 N().list.push(book(S.niche, [ids.adm++, m, time, name, +$('#f-service').value + 1, 'adm', S.day === 'today' ? OK : PLAN, S.day]));
 render();
 closeDrawer('#btn-new-booking');
@@ -622,6 +644,7 @@ if (!d.contains(a) || a === (e.shiftKey ? first : last)) { e.preventDefault(); (
 });
 $$('.day-btn').forEach(b => b.textContent = cap(b.dataset.day));
 $('#niche-select').value = S.niche;
+if (!hasFree('today')) S.day = 'tomorrow';
 renderNiche();
 setView('schedule');
 window.__booking = {confirmAiBooking};
