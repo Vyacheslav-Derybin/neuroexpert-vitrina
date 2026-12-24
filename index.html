@@ -51,6 +51,9 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <link rel="stylesheet" href="/assets/design/services.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/audit/audit-form.css?v=20261224a">
+<link rel="stylesheet" href="/assets/audit/author-block.css?v=20261224a">
 <style>
 /* Recommended package + portrait framing */
 .fin-price-row.is-rec {
@@ -1308,24 +1311,55 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       </div>
     </div>
 
-    <div class="fin-about fin-about--short" id="about">
+    <div class="fin-about" id="about">
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
-          <video id="fin-avatar" muted loop playsinline data-poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture preload="none" aria-label="Вячеслав Дерябин — видео-аватар в полный рост">
+          <video id="fin-avatar" muted loop playsinline poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture preload="none" aria-label="Вячеслав Дерябин — видео-аватар в полный рост">
             <source data-src="/assets/avatar-fullbody.mp4" type="video/mp4">
           </video>
-          <div class="fin-portrait-subs" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</div>
-          <button type="button" class="fin-portrait-sound" data-avatar-sound aria-pressed="false" aria-label="Включить звук" title="Включить звук">
+          <img class="fin-portrait-fallback" data-avatar-fallback src="/assets/avatar-fullbody-poster.jpg" alt="Вячеслав Дерябин" width="1080" height="1920" hidden>
+        </div>
+        <div class="fin-portrait-ctrl" role="group" aria-label="Управление видео-аватаром">
+          <button type="button" class="fin-avatar-btn" data-avatar-sound aria-pressed="false" aria-label="Включить звук" title="Включить звук">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg>
             <span data-avatar-sound-label>Включить звук</span>
+          </button>
+          <button type="button" class="fin-avatar-btn" data-avatar-pause data-paused="true" aria-pressed="false" aria-label="Продолжить" title="Продолжить">
+            <svg class="ic-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+          </button>
+          <button type="button" class="fin-avatar-btn" data-avatar-replay aria-label="Повторить" title="Повторить">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
           </button>
         </div>
         <figcaption><span>В. Дерябин</span><span>НН / 2026</span></figcaption>
       </figure>
-      <div class="fin-about-txt">
+      <div class="fin-about-body">
+      <div class="fin-about-head">
         <h3>Вячеслав Дерябин</h3>
-        <p>Автоматизирую бизнес-процессы и внедряю ИИ: разбираю процесс, собираю интерфейс, CRM и агентов, подключаю интеграции и передаю доступы. Работаю удалённо из Нижнего Новгорода, по договору.</p>
-        <p class="fin-about-links"><a href="/portfolio/">Портфолио</a> · <a href="/tools/">Инструменты</a> · <a href="/blog/">Блог</a> · <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Telegram</a></p>
+        <p class="fin-about-role">Автоматизирую бизнес-процессы и внедряю ИИ: интерфейсы, CRM, агенты и интеграции.</p>
+        <p class="fin-avatar-caption" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</p>
+      </div>
+      <section id="quick-audit" aria-labelledby="audit-title">
+        <h2 id="audit-title">Проверьте сайт или Telegram-канал</h2>
+        <p class="dy-audit-lead">Вставьте ссылку. Покажу, что мешает клиенту оставить заявку и что исправить в первую очередь.</p>
+        <form novalidate>
+          <label for="audit-url">Ссылка на сайт или публичный канал</label>
+          <div class="dy-audit-row">
+            <input id="audit-url" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required placeholder="example.ru или t.me/channel" aria-describedby="audit-hint audit-error">
+            <button type="submit" disabled>Старт</button>
+          </div>
+          <div id="audit-hint"></div>
+          <div id="audit-error" role="alert"></div>
+        </form>
+        <p data-phase role="status" aria-atomic="true"></p>
+        <p data-clock aria-live="off"></p>
+        <button type="button" data-retry hidden>Проверить состояние</button>
+        <div data-result></div>
+        <a data-backup href="/app/?start=audit" hidden>Открыть проверку в приложении</a>
+        <noscript><p class="dy-audit-noscript">Для проверки по ссылке нужен JavaScript. <a href="/app/?start=audit">Открыть проверку в приложении</a>.</p></noscript>
+      </section>
+      <p class="fin-about-links"><a href="/portfolio/">Портфолио</a> · <a href="/tools/">Инструменты</a> · <a href="/blog/">Блог</a> · <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Telegram</a></p>
       </div>
     </div>
   </div>
@@ -1454,18 +1488,25 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <script>
 (function(){
   var about=document.getElementById("about");
-  var f=document.querySelector(".fin-portrait"); if(!f) return;
-  var v=f.querySelector("video"); if(!v) return;
-  var btn=f.querySelector("[data-avatar-sound]");
-  var sub=f.querySelector("[data-avatar-subs]");
+  if(!about) return;
+  var figure=about.querySelector(".fin-portrait");
+  var v=about.querySelector("video#fin-avatar");
+  if(!figure||!v) return;
+  var source=v.querySelector("source");
+  var sub=about.querySelector("[data-avatar-subs]");
+  var fallback=about.querySelector("[data-avatar-fallback]");
+  var soundBtn=about.querySelector("[data-avatar-sound]");
+  var pauseBtn=about.querySelector("[data-avatar-pause]");
+  var replayBtn=about.querySelector("[data-avatar-replay]");
   var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+  var RATE=0.85;
   var cues=[
     {s:0,e:1.1,t:"Привет, я Вячеслав."},
     {s:1.1,e:5.1,t:"Ставь ссылку на сайт или канал, за 60 секунд покажу оценку, главные дыры и три шага, что исправить первым."},
     {s:5.1,e:8.0,t:"Нажми «Проверить бесплатно»."}
   ];
   var firstText=cues[0].t, lastText=cues[cues.length-1].t;
-  var started=false, inView=false;
+  var failed=false, soundEverOn=false, autoplayAllowed=true, subLoop=false;
   function reduced(){ return !!(mq&&mq.matches); }
   function cueAt(t){
     for(var i=0;i<cues.length;i++){ if(t>=cues[i].s && t<cues[i].e) return cues[i].t; }
@@ -1473,115 +1514,167 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   }
   function syncSub(){
     if(!sub) return;
-    var text=cueAt(v.currentTime||0);
+    var text=cueAt(Number(v.currentTime)||0);
     if(sub.textContent!==text) sub.textContent=text;
   }
-  function label(){
-    if(!v.muted) return "Выключить звук";
-    if(reduced()&&v.paused) return "Смотреть приветствие";
-    return "Включить звук";
-  }
-  function syncUI(){
-    if(!btn) return;
-    var text=label(), on=!v.muted;
-    btn.setAttribute("aria-pressed", on?"true":"false");
-    btn.setAttribute("aria-label", text);
-    btn.setAttribute("title", text);
-    var lab=btn.querySelector("[data-avatar-sound-label]");
-    if(lab&&lab.textContent!==text) lab.textContent=text;
-    var waves=btn.querySelectorAll(".snd-waves");
-    for(var i=0;i<waves.length;i++) waves[i].style.display=on?"":"none";
-    var off=btn.querySelectorAll(".snd-off");
-    for(var j=0;j<off.length;j++) off[j].style.display=on?"none":"";
+  function applyRate(){
+    try{
+      v.defaultPlaybackRate=RATE;
+      v.playbackRate=RATE;
+      if("preservesPitch" in v) v.preservesPitch=true;
+      if("webkitPreservesPitch" in v) v.webkitPreservesPitch=true;
+    }catch(e){}
   }
   function ensureSource(){
-    var s=v.querySelector("source");
-    if(s&&!s.getAttribute("src")&&s.getAttribute("data-src")){
-      s.setAttribute("src", s.getAttribute("data-src"));
-      v.load();
+    if(failed) return;
+    if(source&&!source.getAttribute("src")&&source.getAttribute("data-src")){
+      source.setAttribute("src", source.getAttribute("data-src"));
+      try{ v.load(); }catch(e){}
+      applyRate();
     }
+    var p=v.getAttribute("data-poster");
+    if(p&&!v.getAttribute("poster")) v.setAttribute("poster",p);
+  }
+  function fail(){
+    if(failed) return;
+    failed=true;
+    figure.classList.add("is-unavailable");
+    if(fallback) fallback.hidden=false;
+    v.setAttribute("aria-hidden","true");
+  }
+  function syncUI(){
+    var soundOn=!v.muted;
+    if(soundBtn){
+      var text=soundOn?"Выключить звук":"Включить звук";
+      soundBtn.setAttribute("aria-pressed", soundOn?"true":"false");
+      soundBtn.setAttribute("aria-label", text);
+      soundBtn.setAttribute("title", text);
+      var lab=soundBtn.querySelector("[data-avatar-sound-label]");
+      if(lab&&lab.textContent!==text) lab.textContent=text;
+      var waves=soundBtn.querySelectorAll(".snd-waves");
+      for(var i=0;i<waves.length;i++) waves[i].style.display=soundOn?"":"none";
+      var off=soundBtn.querySelectorAll(".snd-off");
+      for(var j=0;j<off.length;j++) off[j].style.display=soundOn?"none":"";
+    }
+    if(pauseBtn){
+      var paused=!!v.paused;
+      var label=paused?"Продолжить":"Пауза";
+      pauseBtn.setAttribute("data-paused", paused?"true":"false");
+      pauseBtn.setAttribute("aria-pressed", paused?"true":"false");
+      pauseBtn.setAttribute("aria-label", label);
+      pauseBtn.setAttribute("title", label);
+    }
+  }
+  function startLoop(){
+    if(subLoop) return;
+    subLoop=true;
+    (function frame(){
+      if(v.paused||failed){ subLoop=false; return; }
+      syncSub();
+      requestAnimationFrame(frame);
+    })();
+  }
+  function play(){
+    if(failed) return;
+    ensureSource();
+    applyRate();
+    var pr=null;
+    try{ pr=v.play(); }catch(e){}
+    if(pr&&pr.catch) pr.catch(function(){});
   }
   function playMuted(){
+    if(failed||reduced()) return;
     ensureSource();
-    v.muted=true;
-    v.volume=1;
-    v.loop=true;
-    syncUI();
-    var pr=v.play();
-    if(pr&&pr.catch){ pr.catch(function(){}); }
+    v.muted=true; v.volume=1; v.loop=true;
+    syncUI(); play();
   }
-  function playWithSound(){
-    started=true;
-    ensureSource();
-    v.muted=false;
-    v.volume=1;
-    v.loop=true;
+  function stop(){
+    if(!v.paused){ try{ v.pause(); }catch(e){} }
     syncUI();
-    var pr=null;
-    try{ pr=v.play(); }catch(err){ pr=null; }
-    if(pr&&pr.catch){
-      pr.catch(function(){
-        v.muted=true;
-        syncUI();
-        if(!reduced()&&inView){ playMuted(); }
-      });
-    }
   }
-  function activate(){
-    if(v.paused){
-      playWithSound();
-    } else if(v.muted){
-      v.muted=false;
-      v.volume=1;
-      syncUI();
-    } else {
+  function human(){ autoplayAllowed=true; }
+  function toggleSound(){
+    if(failed) return;
+    human();
+    if(v.muted){
+      ensureSource();
+      if(!soundEverOn){
+        soundEverOn=true;
+        try{ v.currentTime=0; }catch(e){}
+        syncSub();
+      }
+      v.muted=false; v.volume=1; v.loop=true;
+      syncUI(); play();
+    }else{
       v.muted=true;
       syncUI();
     }
   }
-  v.muted=true;
-  v.loop=true;
-  syncSub();
-  syncUI();
+  function togglePause(){
+    if(failed) return;
+    human();
+    if(v.paused){ ensureSource(); play(); }
+    else { try{ v.pause(); }catch(e){} }
+    syncUI();
+  }
+  function replay(){
+    if(failed) return;
+    human();
+    ensureSource();
+    try{ v.currentTime=0; }catch(e){}
+    syncSub(); play(); syncUI();
+  }
+  v.muted=true; v.volume=1; v.loop=true;
+  applyRate();
+  syncSub(); syncUI();
+  v.addEventListener("loadedmetadata", function(){ applyRate(); syncSub(); syncUI(); });
   v.addEventListener("timeupdate", syncSub);
   v.addEventListener("seeked", syncSub);
-  v.addEventListener("loadedmetadata", syncSub);
-  v.addEventListener("play", function(){ started=true; v.loop=true; syncUI(); });
+  v.addEventListener("play", function(){ syncUI(); startLoop(); });
+  v.addEventListener("pause", syncUI);
   v.addEventListener("volumechange", syncUI);
-  v.addEventListener("click", activate);
-  if(btn){ btn.addEventListener("click", function(e){ e.stopPropagation(); activate(); }); }
+  v.addEventListener("ratechange", applyRate);
+  v.addEventListener("error", function(){ if(v.getAttribute("src")||(source&&source.getAttribute("src"))) fail(); });
+  if(source) source.addEventListener("error", function(){ if(source.getAttribute("src")) fail(); });
+  v.addEventListener("click", togglePause);
+  if(soundBtn) soundBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleSound(); });
+  if(pauseBtn) pauseBtn.addEventListener("click", function(e){ e.stopPropagation(); togglePause(); });
+  if(replayBtn) replayBtn.addEventListener("click", function(e){ e.stopPropagation(); replay(); });
+  function fieldFocus(){ autoplayAllowed=false; stop(); }
+  var form=about.querySelector("#quick-audit form");
+  var field=about.querySelector("#audit-url");
+  if(field) field.addEventListener("focus", fieldFocus);
+  if(form) form.addEventListener("submit", function(){ autoplayAllowed=false; stop(); });
   function ensurePoster(){
     var p=v.getAttribute("data-poster");
     if(p&&!v.getAttribute("poster")) v.setAttribute("poster",p);
   }
   if("IntersectionObserver" in window){
-    var target=f;
+    var wasInView=false;
     var io=new IntersectionObserver(function(entries){
       var e=entries[entries.length-1]; if(!e) return;
       var ratio=e.intersectionRatio||0;
       if(e.isIntersecting) ensurePoster();
       if(ratio>=0.35){
-        inView=true;
-        if(reduced()) return;
-        if(v.paused) playMuted();
+        wasInView=true;
+        if(failed||reduced()) return;
+        if(autoplayAllowed&&v.paused) playMuted();
       } else if(ratio<0.1){
-        inView=false;
-        if(!v.paused) v.pause();
+        if(wasInView){
+          autoplayAllowed=false;
+          stop();
+        }
+        wasInView=false;
       }
     },{threshold:[0,0.1,0.2,0.35,0.6],rootMargin:"160px 0px"});
-    io.observe(target);
+    io.observe(figure);
   }
   document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ if(!v.paused) v.pause(); }
-    else if(inView && !reduced() && v.paused){ playMuted(); }
+    if(document.hidden){ autoplayAllowed=false; stop(); }
   });
   if(mq){
     var onMq=function(){
-      if(reduced()){
-        if(!v.paused) v.pause();
-      } else if(inView && v.paused){
-        playMuted();
-      }
+      if(reduced()&&!v.paused) stop();
       syncUI();
     };
     if(mq.addEventListener) mq.addEventListener("change", onMq);
@@ -1589,5 +1682,6 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   }
 })();
 </script>
+<script type="module" src="/assets/audit/audit-boot.mjs?v=20261224a"></script>
 </body>
 </html>
