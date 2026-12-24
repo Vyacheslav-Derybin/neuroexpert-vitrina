@@ -111,46 +111,81 @@
     const form = document.querySelector("form[data-sn-form]");
     if (!form) return;
     const field = name => form.elements.namedItem(name);
+    const description = field("description");
+    const pkgField = field("package");
+    const urlField = field("url");
+    const draftEl = document.getElementById("sn-draft");
+    const botLink = document.getElementById("sn-tg-bot");
+    const personalLink = document.getElementById("sn-tg-personal");
+    const copyBtn = document.getElementById("sn-copy");
+    const more = document.getElementById("sn-more");
+    const moreSum = document.getElementById("sn-more-sum");
+    const moduleInputs = Array.from(form.querySelectorAll('input[name="modules"]'));
+    const sectorLabels = {
+      general: "Все сферы", services: "Услуги", retail: "Торговля",
+      construction: "Строительство", production: "Производство",
+      logistics: "Логистика", other: "Другое"
+    };
     const slug = query.get("task") || "";
     const product = products.has(slug) ? slug : field("task").value;
     field("task").value = product;
-    const description = field("description");
     if (products.has(product)) description.value = products.get(product);
     else if (slug) description.value = slug.replace(/[\u0000-\u001f]/g," ").slice(0,180);
     const source = field("source").value;
     if (products.has(slug)) field("source").value = source + "?task=" + slug;
     const pkgSlug = (query.get("package") || "").toLowerCase();
-    const pkgField = field("package");
     if (pkgField && packages.has(pkgSlug)) {
       pkgField.value = pkgSlug;
       if (!products.has(slug)) field("source").value = source + "?package=" + pkgSlug;
     }
-    if (!products.has(slug) && !(pkgField && packages.has(pkgSlug))) {
-      const svService = (query.get("service") || "").trim();
-      const svSector = (query.get("sector") || "").trim();
-      if (svService && svSector) {
-        fetch("/assets/design/cards.ru.json")
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (!data || !data.sectors || !data.cards || !Object.prototype.hasOwnProperty.call(data.sectors, svSector)) return;
-            const card = data.cards.find((item) => item.id === svService);
-            if (!card || !card.variants) return;
+    const svService = (query.get("service") || "").trim();
+    const svSector = (query.get("sector") || "").trim();
+    let serviceTitle = svService;
+    let sectorTitle = sectorLabels[svSector] || svSector;
+    function updateHandoff() {
+      const lines = ["Заявка с сайта ai-deryabin.ru"];
+      if (sectorTitle) lines.push("Сфера: " + sectorTitle);
+      if (serviceTitle) lines.push("Услуга: " + serviceTitle);
+      const pkg = pkgField ? pkgField.value : "";
+      if (packages.has(pkg)) lines.push("Комплект: " + packages.get(pkg));
+      const chosen = moduleInputs.filter(item => item.checked).map(item => item.value);
+      if (chosen.length) lines.push("Модули: " + chosen.join("; "));
+      const text = description.value.trim();
+      if (text) lines.push("Задача: " + text);
+      const draft = lines.join("\n");
+      if (draftEl) draftEl.textContent = draft;
+      if (botLink) botLink.href = "https://t.me/ai_deryabin_bot?text=" + encodeURIComponent(draft.length > 1500 ? draft.slice(0, 1500) + "…" : draft);
+      if (personalLink) personalLink.href = "https://t.me/Deryabin_ai";
+      if (moreSum) moreSum.textContent = packages.has(pkg)
+        ? "Комплект «" + packages.get(pkg) + "»: модули и ссылка"
+        : "Дополнительно: комплект, модули, ссылка";
+    }
+    if (svService || svSector) {
+      fetch("/assets/design/cards.ru.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          const card = Array.isArray(data.cards) ? data.cards.find((item) => item.id === svService) : null;
+          if (card && card.title) serviceTitle = card.title;
+          if (data.sectors && Object.prototype.hasOwnProperty.call(data.sectors, svSector)) sectorTitle = data.sectors[svSector];
+          if (card && card.variants && !products.has(slug) && description.value.trim() === "") {
             const variant = card.variants[svSector] || card.variants.general;
-            if (!variant || description.value.trim() !== "") return;
-            let draft = variant.draft;
-            if (svSector === "other") {
-              let niche = "";
-              try {
-                const saved = JSON.parse(sessionStorage.getItem("sv_carousel_v1") || "null");
-                if (saved && saved.sector === "other" && saved.niche) niche = String(saved.niche).trim().slice(0, 80);
-              } catch (_) {}
-              if (niche) draft = niche + ". " + draft;
+            if (variant && variant.draft) {
+              let draft = variant.draft;
+              if (svSector === "other") {
+                let niche = "";
+                try {
+                  const saved = JSON.parse(sessionStorage.getItem("sv_carousel_v1") || "null");
+                  if (saved && saved.sector === "other" && saved.niche) niche = String(saved.niche).trim().slice(0, 80);
+                } catch (_) {}
+                if (niche) draft = niche + ". " + draft;
+              }
+              description.value = draft;
             }
-            description.value = draft;
-            description.dispatchEvent(new Event("input", { bubbles: true }));
-          })
-          .catch(() => {});
-      }
+          }
+          updateHandoff();
+        })
+        .catch(() => {});
     }
     campaign.forEach((value,key) => {
       const input = document.createElement("input");
@@ -159,40 +194,155 @@
     });
     const output = document.getElementById("sn-result");
     const submit = form.querySelector("button[type=submit]");
-    const fallback = document.getElementById("sn-fallback");
-    let busy = false;
-    let sent = false;
-    const validate = () => {
+    const controls = { name: field("name"), contact: field("contact"), description, url: urlField, consent: field("consent") };
+    const errIds = { name: "sn-name-err", contact: "sn-contact-err", description: "sn-desc-err", url: "sn-url-err", consent: "sn-consent-err" };
+    const messages = {
+      name: "Введите имя.",
+      contact: "Укажите Telegram, телефон или почту.",
+      contactBad: "Не похоже на Telegram, телефон или почту. Примеры: @username, +7 900 000-00-00, name@site.ru.",
+      description: "Коротко опишите задачу.",
+      consent: "Нужно согласие на обработку данных.",
+      url: "Укажите адрес сайта: например, site.ru или https://site.ru."
+    };
+    function setError(key, message) {
+      const err = document.getElementById(errIds[key]);
+      const control = controls[key];
+      if (!err || !control) return;
+      err.textContent = message || "";
+      err.hidden = !message;
+      if (message) control.setAttribute("aria-invalid", "true");
+      else control.removeAttribute("aria-invalid");
+    }
+    function normalizeUrl() {
+      if (!urlField) return;
+      const value = urlField.value.trim();
+      if (/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+(\/[^\s]*)?$/i.test(value)) urlField.value = "https://" + value;
+    }
+    function contactValid() {
       const contact = field("contact").value.trim();
       const digits = contact.replace(/[\s()-]/g,"");
-      const valid = /^@?[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(contact) ||
+      return /^@?[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(contact) ||
         /^https?:\/\/t\.me\/[a-zA-Z][a-zA-Z0-9_]{3,31}$/i.test(contact) ||
         /^\+?\d{7,15}$/.test(digits) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-      field("contact").setCustomValidity(valid ? "" : "Укажите Telegram, телефон или почту.");
-      field("name").setCustomValidity(field("name").value.trim().length >= 2 ? "" : "Введите имя.");
-      description.setCustomValidity(description.value.trim().length >= 3 ? "" : "Коротко опишите задачу.");
-      const site = field("url").value.trim();
-      field("url").setCustomValidity(!site || /^https?:\/\//i.test(site) ? "" : "Начните ссылку с https:// или http://");
+    }
+    function validateField(key) {
+      if (key === "name") {
+        const ok = field("name").value.trim().length >= 2;
+        setError("name", ok ? "" : messages.name);
+        return ok;
+      }
+      if (key === "contact") {
+        const value = field("contact").value.trim();
+        if (!value) { setError("contact", messages.contact); return false; }
+        const ok = contactValid();
+        setError("contact", ok ? "" : messages.contactBad);
+        return ok;
+      }
+      if (key === "description") {
+        const ok = description.value.trim().length >= 3;
+        setError("description", ok ? "" : messages.description);
+        return ok;
+      }
+      if (key === "consent") {
+        const ok = !!field("consent").checked;
+        setError("consent", ok ? "" : messages.consent);
+        return ok;
+      }
+      if (key === "url") {
+        normalizeUrl();
+        const site = urlField ? urlField.value.trim() : "";
+        let ok = !site;
+        if (site) {
+          try {
+            const parsed = new URL(site);
+            ok = (parsed.protocol === "http:" || parsed.protocol === "https:") && parsed.hostname.includes(".");
+          } catch (_) { ok = false; }
+        }
+        setError("url", ok ? "" : messages.url);
+        return ok;
+      }
+      return true;
+    }
+    const fieldKeys = ["name", "contact", "description", "consent", "url"];
+    function validateAll() {
+      let firstBad = null;
+      for (const key of fieldKeys) {
+        if (!validateField(key) && !firstBad) firstBad = controls[key];
+      }
+      return firstBad;
+    }
+    const touched = new Set();
+    const revalidate = key => {
+      if (touched.has(key) || controls[key]?.getAttribute("aria-invalid") === "true") validateField(key);
     };
-    form.addEventListener("input", validate);
-    form.addEventListener("change", validate);
+    form.addEventListener("input", event => {
+      const name = event.target?.name;
+      if (name in controls) revalidate(name);
+      updateHandoff();
+    });
+    form.addEventListener("change", event => {
+      const name = event.target?.name;
+      if (name in controls) revalidate(name);
+      updateHandoff();
+    });
+    form.addEventListener("focusout", event => {
+      const name = event.target?.name;
+      if (name in controls) { touched.add(name); validateField(name); }
+    });
+    let copyTimer = 0;
+    if (copyBtn) copyBtn.addEventListener("click", async () => {
+      const text = draftEl ? draftEl.textContent : "";
+      if (!text) return;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (_) {
+        try {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly","");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.append(area);
+          area.select();
+          ok = document.execCommand("copy");
+          area.remove();
+        } catch (_) { ok = false; }
+      }
+      copyBtn.textContent = ok ? "Скопировано" : "Выделите текст и скопируйте вручную";
+      if (ok) copyBtn.setAttribute("data-copied","true");
+      else copyBtn.removeAttribute("data-copied");
+      clearTimeout(copyTimer);
+      if (ok) copyTimer = setTimeout(() => {
+        copyBtn.textContent = "Скопировать задачу";
+        copyBtn.removeAttribute("data-copied");
+      }, 2000);
+    });
+    if (more && (svService || svSector || packages.has(pkgSlug))) more.open = true;
+    updateHandoff();
+    let busy = false;
+    let sent = false;
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (busy || sent || field("hp").value) return;
-      validate();
-      if (!form.reportValidity() || !field("consent").checked) return;
+      updateHandoff();
+      const firstBad = validateAll();
+      if (firstBad) { firstBad.focus(); return; }
       busy = true;
       const label = form.dataset.label;
       const currentPkg = pkgField ? pkgField.value : "";
       const pkgLabel = packages.get(currentPkg) || "";
       const descriptionText = description.value.trim();
       const taskText = pkgLabel ? "Комплект «" + pkgLabel + "». " + descriptionText : descriptionText;
+      const chosenModules = moduleInputs.filter(item => item.checked).map(item => item.value);
       const payload = {
         agent:"main",
         name:field("name").value.trim(), contact:field("contact").value.trim(),
-        task:taskText, url:field("url").value.trim(),
+        task:taskText, url:urlField ? urlField.value.trim() : "",
         source:field("source").value, page:location.pathname + location.hash,
         package:pkgLabel || undefined,
+        modules:chosenModules.length ? chosenModules.join(", ") : undefined,
         utm:Object.fromEntries(campaign), consent:true,
         hp:field("hp") ? field("hp").value : ""
       };
@@ -216,7 +366,7 @@
         track("lead_success",label);
       } catch {
         output.setAttribute("data-error","");
-        output.textContent = "Не удалось подтвердить отправку. Проверьте соединение или напишите Вячеславу в Telegram.";
+        output.textContent = "Не удалось подтвердить отправку. Проверьте соединение, скопируйте черновик ниже или напишите Вячеславу в Telegram.";
         track("lead_error",label);
       } finally {
         clearTimeout(timer);
