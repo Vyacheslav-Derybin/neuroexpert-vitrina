@@ -1,0 +1,139 @@
+/* Дерябин · рамочная оболочка витрины и каталогов.
+   Зависимости: deryabin.tokens.css → dy-base.css → dy-components.css. */
+
+.sc-shell {
+  position: sticky;
+  top: 0;
+  z-index: var(--dy-z-header);
+}
+.sc-shell__inner {
+  min-height: 3.5rem;
+  padding-block: var(--dy-s2);
+  gap: var(--dy-s2) var(--dy-s4);
+}
+.sc-shell .dy-brand { white-space: nowrap; }
+.sc-shell__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0 .5rem;
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-amber-bg);
+  color: var(--dy-amber-ink);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.sc-shell__nav { gap: var(--dy-s1); }
+.sc-shell__nav .dy-nav__link { min-height: var(--dy-target); }
+.sc-shell__nav .dy-tag { min-height: 1.5rem; }
+.sc-shell__back { color: var(--dy-link); }
+.sc-shell__reset { min-height: var(--dy-target); padding-inline: var(--dy-s3); }
+.sc-shell__cta { min-height: var(--dy-target); padding-inline: var(--dy-s4); }
+
+.sc-crumbs { padding-block: var(--dy-s2) 0; }
+.sc-crumbs .dy-container { padding-inline: var(--dy-gutter); }
+.sc-crumbs ol { margin: 0; padding: 0; list-style: none; }
+.sc-crumbs [aria-current="page"] { color: var(--dy-copy); }
+
+@media (max-width: 899px) {
+  .sc-shell__inner { flex-wrap: wrap; }
+  .sc-shell__nav .dy-nav__link,
+  .sc-shell__reset,
+  .sc-shell__cta { width: 100%; justify-content: flex-start; }
+  .sc-shell__cta { margin-top: var(--dy-s1); }
+}
+
+/* Витрина решений: факты карточки и действия */
+.sc-facts {
+  display: grid;
+  gap: .375rem;
+  margin: .25rem 0 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--ink-2, var(--dy-copy));
+}
+.sc-facts div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: .5rem; }
+.sc-facts dt { margin: 0; color: var(--ink-3, var(--dy-muted)); font-weight: 600; }
+.sc-facts dd { margin: 0; }
+.sc-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: .75rem;
+}
+.sc-card__actions .fin-go { margin-top: 0; }
+.sc-pilot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--frame, var(--dy-control-line));
+  border-radius: var(--dy-r-pill);
+  background: var(--panel, var(--dy-paper));
+  color: var(--ink, var(--dy-ink));
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  text-align: center;
+}
+.sc-pilot:hover { border-color: var(--ink, var(--dy-ink)); background: var(--dy-ceramic); color: var(--ink, var(--dy-ink)); }
+.sc-pilot:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; }
+.sc-role {
+  display: block;
+  margin: 16px auto 0;
+  max-width: 68ch;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--dy-muted);
+  text-align: center;
+}
+.sc-role a { font-weight: 700; }
+
+/* Песочница: роль, задача и наблюдаемый итог на карточке */
+.try-role {
+  display: block;
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line, var(--dy-line));
+  border-radius: var(--dy-r-control);
+  background: var(--dy-ceramic);
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--dy-copy);
+}
+.try-role a { color: var(--dy-link); font-weight: 700; }
+.try-card__fact {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--dy-copy);
+}
+.try-card__fact b { color: var(--dy-ink); font-weight: 700; }
+.try-card__fact--out {
+  padding: 8px 10px;
+  border-left: 3px solid var(--dy-amber-art);
+  background: var(--dy-amber-bg);
+  border-radius: 0 var(--dy-r-control) var(--dy-r-control) 0;
+}
+.try-card__steps-head { font-weight: 700; color: var(--dy-ink); }
+.try-hero__copy { width: 100%; min-width: 0; }
+.try-hero__copy > * { max-width: 100%; min-width: 0; }
+.try-hero__title { max-width: 100%; overflow-wrap: anywhere; }
+
+@media (max-width: 420px) {
+  .try-hero__note,
+  .try-hero__lead,
+  .try-hero__actions { width: 100%; max-width: 100%; }
+  .try-hero__actions .btn { max-width: 100%; white-space: normal; }
+  #page .tabs { flex-wrap: wrap; height: auto; max-width: 100%; }
+  #page .tab { flex: 1 1 auto; white-space: normal; text-align: center; }
+  #page .bar-in { flex-wrap: wrap; max-width: 100%; }
+  .kpi-delta { white-space: normal; }
+  #page .kpi-top { flex-wrap: wrap; }
+}

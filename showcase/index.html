@@ -30,6 +30,9 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <style>
@@ -102,6 +105,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Демо и прототипы","item":"https://ai-deryabin.ru/showcase/"}]}</script>
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/ds-showcase.css">
 <script defer src="/assets/design/site-nav.js?v=20261224b"></script>
 </head>
 <body>
@@ -137,8 +141,9 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
     <div class="fin-wrap sc-hero-in">
       <h1 class="sc-title" id="sc-title">Шесть прототипов автоматизации бизнеса</h1>
       
-      <p class="sc-lead">Выберите задачу и пройдите её на тестовых данных. Попробуйте запись клиентов, сверку документов или сравнение поставщиков.</p>
+      <p class="sc-lead">Каталог решений: для каждого прототипа показано, какую задачу он закрывает, что сделать в демо и какой результат вы увидите. Проверка на тестовых данных.</p>
       <div class="sn-actions" aria-label="Действия" role="group"><a class="sn-primary" href="#prototypes" data-event="cta_click" data-label="Выбрать прототип">Выбрать прототип</a><a class="sn-secondary" href="/try/" data-event="demo_open" data-label="Открыть все демо">Открыть все демо</a></div>
+      <p class="sc-role">Здесь выбирают решение и заказывают пилот. Проверить все 11 продуктов с фильтром по направлению — в <a href="/try/">песочнице</a>.</p>
       
     </div>
   </section>
@@ -148,69 +153,111 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
       <div class="sc-sec-head">
         <h2 id="prototypes-title" class="sr-only">Шесть живых прототипов</h2>
         <span class="fin-sec-num">01 / Экспонаты</span>
-        <span class="sc-sec-note">Клик по карточке открывает живой прототип</span>
+        <span class="sc-sec-note">Задача → действие в демо → наблюдаемый итог</span>
       </div>
 
       <div class="sc-grid">
-        <a data-event="demo_open" data-label="Админ-панель 01 / 06 Orders Console: единый пульт заявок Очередь обращен" class="fin-card sc-card" href="./01-orders-hub/">
+        <article class="fin-card sc-card" data-task="01-orders-hub">
           <div class="fin-bar"><b>Админ-панель</b><span class="sc-idx">01 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/01-orders-hub-768.webp?v=20261223b" srcset="/assets/showcase/shots/01-orders-hub-480.webp?v=20261223b 480w, /assets/showcase/shots/01-orders-hub-768.webp?v=20261223b 768w, /assets/showcase/shots/01-orders-hub.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="Orders Console: единая очередь заявок, фильтры, канбан и карточка заказа" width="1280" height="800" loading="eager" decoding="async" fetchpriority="high"></div>
           <div class="fin-body">
             <h3>Orders Console: единый пульт заявок</h3>
-            <p>Очередь обращений из Telegram, сайта, почты и площадок в одной таблице: фильтры, скоринг, канбан-воронка, карточка заказа с КП и контроль источников.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Не терять обращения из Telegram, сайта, почты и площадок.</dd></div>
+              <div><dt>Действие</dt><dd>Отфильтровать очередь по каналу, открыть заявку и сменить статус; собрать черновик КП.</dd></div>
+              <div><dt>Итог</dt><dd>Счётчики и воронка обновляются, черновик КП сохраняется в карточке заявки.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./01-orders-hub/" data-event="demo_open" data-label="Открыть прототип: Orders Console: единый пульт заявок">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=01-orders-hub#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a data-event="demo_open" data-label="Витрина B2B 02 / 06 Инженерная витрина B2B и конфигуратор Живая витрина " class="fin-card sc-card" href="./02-engineering-vitrine/">
+        <article class="fin-card sc-card" data-task="02-engineering-vitrine">
           <div class="fin-bar"><b>Витрина B2B</b><span class="sc-idx">02 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/02-engineering-vitrine-768.webp?v=20261223b" srcset="/assets/showcase/shots/02-engineering-vitrine-480.webp?v=20261223b 480w, /assets/showcase/shots/02-engineering-vitrine-768.webp?v=20261223b 768w, /assets/showcase/shots/02-engineering-vitrine.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="Инженерная витрина B2B: 3D-кольцо направлений, кейсы и конструктор пилота" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="fin-body">
             <h3>Инженерная витрина B2B и конфигуратор</h3>
-            <p>Живая витрина направлений с 3D-кольцом, инспектором кейсов и конструктором пилота: выбирайте нишу, модули и срок, смотрите расчёт.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Подобрать состав пилота под нишу и понять бюджет до старта.</dd></div>
+              <div><dt>Действие</dt><dd>Выбрать нишу и модули в конструкторе, затем открыть бриф.</dd></div>
+              <div><dt>Итог</dt><dd>Цена, срок и текст брифа пересчитываются сразу при каждом переключении модуля.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./02-engineering-vitrine/" data-event="demo_open" data-label="Открыть прототип: Инженерная витрина B2B и конфигуратор">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=02-engineering-vitrine#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a data-event="demo_open" data-label="Стройка · КС 03 / 06 Пульт ПТО: сверка смет и актов КС-2 / КС-3 Автосвер" class="fin-card sc-card" href="./03-stroyka-ks-panel/">
+        <article class="fin-card sc-card" data-task="03-stroyka-ks-panel">
           <div class="fin-bar"><b>Стройка · КС</b><span class="sc-idx">03 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/03-stroyka-ks-panel-768.webp?v=20261223b" srcset="/assets/showcase/shots/03-stroyka-ks-panel-480.webp?v=20261223b 480w, /assets/showcase/shots/03-stroyka-ks-panel-768.webp?v=20261223b 768w, /assets/showcase/shots/03-stroyka-ks-panel.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="ПТО-Контроль: сверка сметы, актов КС-2 и КС-3, расхождения и протокол" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="fin-body">
             <h3>Пульт ПТО: сверка смет и актов КС-2 / КС-3</h3>
-            <p>Автосверка объёмов и расценок, подсветка расхождений, карточка правки с пересчётом, справка КС-3 с НДС и печатный протокол А4.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Быстро находить расхождения между сметой и актом КС-2.</dd></div>
+              <div><dt>Действие</dt><dd>Открыть строку с расхождением, исправить объём или цену и сформировать справку КС-3.</dd></div>
+              <div><dt>Итог</dt><dd>Расхождения подсвечиваются, суммы пересчитываются, готовы справка КС-3 и протокол А4.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./03-stroyka-ks-panel/" data-event="demo_open" data-label="Открыть прототип: Пульт ПТО: сверка смет и актов КС-2 / КС-3">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=03-stroyka-ks-panel#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a data-event="demo_open" data-label="Онлайн-запись 04 / 06 Кабинет онлайн-записи и ИИ-секретарь 24/7 Сетка сл" class="fin-card sc-card" href="./04-service-booking-ai/">
+        <article class="fin-card sc-card" data-task="04-service-booking-ai">
           <div class="fin-bar"><b>Онлайн-запись</b><span class="sc-idx">04 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/04-service-booking-ai-768.webp?v=20261223b" srcset="/assets/showcase/shots/04-service-booking-ai-480.webp?v=20261223b 480w, /assets/showcase/shots/04-service-booking-ai-768.webp?v=20261223b 768w, /assets/showcase/shots/04-service-booking-ai.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="Сервис-Кабинет: расписание специалистов, слоты и ИИ-секретарь 24/7" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="fin-body">
             <h3>Кабинет онлайн-записи и ИИ-секретарь 24/7</h3>
-            <p>Сетка слотов специалистов, живой чат ИИ-секретаря с бронью окна, пересчёт загрузки и выручки, карточка записи и сценарии напоминаний.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Записывать клиентов без ручной переписки и не путать слоты.</dd></div>
+              <div><dt>Действие</dt><dd>Выбрать свободное окно в расписании или подтвердить бронь в чате ИИ-секретаря.</dd></div>
+              <div><dt>Итог</dt><dd>Запись появляется в журнале, занятый слот закрывается, прошедшее время недоступно.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./04-service-booking-ai/" data-event="demo_open" data-label="Открыть прототип: Кабинет онлайн-записи и ИИ-секретарь 24/7">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=04-service-booking-ai#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a data-event="demo_open" data-label="KPI-дашборд 05 / 06 Пульт директора: KPI, юнит-экономика и API Выручка и" class="fin-card sc-card" href="./05-executive-kpi-dashboard/">
+        <article class="fin-card sc-card" data-task="05-executive-kpi-dashboard">
           <div class="fin-bar"><b>KPI-дашборд</b><span class="sc-idx">05 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/05-executive-kpi-dashboard-768.webp?v=20261223b" srcset="/assets/showcase/shots/05-executive-kpi-dashboard-480.webp?v=20261223b 480w, /assets/showcase/shots/05-executive-kpi-dashboard-768.webp?v=20261223b 768w, /assets/showcase/shots/05-executive-kpi-dashboard.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="Пульт директора: выручка и маржа, график, юнит-экономика и API-коннекторы" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="fin-body">
             <h3>Пульт директора: KPI, юнит-экономика и API</h3>
-            <p>Выручка и чистая маржа по периодам, живой график, юнит-экономика каналов, статус API-коннекторов 1С/CRM/Банк и утренний ИИ-брифинг.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Видеть выручку, чистую маржу и окупаемость каналов за нужный период.</dd></div>
+              <div><dt>Действие</dt><dd>Переключить период 7 / 30 / 90 дней и выбрать столбец на графике.</dd></div>
+              <div><dt>Итог</dt><dd>KPI, график, юнит-экономика и сводка для руководителя пересчитываются под период.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./05-executive-kpi-dashboard/" data-event="demo_open" data-label="Открыть прототип: Пульт директора: KPI, юнит-экономика и API">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=05-executive-kpi-dashboard#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a data-event="demo_open" data-label="Закупки · 1С 06 / 06 Панель снабженца: сверка КП и комплектации Заявки и" class="fin-card sc-card" href="./06-procurement-panel/">
+        <article class="fin-card sc-card" data-task="06-procurement-panel">
           <div class="fin-bar"><b>Закупки · 1С</b><span class="sc-idx">06 / 06</span></div>
           <div class="fin-shot"><img src="/assets/showcase/shots/06-procurement-panel-768.webp?v=20261223b" srcset="/assets/showcase/shots/06-procurement-panel-480.webp?v=20261223b 480w, /assets/showcase/shots/06-procurement-panel-768.webp?v=20261223b 768w, /assets/showcase/shots/06-procurement-panel.webp?v=20261223b 1280w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 32px), 420px" alt="Панель снабженца: схема 1С и Яндекс Диск, сравнительная таблица КП и черновик выбора" width="1280" height="800" loading="lazy" decoding="async"></div>
           <div class="fin-body">
             <h3>Панель снабженца: сверка КП и комплектации</h3>
-            <p>Заявки из 1С, КП поставщиков из закрытой папки, локальная сверка отличий комплектации, итог с дозакупкой и черновик выбора для Google Sheets.</p>
-            <span class="fin-go">Открыть прототип <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <dl class="sc-facts">
+              <div><dt>Задача</dt><dd>Сравнить предложения поставщиков и не пропустить скрытую дозакупку.</dd></div>
+              <div><dt>Действие</dt><dd>Включить фильтр «С отличиями» и утвердить поставщика в сравнительной таблице.</dd></div>
+              <div><dt>Итог</dt><dd>Итог с дозакупкой и черновик выбора обновляются, сводка готова к выгрузке.</dd></div>
+            </dl>
+            <div class="sc-card__actions">
+              <a class="fin-go" href="./06-procurement-panel/" data-event="demo_open" data-label="Открыть прототип: Панель снабженца: сверка КП и комплектации">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="sc-pilot" href="/contacts/?task=06-procurement-panel#lead" data-event="cta_click" data-label="Хочу такой же пилот">Хочу такой же пилот</a>
+            </div>
           </div>
-        </a>
+        </article>
       </div>
     </div>
   </section>
