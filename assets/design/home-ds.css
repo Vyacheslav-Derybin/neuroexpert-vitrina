@@ -1,0 +1,303 @@
+/* Дерябин · главная на единой дизайн-системе.
+   Адаптация компонентов dy-* и локальных блоков к переменным deryabin.tokens.css.
+   Подключать после deryabin.tokens.css, dy-base.css, dy-components.css и home-ds-tokens.css. */
+
+/* ── Шапка: стеклянная поверхность как в dy-header ───────────── */
+.fin-head.is-stuck {
+  background: var(--dy-glass);
+  border-block-end: 1px solid var(--dy-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.fin-nav a.fin-nav-cta {
+  background: var(--dy-action);
+  border-color: var(--dy-action);
+  color: var(--dy-on-action);
+}
+.fin-nav a.fin-nav-cta:hover {
+  background: var(--dy-action-hover);
+  border-color: var(--dy-action-hover);
+  color: var(--dy-on-action);
+}
+
+/* ── Первый экран ─────────────────────────────────────────────── */
+.fin-title {
+  color: var(--dy-ink);
+  font-family: var(--dy-font);
+  font-weight: 800;
+}
+.fin-sub.dy-lead {
+  max-width: 44ch;
+  color: var(--dy-copy);
+  line-height: 1.4;
+}
+.fin-sub span { max-width: none; }
+.fin-hero-price {
+  color: var(--dy-ink);
+}
+.fin-hero-price a {
+  color: var(--dy-link);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+.fin-hero-price a:hover { color: var(--dy-ink); }
+.fin-hero-price-sep { color: var(--dy-muted); }
+
+/* Кнопки первого экрана: dy-btn в размере основного действия */
+.fin-hero-cta .dy-btn {
+  min-height: 52px;
+  padding-inline: var(--dy-s5);
+  gap: var(--dy-s2);
+  font-size: 1rem;
+  border-radius: var(--dy-r-pill);
+  white-space: nowrap;
+}
+.fin-hero-cta .dy-btn--primary {
+  background: var(--dy-action);
+  color: var(--dy-on-action);
+  border-color: var(--dy-action);
+}
+.fin-hero-cta .dy-btn--primary:hover { background: var(--dy-action-hover); border-color: var(--dy-action-hover); }
+.fin-hero-cta .dy-btn--primary:active { background: var(--dy-action-down); border-color: var(--dy-action-down); }
+.fin-hero-cta .dy-btn--secondary {
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+  border-color: var(--dy-control-line);
+}
+.fin-hero-cta .dy-btn--secondary:hover { background: var(--dy-ceramic); border-color: var(--dy-ink); }
+.fin-hero-cta .dy-btn--secondary:active { background: var(--dy-disabled-bg); border-color: var(--dy-ink); }
+.fin-hero-cta .dy-btn .dy-icon {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  transition: transform var(--dy-fast) var(--dy-ease);
+}
+.fin-hero-cta .dy-btn:hover .dy-icon { transform: translateX(2px); }
+.fin-hero-audit.dy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--dy-small);
+  font-weight: 600;
+  color: var(--dy-link);
+  text-underline-offset: .18em;
+}
+.fin-hero-audit.dy-link:hover { color: var(--dy-ink); }
+
+/* Переключатель сферы: один элемент «Мой бизнес» */
+.sv-sector {
+  color: var(--dy-ink);
+  font-family: var(--dy-font);
+}
+.sv-sector-label { font-weight: 700; }
+.sv-sector-dot { color: var(--dy-muted); }
+.sv-sector-select {
+  min-height: 44px;
+  border: 1px solid var(--dy-control-line);
+  border-radius: var(--dy-r-pill);
+  background-color: var(--dy-paper);
+  color: var(--dy-ink);
+}
+.sv-sector-select:hover { border-color: var(--dy-ink); }
+.sv-sector-select:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; }
+.sv-niche-input {
+  border: 1px solid var(--dy-control-line);
+  border-radius: var(--dy-r-control);
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+  min-height: 44px;
+}
+.sv-niche-input:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; border-color: var(--dy-focus); }
+.sv-niche-apply {
+  min-height: 44px;
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-action);
+  color: var(--dy-on-action);
+}
+.sv-niche-apply:hover { background: var(--dy-action-hover); }
+.sv-niche-apply:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; }
+
+/* ── Заголовки разделов ───────────────────────────────────────── */
+.fin-sec-head .dy-h2 { color: var(--dy-ink); }
+.fin-sec-lead.dy-lead { color: var(--dy-copy); }
+.fin-sec-num.dy-eyebrow { color: var(--dy-amber-ink); }
+
+/* ── Карточки демо ────────────────────────────────────────────── */
+.fin-task.dy-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dy-s3);
+  min-height: 52px;
+  padding: var(--dy-s3) var(--dy-s4);
+  border-radius: var(--dy-r-control);
+  background: var(--dy-paper);
+  border-color: var(--dy-line);
+  box-shadow: var(--dy-shadow);
+  color: var(--dy-ink);
+}
+.fin-task.dy-card:hover {
+  border-color: var(--dy-control-line);
+  box-shadow: var(--dy-raised);
+  transform: translateY(-2px);
+}
+.fin-task .dy-card__title {
+  font-size: .9375rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--dy-ink);
+}
+.fin-task-go {
+  color: var(--dy-link);
+  font-size: var(--dy-small);
+  font-weight: 700;
+}
+.fin-tasks-all a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--dy-target);
+  font-weight: 700;
+}
+
+/* ── Комплекты и отдельные задачи ─────────────────────────────── */
+.fin-plan.dy-card {
+  padding: var(--dy-s5) var(--dy-s5) var(--dy-s5);
+  border-radius: var(--dy-r-card);
+  background: var(--dy-paper);
+  border-color: var(--dy-line);
+  box-shadow: var(--dy-shadow);
+}
+.fin-plan.is-rec.dy-card--selected {
+  background: var(--dy-ceramic);
+  border-color: var(--dy-amber-ink);
+  box-shadow: 0 0 0 1px var(--dy-amber-ink), var(--dy-raised);
+}
+.fin-plan .fin-plan-name.dy-card__title {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -.012em;
+  color: var(--dy-ink);
+}
+.fin-plan .fin-plan-price {
+  font-family: var(--dy-font);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--dy-link);
+  font-variant-numeric: tabular-nums;
+}
+.fin-plan .fin-plan-term.dy-meta { margin-top: 2px; }
+.fin-plan .fin-plan-desc.dy-card__text { color: var(--dy-copy); }
+.fin-plan .fin-rec {
+  background: var(--dy-hero-blue);
+  color: #fff;
+  font-family: var(--dy-font);
+  font-weight: 700;
+}
+.fin-plan .dy-btn { min-height: 46px; border-radius: var(--dy-r-pill); }
+
+.fin-fold {
+  background: var(--dy-paper);
+  border-color: var(--dy-line);
+  border-radius: var(--dy-r-card);
+}
+.fin-fold > summary { color: var(--dy-ink); }
+.fin-fold > summary:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; }
+.fin-price-row { color: var(--dy-copy); }
+.fin-price-row b { color: var(--dy-ink); }
+.fin-price-note, .fin-legal { color: var(--dy-muted); }
+.fin-ai-line {
+  border-color: var(--dy-line);
+  background: var(--dy-paper);
+  border-radius: var(--dy-r-control);
+}
+.fin-ai-line p { color: var(--dy-copy); }
+.fin-ai-line .fin-go { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── Доказательства, аккордеон, контакты ──────────────────────── */
+.fin-case.dy-card { padding: var(--dy-s5); }
+.fin-case .dy-card__title { font-size: 1.25rem; }
+.fin-case .dy-card__text { color: var(--dy-copy); }
+.fin-case-links a { color: var(--dy-link); }
+.fin-case-links a:hover { color: var(--dy-ink); }
+
+.fin-faq.dy-accordion { gap: 0; }
+.fin-faq .dy-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dy-s4);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--dy-s3) var(--dy-s4);
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--dy-ink);
+}
+.fin-faq .dy-accordion__trigger:hover { background: var(--dy-ceramic); }
+.fin-faq .dy-accordion__trigger::after { content: none; display: none; }
+.fin-faq .dy-accordion__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  color: var(--dy-muted);
+  transition: transform var(--dy-change) var(--dy-ease);
+}
+.fin-faq .dy-accordion__item[open] .dy-accordion__icon { transform: rotate(180deg); }
+.fin-faq .dy-accordion__panel {
+  padding: 0 var(--dy-s4) var(--dy-s4);
+  color: var(--dy-copy);
+  max-width: none;
+}
+.fin-faq .dy-accordion__panel p { font-size: .9375rem; line-height: 1.55; }
+
+.fin-contact {
+  background: var(--dy-paper);
+  border-radius: var(--dy-r-card);
+  border: 1px solid var(--dy-line);
+  box-shadow: var(--dy-shadow);
+}
+.fin-contact h2 { color: var(--dy-ink); }
+.fin-contact-lead { color: var(--dy-copy); }
+.fin-contact .dy-btn { min-height: 52px; }
+.fin-contact-links a { color: var(--dy-link); }
+.fin-contact-links a:hover { color: var(--dy-ink); }
+.fin-brief-chip {
+  border-radius: var(--dy-r-pill);
+  border-color: var(--dy-control-line);
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+}
+.fin-brief-chip[aria-pressed="true"] {
+  background: var(--dy-action);
+  border-color: var(--dy-action);
+  color: var(--dy-on-action);
+}
+
+/* ── Телефон: приоритет цены и первого действия ───────────────── */
+@media (max-width: 760px) {
+  .fin-hero-audit.dy-link { display: inline-flex; }
+  .fin-hero .fin-hero-cta { row-gap: 8px; }
+  .fin-sub.dy-lead { margin-top: 8px; font-size: .875rem; line-height: 1.4; }
+  .fin-hero-price { margin-top: 6px; }
+  .fin-hero-price a { min-height: 36px; font-size: .8125rem; }
+  .fin-sec-num.dy-eyebrow { font-size: .75rem; }
+  .fin-sec-lead.dy-lead { font-size: .875rem; line-height: 1.45; }
+  .fin-sec-head .dy-h2 { font-size: clamp(1.5rem, 6.6vw, 2rem); }
+  .fin-plan.dy-card { padding: var(--dy-s4); }
+  .fin-plan .fin-plan-name.dy-card__title { font-size: 1.0625rem; }
+  .fin-faq .dy-accordion__trigger { font-size: .9375rem; }
+}
+@media (max-width: 400px) {
+  .fin-hero-cta .dy-btn { padding-inline: var(--dy-s4); }
+  .fin-hero-price a { font-size: .78rem; }
+}
+
+/* ── Уменьшение движения: без переходов и автосдвига ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  .fin-hero-cta .dy-btn .dy-icon,
+  .fin-task.dy-card,
+  .fin-faq .dy-accordion__icon { transition: none; }
+  .fin-hero-cta .dy-btn:hover .dy-icon { transform: none; }
+  .fin-task.dy-card:hover { transform: none; }
+}

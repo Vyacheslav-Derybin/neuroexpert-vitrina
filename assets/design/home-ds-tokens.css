@@ -1,0 +1,76 @@
+/* Дерябин · главная на единой дизайн-системе.
+   Сопоставление локальных имён главной (final.css / home.bundle) с токенами --dy-*.
+   Подключать после deryabin.tokens.css, dy-base.css и dy-components.css. */
+
+:root {
+  /* Шрифты: единая гарнитура Manrope из dy-base.css */
+  --ff: var(--dy-font);
+  --fd: var(--dy-font);
+  --fb: var(--dy-font);
+  --font-display: var(--dy-font);
+  --font-body: var(--dy-font);
+  --fm: var(--dy-code);
+  --font-mono: var(--dy-code);
+
+  /* Поверхности и текст */
+  --paper: var(--dy-page);
+  --paper-2: var(--dy-ceramic);
+  --paper-3: var(--dy-paper);
+  --panel: var(--dy-paper);
+  --white: var(--dy-paper);
+  --ink: var(--dy-ink);
+  --ink-2: var(--dy-copy);
+  --ink-3: var(--dy-muted);
+  --ink-4: var(--dy-muted);
+  --muted: var(--dy-muted);
+  --line: var(--dy-line);
+  --line-2: var(--dy-control-line);
+  --line-3: var(--dy-control-line);
+
+  /* Действие, ссылки, акцент, фокус */
+  --blue: var(--dy-focus);
+  --blue-deep: var(--dy-link);
+  --blue-2: var(--dy-link);
+  --blue-soft: var(--dy-amber-bg);
+  --accent: var(--dy-amber-art);
+  --accent-ink: var(--dy-amber-ink);
+  --dark: var(--dy-action);
+  --dark-2: var(--dy-action);
+  --dark-line: var(--dy-action-hover);
+  --green: var(--dy-ok);
+  --green-soft: var(--dy-ok-bg);
+  --danger: var(--dy-error);
+  --danger-line: var(--dy-error);
+  --danger-bg: var(--dy-error-bg);
+
+  /* Рамки и тени: убираем параллельную неоновую палитру */
+  --frame: var(--dy-line);
+  --frame-strong: var(--dy-control-line);
+  --frame-line: var(--dy-line);
+  --frame-soft: var(--dy-amber-bg);
+  --frame-glow: var(--dy-amber-bg);
+  --frame-on-dark: rgb(255 255 255 / 90%);
+  --frame-shadow: var(--dy-shadow);
+  --frame-shadow-lg: var(--dy-raised);
+  --frame-aura: var(--dy-shadow);
+  --frame-aura-hover: var(--dy-raised);
+  --shadow-s: var(--dy-shadow);
+  --shadow-m: var(--dy-raised);
+  --shadow-l: var(--dy-raised);
+  --steel: var(--dy-line);
+  --steel-2: var(--dy-control-line);
+
+  /* Сетка и форма */
+  --wrap: var(--dy-container);
+  --pad: var(--dy-gutter);
+  --r: var(--dy-r-card);
+  --r-s: var(--dy-r-control);
+  --r-panel-lg: var(--dy-r-card);
+  --r-panel-xl: var(--dy-r-card);
+  --r-pill: var(--dy-r-pill);
+  --ease: var(--dy-ease);
+  --dur-fast: var(--dy-fast);
+  --dur-med: var(--dy-change);
+  --blur-panel: 10px;
+  --section: var(--dy-section);
+}

@@ -36,15 +36,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","image":"https://ai-deryabin.ru/assets/portrait-20261219-640.webp","jobTitle":"Автоматизация бизнеса: онлайн-запись, админка, CRM","description":"Комплект автоматизации для малого бизнеса: онлайн-запись, админ-панель, CRM, Telegram-бот и ИИ-секретарь. Демо до оплаты.","email":"mailto:neuroexpertv.d@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"},"knowsAbout":["Автоматизация бизнеса","CRM","Админ-панель","Онлайн-запись","Telegram-боты","ИИ-секретарь","Автоматизация","Парсинг данных","Сметы и документы","Внедрение ИИ в бизнес-процессы","Локальные языковые модели","Базы знаний и RAG"],"sameAs":["https://kwork.ru/user/neuroexpertai","https://www.fl.ru/users/slava-derjbin/","https://github.com/Vyacheslav-Derybin"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/","inLanguage":"ru-RU"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Автоматизация бизнеса и ИИ","description":"Онлайн-запись, CRM, Telegram-боты, парсеры данных, документы и внедрение ИИ для сервисного бизнеса и стройки.","url":"https://ai-deryabin.ru/","provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"}},"areaServed":"Россия","serviceType":["Онлайн-запись","Telegram-бот","CRM","ИИ-секретарь","Автоматизация бизнеса","Парсинг данных","Аудит сайта"],"offers":[{"@type":"Offer","name":"Комплект Старт","price":"55000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Бизнес","price":"90000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Под ключ","price":"130000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"}]}</script>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-latin.woff2">
 <link rel="preload" as="image" type="image/svg+xml" fetchpriority="high" href="/assets/services/01-audit.svg">
 <style>
 /* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
  * inline guard layer: focus ring, horizontal containment, press states
  * built: the project / redesign: full */
 html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--dy-focus, #164fc8); outline-offset: 2px; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
@@ -52,6 +52,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <link rel="stylesheet" href="/assets/design/services.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261225a">
 <link rel="stylesheet" href="/assets/audit/audit-form.css?v=20261224a">
 <link rel="stylesheet" href="/assets/audit/author-block.css?v=20261224a">
 <link rel="stylesheet" href="/assets/services/crystal.css?v=20261224a">
@@ -436,7 +438,7 @@ document.documentElement.classList.add("fin-js");
   text-underline-offset: 3px;
   white-space: nowrap;
 }
-.fin-hero-price-sep { color: #9aa1ac; }
+.fin-hero-price-sep { color: var(--dy-muted, #566270); }
 .fin-hero-cta {
   margin-top: 6px;
   justify-content: center;
@@ -594,10 +596,6 @@ document.documentElement.classList.add("fin-js");
 .fin-fold-note { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 
 /* Этапы */
-.fin-process--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.fin-process--3 .fin-step { padding: 16px 16px 14px; }
-.fin-process--3 .fin-step h3 { font-size: 16px; }
-.fin-process--3 .fin-step p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
 .fin-ai-line {
   display: flex;
   flex-wrap: wrap;
@@ -707,7 +705,6 @@ html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
   .fin-plan { padding: 13px 15px 15px; }
   .fin-plan h3 { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
   .fin-plan-desc { margin-bottom: 10px; }
-  .fin-process--3 { grid-template-columns: 1fr; gap: 10px; }
   .fin-trust { grid-template-columns: 1fr; }
   .fin-case h3 { font-size: 17px; }
 }
@@ -755,12 +752,14 @@ html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
 html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
 </style>
+<link rel="stylesheet" href="/assets/design/home-ds-tokens.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/home-ds.css?v=20261225a">
 </head>
 <body>
 
 
 
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip dy-skip" href="#main">К содержанию</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -775,6 +774,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 6.5h5M16 10h5M17.5 13.5H21"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
   <symbol id="fin-gear" viewBox="0 0 400 400">
@@ -877,18 +877,18 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   <div class="fin-wrap fin-hero-in">
     <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
 
-    <p class="fin-sub">
-      <span>Покажу на бесплатном демо, как автоматизировать заявки, запись или работу с документами</span>
+    <p class="fin-sub dy-lead">
+      <span>Автоматизирую заявки, запись и документы: бесплатное демо до оплаты.</span>
     </p>
     <p class="fin-hero-price">
-      <a href="#prices">Комплект «Старт» от 55 000 ₽</a>
+      <a href="#prices">Комплект «Старт» от 55 000 ₽ · 7–10 дней</a>
       <span class="fin-hero-price-sep" aria-hidden="true">·</span>
       <a href="#price-more">Отдельные задачи от 5 000 ₽</a>
     </p>
     <p class="fin-hero-cta">
-      <a class="fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="fin-go fin-go--alt fin-hero-demo" href="#tasks">Посмотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="fin-hero-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
+      <a class="dy-btn dy-btn--primary fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="dy-btn dy-btn--secondary fin-hero-demo" href="#tasks">Посмотреть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-hero-audit dy-link" href="/app/?start=audit">Аудит за 60 секунд</a>
     </p>
 
     <div class="sv-sector sv-sector--hero" data-sector-ui>
@@ -906,7 +906,6 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <span class="sv-niche-note" data-niche-note hidden></span>
       <label class="sv-niche" data-niche-wrap hidden>Чем вы занимаетесь?<input type="text" class="sv-niche-input" data-niche-input maxlength="80" autocomplete="off" placeholder="Например, ремонт спецтехники"></label>
       <button type="button" class="sv-niche-apply" data-niche-apply hidden>Применить</button>
-      <button type="button" class="sv-agent" data-agw-open="main">Уточнить задачу с агентом</button>
     </div>
 
     <div class="fin-carousel sv-carousel" data-carousel data-start="0" role="region" aria-roledescription="карусель" aria-label="Восемь услуг: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ, аналитика, сопровождение, под ключ">
@@ -1079,48 +1078,48 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <section class="fin-sec fin-sec--tasks" id="tasks" aria-labelledby="tasks-title">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2 id="tasks-title">Что автоматизируем?</h2>
-      <span class="fin-sec-num">01 / Демо</span>
-      <p class="fin-sec-lead">Выберите задачу и пройдите сценарий на демо-данных: без регистрации и оплаты.</p>
+      <h2 id="tasks-title" class="dy-h2">Что автоматизируем?</h2>
+      <span class="fin-sec-num dy-eyebrow">01 / Демо</span>
+      <p class="fin-sec-lead dy-lead">Выберите задачу и пройдите сценарий на демо-данных: без регистрации и оплаты.</p>
     </div>
     <div class="fin-tasks-grid">
-      <a class="fin-task" href="/showcase/04-service-booking-ai/"><h3>Записывать клиентов и отвечать с ИИ</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="fin-task" href="/showcase/01-orders-hub/"><h3>Собрать заявки в одном месте</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="fin-task" href="/showcase/03-stroyka-ks-panel/"><h3>Сверять смету и акты КС-2 / КС-3</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="fin-task" href="/showcase/06-procurement-panel/"><h3>Сравнить предложения поставщиков</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="fin-task" href="/showcase/05-executive-kpi-dashboard/"><h3>Увидеть выручку и прибыль</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="fin-task" href="/showcase/02-engineering-vitrine/"><h3>Собрать пилот из модулей</h3><span class="fin-task-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/04-service-booking-ai/"><h3 class="dy-card__title">Записывать клиентов и отвечать с ИИ</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/01-orders-hub/"><h3 class="dy-card__title">Собрать заявки в одном месте</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/03-stroyka-ks-panel/"><h3 class="dy-card__title">Сверять смету и акты КС-2 / КС-3</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/06-procurement-panel/"><h3 class="dy-card__title">Сравнить предложения поставщиков</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/05-executive-kpi-dashboard/"><h3 class="dy-card__title">Увидеть выручку и прибыль</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="fin-task dy-card dy-card--demo dy-card--interactive" href="/showcase/02-engineering-vitrine/"><h3 class="dy-card__title">Собрать пилот из модулей</h3><span class="fin-task-go">Открыть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
-    <p class="fin-tasks-all"><a class="fin-go" href="/try/">Все 11 демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="fin-tasks-all"><a class="dy-link" href="/try/">Все 11 демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
 <section class="fin-sec" id="prices">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2>Цены и сроки</h2>
-      <span class="fin-sec-num">02 / Стоимость</span>
-      <p class="fin-sec-lead">Три комплекта автоматизации. Демо бесплатно, точную смету фиксируем в договоре до старта.</p>
+      <h2 class="dy-h2">Цены и сроки</h2>
+      <span class="fin-sec-num dy-eyebrow">02 / Стоимость</span>
+      <p class="fin-sec-lead dy-lead">Три комплекта автоматизации. Демо бесплатно, точную смету фиксируем в договоре до старта.</p>
     </div>
     <span id="kit" class="fin-anchor" aria-hidden="true"></span>
     <div class="fin-prices fin-prices--plans">
-      <article class="fin-price-col fin-plan">
-        <h3><span>Старт</span><b class="fin-plan-price">от 55 000 ₽</b></h3>
-        <p class="fin-plan-term">7–10 дней</p>
-        <p class="fin-plan-desc">Интерфейс онлайн-записи, админ-панель и уведомления.</p>
-        <a class="fin-contact-btn fin-plan-btn" href="/contacts/?package=start#lead">Обсудить Старт <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="fin-price-col fin-plan dy-card dy-card--tariff">
+        <h3 class="fin-plan-name dy-card__title"><span>Старт</span><b class="fin-plan-price dy-num">от 55 000 ₽</b></h3>
+        <p class="fin-plan-term dy-meta">7–10 дней</p>
+        <p class="fin-plan-desc dy-card__text">Интерфейс онлайн-записи, админ-панель и уведомления.</p>
+        <a class="dy-btn dy-btn--primary fin-plan-btn" href="/contacts/?package=start#lead">Обсудить Старт <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="fin-price-col fin-plan is-rec">
-        <h3><span><em class="fin-rec">Для команды продаж</em>Бизнес</span><b class="fin-plan-price">от 90 000 ₽</b></h3>
-        <p class="fin-plan-term">2–3 недели</p>
-        <p class="fin-plan-desc">Старт + CRM, напоминания клиентам и отчёты.</p>
-        <a class="fin-contact-btn fin-plan-btn" href="/contacts/?package=business#lead">Обсудить Бизнес <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="fin-price-col fin-plan is-rec dy-card dy-card--tariff dy-card--selected">
+        <h3 class="fin-plan-name dy-card__title"><span><em class="fin-rec">Для команды продаж</em>Бизнес</span><b class="fin-plan-price dy-num">от 90 000 ₽</b></h3>
+        <p class="fin-plan-term dy-meta">2–3 недели</p>
+        <p class="fin-plan-desc dy-card__text">Старт + CRM, напоминания клиентам и отчёты.</p>
+        <a class="dy-btn dy-btn--primary fin-plan-btn" href="/contacts/?package=business#lead">Обсудить Бизнес <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="fin-price-col fin-plan">
-        <h3><span>Под ключ</span><b class="fin-plan-price">от 130 000 ₽</b></h3>
-        <p class="fin-plan-term">3–4 недели</p>
-        <p class="fin-plan-desc">Бизнес + ИИ-секретарь, агенты и интеграции.</p>
-        <a class="fin-contact-btn fin-plan-btn" href="/contacts/?package=turnkey#lead">Обсудить под ключ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="fin-price-col fin-plan dy-card dy-card--tariff">
+        <h3 class="fin-plan-name dy-card__title"><span>Под ключ</span><b class="fin-plan-price dy-num">от 130 000 ₽</b></h3>
+        <p class="fin-plan-term dy-meta">3–4 недели</p>
+        <p class="fin-plan-desc dy-card__text">Бизнес + ИИ-секретарь, агенты и интеграции.</p>
+        <a class="dy-btn dy-btn--primary fin-plan-btn" href="/contacts/?package=turnkey#lead">Обсудить под ключ <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
 
@@ -1182,36 +1181,9 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         </div>
       </div>
     </details>
-  </div>
-</section>
-
-<section class="fin-sec" id="process">
-  <div class="fin-wrap">
-    <div class="fin-sec-head">
-      <h2>Как работаем</h2>
-      <span class="fin-sec-num">03 / Процесс</span>
-      <p class="fin-sec-lead">Сначала покажу демо. До оплаты согласуем цену, срок и результат.</p>
-    </div>
-    <ol class="fin-process fin-process--3">
-      <li class="fin-step">
-        <span class="fin-step-num">Шаг 01</span>
-        <h3>Задача и демо</h3>
-        <p>Разбираю процесс и данные, бесплатно собираю рабочее демо одного сценария на тестовых данных.</p>
-      </li>
-      <li class="fin-step">
-        <span class="fin-step-num">Шаг 02</span>
-        <h3>Смета и договор</h3>
-        <p>Фиксируем состав, срок и цену. После согласования: договор и предоплата 50%.</p>
-      </li>
-      <li class="fin-step">
-        <span class="fin-step-num">Шаг 03</span>
-        <h3>Внедрение и поддержка</h3>
-        <p>Внедряю, обучаю команду, передаю доступы. Первые 14 дней ошибки исправляю бесплатно, дальше обслуживание по договору с SLA.</p>
-      </li>
-    </ol>
     <div class="fin-ai-line" id="ai">
       <p><b>Внедрение ИИ в процессы:</b> аудит процесса, пилот на одном участке от 70 000 ₽, внедрение в вашем контуре. Корпоративные и личные данные обрабатывают только локальные модели.</p>
-      <a class="fin-go fin-go--alt" href="/ai/">Подробнее о внедрении</a>
+      <a class="dy-link fin-go" href="/ai/">Подробнее о внедрении <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -1219,15 +1191,15 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <section class="fin-sec" id="reviews">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2>Отзывы и проверка</h2>
-      <span class="fin-sec-num">04 / Доверие</span>
-      <p class="fin-sec-lead">Как поставщик химии упростил подбор продукции и приём заявок.</p>
+      <h2 class="dy-h2">Отзывы и проверка</h2>
+      <span class="fin-sec-num dy-eyebrow">03 / Доверие</span>
+      <p class="fin-sec-lead dy-lead">Как поставщик химии упростил подбор продукции и приём заявок.</p>
     </div>
     <div class="fin-trust">
-      <article class="fin-case" id="verify">
+      <article class="fin-case dy-card" id="verify">
         <span class="fin-case-kicker">Кейс / портал «Арсенал»</span>
-        <h3>Каталог, подбор по отрасли и заявки для поставщика химии</h3>
-        <p>Корпоративный портал arsenalcom.ru: покупатель сам находит нужный компаунд или клей, а менеджер получает заявку с выбранными позициями. Фильтры, подбор по отрасли и форма заявки работают в одном месте.</p>
+        <h3 class="dy-card__title">Каталог, подбор по отрасли и заявки для поставщика химии</h3>
+        <p class="dy-card__text">Корпоративный портал arsenalcom.ru: покупатель сам находит нужный компаунд или клей, а менеджер получает заявку с выбранными позициями. Фильтры, подбор по отрасли и форма заявки работают в одном месте.</p>
         <p class="fin-case-links"><a href="https://arsenalcom.ru" target="_blank" rel="noopener">arsenalcom.ru</a><a href="/portfolio/#arsenal">Кейс в портфолио</a><a href="/portfolio/">Все кейсы</a></p>
       </article>
       <div class="fin-reviews" data-reviews>
@@ -1369,26 +1341,26 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <section class="fin-sec" id="faq">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2>Вопросы и ответы</h2>
-      <span class="fin-sec-num">05 / Вопросы</span>
-      <p class="fin-sec-lead">Коротко о том, что обычно спрашивают до старта.</p>
+      <h2 class="dy-h2">Вопросы и ответы</h2>
+      <span class="fin-sec-num dy-eyebrow">04 / Вопросы</span>
+      <p class="fin-sec-lead dy-lead">Коротко о том, что обычно спрашивают до старта.</p>
     </div>
-    <div class="fin-faq">
-      <details>
-        <summary>Что такое аудит и демо до оплаты?</summary>
-        <p>Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора.</p>
+    <div class="fin-faq dy-accordion">
+      <details class="dy-accordion__item">
+        <summary class="dy-accordion__trigger">Что такое аудит и демо до оплаты?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="dy-accordion__panel"><p>Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора.</p></div>
       </details>
-      <details>
-        <summary>Сколько стоит и как быстро?</summary>
-        <p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта.</p>
+      <details class="dy-accordion__item">
+        <summary class="dy-accordion__trigger">Сколько стоит и как быстро?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="dy-accordion__panel"><p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта.</p></div>
       </details>
-      <details>
-        <summary>Как договор и оплата?</summary>
-        <p>Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA.</p>
+      <details class="dy-accordion__item">
+        <summary class="dy-accordion__trigger">Как договор и оплата?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="dy-accordion__panel"><p>Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA.</p></div>
       </details>
-      <details>
-        <summary>Что с моими данными и данными клиентов?</summary>
-        <p>База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят.</p>
+      <details class="dy-accordion__item">
+        <summary class="dy-accordion__trigger">Что с моими данными и данными клиентов?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="dy-accordion__panel"><p>База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят.</p></div>
       </details>
     </div>
   </div>
@@ -1401,8 +1373,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <h2>Начнём с бесплатного аудита и демо</h2>
       <p class="fin-contact-lead">Опишите задачу в форме или напишите в Telegram. Проведу аудит, соберу демо до оплаты и назову срок.</p>
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="fin-contact-ghost" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a>
+        <a class="dy-btn dy-btn--primary fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="dy-btn dy-btn--secondary fin-contact-ghost" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a>
       </div>
       <details class="fin-fold fin-brief-fold" data-brief-fold>
         <summary>Собрать заявку по модулям</summary>
@@ -1685,5 +1657,40 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 })();
 </script>
 <script type="module" src="/assets/audit/audit-boot.mjs?v=20261224a"></script>
+<script>
+/* Возврат с демо: восстановить выбранную карточку и сферу после подгрузки cards.ru.json. */
+(function () {
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("sv_carousel_v1") || "null"); } catch (e) {}
+  if (!saved || !Number.isInteger(saved.index)) return;
+  var target = saved.index, tries = 0, done = false;
+  var slides = function () { return Array.prototype.slice.call(document.querySelectorAll(".fin-track .fin-slide")); };
+  function ready() {
+    var active = document.querySelector(".fin-track .fin-slide.is-active");
+    if (!active) return false;
+    var sel = document.querySelector("[data-sector]");
+    if (sel && sel.value !== "general") {
+      var primary = active.querySelector("[data-primary]");
+      var href = primary ? primary.getAttribute("href") || "" : "";
+      if (href.indexOf("sector=" + sel.value) === -1) return false;
+    }
+    return true;
+  }
+  function apply() {
+    if (done) return;
+    if (ready()) {
+      var list = slides();
+      var cur = list.findIndex(function (s) { return s.classList.contains("is-active"); });
+      if (cur === target) { done = true; return; }
+      var ticks = document.querySelectorAll("[data-ticks] .fin-tick");
+      if (ticks[target]) { ticks[target].click(); done = true; return; }
+    }
+    if (++tries < 40) setTimeout(apply, 80);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(apply, 60); });
+  else setTimeout(apply, 60);
+})();
+</script>
+
 </body>
 </html>
