@@ -59,6 +59,22 @@
   --dy-change: 240ms;
   --dy-slide: 650ms;
   --dy-ease: cubic-bezier(.22,.74,.18,1);
+
+  /* Дополнения системы: статусные подложки, недоступное состояние, сетка, слои. */
+  --dy-ok-bg: #e8f5ee;
+  --dy-error-bg: #fdecee;
+  --dy-disabled-bg: #e7eaf0;
+  --dy-disabled-ink: #566270;
+  --dy-cols: 4;
+  --dy-z-header: 40;
+  --dy-z-dialog: 100;
+  --dy-z-skip: 200;
+}
+@media (min-width: 768px) {
+  :root { --dy-cols: 8; }
+}
+@media (min-width: 1200px) {
+  :root { --dy-cols: 12; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dy-fast: 0ms; --dy-change: 0ms; --dy-slide: 0ms; }
