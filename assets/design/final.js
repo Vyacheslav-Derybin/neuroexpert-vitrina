@@ -188,8 +188,8 @@
         if (!stateReady) return;
         try {
           const pauseEl = carousel.querySelector("[data-pause]");
-          const sectorEl = carousel.querySelector("[data-sector]");
-          const nicheEl = carousel.querySelector("[data-niche-input]");
+          const sectorEl = document.querySelector("[data-sector]");
+          const nicheEl = document.querySelector("[data-niche-input]");
           sessionStorage.setItem("sv_carousel_v1", JSON.stringify({
             index,
             paused: !!(pauseEl && pauseEl.getAttribute("aria-pressed") === "true"),
@@ -416,15 +416,22 @@
         });
       }
 
-      const sectorSelect = carousel.querySelector("[data-sector]");
-      const nicheWrap = carousel.querySelector("[data-niche-wrap]");
-      const nicheInput = carousel.querySelector("[data-niche-input]");
-      const nicheApply = carousel.querySelector("[data-niche-apply]");
-      const nicheNote = carousel.querySelector("[data-niche-note]");
+      const sectorSelect = document.querySelector("[data-sector]");
+      const nicheWrap = document.querySelector("[data-niche-wrap]");
+      const nicheInput = document.querySelector("[data-niche-input]");
+      const nicheApply = document.querySelector("[data-niche-apply]");
+      const nicheNote = document.querySelector("[data-niche-note]");
       const serviceSlides = new Map(slides.map((slide) => [slide.dataset.service, slide]));
       let cardsData = null;
       let readTimer = 0;
       let nicheApplied = !!(savedState.niche && savedState.sector === "other");
+      const sectorDemoLead = { services: "interfaces", retail: "interfaces", construction: "automation", production: "automation" };
+      const focusSectorDemo = (code) => {
+        const serviceId = sectorDemoLead[code];
+        if (!serviceId) return;
+        const idx = slides.findIndex((slide) => slide.dataset.service === serviceId);
+        if (idx >= 0) go(0, idx);
+      };
       const pauseForRead = () => {
         hold("read", true);
         clearTimeout(readTimer);
@@ -456,6 +463,8 @@
           nicheNote.hidden = !(sec === "other" && niche);
           nicheNote.textContent = sec === "other" && niche ? "· " + niche : "";
         }
+        const sectorLabel = (cardsData.sectors && cardsData.sectors[sec]) || sec;
+        document.dispatchEvent(new CustomEvent("sv:sector-change", { detail: { key: sec, label: sectorLabel } }));
         persistState();
       };
       if (sectorSelect) {
@@ -467,9 +476,9 @@
         sectorSelect.addEventListener("change", () => {
           hold("pick", false);
           nicheApplied = false;
-          if (sectorSelect.value !== "other" && nicheInput) nicheInput.value = "";
           pauseForRead();
           applySector(sectorSelect.value);
+          focusSectorDemo(sectorSelect.value);
           if (sectorSelect.value === "other" && nicheInput) {
             nicheInput.focus({ preventScroll: true });
           }
@@ -492,6 +501,7 @@
             if (!data || !data.cards) return;
             cardsData = data;
             applySector(sectorSelect.value);
+            focusSectorDemo(sectorSelect.value);
           })
           .catch(() => {});
       }
@@ -858,21 +868,21 @@
     }, { threshold: 0.12, rootMargin: "600px 0px 600px 0px" });
     revealEls.forEach((el) => io.observe(el));
   }
-  /* ── Якорь условий обслуживания: открыть details и доскроллить ── */
-  const openSupportTerms = () => {
+  /* ── Якоря внутри раскрытых блоков: открыть details и доскроллить ── */
+  const openHashFold = () => {
     const hash = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
-    if (hash !== "support-terms") return;
-    const anchor = document.getElementById("support-terms");
+    if (hash !== "support-terms" && hash !== "price-more") return;
+    const anchor = document.getElementById(hash);
     if (!anchor) return;
     const details = anchor.closest("details");
     if (details) details.open = true;
     requestAnimationFrame(() => anchor.scrollIntoView({ block: "start" }));
   };
-  window.addEventListener("hashchange", openSupportTerms);
+  window.addEventListener("hashchange", openHashFold);
   document.addEventListener("click", (e) => {
-    const link = e.target.closest && e.target.closest('a[href$="#support-terms"]');
-    if (link) setTimeout(openSupportTerms, 0);
+    const link = e.target.closest && e.target.closest('a[href="#support-terms"], a[href="#price-more"]');
+    if (link) setTimeout(openHashFold, 0);
   });
-  openSupportTerms();
+  openHashFold();
 
 })();

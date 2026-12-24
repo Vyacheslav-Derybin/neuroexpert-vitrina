@@ -366,7 +366,7 @@ document.documentElement.classList.add("fin-js");
   }
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание от 3 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}}]}</script>
 <style id="mobile-first">
 /* ai-deryabin.ru — мобильный первый экран и сокращённая главная (2026-12-24) */
 .fin-wrap { padding-inline: var(--pad); }
@@ -432,6 +432,7 @@ document.documentElement.classList.add("fin-js");
   text-underline-offset: 3px;
   white-space: nowrap;
 }
+.fin-hero-price-sep { color: #9aa1ac; }
 .fin-hero-cta {
   margin-top: 6px;
   justify-content: center;
@@ -465,10 +466,13 @@ document.documentElement.classList.add("fin-js");
 
 @media (max-width: 760px) {
   .fin-hero-audit { display: none; }
+  .fin-hero-price { flex-direction: column; gap: 0; }
+  .fin-hero-price-sep { display: none; }
   .fin-hero { padding-top: calc(var(--head) + 6px); }
   .fin-title { font-size: clamp(29px, min(10.4vw, 11vh), 82px); }
   .fin-sub { margin-top: 8px; font-size: 14px; line-height: 1.42; }
   .fin-hero-price { margin-top: 6px; font-size: 13.5px; gap: 0 8px; }
+  .fin-hero-price a { min-height: 36px; }
   .fin-hero-cta { margin-top: 4px; gap: 8px; }
   .fin-hero-cta .fin-contact-btn,
   .fin-hero-cta .fin-hero-demo { flex: 1 1 auto; min-height: 48px; padding-inline: 16px; }
@@ -873,14 +877,33 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <span>Покажу на бесплатном демо, как автоматизировать заявки, запись или работу с документами</span>
     </p>
     <p class="fin-hero-price">
-      <span>Комплект «Старт» от 55 000 ₽ · 7–10 дней</span>
-      <a href="#prices">Все цены</a>
+      <a href="#prices">Комплект «Старт» от 55 000 ₽</a>
+      <span class="fin-hero-price-sep" aria-hidden="true">·</span>
+      <a href="#price-more">Отдельные задачи от 5 000 ₽</a>
     </p>
     <p class="fin-hero-cta">
       <a class="fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="fin-go fin-go--alt fin-hero-demo" href="#tasks">Посмотреть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="fin-hero-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
     </p>
+
+    <div class="sv-sector sv-sector--hero" data-sector-ui>
+      <label class="sv-sector-label" for="sv-sector-select">Мой бизнес</label>
+      <span class="sv-sector-dot" aria-hidden="true">·</span>
+      <select class="sv-sector-select" id="sv-sector-select" data-sector>
+        <option value="general">Все сферы</option>
+        <option value="services">Услуги</option>
+        <option value="retail">Торговля</option>
+        <option value="construction">Строительство</option>
+        <option value="production">Производство</option>
+        <option value="logistics">Логистика</option>
+        <option value="other">Другое</option>
+      </select>
+      <span class="sv-niche-note" data-niche-note hidden></span>
+      <label class="sv-niche" data-niche-wrap hidden>Чем вы занимаетесь?<input type="text" class="sv-niche-input" data-niche-input maxlength="80" autocomplete="off" placeholder="Например, ремонт спецтехники"></label>
+      <button type="button" class="sv-niche-apply" data-niche-apply hidden>Применить</button>
+      <button type="button" class="sv-agent" data-agw-open="main">Уточнить задачу с агентом</button>
+    </div>
 
     <div class="fin-carousel sv-carousel" data-carousel data-start="0" role="region" aria-roledescription="карусель" aria-label="Восемь услуг: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ, аналитика, сопровождение, под ключ">
       <h2 class="sr-only">Услуги: восемь направлений автоматизации бизнеса</h2>
@@ -1044,24 +1067,6 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         </div>
         <div class="fin-ticks" data-ticks role="group" aria-label="Выбор услуги"></div>
       </div>
-
-      <div class="sv-sector" data-sector-ui>
-        <label class="sv-sector-label" for="sv-sector-select">Мой бизнес</label>
-        <span class="sv-sector-dot" aria-hidden="true">·</span>
-        <select class="sv-sector-select" id="sv-sector-select" data-sector>
-          <option value="general">Все сферы</option>
-          <option value="services">Услуги</option>
-          <option value="retail">Торговля</option>
-          <option value="construction">Строительство</option>
-          <option value="production">Производство</option>
-          <option value="logistics">Логистика</option>
-          <option value="other">Другое</option>
-        </select>
-        <span class="sv-niche-note" data-niche-note hidden></span>
-        <label class="sv-niche" data-niche-wrap hidden>Чем вы занимаетесь?<input type="text" class="sv-niche-input" data-niche-input maxlength="80" autocomplete="off" placeholder="Например, ремонт спецтехники"></label>
-        <button type="button" class="sv-niche-apply" data-niche-apply hidden>Применить</button>
-        <button type="button" class="sv-agent" data-agw-open="main">Уточнить задачу с агентом</button>
-      </div>
     </div>
   </div>
 </section>
@@ -1070,7 +1075,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <section class="fin-sec fin-sec--tasks" id="tasks" aria-labelledby="tasks-title">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2 id="tasks-title">Что хотите автоматизировать?</h2>
+      <h2 id="tasks-title">Что автоматизируем?</h2>
       <span class="fin-sec-num">01 / Демо</span>
       <p class="fin-sec-lead">Выберите задачу и пройдите сценарий на демо-данных: без регистрации и оплаты.</p>
     </div>
@@ -1102,7 +1107,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         <a class="fin-contact-btn fin-plan-btn" href="/contacts/?package=start#lead">Обсудить Старт <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="fin-price-col fin-plan is-rec">
-        <h3><span><em class="fin-rec">чаще выбирают</em>Бизнес</span><b class="fin-plan-price">от 90 000 ₽</b></h3>
+        <h3><span><em class="fin-rec">Для команды продаж</em>Бизнес</span><b class="fin-plan-price">от 90 000 ₽</b></h3>
         <p class="fin-plan-term">2–3 недели</p>
         <p class="fin-plan-desc">Старт + CRM, напоминания клиентам и отчёты.</p>
         <a class="fin-contact-btn fin-plan-btn" href="/contacts/?package=business#lead">Обсудить Бизнес <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1115,7 +1120,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       </article>
     </div>
 
-    <details class="fin-fold fin-price-more">
+    <details class="fin-fold fin-price-more" id="price-more">
       <summary>Отдельные модули, документы и обслуживание</summary>
       <div class="fin-fold-body">
         <div class="fin-prices">
@@ -1138,10 +1143,12 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
             <div class="fin-price-row"><span>Документ или смета в таблицу</span><b>от 5 000 ₽</b></div>
             <div class="fin-price-row"><span>Сверки и отчёты по расписанию</span><b>от 10 000 ₽/мес</b></div>
             <span id="support-terms" class="fin-anchor" aria-hidden="true"></span>
-            <h3 class="fin-subhead">Обслуживание по договору</h3>
-            <div class="fin-price-row"><span>Договор на обслуживание: мониторинг, обновления, мелкие правки</span><b>от 3 000 ₽/мес</b></div>
+            <h3 class="fin-subhead">Обслуживание системы</h3>
+            <div class="fin-price-row"><span>Мониторинг, обновления, мелкие правки по договору</span><b>от 3 000 ₽/мес</b></div>
             <div class="fin-price-row"><span>Доработки и новые функции</span><b>по смете</b></div>
             <div class="fin-price-row"><span>Хостинг и инфраструктура</span><b>по тарифу провайдера</b></div>
+            <h3 class="fin-subhead">Сопровождение ИИ</h3>
+            <div class="fin-price-row"><span>Обновление базы знаний и модели, отчёты по запросам, мелкие правки</span><b>от 15 000 ₽/мес</b></div>
             <p class="fin-price-note">Работаю только с публичными данными и файлами, которые вы прислали. Первые 14 дней после сдачи исправляю ошибки бесплатно. Дальше: обслуживание по договору с фиксированным объёмом и SLA. Сервер и доступы оформляются на вас.</p>
           </div>
         </div>
@@ -1179,7 +1186,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     <div class="fin-sec-head">
       <h2>Как работаем</h2>
       <span class="fin-sec-num">03 / Процесс</span>
-      <p class="fin-sec-lead">Три шага без перепрыгивания этапов. Демо бесплатно до оплаты, предоплата 50% после согласования.</p>
+      <p class="fin-sec-lead">Сначала покажу демо. До оплаты согласуем цену, срок и результат.</p>
     </div>
     <ol class="fin-process fin-process--3">
       <li class="fin-step">
@@ -1210,13 +1217,13 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     <div class="fin-sec-head">
       <h2>Отзывы и проверка</h2>
       <span class="fin-sec-num">04 / Доверие</span>
-      <p class="fin-sec-lead">Один реальный кейс, отзывы клиентов и открытые профили. Без рекламных формулировок.</p>
+      <p class="fin-sec-lead">Как поставщик химии упростил подбор продукции и приём заявок.</p>
     </div>
     <div class="fin-trust">
       <article class="fin-case" id="verify">
         <span class="fin-case-kicker">Кейс / портал «Арсенал»</span>
         <h3>Каталог, подбор по отрасли и заявки для поставщика химии</h3>
-        <p>Корпоративный портал arsenalcom.ru: покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом. Фильтры, подбор по отрасли и форма заявки работают в одном месте.</p>
+        <p>Корпоративный портал arsenalcom.ru: покупатель сам находит нужный компаунд или клей, а менеджер получает заявку с выбранными позициями. Фильтры, подбор по отрасли и форма заявки работают в одном месте.</p>
         <p class="fin-case-links"><a href="https://arsenalcom.ru" target="_blank" rel="noopener">arsenalcom.ru</a><a href="/portfolio/#arsenal">Кейс в портфолио</a><a href="/portfolio/">Все кейсы</a></p>
       </article>
       <div class="fin-reviews" data-reviews>
@@ -1338,7 +1345,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       </details>
       <details>
         <summary>Сколько стоит и как быстро?</summary>
-        <p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание от 3 000 ₽/мес. Точную смету фиксируем до старта.</p>
+        <p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта.</p>
       </details>
       <details>
         <summary>Как договор и оплата?</summary>
