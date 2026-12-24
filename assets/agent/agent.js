@@ -8,6 +8,8 @@
   var TG_OWNER = "https://t.me/Deryabin_ai";
   var API_CHAT = "/api/chat";
   var API_LEAD = "/api/lead";
+  var COMPACT_ZONES =
+    "main > section:not(.fin-hero):not(.contacts-hero), #tasks, #contacts, .fin-tasks-grid, .fin-brief, form[data-sn-form], #lead, .panel, #channels, #contract, #faq";
 
   var PROFILES = {
     main: {
@@ -255,9 +257,97 @@
     leadReturnView: "home",
     lastFocus: null,
     initialized: false,
+    compact: false,
   };
 
   var ui = {};
+  var compactObserver = null;
+  var compactTargets = [];
+  var compactHits = [];
+  var compactMedia = [];
+  var compactFallbackQueued = false;
+
+  function launchLabel(p) {
+    return state.agent === "main" ? "Открыть чат с агентом Вячеслава" : "Открыть чат: " + p.launchName;
+  }
+
+  function isCompactForced() {
+    if (!compactMedia.length) {
+      return window.innerWidth <= 640 || (window.innerWidth >= 641 && window.innerHeight <= 720);
+    }
+    for (var i = 0; i < compactMedia.length; i++) {
+      if (compactMedia[i].matches) return true;
+    }
+    return false;
+  }
+
+  function syncCompact() {
+    if (!ui.root) return;
+    var compact = isCompactForced() || compactHits.length > 0;
+    if (compact === state.compact) return;
+    state.compact = compact;
+    if (compact) ui.root.classList.add("is-compact");
+    else ui.root.classList.remove("is-compact");
+  }
+
+  function onCompactEntries(entries) {
+    entries.forEach(function (entry) {
+      var i = compactHits.indexOf(entry.target);
+      if (entry.isIntersecting && i === -1) compactHits.push(entry.target);
+      else if (!entry.isIntersecting && i !== -1) compactHits.splice(i, 1);
+    });
+    syncCompact();
+  }
+
+  function zoneInView(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  }
+
+  function compactFallback() {
+    if (compactFallbackQueued) return;
+    compactFallbackQueued = true;
+    var run = function () {
+      compactFallbackQueued = false;
+      compactHits = compactTargets.filter(zoneInView);
+      syncCompact();
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+    else window.setTimeout(run, 80);
+  }
+
+  function setupCompact() {
+    compactTargets = [].slice.call(document.querySelectorAll(COMPACT_ZONES));
+    if (!isCompactForced()) {
+      compactHits = compactTargets.filter(zoneInView);
+    }
+    if (window.matchMedia) {
+      ["(max-width: 640px)", "(max-height: 720px) and (min-width: 641px)"].forEach(function (q) {
+        var mq = window.matchMedia(q);
+        compactMedia.push(mq);
+        var onChange = function () {
+          syncCompact();
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      compactObserver = new IntersectionObserver(onCompactEntries, {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0,
+      });
+      compactTargets.forEach(function (node) {
+        compactObserver.observe(node);
+      });
+    } else {
+      window.addEventListener("scroll", compactFallback, { passive: true });
+      window.addEventListener("resize", compactFallback);
+      compactFallback();
+    }
+    syncCompact();
+  }
 
   function profile() {
     return PROFILES[state.agent] || PROFILES.main;
@@ -289,7 +379,7 @@
     root.id = "agw";
     root.dataset.state = "closed";
     root.innerHTML =
-      '<button class="agw-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="agw-panel">' +
+      '<button class="agw-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="agw-panel" aria-label="Открыть чат с агентом Вячеслава">' +
       '<img class="agw-launch-face" src="' + PHOTO + '" alt="" width="42" height="42" decoding="async">' +
       '<span class="agw-launch-txt"><span class="agw-launch-name" data-agw-launch-name></span><span class="agw-launch-sub" data-agw-launch-sub></span></span>' +
       '<span class="agw-launch-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
@@ -433,6 +523,7 @@
 
     applyProfile();
     showView("home");
+    setupCompact();
   }
 
   function applyProfile() {
@@ -443,6 +534,7 @@
     ui.role.textContent = p.role;
     ui.launchName.textContent = p.launchName;
     ui.launchSub.textContent = p.launchSub;
+    ui.launch.setAttribute("aria-label", launchLabel(p));
     ui.hello.textContent = p.hello;
     ui.label.textContent = p.label;
     ui.input.placeholder = p.placeholder;

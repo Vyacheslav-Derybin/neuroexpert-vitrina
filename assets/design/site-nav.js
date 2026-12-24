@@ -1,0 +1,313 @@
+(() => {
+  "use strict";
+  const config = document.currentScript;
+  const query = new URLSearchParams(location.search);
+  const products = new Map([
+    ["01-orders-hub", "Собрать заявки из разных каналов в одном окне"],
+    ["02-engineering-vitrine", "Подобрать состав и срок пилота для компании"],
+    ["03-stroyka-ks-panel", "Сверять смету, КС-2 и КС-3"],
+    ["04-service-booking-ai", "Настроить онлайн-запись с ИИ-секретарём"],
+    ["05-executive-kpi-dashboard", "Собрать отчёт по выручке и каналам продаж"],
+    ["06-procurement-panel", "Сравнивать предложения поставщиков по заявке"],
+    ["ks23", "Подготовить комплект КС-2 и КС-3"],
+    ["parser", "Собирать данные из открытых источников в таблицу"],
+    ["smeta", "Перенести смету в таблицу и проверить суммы"],
+    ["ny-record", "Подключить онлайн-запись для клиентов"],
+    ["audit", "Разобрать результаты проверки ссылки"],
+    ["ks", "Обсудить приложение для КС-2 и КС-3"],
+    ["ai", "Обсудить внедрение ИИ в рабочий процесс"],
+    ["opt-kabinet-v2", "Обсудить кабинет оптового покупателя"],
+    ["portfolio", "Обсудить похожий проект"]
+  ]);
+  const campaign = new Map();
+  for (const [key, value] of query) {
+    if (/^utm_[a-z0-9_]{1,48}$/i.test(key) && value && campaign.size < 18) campaign.set(key, value.slice(0,250));
+  }
+  function track(event, label) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, label });
+  }
+  function menu() {
+    const button = document.querySelector(".sn-toggle");
+    const panel = document.getElementById("sn-menu");
+    if (!button || !panel) return;
+    const narrow = matchMedia("(max-width:1020px)");
+    const opened = () => panel.hasAttribute("data-open");
+    const links = Array.from(panel.querySelectorAll("a[href]"));
+    const change = (open, restore = false) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+      panel.toggleAttribute("data-open", open);
+      if (open) links[0].focus();
+      else if (restore) button.focus();
+    };
+    button.addEventListener("click", () => change(!opened(), opened()));
+    document.addEventListener("keydown", event => {
+      if (!opened()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        change(false, true);
+      } else if (event.key === "Tab") {
+        const choices = [button].concat(links);
+        const index = choices.indexOf(document.activeElement);
+        event.preventDefault();
+        choices[(index + (event.shiftKey ? -1 : 1) + choices.length) % choices.length].focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (opened() && !button.contains(event.target) && (!panel.contains(event.target) || event.target.closest("a"))) change(false);
+    });
+    narrow.addEventListener("change", () => change(false));
+  }
+  function searchPages() {
+    const search = document.querySelector("#sn-search");
+    if (!search) return;
+    const list = Array.from(document.querySelectorAll("[data-directory] li"));
+    const count = document.querySelector("#sn-count");
+    const normalize = value => value.toLocaleLowerCase("ru").replaceAll("ё","е").trim();
+    function filter() {
+      const phrase = normalize(search.value);
+      let shown = 0;
+      for (const item of list) {
+        const target = normalize(item.textContent + " " + item.querySelector("a").pathname);
+        item.hidden = !target.includes(phrase);
+        if (!item.hidden) shown++;
+      }
+      count.textContent = shown ? "Найдено страниц: " + shown : "Совпадений нет. Измените запрос или выберите популярную страницу.";
+    }
+    search.value = (query.get("q") || "").slice(0,100);
+    search.addEventListener("input", filter);
+    filter();
+  }
+  function prepareLinks() {
+    const task = query.get("task");
+    for (const a of document.querySelectorAll("a[href]")) {
+      const url = new URL(a.href, location.href);
+      if (a.classList.contains("support-btn")) {
+        a.dataset.event = "cta_click";
+        a.dataset.label = "Техподдержка";
+      }
+      if (url.origin !== location.origin) continue;
+      if (url.pathname === "/contacts/" && location.pathname === "/try/" && products.has(task) && !url.searchParams.has("task")) url.searchParams.set("task", task);
+      if (/^\/(contacts|try|tools|showcase|demo|portfolio|ai)\//.test(url.pathname) && url.pathname !== location.pathname) {
+        for (const [key,value] of campaign) if (!url.searchParams.has(key)) url.searchParams.set(key,value);
+        if (campaign.size || url.searchParams.has("task")) a.href = url.pathname + url.search + url.hash;
+      }
+    }
+    document.addEventListener("click", event => {
+      const control = event.target.closest("[data-event]");
+      if (!control || control.disabled) return;
+      const label = control.dataset.label || "Переход";
+      track("cta_click",label);
+      if (["audit_start","demo_open"].includes(control.dataset.event)) track(control.dataset.event,label);
+    },true);
+  }
+  function lead() {
+    const form = document.querySelector("form[data-sn-form]");
+    if (!form) return;
+    const field = name => form.elements.namedItem(name);
+    const slug = query.get("task") || "";
+    const product = products.has(slug) ? slug : field("task").value;
+    field("task").value = product;
+    const description = field("description");
+    if (products.has(product)) description.value = products.get(product);
+    else if (slug) description.value = slug.replace(/[\u0000-\u001f]/g," ").slice(0,180);
+    const source = field("source").value;
+    if (products.has(slug)) field("source").value = source + "?task=" + slug;
+    campaign.forEach((value,key) => {
+      const input = document.createElement("input");
+      input.type = "hidden"; input.name = key; input.value = value;
+      form.append(input);
+    });
+    const output = document.getElementById("sn-result");
+    const submit = form.querySelector("button[type=submit]");
+    const fallback = document.getElementById("sn-fallback");
+    let busy = false;
+    let sent = false;
+    const validate = () => {
+      const contact = field("contact").value.trim();
+      const digits = contact.replace(/[\s()-]/g,"");
+      const valid = /^@?[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(contact) ||
+        /^https?:\/\/t\.me\/[a-zA-Z][a-zA-Z0-9_]{3,31}$/i.test(contact) ||
+        /^\+?\d{7,15}$/.test(digits) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+      field("contact").setCustomValidity(valid ? "" : "Укажите Telegram, телефон или почту.");
+      field("name").setCustomValidity(field("name").value.trim().length >= 2 ? "" : "Введите имя.");
+      description.setCustomValidity(description.value.trim().length >= 3 ? "" : "Коротко опишите задачу.");
+      const site = field("url").value.trim();
+      field("url").setCustomValidity(!site || /^https?:\/\//i.test(site) ? "" : "Начните ссылку с https:// или http://");
+    };
+    form.addEventListener("input", validate);
+    form.addEventListener("change", validate);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busy || sent || field("hp").value) return;
+      validate();
+      if (!form.reportValidity() || !field("consent").checked) return;
+      busy = true;
+      const label = form.dataset.label;
+      const payload = {
+        name:field("name").value.trim(), contact:field("contact").value.trim(),
+        task:description.value.trim(), url:field("url").value.trim(),
+        source:field("source").value, utm:Object.fromEntries(campaign), consent:true
+      };
+      submit.disabled = true;
+      form.setAttribute("aria-busy","true");
+      fallback.hidden = true;
+      output.removeAttribute("data-error");
+      output.textContent = "Отправляю заявку…";
+      track("lead_submit",label);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch("/api/lead",{
+          method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify(payload), signal:controller.signal, redirect:"error"
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error("unconfirmed");
+        sent = true;
+        form.hidden = true;
+        form.reset();
+        output.textContent = "Заявка отправлена. Отвечу в Telegram в течение рабочего дня.";
+        track("lead_success",label);
+      } catch {
+        output.setAttribute("data-error","");
+        output.textContent = "Не удалось подтвердить отправку. Проверьте соединение или напишите Вячеславу в Telegram.";
+        fallback.hidden = false;
+        track("lead_error",label);
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        submit.disabled = sent;
+        form.removeAttribute("aria-busy");
+        output.focus();
+      }
+    });
+  }
+  function lazyAgent() {
+    const placeholder = document.querySelector(".sn-deferred");
+    if (!placeholder) return;
+    let loading = false;
+    const opener = placeholder.querySelector("button");
+    const note = placeholder.querySelector("[role=status]");
+    const onRequest = async event => {
+      const trigger = event.target.closest("[data-agw-open]");
+      if (!trigger || window.AgentWidget) return;
+      event.preventDefault();
+      if (loading) return;
+      loading = true;
+      const agent = trigger.dataset.agwOpen || "main";
+      opener.setAttribute("aria-busy","true");
+      note.textContent = "Открываю чат…";
+      try {
+        await new Promise((resolve,reject) => {
+          const css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.href = "/assets/agent/agent.css?v=20261223b";
+          css.onload = resolve;
+          css.onerror = reject;
+          document.head.append(css);
+        });
+        await new Promise((resolve,reject) => {
+          const script = document.createElement("script");
+          script.src = "/assets/agent/agent.js?v=20261223b";
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.append(script);
+        });
+        const root = document.getElementById("agw");
+        if (!root || !window.AgentWidget?.open) throw new Error("widget");
+        const nativeButton = root.querySelector(".agw-launch");
+        document.removeEventListener("click",onRequest);
+        placeholder.remove();
+        if (trigger === opener) nativeButton.focus({preventScroll:true});
+        protectControls(root);
+        window.AgentWidget.open({agent});
+      } catch {
+        opener.hidden = true;
+        note.textContent = "Чат недоступен.";
+        const fallback = placeholder.querySelector("a");
+        fallback.hidden = false;
+        placeholder.classList.remove("sn-clear");
+        fallback.focus();
+        document.removeEventListener("click",onRequest);
+        document.addEventListener("click",event => {
+          if (event.target.closest("[data-agw-open]")) fallback.focus();
+        });
+      }
+    };
+    document.addEventListener("click",onRequest);
+  }
+  function protectControls(root = document.querySelector(".agw")) {
+    const button = root?.querySelector(".agw-launch");
+    if (!button || root.dataset.snBound || !window.IntersectionObserver || !window.ResizeObserver) return;
+    root.dataset.snBound = "true";
+    button.setAttribute("aria-label","Открыть чат с агентом Вячеслава");
+    const visibleControls = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleControls.add(entry.target);
+        else visibleControls.delete(entry.target);
+      }
+      schedule();
+    });
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!root.isConnected) {
+        observer.disconnect();
+        refresh.disconnect();
+        resize.disconnect();
+        toggle.disconnect();
+        removeEventListener("scroll", schedule);
+        removeEventListener("resize", schedule);
+        return;
+      }
+      if (button.hidden) {root.classList.remove("sn-clear");return;}
+      const rect = button.getBoundingClientRect();
+      const near = Array.from(visibleControls);
+      const blocking = near.some(el => {
+        if (root.contains(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.width && r.height && r.right > rect.left - 4 && r.left < rect.right + 4 && r.bottom > rect.top - 4 && r.top < rect.bottom + 4;
+      });
+      root.classList.toggle("sn-clear",blocking);
+    };
+    const schedule = () => {if (!frame) frame = requestAnimationFrame(update);};
+    const targets = "main a,main button,main input,main textarea,main select,main summary,.sn-foot a,.sn-lead label,.sn-lead button,.sn-lead input,.sn-lead textarea,.sn-lead a";
+    for (const control of document.querySelectorAll(targets)) observer.observe(control);
+    const refresh = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1 || root.contains(node)) continue;
+          if (node.matches(targets)) observer.observe(node);
+          for (const control of node.querySelectorAll(targets)) observer.observe(control);
+        }
+      }
+      schedule();
+    });
+    refresh.observe(document.body,{childList:true,subtree:true});
+    addEventListener("scroll",schedule,{passive:true});
+    addEventListener("resize",schedule,{passive:true});
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    const toggle = new MutationObserver(schedule);
+    toggle.observe(button,{attributes:true,attributeFilter:["hidden"]});
+    schedule();
+  }
+  function start() {
+    if (config?.dataset.shell && !document.querySelector(".sn-head")) {
+      const html = JSON.parse(config.dataset.shell);
+      document.body.insertAdjacentHTML("afterbegin",html.top);
+      document.body.insertAdjacentHTML("beforeend",html.bottom);
+    }
+    menu();
+    searchPages();
+    lead();
+    prepareLinks();
+    lazyAgent();
+    if (document.readyState === "complete") protectControls();
+    else window.addEventListener("load",() => protectControls(),{once:true});
+  }
+  if (config?.dataset.shell && document.readyState !== "complete") window.addEventListener("load",start,{once:true});
+  else start();
+})();

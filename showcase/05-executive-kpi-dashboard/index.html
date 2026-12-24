@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Пульт директора: KPI, каналы и ИИ-брифинг</title>
-<meta name="description" content="Демо-прототип пульта директора: выручка и маржа, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг в Telegram.">
+<title>Пульт директора для контроля продаж</title>
+<meta name="description" content="Сравните выручку и маржу по каналам продаж. Выберите период и проверьте, как меняются показатели и сводка для руководителя.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Пульт директора: KPI, каналы и ИИ-брифинг">
-<meta property="og:description" content="Демо-прототип пульта директора: выручка и маржа, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг в Telegram.">
+<meta property="og:title" content="Пульт директора для контроля продаж">
+<meta property="og:description" content="Сравните выручку и маржу по каналам продаж. Выберите период и проверьте, как меняются показатели и сводка для руководителя.">
 <meta property="og:url" content="https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-05-executive-kpi-dashboard.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,13 +19,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Пульт директора: KPI, каналы и ИИ-брифинг — демо-прототип">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Пульт директора: KPI, каналы и ИИ-брифинг">
-<meta name="twitter:description" content="Демо-прототип пульта директора: выручка и маржа, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг в Telegram.">
+<meta name="twitter:title" content="Пульт директора для контроля продаж">
+<meta name="twitter:description" content="Сравните выручку и маржу по каналам продаж. Выберите период и проверьте, как меняются показатели и сводка для руководителя.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-05-executive-kpi-dashboard.jpg">
 <meta name="twitter:image:alt" content="Пульт директора: KPI, каналы и ИИ-брифинг — демо-прототип">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Пульт директора: KPI, каналы и ИИ-брифинг","description":"Демо-прототип пульта директора: выручка и маржа, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг в Telegram.","url":"https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-05-executive-kpi-dashboard.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Пульт директора: KPI, каналы и ИИ-брифинг","item":"https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/"}]}</script>
+
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <style>
 /* Hallmark · genre: institutional-saas · idea: clean light executive control panel with KPI summary, channel economics, API sync console and AI Telegram digest · posture: crisp · nav: light-topbar · footer: statusline */
 @font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -290,12 +291,32 @@ button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Демо и прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Пульт директора","item":"https://ai-deryabin.ru/showcase/05-executive-kpi-dashboard/"}]}</script>
+<link rel="stylesheet" href="/assets/design/site-nav.css">
+<script defer src="/assets/design/site-nav.js"></script>
 </head>
 <body>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения" aria-current="page">Решения</a>
+<a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+<a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+<a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+<a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+<a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li><a href="/showcase/" data-event="cta_click" data-label="Демо и прототипы">Демо и прототипы</a></li><li aria-current="page"><span title="Пульт директора">Пульт директора</span></li></ol></nav>
+
 <div id="page">
-<header class="topbar">
+<div class="sn-panel-header topbar">
   <div class="wrap bar-in">
-    <a class="back-link" href="/showcase/">← Все прототипы</a>
+    <a data-event="cta_click" data-label="← Все прототипы" class="back-link" href="/showcase/">← Все прототипы</a>
     <div class="brand">
       <b>Пульт директора</b>
       <span>Выручка, каналы и ИИ-брифинг</span>
@@ -305,15 +326,15 @@ button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
       <button type="button" class="tab" id="tab-apis" role="tab" aria-selected="false" aria-controls="view-apis" data-view="apis">Интеграции API <span class="tab-badge" id="nav-api-badge">4/5</span></button>
       <button type="button" class="tab" id="tab-digest" role="tab" aria-selected="false" aria-controls="view-digest" data-view="digest">ИИ-брифинг</button>
     </nav>
-    <a class="want" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a>
+    <a class="want" href="/contacts/?task=05-executive-kpi-dashboard#lead" data-event="cta_click" data-label="Обсудить пульт">Обсудить пульт</a>
   </div>
-</header>
+</div>
 
 <main class="wrap main">
   <div class="page-head">
     <div>
-      <h1>Пульт директора</h1>
-      <p class="lead">Выручка, маржа, каналы продаж и API-коннекторы в одном окне. <span id="header-period">Период: 30 дней</span>.</p>
+      <h1>Пульт директора для контроля продаж</h1>
+      <p class="lead">Сравните выручку и маржу по каналам продаж. Выберите период и проверьте, как меняются показатели и сводка для руководителя. <span id="header-period">Период: 30 дней</span>.</p>
     </div>
     <div class="period-group">
       <span class="period-label" id="period-label">Период</span>
@@ -425,7 +446,7 @@ button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
     </div>
     <div class="panel cta-banner" id="sync-cta" hidden>
       <p><strong>Контур интеграций в норме.</strong> Все 5 коннекторов синхронизированы. Такой же контур собираем под вашу 1С, систему управления клиентами и банк.</p>
-      <a class="btn accent-outline" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+      <a class="btn accent-outline" href="/contacts/?task=05-executive-kpi-dashboard#lead" data-event="cta_click" data-label="Обсудить пульт">Обсудить пульт</a>
     </div>
   </section>
 
@@ -457,17 +478,35 @@ button:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
     </div>
     <div class="panel cta-banner" id="digest-cta" hidden>
       <p><strong>Сводка сформирована.</strong> Настроим утренний ИИ-брифинг с вашими показателями и доставкой в Telegram.</p>
-      <a class="btn accent-outline" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить внедрение</a>
+      <a class="btn accent-outline" href="/contacts/?task=05-executive-kpi-dashboard#lead" data-event="cta_click" data-label="Обсудить пульт">Обсудить пульт</a>
     </div>
   </section>
+<section class="sn-lead" id="lead" aria-labelledby="sn-lead-title">
+ <h2 id="sn-lead-title">Обсудим вашу задачу</h2>
+ <p>Опишите один процесс. Я предложу, что проверить в бесплатном демо до оплаты.</p>
+ <form data-sn-form data-label="Пульт директора" method="post" action="/api/lead">
+ <input type="hidden" name="source" value="/showcase/05-executive-kpi-dashboard/">
+ <input type="hidden" name="task" value="05-executive-kpi-dashboard">
+ <label class="sn-hp" aria-hidden="true">Не заполняйте<input name="hp" tabindex="-1" autocomplete="off"></label>
+ <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+ <label>Telegram, телефон или почта<input name="contact" required minlength="3" maxlength="160" placeholder="@username"></label>
+ <label class="sn-span">Задача<textarea name="description" rows="3" required minlength="3" maxlength="1500" placeholder="Что вы хотите изменить в работе?"></textarea></label>
+ <label class="sn-span">Ссылка на сайт (необязательно)<input type="url" name="url" placeholder="https://" maxlength="1000" autocomplete="url"></label>
+ <label class="sn-span sn-consent"><input type="checkbox" required name="consent"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
+ <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button></div>
+ </form>
+ <p id="sn-result" role="status" tabindex="-1" aria-live="polite"></p>
+ <div id="sn-fallback" hidden><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать в Telegram" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</section>
 </main>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 
-<footer class="statusline">
+<div class="statusline">
   <div class="wrap status-in">
     <p>Демо-прототип · данные вымышленные</p>
     <p>ai-deryabin.ru · экспонат 05</p>
   </div>
-</footer>
+</div>
 </div>
 
 <div id="drawer-backdrop" hidden></div>

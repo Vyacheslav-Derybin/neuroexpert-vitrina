@@ -146,6 +146,10 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .ob-slot[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .ob-slot[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.82); }
 .ob-slot:disabled { opacity: 0.45; text-decoration: line-through; }
+.ob-hint { margin: -4px 0 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.ob-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.ob-actions .ob-submit { flex: 1 1 220px; width: auto; margin-top: 0; }
+.ob-reset { justify-content: center; font: inherit; font-size: 14px; background: transparent; cursor: pointer; }
 .ob-submit { width: 100%; justify-content: center; margin-top: 20px; cursor: pointer; font: inherit; font-size: 15.5px; }
 .ob-confirm {
   margin-top: 16px;
@@ -289,10 +293,14 @@ setTimeout(function () {
         <h4 class="ob-label">Услуга</h4>
         <div class="ob-services" id="ob-services"></div>
 
-        <h4 class="ob-label">Свободное время</h4>
-        <div class="ob-slots" id="ob-slots"></div>
+        <h4 class="ob-label">Время записи</h4>
+        <p class="ob-hint" id="ob-hint">Занятое время отмечено, выбрать его нельзя</p>
+        <div class="ob-slots" id="ob-slots" aria-describedby="ob-hint"></div>
 
-        <button class="fin-contact-btn ob-submit" id="ob-book" type="button">Записаться</button>
+        <div class="ob-actions">
+          <button class="fin-contact-btn ob-submit" id="ob-book" type="button">Записаться</button>
+          <button class="fin-contact-ghost ob-reset" id="ob-reset" type="button">Сбросить демо</button>
+        </div>
         <div class="ob-confirm" id="ob-confirm" role="status" aria-live="polite" hidden></div>
       </div>
 
@@ -331,7 +339,7 @@ setTimeout(function () {
       <li class="fin-step fin-reveal">
         <span class="fin-step-num">Шаг 02</span>
         <h3>Выбирает свободное окно</h3>
-        <p>Показываются только доступные даты и время. Занятые слоты сразу исключены.</p>
+        <p>Занятые окна отмечены в расписании и недоступны для выбора.</p>
       </li>
       <li class="fin-step fin-reveal">
         <span class="fin-step-num">Шаг 03</span>
@@ -484,7 +492,91 @@ setTimeout(function () {
 
   var $ = function (id) { return document.getElementById(id); };
   var tabs = [].slice.call(document.querySelectorAll(".ob-tab"));
+  var STORAGE_KEY = "ob-demo-booked-v1";
   var state = { niche: "barber", service: 0, slot: null, booked: false };
+  var occupancy = loadOccupancy();
+
+  function loadOccupancy() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveOccupancy() {
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(occupancy)); } catch (e) {}
+  }
+
+  function bookedOf(nicheId, index) {
+    var map = occupancy[nicheId];
+    var n = map ? Number(map[String(index)]) : 0;
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
+  function capacityOf(slot) {
+    var c = Number(slot.capacity);
+    return isFinite(c) && c >= 1 ? Math.floor(c) : 1;
+  }
+
+  function remainingOf(nicheId, slot, index) {
+    if (slot.taken) return 0;
+    return Math.max(0, capacityOf(slot) - bookedOf(nicheId, index));
+  }
+
+  function freeCount(nicheId) {
+    var data = NICHES[nicheId];
+    if (!data) return 0;
+    return data.slots.filter(function (slot, i) { return remainingOf(nicheId, slot, i) > 0; }).length;
+  }
+
+  function freeLabel(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    var word = "свободных окон";
+    if (mod10 === 1 && mod100 !== 11) word = "свободное окно";
+    else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = "свободных окна";
+    return n + " " + word;
+  }
+
+  function updateBadge() {
+    $("ob-badge").textContent = freeLabel(freeCount(state.niche));
+  }
+
+  var WEEKDAY = { "Вс": 0, "Пн": 1, "Вт": 2, "Ср": 3, "Чт": 4, "Пт": 5, "Сб": 6 };
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmtDate(d) { return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1); }
+
+  function dayLabel(day) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (day === "Сегодня") return "Сегодня " + fmtDate(today);
+    if (day === "Завтра") {
+      var tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      return "Завтра " + fmtDate(tomorrow);
+    }
+    if (Object.prototype.hasOwnProperty.call(WEEKDAY, day)) {
+      var diff = (WEEKDAY[day] - today.getDay() + 7) % 7;
+      if (diff === 0) diff = 7;
+      var d = new Date(today);
+      d.setDate(today.getDate() + diff);
+      return day + " " + fmtDate(d);
+    }
+    return day;
+  }
+
+  function slotNote(nicheId, slot, index, remaining) {
+    var parts = [dayLabel(slot.day)];
+    if (slot.master) parts.push(slot.master);
+    var cap = capacityOf(slot);
+    if (remaining <= 0) parts.push("занято");
+    else if (cap > 1) parts.push("осталось " + remaining + " из " + cap);
+    return parts.join(" · ");
+  }
 
   function renderNiche(id) {
     var data = NICHES[id];
@@ -499,8 +591,7 @@ setTimeout(function () {
     $("ob-kicker").textContent = data.kicker;
     $("ob-name").textContent = data.name;
     $("ob-desc").textContent = data.desc;
-    var free = data.slots.filter(function (s) { return !s.taken; }).length;
-    $("ob-badge").textContent = free + " свободных окон";
+    updateBadge();
     renderServices();
     renderSlots();
     hideConfirm();
@@ -535,16 +626,19 @@ setTimeout(function () {
     var box = $("ob-slots");
     box.innerHTML = "";
     data.slots.forEach(function (slot, i) {
+      var remaining = remainingOf(state.niche, slot, i);
+      var occupied = remaining <= 0;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ob-slot";
-      btn.disabled = !!slot.taken;
+      btn.disabled = occupied;
+      if (occupied) btn.setAttribute("aria-disabled", "true");
       btn.setAttribute("aria-pressed", state.slot === i ? "true" : "false");
       btn.innerHTML = "<b></b><small></small>";
       btn.querySelector("b").textContent = slot.time;
-      btn.querySelector("small").textContent = slot.day + (slot.taken ? " · занято" : "");
+      btn.querySelector("small").textContent = slotNote(state.niche, slot, i, remaining);
       btn.addEventListener("click", function () {
-        if (btn.disabled) return;
+        if (occupied) return;
         state.slot = i;
         hideConfirm();
         renderSlots();
@@ -580,21 +674,62 @@ setTimeout(function () {
     if (!data) return;
     if (state.slot === null) {
       box.hidden = false;
-      box.innerHTML = "<b>Выберите услугу и свободное время.</b>";
+      box.innerHTML = freeCount(state.niche) === 0
+        ? "<b>Свободных окон не осталось. Нажмите «Сбросить демо», чтобы повторить.</b>"
+        : "<b>Выберите услугу и свободное время.</b>";
+      return;
+    }
+    var index = state.slot;
+    var slot = data.slots[index];
+    var remaining = remainingOf(state.niche, slot, index);
+    if (remaining <= 0) {
+      state.slot = null;
+      renderSlots();
+      updateBadge();
+      box.hidden = false;
+      box.innerHTML = "<b>Это время уже занято. Выберите другое окно.</b>";
       return;
     }
     var svc = data.services[state.service];
-    var slot = data.slots[state.slot];
+    var cap = capacityOf(slot);
+    var left = remaining - 1;
+    if (!occupancy[state.niche]) occupancy[state.niche] = {};
+    occupancy[state.niche][String(index)] = bookedOf(state.niche, index) + 1;
+    saveOccupancy();
     var code = randomCode(data.prefix);
+    var html = "Запись подтверждена:<br><b></b> · <b></b><br>Услуга: <b></b>";
+    var values = [dayLabel(slot.day) + " · " + slot.time, data.kicker.split(" · ")[0], svc.name + " · " + svc.price];
+    if (slot.master) {
+      html += "<br>Мастер: <b></b>";
+      values.push(slot.master);
+    }
+    if (cap > 1) {
+      html += "<br>Осталось мест: <b></b>";
+      values.push(left + " из " + cap);
+    }
+    html += "<br>Код брони: <b></b><br>Уведомление владельцу отправлено (в демо: имитация).";
+    values.push(code);
     box.hidden = false;
-    box.innerHTML = "Запись подтверждена:<br><b></b> · <b></b><br>Услуга: <b></b><br>Код брони: <b></b><br>Уведомление владельцу отправлено (в демо — имитация).";
+    box.innerHTML = html;
     var bolds = box.querySelectorAll("b");
-    bolds[0].textContent = slot.day + " " + slot.time;
-    bolds[1].textContent = data.kicker.split(" · ")[0];
-    bolds[2].textContent = svc.name + " — " + svc.price;
-    bolds[3].textContent = code;
+    for (var k = 0; k < values.length; k++) bolds[k].textContent = values[k];
     state.booked = true;
+    state.slot = null;
     $("ob-book").textContent = "Записаться ещё";
+    renderSlots();
+    updateBadge();
+  });
+
+  $("ob-reset").addEventListener("click", function () {
+    occupancy = {};
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state.slot = null;
+    hideConfirm();
+    renderSlots();
+    updateBadge();
+    var box = $("ob-confirm");
+    box.hidden = false;
+    box.innerHTML = "<b>Демо сброшено: расписание вернулось к исходному.</b>";
   });
 
   tabs.forEach(function (tab, i) {

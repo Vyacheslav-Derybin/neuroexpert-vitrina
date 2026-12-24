@@ -1287,6 +1287,36 @@
   outline-offset: 2px;
 }
 
+/* ── Компактная кнопка в зоне карточек и формы ───────────────────────────── */
+
+.agw.is-compact {
+  right: 16px;
+  left: auto;
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.agw.is-compact .agw-launch {
+  flex: none;
+  justify-content: center;
+  gap: 0;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.agw.is-compact .agw-launch-face {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.agw.is-compact .agw-launch-txt,
+.agw.is-compact .agw-launch-ic {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .agw-panel,
   .agw-bars i {

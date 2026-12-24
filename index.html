@@ -48,7 +48,7 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261223a">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261223b">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <style>
 /* Recommended package + portrait framing */
@@ -256,6 +256,49 @@ document.documentElement.classList.add("fin-js");
 .fin-hero-cta .fin-contact-btn {
   white-space: nowrap;
 }
+.fin-hero-cta {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.fin-hero-audit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--frame-line);
+  text-underline-offset: 4px;
+}
+.fin-hero-audit:hover {
+  color: var(--blue-deep);
+}
+.fin-go--alt {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--line);
+}
+@media (max-width: 1500px) {
+  .fin-nav a {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1340px) {
+  .fin-nav a {
+    padding-inline: 8px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 700px) {
+  #tasks-title {
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+}
 .fin-tasks-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -384,11 +427,12 @@ document.documentElement.classList.add("fin-js");
 
     <nav class="fin-nav" aria-label="Разделы">
       <a href="#kit">Комплект</a>
+      <a href="#prices">Цены и сроки</a>
       <a href="/portfolio/">Портфолио</a>
       <a href="/tools/">Инструменты</a>
       <a href="/showcase/">Прототипы</a>
       <a href="/blog/">Блог</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#contacts">Собрать заявку</a>
     </nav>
 
     <a class="fin-id" href="#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
@@ -404,11 +448,12 @@ document.documentElement.classList.add("fin-js");
 
   <div class="fin-mnav" id="fin-mnav" hidden>
     <a href="#kit">Комплект <span>01</span></a>
-    <a href="/portfolio/">Портфолио <span>02</span></a>
-    <a href="/tools/">Инструменты <span>03</span></a>
-    <a href="/showcase/">Прототипы <span>04</span></a>
-    <a href="/blog/">Блог <span>05</span></a>
-    <a href="#contacts">Контакты <span>06</span></a>
+    <a href="#prices">Цены и сроки <span>02</span></a>
+    <a href="/portfolio/">Портфолио <span>03</span></a>
+    <a href="/tools/">Инструменты <span>04</span></a>
+    <a href="/showcase/">Прототипы <span>05</span></a>
+    <a href="/blog/">Блог <span>06</span></a>
+    <a href="#contacts">Собрать заявку <span>07</span></a>
   </div>
 </header>
 
@@ -447,11 +492,12 @@ document.documentElement.classList.add("fin-js");
     <h1 class="fin-title" id="fin-title" aria-label="ИИ-автоматизация для бизнеса"><span><span class="fin-ai-tag">ИИ-</span></span><span><b class="wf-letter wf-send">а</b>вто<b class="wf-letter wf-call">м</b>атизаци<b class="wf-letter wf-done">я</b></span><span>для <b class="wf-record">бизнеса</b></span></h1>
 
     <p class="fin-sub">
-      <span>Аудит процессов и данных</span><i>//</i>
-      <span>Демо до оплаты</span><i>//</i>
-      <span>Интерфейс, CRM, ИИ-агенты и обслуживание</span>
+      <span>Покажу на демо, как принимать заявки, записывать клиентов и сверять документы. Демо бесплатно, до оплаты.</span>
     </p>
-    <p class="fin-hero-cta"><a class="fin-contact-btn" href="#tasks">Выбрать задачу и открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="fin-hero-cta">
+      <a class="fin-contact-btn" href="#tasks">Выбрать задачу <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-hero-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
+    </p>
 
     <div class="fin-carousel" data-carousel data-start="3" role="region" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
       <h2 class="sr-only">Работы, демо и инструменты</h2>
@@ -471,14 +517,14 @@ document.documentElement.classList.add("fin-js");
             </a>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Блог">
-            <a class="fin-card" href="/blog/">
-              <div class="fin-bar"><b>04 статьи</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/blog.webp" srcset="/assets/shots-02/blog-480.webp 480w, /assets/shots-02/blog-768.webp 768w, /assets/shots-02/blog.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Статьи" width="1280" height="800" loading="lazy" decoding="async"></div>
+          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Заявки из разных каналов">
+            <a class="fin-card" href="/showcase/01-orders-hub/">
+              <div class="fin-bar"><b>Демо</b></div>
+              <div class="fin-shot"><img src="/assets/showcase/shots/01-orders-hub.webp" srcset="/assets/showcase/shots/01-orders-hub-480.webp 480w, /assets/showcase/shots/01-orders-hub-768.webp 768w, /assets/showcase/shots/01-orders-hub.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Заявки из разных каналов: общая очередь, фильтры и карточка заявки" width="1280" height="800" loading="lazy" decoding="async"></div>
               <div class="fin-body">
-                <h3>Блог</h3>
-                <p>Автоматизация, ИИ и разборы на рабочих примерах.</p>
-                <span class="fin-go">Читать <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                <h3>Заявки из разных каналов</h3>
+                <p>Telegram, почта, сайт и чат в одной очереди: фильтры, статусы и карточка заявки.</p>
+                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
             </a>
           </li>
@@ -492,7 +538,7 @@ document.documentElement.classList.add("fin-js");
               <div class="fin-body">
                 <h3>КС-2 / КС-3</h3>
                 <p>Загрузил смету и акты, получил готовый комплект по образцам заказчика: проверка, печать A4, всё локально. 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
-                <p class="fin-go-row"><a class="fin-go" href="/tools/ks23/">Подробнее о приложении <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+                <p class="fin-go-row"><a class="fin-go" href="/demo/ks/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="fin-go fin-go--alt" href="/tools/ks23/">Условия подписки</a></p>
               </div>
             </article>
           </li>
@@ -536,7 +582,7 @@ document.documentElement.classList.add("fin-js");
           <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит">
             <article class="fin-card">
               <div class="fin-bar"><b>Аудит</b></div>
-              <a class="fin-shot-link" href="https://audit.ai-deryabin.ru/" target="_blank" rel="noopener" aria-label="Аудит: открыть сервис проверки">
+              <a class="fin-shot-link" href="/app/?start=audit" aria-label="Аудит: открыть проверку ссылки">
                 <div class="fin-shot"><img src="/assets/shots-02/audit-live.webp?v=4" srcset="/assets/shots-02/audit-live-480.webp?v=4 480w, /assets/shots-02/audit-live-768.webp?v=4 768w, /assets/shots-02/audit-live.webp?v=4 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Аудит сайта: отчёт с 12 проверками" width="1280" height="800" loading="lazy" decoding="async"></div>
               </a>
               <div class="fin-body">
@@ -585,43 +631,43 @@ document.documentElement.classList.add("fin-js");
 <section class="fin-sec" id="tasks" aria-labelledby="tasks-title">
   <div class="fin-wrap">
     <div class="fin-sec-head">
-      <h2 id="tasks-title">Выберите задачу: живой прототип откроется сразу</h2>
+      <h2 id="tasks-title">Что хотите автоматизировать?</h2>
       <span class="fin-sec-num">Задачи / 6 прототипов</span>
       <p class="fin-sec-lead">Нажмите на свою задачу и пройдите рабочий сценарий целиком на демо-данных: без регистрации и без оплаты. Все шесть прототипов собраны в одной витрине.</p>
     </div>
     <div class="fin-tasks-grid">
       <a class="fin-task" href="/showcase/04-service-booking-ai/">
-        <h3>Онлайн-запись и ИИ-секретарь</h3>
+        <h3>Записывать клиентов и отвечать с ИИ</h3>
         <p>Расписание, чат с клиентом, подтверждение записи и журнал без потерянных заявок.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
       <a class="fin-task" href="/showcase/01-orders-hub/">
-        <h3>Заявки, фильтры и канбан</h3>
+        <h3>Собрать заявки в одном месте</h3>
         <p>Очередь заявок из разных каналов, статусы, карточка заявки и черновик ответа.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
       <a class="fin-task" href="/showcase/03-stroyka-ks-panel/">
-        <h3>Сверка сметы и КС-2/КС-3</h3>
+        <h3>Сверять смету и акты КС-2 / КС-3</h3>
         <p>Расхождения по объёмам и ценам, исправления, протокол, выгрузка CSV и печать A4.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
       <a class="fin-task" href="/showcase/06-procurement-panel/">
-        <h3>Сверка КП и выбор поставщика</h3>
+        <h3>Сравнить предложения поставщиков</h3>
         <p>Заявка из 1С, три КП, отличия комплектации, решение снабженца и выгрузка сводки.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
       <a class="fin-task" href="/showcase/05-executive-kpi-dashboard/">
-        <h3>Пульт директора: KPI и API</h3>
+        <h3>Увидеть выручку и прибыль</h3>
         <p>Выручка, маржа, юнит-экономика каналов, синхронизация API и сводка в Telegram.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
       <a class="fin-task" href="/showcase/02-engineering-vitrine/">
-        <h3>Инженерная витрина и пилот</h3>
-        <p>Направления, кейсы с экранами решений и конструктор пилота с бюджетом и брифом.</p>
+        <h3>Собрать пилот из модулей</h3>
+        <p>Выберите модули, узнайте срок и получите готовый бриф.</p>
         <span class="fin-task-go">Открыть демо</span>
       </a>
     </div>
-    <p class="fin-tasks-all"><a class="fin-go" href="/showcase/">Все прототипы на одной странице <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="fin-tasks-all"><a class="fin-go" href="/try/">Все 11 демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -630,7 +676,7 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-sec-head">
       <h2>Автоматизация под ключ: интерфейс, CRM, ИИ-агенты</h2>
       <span class="fin-sec-num">02 / Комплект</span>
-      <p class="fin-sec-lead">Полный цикл для сервисного бизнеса и производства: аудит процессов, демо на ваших данных, внедрение связки «интерфейс + CRM + ИИ-агенты и секретари» и договор на обслуживание. Одна система вместо пяти разрозненных сервисов: целиком или модулями.</p>
+      <p class="fin-sec-lead">Связка «интерфейс + CRM + ИИ-агенты и секретари» для сервисного бизнеса и производства: одна система вместо пяти разрозненных сервисов, целиком или модулями. Порядок этапов и условия внедрения ниже.</p>
     </div>
 
     <ol class="fin-kit-flow" aria-label="Как движется заявка">
@@ -646,14 +692,14 @@ document.documentElement.classList.add("fin-js");
         <div class="fin-svc-top"><span class="fin-svc-num">01</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-site"/></svg></span></div>
         <h3>Интерфейс для клиента</h3>
         <p>Клиент сам выбирает услугу, дату и время: в веб-интерфейсе, мобильной версии или Telegram. Слоты, код брони, подтверждение, напоминания, предоплата против неявок и защита от двойной записи.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> рабочий интерфейс на вашем домене и инструкцию. <a href="/demo/ny-record/">Открыть демо записи</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> рабочий интерфейс на вашем домене и инструкцию. <a href="/demo/ny-record/">Записаться как клиент</a></p>
       </article>
 
       <article class="fin-svc">
         <div class="fin-svc-top"><span class="fin-svc-num">02</span><span class="fin-svc-ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span></div>
         <h3>Админ-панель</h3>
         <p>Расписание, статусы записей, услуги и цены, смены сотрудников. Права доступа по ролям: администратор видит своё, владелец видит всё.</p>
-        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/demo/ny-record/">Демо записи с админкой</a></p>
+        <p class="fin-svc-foot"><b>Отдаю:</b> панель с входом по паролю и журналом действий. <a href="/showcase/04-service-booking-ai/">Открыть кабинет администратора</a></p>
       </article>
 
       <article class="fin-svc">
@@ -693,7 +739,7 @@ document.documentElement.classList.add("fin-js");
     </div>
 
     <div class="fin-kit-note">
-      <p>Начинаем с аудита процесса и бесплатного демо одного сценария на тестовых данных. Затем: смета по модулям, договор, внедрение и обучение команды. После запуска: договор на обслуживание.</p>
+      <p>Начинаем с бесплатного демо одного сценария на тестовых данных. Демо записи для клиента и кабинет администратора используют разные данные. После демо: смета по модулям, договор, внедрение и обслуживание.</p>
       <a class="fin-contact-btn" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Обсудить аудит и демо</a>
     </div>
   </div>
@@ -704,7 +750,7 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-sec-head">
       <h2 id="ai-title">Внедрение ИИ в бизнес-процессы</h2>
       <span class="fin-sec-num">03 / ИИ в процессы</span>
-      <p class="fin-sec-lead">Полный цикл внедрения ИИ: аудит процессов и данных, демо и пилот на ваших данных, внедрение в вашем контуре, обучение команды и договор на обслуживание. Корпоративные и личные данные обрабатывают только локальные модели; для открытых задач достаточно облачной модели.</p>
+      <p class="fin-sec-lead">Внедряю ИИ в процессы компании: от разбора задачи и пилота на одном участке до работы в вашем контуре и обучения команды. Корпоративные и личные данные обрабатывают только локальные модели; для открытых задач достаточно облачной модели.</p>
     </div>
 
     <div class="fin-verify">
@@ -714,10 +760,9 @@ document.documentElement.classList.add("fin-js");
           <p class="fin-verify-sub">Сначала процесс и данные, потом модель</p>
           <ul class="fin-facts">
             <li><b>Аудит процессов и данных.</b> Смотрю, где сотрудники теряют время, какие данные участвуют и что можно доверить ИИ, а что нельзя.</li>
-            <li><b>Демо и пилот на одном участке.</b> Запускаю на ваших или обезличенных данных и показываю, как это работает, до полного внедрения.</li>
+            <li><b>Пилот на одном участке.</b> Запускаю на ваших или обезличенных данных и показываю, как это работает, до полного внедрения.</li>
             <li><b>Внедрение в вашем контуре.</b> Переношу на ваш сервер, подключаю базу знаний, права доступа и журнал запросов, обучаю команду.</li>
             <li><b>Решение за человеком.</b> Всё, что касается денег, договоров и клиентов, ИИ готовит, а подтверждает сотрудник.</li>
-            <li><b>Обслуживание по договору.</b> После запуска: SLA, мониторинг, обновления и развитие; облачная модель допустима только для открытых данных.</li>
           </ul>
         </div>
         <div>
@@ -914,7 +959,7 @@ document.documentElement.classList.add("fin-js");
         <div class="fin-price-row"><span>Старт: интерфейс онлайн-записи + админ-панель + уведомления</span><b>от 55 000 ₽</b></div>
         <div class="fin-price-row is-rec"><span><em class="fin-rec">чаще выбирают</em>Бизнес: Старт + CRM, напоминания клиентам, отчёты</span><b>от 90 000 ₽</b></div>
         <div class="fin-price-row"><span>Под ключ: Бизнес + ИИ-секретарь, агенты и интеграции</span><b>от 130 000 ₽</b></div>
-        <p class="fin-price-note">Сроки: Старт 7-10 дней, Бизнес 2-3 недели, Под ключ 3-4 недели. Демо бесплатно; после согласования демо: договор и предоплата 50%. После запуска: договор на обслуживание. Исходный код и доступы ваши.</p>
+        <p class="fin-price-note">Сроки: Старт 7-10 дней, Бизнес 2-3 недели, Под ключ 3-4 недели. Демо бесплатно, далее договор и предоплата 50%. Исходный код и доступы ваши.</p>
       </div>
       <div class="fin-price-col">
         <h3>Модули по отдельности</h3>
@@ -1111,11 +1156,11 @@ document.documentElement.classList.add("fin-js");
       </div>
 
       <div class="fin-contact-actions">
-        <a class="fin-contact-btn" data-contact-tg href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Отправить в Telegram</a>
+        <a class="fin-contact-btn" data-contact-tg href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Открыть черновик в боте</a>
         <a class="fin-contact-ghost" data-contact-mail href="mailto:neuroexpertv.d@gmail.com?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D0%BC%D0%BE">Написать на почту</a>
       </div>
       <div class="fin-contact-links">
-        <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">@Deryabin_ai</a>
+        <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Написать Вячеславу лично</a>
         <a href="mailto:neuroexpertv.d@gmail.com">neuroexpertv.d@gmail.com</a>
         <a href="https://kwork.ru/user/neuroexpertai" target="_blank" rel="noopener">Kwork</a>
         <a href="https://www.fl.ru/users/slava-derjbin/" target="_blank" rel="noopener">FL.ru</a>
@@ -1135,9 +1180,10 @@ document.documentElement.classList.add("fin-js");
       <a href="/portfolio/">Портфолио</a>
       <a href="/tools/">Инструменты</a>
       <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="https://github.com/Vyacheslav-Derybin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Telegram</a>
+      <a href="/contacts/">Все контакты</a>
+      <a href="https://github.com/Vyacheslav-Deryabin" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener">Черновик в боте</a>
+      <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Написать Вячеславу лично</a>
     </div>
     <span class="fin-foot-meta"><span>Лист 01 / Главная</span><span>56.3269° N / 44.0959° E</span></span>
   </div>
@@ -1156,7 +1202,7 @@ document.documentElement.classList.add("fin-js");
 <script src="/assets/design/title-build.js?v=20261215b" defer></script>
 <script src="/assets/design/final.js?v=20261216b" defer></script>
 <script src="/assets/design/reviews.js?v=3" defer></script>
-<script src="/assets/agent/agent.js?v=20261223a" defer></script>
+<script src="/assets/agent/agent.js?v=20261223b" defer></script>
 <script>
 (function(){
   var about=document.getElementById("about");

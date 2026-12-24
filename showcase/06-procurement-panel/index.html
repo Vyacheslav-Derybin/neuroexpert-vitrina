@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Панель снабженца: сверка КП по заявке 1С № 418-З</title>
-<meta name="description" content="Демо-прототип: сверка коммерческих предложений, решение снабженца и выгрузка сводки.">
+<title>Сравнение предложений поставщиков</title>
+<meta name="description" content="Сопоставьте три предложения по заявке 1С на два компрессора. Проверьте стоимость недостающих деталей и выберите поставщика.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ai-deryabin.ru/showcase/06-procurement-panel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Панель снабженца: сверка КП по заявке 1С № 418-З">
-<meta property="og:description" content="Демо-прототип: сверка коммерческих предложений, решение снабженца и выгрузка сводки.">
+<meta property="og:title" content="Сравнение предложений поставщиков">
+<meta property="og:description" content="Сопоставьте три предложения по заявке 1С на два компрессора. Проверьте стоимость недостающих деталей и выберите поставщика.">
 <meta property="og:url" content="https://ai-deryabin.ru/showcase/06-procurement-panel/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-06-procurement-panel.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,13 +19,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Панель снабженца: сверка КП по заявке 1С № 418-З — демо-прототип">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Панель снабженца: сверка КП по заявке 1С № 418-З">
-<meta name="twitter:description" content="Демо-прототип: сверка коммерческих предложений, решение снабженца и выгрузка сводки.">
+<meta name="twitter:title" content="Сравнение предложений поставщиков">
+<meta name="twitter:description" content="Сопоставьте три предложения по заявке 1С на два компрессора. Проверьте стоимость недостающих деталей и выберите поставщика.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-06-procurement-panel.jpg">
 <meta name="twitter:image:alt" content="Панель снабженца: сверка КП по заявке 1С № 418-З — демо-прототип">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Панель снабженца: сверка КП по заявке 1С № 418-З","description":"Демо-прототип: сверка коммерческих предложений, решение снабженца и выгрузка сводки.","url":"https://ai-deryabin.ru/showcase/06-procurement-panel/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"ИИ-автоматизация для бизнеса","url":"https://ai-deryabin.ru/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://ai-deryabin.ru/assets/og/og-06-procurement-panel.jpg","width":1200,"height":630},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Панель снабженца: сверка КП по заявке 1С № 418-З","item":"https://ai-deryabin.ru/showcase/06-procurement-panel/"}]}</script>
+
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <style>
 /* Hallmark · genre: industrial-flow · idea: procurement control panel with full quote comparison flow · posture: crisp · nav: slate-bar · footer: statusline */
 @font-face{font-family:"Onest";src:url(./assets/fonts/onest-300700-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -198,19 +199,39 @@ tr[data-diff="1"] td:first-child{border-left-color:var(--acc)!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Демо и прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Сверка предложений","item":"https://ai-deryabin.ru/showcase/06-procurement-panel/"}]}</script>
+<link rel="stylesheet" href="/assets/design/site-nav.css">
+<script defer src="/assets/design/site-nav.js"></script>
 </head>
 <body>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения" aria-current="page">Решения</a>
+<a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+<a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+<a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+<a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+<a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li><a href="/showcase/" data-event="cta_click" data-label="Демо и прототипы">Демо и прототипы</a></li><li aria-current="page"><span title="Сверка предложений">Сверка предложений</span></li></ol></nav>
+
 <div id="page">
-<header class="bar">
+<div class="sn-panel-header bar">
   <div class="bar-in">
     <div class="brand"><b>Панель снабженца</b><span>1С (заявки) и Яндекс Диск (КП) → локальная модель → Google Sheets</span></div>
-    <nav aria-label="Ссылки"><a class="back-link" href="/showcase/">← Все прототипы</a><a class="cta" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Хочу такую систему</a></nav>
+    <nav aria-label="Ссылки"><a data-event="cta_click" data-label="← Все прототипы" class="back-link" href="/showcase/">← Все прототипы</a><a class="cta" href="/contacts/?task=06-procurement-panel#lead" data-event="cta_click" data-label="Обсудить сверку">Обсудить сверку</a></nav>
   </div>
-</header>
+</div>
 <main>
   <div>
-    <h1>Сверка КП · заявка 1С <span class="nw">№ 418-З</span></h1>
-    <p class="lead">Компрессор винтовой 15 кВт с осушителем и ресивером 500 л, 2 шт. Три КП из закрытой папки, финальное решение за снабженцем. Демо-данные вымышленные.</p>
+    <h1>Сверка предложений по заявке 1С <span class="nw">№ 418-З</span></h1>
+    <p class="lead">Сопоставьте три предложения по заявке 1С на два компрессора. Проверьте стоимость недостающих деталей и выберите поставщика. Данные вымышлены.</p>
   </div>
 
   <nav aria-label="Этапы закупки">
@@ -288,7 +309,25 @@ tr[data-diff="1"] td:first-child{border-left-color:var(--acc)!important}
       <p id="export-note">Демо: локальная имитация выгрузки, без отправки в Google Sheets</p>
     </section>
   </div>
+<section class="sn-lead" id="lead" aria-labelledby="sn-lead-title">
+ <h2 id="sn-lead-title">Обсудим вашу задачу</h2>
+ <p>Опишите один процесс. Я предложу, что проверить в бесплатном демо до оплаты.</p>
+ <form data-sn-form data-label="Сверка предложений" method="post" action="/api/lead">
+ <input type="hidden" name="source" value="/showcase/06-procurement-panel/">
+ <input type="hidden" name="task" value="06-procurement-panel">
+ <label class="sn-hp" aria-hidden="true">Не заполняйте<input name="hp" tabindex="-1" autocomplete="off"></label>
+ <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+ <label>Telegram, телефон или почта<input name="contact" required minlength="3" maxlength="160" placeholder="@username"></label>
+ <label class="sn-span">Задача<textarea name="description" rows="3" required minlength="3" maxlength="1500" placeholder="Что вы хотите изменить в работе?"></textarea></label>
+ <label class="sn-span">Ссылка на сайт (необязательно)<input type="url" name="url" placeholder="https://" maxlength="1000" autocomplete="url"></label>
+ <label class="sn-span sn-consent"><input type="checkbox" required name="consent"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
+ <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button></div>
+ </form>
+ <p id="sn-result" role="status" tabindex="-1" aria-live="polite"></p>
+ <div id="sn-fallback" hidden><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать в Telegram" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</section>
 </main>
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
 </div>
 
 <div id="export-modal" role="dialog" aria-modal="true" aria-labelledby="em-title" aria-describedby="em-text" hidden>

@@ -546,16 +546,23 @@
     const mailBtn = document.querySelector("[data-contact-mail]");
     let currentMsg = "";
 
+    const kitChip = chips.find((c) => /комплект/i.test(c.dataset.briefChip || ""));
+
     const updateBrief = () => {
       const selected = chips
         .filter((c) => c.getAttribute("aria-pressed") === "true")
         .map((c) => c.dataset.briefChip);
       const niche = input ? input.value.trim() : "";
-      const tasksText = selected.length ? selected.join(", ") : "комплект автоматизации";
+      const hasSelection = selected.length > 0;
+      const tasksText = hasSelection ? selected.join(", ") : "Хочу обсудить задачу и подобрать решение";
+      const subjectText = hasSelection ? selected.join(", ") : "подобрать решение";
       const pageTag = "Страница: ai-deryabin.ru" + (window.location.pathname || "/");
+      const nichePrefix = niche ? `Ниша: ${niche}. ` : "";
+      const taskLine = hasSelection ? `Интересует: ${tasksText}.` : `${tasksText}.`;
+      const tail = hasSelection ? "Хочу обсудить бесплатное демо." : "Бесплатное демо под мою задачу.";
       currentMsg = niche
-        ? `Здравствуйте, Вячеслав! Ниша: ${niche}. Интересует: ${tasksText}. Хочу обсудить бесплатное демо.\n\n${pageTag}`
-        : `Здравствуйте, Вячеслав! Интересует: ${tasksText}. Хочу обсудить бесплатное демо под мою задачу.\n\n${pageTag}`;
+        ? `Здравствуйте, Вячеслав! ${nichePrefix}${taskLine} ${tail}\n\n${pageTag}`
+        : `Здравствуйте, Вячеслав! ${taskLine} ${tail}\n\n${pageTag}`;
 
       if (preview) preview.textContent = currentMsg;
       if (tgBtn) {
@@ -564,7 +571,7 @@
       if (mailBtn) {
         mailBtn.href =
           "mailto:neuroexpertv.d@gmail.com?subject=" +
-          encodeURIComponent("Задача для демо: " + tasksText) +
+          encodeURIComponent("Задача для демо: " + subjectText) +
           "&body=" +
           encodeURIComponent(currentMsg);
       }
@@ -593,7 +600,12 @@
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         const pressed = chip.getAttribute("aria-pressed") === "true";
-        chip.setAttribute("aria-pressed", String(!pressed));
+        if (chip === kitChip) {
+          chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip && !pressed)));
+        } else {
+          if (kitChip) kitChip.setAttribute("aria-pressed", "false");
+          chip.setAttribute("aria-pressed", String(!pressed));
+        }
         updateBrief();
       });
     });
