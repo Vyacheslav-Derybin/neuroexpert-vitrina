@@ -1,0 +1,541 @@
+/* Дерябин · страницы витрины на единой системе: оболочка, колонки, документы, кейсы.
+   Зависимости: deryabin.tokens.css → dy-base.css → dy-components.css → ds-pages-shell.css.
+   Здесь только свёртка готовых компонентов .dy-* и перенос шаблонных классов страниц на токены. */
+
+html:has(.sn-head) { scroll-padding-top: 92px; }
+
+body.ds-page {
+  background: var(--dy-page);
+  color: var(--dy-copy);
+  font-family: var(--dy-font);
+  font-weight: 500;
+  line-height: var(--dy-leading-copy);
+  overflow-x: clip;
+
+  /* Перенос старых шаблонных переменных страниц на токены системы. */
+  --ink: var(--dy-ink);
+  --ink-2: var(--dy-copy);
+  --ink-3: var(--dy-muted);
+  --ink-text: var(--dy-copy);
+  --paper: var(--dy-paper);
+  --paper-2: var(--dy-paper);
+  --paper-3: var(--dy-ceramic);
+  --white: var(--dy-paper);
+  --dark: var(--dy-action);
+  --blue: var(--dy-hero-blue);
+  --blue-deep: var(--dy-link);
+  --green: var(--dy-ok);
+  --line: var(--dy-line);
+  --frame: var(--dy-line);
+  --frame-line: var(--dy-line);
+  --frame-strong: var(--dy-control-line);
+  --frame-soft: var(--dy-ceramic);
+  --frame-glow: transparent;
+  --frame-aura: var(--dy-shadow);
+  --frame-aura-hover: var(--dy-raised);
+  --fd: var(--dy-font);
+  --ff-display: var(--dy-font);
+  --ff-display2: var(--dy-font);
+  --ff-body: var(--dy-font);
+  --fm: var(--dy-code);
+  --pf-prod: var(--dy-ok);
+  --pf-text: var(--dy-copy);
+}
+
+body.ds-page [id] { scroll-margin-top: 92px; }
+
+body.ds-page :is(h1, h2, h3, h4) {
+  color: var(--dy-ink);
+  font-family: var(--dy-font);
+}
+body.ds-page a { color: var(--dy-link); }
+body.ds-page a:hover { color: var(--dy-ink); }
+body.ds-page :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--dy-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Оболочка витрины поверх .sn-head / .sn-crumb / .sn-foot ---------- */
+body.ds-page .sn-head {
+  background: var(--dy-glass);
+  border-bottom-color: var(--dy-line);
+  box-shadow: none;
+}
+body.ds-page .sn-head .sn-box,
+body.ds-page .sn-foot .sn-box { max-width: var(--dy-container); padding-inline: var(--dy-gutter); width: 100%; }
+body.ds-page .sn-head a.sn-mark,
+body.ds-page .sn-foot a.sn-mark {
+  font-family: var(--dy-font);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--dy-ink);
+}
+body.ds-page .sn-head .sn-menu a { font-family: var(--dy-font); font-weight: 600; color: var(--dy-copy); }
+body.ds-page .sn-head .sn-menu a:hover,
+body.ds-page .sn-head .sn-menu a[aria-current] { background: var(--dy-amber-bg); color: var(--dy-amber-ink); }
+body.ds-page .sn-head .sn-menu a[aria-current] { box-shadow: inset 0 -2px var(--dy-amber-art); }
+body.ds-page .sn-head a.sn-audit {
+  background: var(--dy-action);
+  color: var(--dy-on-action);
+  font-family: var(--dy-font);
+  font-weight: 700;
+}
+body.ds-page .sn-head a.sn-audit:hover { background: var(--dy-action-hover); color: var(--dy-on-action); }
+body.ds-page .sn-head button.sn-toggle { border-color: var(--dy-line); background: var(--dy-paper); }
+body.ds-page .sn-crumb { color: var(--dy-muted); font-family: var(--dy-font); }
+body.ds-page .sn-crumb a { color: var(--dy-link); font-weight: 600; }
+body.ds-page .sn-crumb li + li::before { color: var(--dy-muted); }
+body.ds-page .sn-foot { background: var(--dy-paper); border-top-color: var(--dy-line); font-family: var(--dy-font); }
+body.ds-page .sn-foot .sn-links a { color: var(--dy-copy); }
+body.ds-page .sn-foot .sn-links a:hover { color: var(--dy-amber-ink); }
+body.ds-page .sn-return a { color: var(--dy-link); font-weight: 600; text-decoration: none; }
+body.ds-page .sn-return a:hover { color: var(--dy-ink); text-decoration: underline; }
+
+/* ---------- Контейнеры и секции ---------- */
+body.ds-page .fin-wrap,
+body.ds-page .ds-wrap {
+  width: 100%;
+  max-width: var(--dy-container);
+  margin-inline: auto;
+  padding-inline: var(--dy-gutter);
+}
+.ds-hero { padding-block: clamp(1.75rem, 4.5vw, 4rem) clamp(1.5rem, 3.5vw, 3rem); }
+.ds-hero__in { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dy-s4); max-width: 56rem; min-width: 0; }
+.ds-hero__lead { margin: 0; max-width: 64ch; color: var(--dy-copy); font-size: var(--dy-reading); line-height: var(--dy-leading-copy); }
+.ds-hero__money { display: flex; flex-wrap: wrap; gap: var(--dy-s2) var(--dy-s4); font-size: var(--dy-small); color: var(--dy-muted); }
+.ds-hero__money b { color: var(--dy-ink); font-weight: 700; }
+.ds-tags { display: flex; flex-wrap: wrap; gap: var(--dy-s2); padding: 0; margin: 0; list-style: none; }
+.ds-tags li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: .125rem .625rem;
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-ceramic);
+  border: 1px solid var(--dy-line);
+  color: var(--dy-copy);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dy-s3); margin: 0; }
+.ds-section { padding-block: var(--dy-section); border-top: 1px solid var(--dy-line); }
+.ds-section--flush { border-top: 0; padding-top: 0; }
+.ds-section__head { display: flex; flex-direction: column; gap: var(--dy-s3); max-width: 52rem; margin-bottom: var(--dy-s8); min-width: 0; }
+.ds-section__head .dy-eyebrow { margin: 0; }
+.ds-section__lead { margin: 0; max-width: 64ch; color: var(--dy-copy); font-size: var(--dy-reading); line-height: var(--dy-leading-copy); }
+.ds-note { margin: var(--dy-s5) 0 0; max-width: 72ch; color: var(--dy-muted); font-size: var(--dy-small); line-height: 1.55; }
+.ds-copy a { color: var(--dy-link); text-underline-offset: .18em; }
+
+/* ---------- Кнопки: единые размеры и состояния ---------- */
+body.ds-page .ds-btn,
+body.ds-page :is(.fin-contact-btn, .fin-contact-ghost),
+body.ds-page .sn-actions .sn-primary,
+body.ds-page .sn-actions .sn-secondary,
+body.ds-page .sn-lead button.sn-submit,
+body.ds-page .contacts-actions .fin-contact-btn,
+body.ds-page .contacts-actions .fin-contact-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dy-s2);
+  min-height: var(--dy-target);
+  min-width: var(--dy-target);
+  padding: .625rem var(--dy-s5);
+  border: 1px solid transparent;
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-action);
+  color: var(--dy-on-action);
+  font-family: var(--dy-font);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color var(--dy-fast) var(--dy-ease), border-color var(--dy-fast) var(--dy-ease), color var(--dy-fast) var(--dy-ease);
+}
+body.ds-page .ds-btn--secondary,
+body.ds-page .ds-btn--ghost,
+body.ds-page :is(.fin-contact-ghost, .sn-actions .sn-secondary, .contacts-actions .fin-contact-ghost) {
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+  border-color: var(--dy-control-line);
+}
+body.ds-page .ds-btn--ghost { border-color: transparent; background: transparent; }
+body.ds-page .ds-btn--sm { min-height: var(--dy-target); padding: .5rem var(--dy-s4); font-size: var(--dy-small); }
+body.ds-page :is(.ds-btn, .fin-contact-btn, .fin-contact-ghost, .sn-actions .sn-primary, .sn-actions .sn-secondary, .sn-lead button.sn-submit):hover {
+  background: var(--dy-action-hover);
+  color: var(--dy-on-action);
+  border-color: transparent;
+}
+body.ds-page :is(.ds-btn--secondary, .ds-btn--ghost, .fin-contact-ghost, .sn-actions .sn-secondary, .contacts-actions .fin-contact-ghost):hover {
+  background: var(--dy-ceramic);
+  color: var(--dy-ink);
+  border-color: var(--dy-ink);
+}
+body.ds-page .ds-btn--ghost:hover { background: var(--dy-disabled-bg); border-color: transparent; }
+body.ds-page :is(.fin-contact-btn, .fin-contact-ghost, .ds-btn, .sn-primary, .sn-secondary) svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Лента «задача → решение → подтверждение → следующее действие» ---------- */
+.ds-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--dy-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-flow li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dy-s2);
+  min-width: 0;
+  padding: var(--dy-s5);
+  background: var(--dy-paper);
+  border: 1px solid var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-shadow);
+}
+.ds-flow__step {
+  font-size: var(--dy-small);
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--dy-amber-ink);
+}
+.ds-flow__title { font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: var(--dy-ink); }
+.ds-flow p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--dy-copy); }
+
+/* ---------- Карточки, стеки, цены ---------- */
+.ds-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: var(--dy-gap); align-items: stretch; }
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dy-s3);
+  min-width: 0;
+  padding: var(--dy-s5);
+  background: var(--dy-paper);
+  border: 1px solid var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-shadow);
+  color: var(--dy-copy);
+}
+.ds-card__stage {
+  font-size: var(--dy-small);
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--dy-amber-ink);
+}
+.ds-card__title { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.25; color: var(--dy-ink); }
+.ds-card p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--dy-copy); }
+.ds-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--dy-gap); }
+.ds-feature { display: flex; flex-direction: column; gap: var(--dy-s2); min-width: 0; padding: var(--dy-s5); background: var(--dy-paper); border: 1px solid var(--dy-line); border-radius: var(--dy-r-card); box-shadow: var(--dy-shadow); }
+.ds-feature__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--dy-s2); }
+.ds-feature__title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--dy-ink); }
+.ds-feature__tag { font-family: var(--dy-code); font-size: .8125rem; font-weight: 600; color: var(--dy-amber-ink); white-space: nowrap; }
+.ds-feature p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--dy-copy); }
+.ds-check { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.ds-check li { display: flex; align-items: flex-start; gap: .5rem; font-size: .9375rem; line-height: 1.5; color: var(--dy-copy); }
+.ds-check li::before { content: ""; flex: none; width: .5rem; height: .5rem; margin-top: .5rem; border-radius: 50%; background: var(--dy-amber-art); }
+.ds-price { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.ds-price__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--dy-s2) var(--dy-s4); padding-block: var(--dy-s3); border-top: 1px solid var(--dy-line); }
+.ds-price__row:first-child { border-top: 0; padding-top: 0; }
+.ds-price__row span { flex: 1 1 14rem; min-width: 0; font-size: .9375rem; line-height: 1.5; color: var(--dy-copy); }
+.ds-price__row b { flex: none; font-size: 1rem; font-weight: 800; color: var(--dy-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ds-price__note { margin: 0; font-size: var(--dy-small); line-height: 1.55; color: var(--dy-muted); }
+.ds-lead-block { padding: var(--dy-s6); background: var(--dy-paper); border: 1px solid var(--dy-line); border-left: 4px solid var(--dy-amber-art); border-radius: var(--dy-r-card); box-shadow: var(--dy-shadow); }
+
+/* ---------- Документы: читаемая колонка, панель действий ---------- */
+.ds-doc-layout { display: flex; flex-direction: column; gap: var(--dy-s5); padding-block: var(--dy-s4) var(--dy-section); }
+.ds-doc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dy-s3); padding-top: var(--dy-s3); }
+.ds-doc-head { display: flex; flex-direction: column; gap: var(--dy-s3); max-width: 52rem; }
+.ds-doc-head h1 { margin: 0; }
+.ds-doc-head__lead { margin: 0; max-width: 62ch; color: var(--dy-copy); font-size: var(--dy-reading); line-height: var(--dy-leading-copy); }
+body.ds-page .contacts-doc.ds-doc,
+body.ds-page .ds-doc {
+  width: 100%;
+  max-width: 70ch;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--dy-paper);
+  border: 1px solid var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-shadow);
+  font-family: var(--dy-font);
+  font-size: var(--dy-reading);
+  line-height: var(--dy-leading-article);
+  color: var(--dy-copy);
+}
+body.ds-page .contacts-doc.ds-doc > p:first-child,
+body.ds-page .ds-doc > p:first-child { margin-top: 0; }
+body.ds-page .contacts-doc.ds-doc h2,
+body.ds-page .ds-doc h2 {
+  margin: var(--dy-s8) 0 var(--dy-s3);
+  font-size: var(--dy-h3);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -.012em;
+  color: var(--dy-ink);
+  max-width: none;
+}
+body.ds-page .contacts-doc.ds-doc h3,
+body.ds-page .ds-doc h3 {
+  margin: var(--dy-s6) 0 var(--dy-s2);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--dy-ink);
+}
+body.ds-page .contacts-doc.ds-doc p,
+body.ds-page .contacts-doc.ds-doc li,
+body.ds-page .ds-doc p,
+body.ds-page .ds-doc li {
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--dy-copy);
+}
+body.ds-page .contacts-doc.ds-doc p,
+body.ds-page .ds-doc p { margin: 0 0 var(--dy-s3); }
+body.ds-page .contacts-doc.ds-doc ul,
+body.ds-page .contacts-doc.ds-doc ol,
+body.ds-page .ds-doc ul,
+body.ds-page .ds-doc ol { margin: var(--dy-s2) 0 var(--dy-s4); padding-left: 1.35rem; }
+body.ds-page .contacts-doc.ds-doc ul,
+body.ds-page .ds-doc ul { list-style: disc; }
+body.ds-page .contacts-doc.ds-doc ol,
+body.ds-page .ds-doc ol { list-style: decimal; }
+body.ds-page .contacts-doc.ds-doc li::marker,
+body.ds-page .ds-doc li::marker { color: var(--dy-amber-ink); }
+body.ds-page .contacts-doc.ds-doc a,
+body.ds-page .ds-doc a { color: var(--dy-link); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; overflow-wrap: anywhere; }
+body.ds-page .contacts-doc.ds-doc a:hover,
+body.ds-page .ds-doc a:hover { color: var(--dy-ink); }
+body.ds-page .contacts-legal-meta { font-family: var(--dy-font); font-size: var(--dy-small); color: var(--dy-muted); }
+body.ds-page .ds-doc .box {
+  margin-block: var(--dy-s5);
+  padding: var(--dy-s5);
+  background: var(--dy-ceramic);
+  border: 1px solid var(--dy-line);
+  border-left: 4px solid var(--dy-amber-art);
+  border-radius: var(--dy-r-control);
+}
+body.ds-page .ds-doc .box h3 { margin-top: 0; }
+body.ds-page .contacts-doc-meta { font-size: var(--dy-small); line-height: 1.6; background: var(--dy-ceramic); border-color: var(--dy-line); border-radius: var(--dy-r-control); }
+body.ds-page .contacts-doc-sign { border-top-color: var(--dy-line); }
+
+/* ---------- Контакты и договор: поверх .contacts-* ---------- */
+body.ds-contacts .contacts-hero-in { align-items: flex-start; justify-items: start; text-align: left; }
+body.ds-contacts .contacts-title,
+body.ds-page .contacts-title {
+  max-width: 22ch;
+  margin: var(--dy-s4) 0 0;
+  font-family: var(--dy-font);
+  font-size: var(--dy-h1);
+  font-weight: 700;
+  line-height: var(--dy-leading-title);
+  letter-spacing: -.022em;
+  color: var(--dy-ink);
+  text-shadow: none;
+}
+body.ds-page .contacts-title--sub { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem); }
+body.ds-page .contacts-kicker { border-color: var(--dy-line); color: var(--dy-amber-ink); background: var(--dy-amber-bg); box-shadow: none; font-family: var(--dy-font); }
+body.ds-page .contacts-hero-lead { max-width: 62ch; margin: var(--dy-s4) 0 0; color: var(--dy-copy); font-size: var(--dy-reading); line-height: var(--dy-leading-copy); }
+body.ds-page .contacts-hero-note { color: var(--dy-muted); }
+body.ds-page .contacts-card {
+  background: var(--dy-paper);
+  border-color: var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-shadow);
+}
+body.ds-page .contacts-card:hover { border-color: var(--dy-control-line); box-shadow: var(--dy-raised); }
+body.ds-page .contacts-card--main { background: var(--dy-action); border-color: var(--dy-action); color: var(--dy-on-action); }
+body.ds-page .contacts-card--main:hover { background: var(--dy-action-hover); }
+body.ds-page .contacts-card--main .contacts-card-body span { color: rgb(255 255 255 / 82%); }
+body.ds-page .contacts-ic-wrap { border-color: var(--dy-line); background: var(--dy-ceramic); color: var(--dy-amber-ink); border-radius: var(--dy-r-control); }
+body.ds-page .contacts-card--main .contacts-ic-wrap { color: var(--dy-amber-art); border-color: rgb(255 255 255 / 28%); background: transparent; }
+body.ds-page .contacts-card:focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 2px; }
+body.ds-page .contacts-list li::before { border-color: var(--dy-amber-art); box-shadow: none; }
+body.ds-page .contacts-panel { background: var(--dy-paper); border: 1px solid var(--dy-line); border-radius: var(--dy-r-card); box-shadow: var(--dy-shadow); }
+body.ds-page .fin-step { background: var(--dy-paper); border: 1px solid var(--dy-line); border-radius: var(--dy-r-card); box-shadow: var(--dy-shadow); }
+body.ds-page .fin-step-num { color: var(--dy-amber-ink); font-family: var(--dy-font); }
+body.ds-page .fin-legal { color: var(--dy-muted); }
+body.ds-page .contacts-note { color: var(--dy-muted); }
+
+/* Форма и блок заявки на странице контактов: только оформление, разметку и логику не меняем. */
+body.ds-page .contacts-main .sn-lead.contacts-form {
+  background: var(--dy-paper);
+  border: 1px solid var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-raised);
+  font-family: var(--dy-font);
+}
+body.ds-page .contacts-main .sn-lead.contacts-form h2 { font-family: var(--dy-font); font-size: var(--dy-h2); line-height: var(--dy-leading-title); letter-spacing: -.018em; color: var(--dy-ink); }
+body.ds-page .contacts-main .sn-lead.contacts-form label { font-family: var(--dy-font); color: var(--dy-ink); }
+body.ds-page .contacts-main .sn-lead.contacts-form :is(input:not([type=checkbox]), textarea, select) {
+  font-family: var(--dy-font);
+  border-color: var(--dy-control-line);
+  border-radius: var(--dy-r-control);
+  color: var(--dy-ink);
+  background: var(--dy-paper);
+}
+body.ds-page .contacts-main .sn-lead.contacts-form :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--dy-focus);
+  outline-offset: 2px;
+  border-color: var(--dy-focus);
+}
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-err { color: var(--dy-error); }
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-hint { color: var(--dy-muted); }
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-consent a { color: var(--dy-link); }
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-handoff {
+  background: var(--dy-ceramic);
+  border-color: var(--dy-line);
+  border-radius: var(--dy-r-card);
+}
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-draft { font-family: var(--dy-code); color: var(--dy-copy); background: var(--dy-paper); border-color: var(--dy-line); }
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-tg-ghost,
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-copy {
+  border-color: var(--dy-control-line);
+  border-radius: var(--dy-r-pill);
+  color: var(--dy-ink);
+  font-weight: 700;
+}
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-tg-bot {
+  background: var(--dy-action);
+  border-radius: var(--dy-r-pill);
+  color: var(--dy-on-action);
+  font-weight: 700;
+}
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-tg-bot:hover { background: var(--dy-action-hover); color: var(--dy-on-action); }
+
+/* ---------- Портфолио ---------- */
+body.ds-portfolio :is(.pf-title, .pf-case, .pf-hero .fin-reveal) { opacity: 1 !important; translate: none !important; visibility: visible !important; }
+body.ds-portfolio .pf-hero { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+body.ds-portfolio .pf-hero-in { max-width: 62rem; }
+body.ds-portfolio .pf-title { margin: 0; font-family: var(--dy-font); font-size: var(--dy-h1); font-weight: 700; line-height: var(--dy-leading-title); letter-spacing: -.022em; color: var(--dy-ink); text-shadow: none; }
+body.ds-portfolio .pf-lead { max-width: 64ch; margin: var(--dy-s4) 0 0; font-size: var(--dy-reading); line-height: var(--dy-leading-copy); color: var(--dy-copy); text-shadow: none; }
+body.ds-portfolio .pf-sub { margin: var(--dy-s3) 0 0; font-family: var(--dy-font); font-size: var(--dy-small); color: var(--dy-muted); }
+body.ds-portfolio .pf-sub i { color: var(--dy-amber-art); }
+body.ds-portfolio .pf-hero-cta { margin-top: var(--dy-s5); display: flex; flex-wrap: wrap; gap: var(--dy-s3); }
+body.ds-portfolio .pf-stats { display: flex; flex-wrap: wrap; gap: var(--dy-s3); margin-top: var(--dy-s6); }
+body.ds-portfolio .pf-stat { background: var(--dy-paper); border: 1px solid var(--dy-line); border-radius: var(--dy-r-control); box-shadow: var(--dy-shadow); padding: var(--dy-s3) var(--dy-s4); }
+body.ds-portfolio .pf-stat b { font-family: var(--dy-font); color: var(--dy-ink); text-shadow: none; }
+body.ds-portfolio .pf-stat span { color: var(--dy-muted); font-family: var(--dy-font); }
+body.ds-portfolio .fin-sec-head h2 { font-family: var(--dy-font); }
+body.ds-portfolio .fin-sec-num { color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-reg { border-top: 1px solid var(--dy-line); }
+body.ds-portfolio .pf-reg li { border-bottom: 1px solid var(--dy-line); }
+body.ds-portfolio .pf-reg a:hover { background: var(--dy-ceramic); }
+body.ds-portfolio .pf-r-num { font-family: var(--dy-code); color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-r-name { font-family: var(--dy-font); color: var(--dy-ink); }
+body.ds-portfolio .pf-r-kind,
+body.ds-portfolio .pf-r-year { font-family: var(--dy-font); color: var(--dy-muted); }
+body.ds-portfolio .pf-r-state { font-family: var(--dy-font); }
+body.ds-portfolio .pf-tools { align-items: center; }
+body.ds-portfolio .pf-filter { background: var(--dy-paper); border-color: var(--dy-line); border-radius: var(--dy-r-pill); box-shadow: var(--dy-shadow); }
+body.ds-portfolio .pf-filter button { min-height: var(--dy-target); font-family: var(--dy-font); font-weight: 600; color: var(--dy-ink); }
+body.ds-portfolio .pf-filter button:hover { background: var(--dy-ceramic); }
+body.ds-portfolio .pf-filter button[aria-pressed="true"] { background: var(--dy-action); color: var(--dy-on-action); box-shadow: none; }
+body.ds-portfolio .pf-filter button[aria-pressed="true"] span { color: rgb(255 255 255 / 78%); }
+body.ds-portfolio .pf-filter button span { font-family: var(--dy-font); color: var(--dy-muted); }
+body.ds-portfolio .pf-count { font-family: var(--dy-font); color: var(--dy-muted); }
+body.ds-portfolio .pf-grid { gap: var(--dy-gap); }
+body.ds-portfolio .pf-case {
+  background: var(--dy-paper);
+  background-image: none;
+  border: 1px solid var(--dy-line);
+  border-radius: var(--dy-r-card);
+  box-shadow: var(--dy-shadow);
+  scroll-margin-top: 92px;
+  overflow: hidden;
+}
+body.ds-portfolio .pf-case:hover,
+body.ds-portfolio .pf-case:focus-within { border-color: var(--dy-control-line); box-shadow: var(--dy-raised); }
+body.ds-portfolio .pf-case::after { display: none; }
+body.ds-portfolio .pf-num { font-family: var(--dy-code); color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-state { font-family: var(--dy-font); font-weight: 700; }
+body.ds-portfolio .pf-case h3 { font-family: var(--dy-font); color: var(--dy-ink); }
+body.ds-portfolio .pf-meta { font-family: var(--dy-font); color: var(--dy-muted); }
+body.ds-portfolio .pf-shot { background: var(--dy-ceramic); border-color: var(--dy-line); border-radius: var(--dy-r-control); }
+body.ds-portfolio .pf-facts { border-top-color: var(--dy-line); }
+body.ds-portfolio .pf-facts > div { border-bottom-color: var(--dy-line); }
+body.ds-portfolio .pf-facts dt { font-family: var(--dy-font); font-weight: 700; color: var(--dy-amber-ink); letter-spacing: .02em; text-transform: uppercase; font-size: var(--dy-small); }
+body.ds-portfolio .pf-facts dd { color: var(--dy-copy); }
+body.ds-portfolio .pf-stack li { font-family: var(--dy-font); background: var(--dy-ceramic); border-color: var(--dy-line); color: var(--dy-copy); border-radius: var(--dy-r-pill); }
+body.ds-portfolio .pf-foot { border-top-color: var(--dy-line); }
+body.ds-portfolio .pf-next { display: flex; flex-direction: column; gap: .375rem; width: 100%; margin-top: var(--dy-s3); }
+body.ds-portfolio .pf-next__label { font-size: .8125rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-next__links { display: flex; flex-wrap: wrap; gap: var(--dy-s2); }
+body.ds-portfolio .pf-open,
+body.ds-portfolio .pf-service {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dy-s2);
+  min-height: var(--dy-target);
+  padding: .5rem var(--dy-s4);
+  border: 1px solid var(--dy-control-line);
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+  font-family: var(--dy-font);
+  font-size: var(--dy-small);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+body.ds-portfolio .pf-open { background: var(--dy-action); border-color: var(--dy-action); color: var(--dy-on-action); }
+body.ds-portfolio .pf-open:hover { background: var(--dy-action-hover); border-color: var(--dy-action-hover); color: var(--dy-on-action); }
+body.ds-portfolio .pf-service:hover { background: var(--dy-ceramic); border-color: var(--dy-ink); color: var(--dy-ink); }
+body.ds-portfolio .pf-open svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Отзывы: цитата и текст автора различаются подписями. */
+.ds-reviews { padding-block: var(--dy-section); border-top: 1px solid var(--dy-line); }
+.ds-review { gap: var(--dy-s3); }
+.ds-review figure { margin: 0; display: flex; flex-direction: column; gap: var(--dy-s3); }
+.ds-review blockquote { margin: 0; padding-left: var(--dy-s4); border-left: 3px solid var(--dy-amber-art); }
+.ds-review blockquote p { margin: 0; font-size: var(--dy-reading); line-height: 1.6; color: var(--dy-ink); }
+.ds-review figcaption { font-size: var(--dy-small); font-weight: 700; color: var(--dy-muted); }
+.ds-review__label { font-size: .8125rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--dy-amber-ink); }
+.ds-review details { border-top: 1px solid var(--dy-line); padding-top: var(--dy-s3); }
+.ds-review summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dy-target);
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--dy-ink);
+  list-style: none;
+}
+.ds-review summary::-webkit-details-marker { display: none; }
+.ds-review summary::after { content: "+"; margin-left: var(--dy-s2); color: var(--dy-amber-ink); font-weight: 800; }
+.ds-review details[open] summary::after { content: "−"; }
+.ds-review__full { margin: var(--dy-s2) 0 var(--dy-s3); font-size: .9375rem; line-height: 1.6; color: var(--dy-copy); }
+.ds-review__source { display: flex; flex-wrap: wrap; gap: var(--dy-s2) var(--dy-s4); align-items: center; font-size: var(--dy-small); color: var(--dy-muted); }
+
+/* ---------- 404 ---------- */
+.ds-404 { padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 6vw, 4rem); }
+.ds-404__in { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dy-s4); max-width: 52rem; }
+.ds-404__code { margin: 0; font-size: clamp(4.5rem, 16vw, 10rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; color: var(--dy-amber-ink); }
+.ds-404__actions { display: flex; flex-wrap: wrap; gap: var(--dy-s3); margin-top: var(--dy-s2); }
+.ds-404__links { display: flex; flex-wrap: wrap; gap: var(--dy-s2) var(--dy-s5); font-size: var(--dy-small); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1023px) {
+  .ds-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .ds-flow { grid-template-columns: minmax(0, 1fr); }
+  .ds-lead-block { padding: var(--dy-s5); }
+  .ds-price__row b { white-space: normal; }
+}

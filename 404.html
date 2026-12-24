@@ -6,50 +6,60 @@
 <meta name="robots" content="noindex">
 <title>Страница не найдена — Вячеслав Дерябин</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f1e8">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261208">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
-
-<link rel="stylesheet" href="/assets/design/tokens.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/themes.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/base.css?v=20261208">
-<style>
-body{min-height:100dvh;display:flex;flex-direction:column}
-.err{flex:1;display:grid;place-items:center;padding:var(--sp-12) 0}
-.err .wrap{display:grid;gap:var(--sp-4)}
-.err .code{
-  font-family:var(--font-display);font-weight:600;
-  font-size:clamp(88px,22vw,220px);line-height:.82;letter-spacing:-.06em;
-  color:var(--accent-ink);
-}
-.err h1{font-size:clamp(24px,4vw,36px);line-height:1.1;max-width:18ch;margin:0}
-.err p{color:var(--muted);max-width:44ch;margin:0}
-.err .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-4)}
-</style>
-<link rel="stylesheet" href="/assets/design/apple.css?v=20261218">
-<link rel="stylesheet" href="/assets/design/light.css?v=20261219">
-<script src="/assets/design/boot.js"></script>
-<script src="/assets/design/apple.js?v=20261219c" defer></script>
+<meta name="theme-color" content="#f3f5f8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
 </head>
-<body>
-<a class="skip" href="#main">К содержанию</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Вячеслав Дерябин</a>
-<a class="header-cta ml-auto" href="/">На главную</a>
-</div></header>
+<body class="ds-page ds-404page">
 
-<main id="main" class="err"><div class="wrap">
-<p class="eyebrow">Ошибка 404</p>
-<div class="code" aria-hidden="true">404</div>
-<h1>Страница не найдена</h1>
-<p>Возможно, адрес изменился или в ссылке опечатка. Начните с главной — там услуги, демо и портфолио.</p>
-<div class="row"><a class="btn p" href="/">На главную</a><a class="btn" href="/tools/">Инструменты и демо</a></div>
-</div></main>
+<a class="dy-skip" href="#main">Перейти к содержанию</a>
 
-<footer class="site-footer"><div class="wrap">
-<span>Вячеслав Дерябин, Нижний Новгород, 2026</span>
-<span class="footer-links"><a href="/portfolio/">Портфолио</a><a href="/tools/">Инструменты</a><a href="/blog/">Блог</a><a href="/privacy.html">Политика</a><a href="/terms.html">Условия</a></span>
-</div></footer>
+<header class="sn-head">
+ <div class="sn-box">
+ <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+ <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+ <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+ <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+ <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+ <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+ <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+ <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+ </nav>
+ <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span>Страница не найдена</span></li></ol></nav>
+
+<main id="main" class="ds-404">
+  <div class="ds-wrap ds-404__in">
+    <span class="dy-eyebrow">Ошибка 404</span>
+    <p class="ds-404__code" aria-hidden="true">404</p>
+    <h1 class="dy-h1">Страница не найдена</h1>
+    <p class="dy-lead">Возможно, адрес изменился или в ссылке опечатка. Начните с главной — там услуги, демо и портфолио.</p>
+    <div class="ds-404__actions">
+      <a class="dy-btn dy-btn--primary" href="/">На главную</a>
+      <a class="dy-btn dy-btn--secondary" href="/try/">Открыть демо</a>
+      <a class="dy-btn dy-btn--ghost" href="/showcase/">Каталог решений</a>
+    </div>
+    <p class="ds-404__links">
+      <a href="/#prices">Цены и сроки</a>
+      <a href="/portfolio/">Портфолио</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/ai/">Внедрение ИИ</a>
+    </p>
+  </div>
+</main>
+
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
+
+<script src="/assets/design/site-nav.js?v=20261224c" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261224a" defer></script>
 </body>
 </html>
