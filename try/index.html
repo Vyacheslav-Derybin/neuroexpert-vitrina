@@ -31,6 +31,9 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/components.css">
 <style>
@@ -569,6 +572,7 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Демо и прототипы","item":"https://ai-deryabin.ru/showcase/"},{"@type":"ListItem","position":3,"name":"Песочница","item":"https://ai-deryabin.ru/try/"}]}</script>
 
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
+<link rel="stylesheet" href="/assets/design/ds-showcase.css">
 <script defer src="/assets/design/site-nav.js?v=20261224b"></script>
 </head>
 <body>
@@ -606,11 +610,12 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
     <div class="try-hero__copy">
       <p class="try-hero__note">Песочница: 11 продуктов без регистрации</p>
       <h1 class="h-display try-hero__title" id="try-title">Проверьте сами: живые демо и прототипы</h1>
-      <p class="lead try-hero__lead">11 продуктов, которые можно открыть и нажать. Данные демонстрационные, регистрация не нужна.</p>
+      <p class="lead try-hero__lead">11 продуктов, которые можно открыть и нажать. Данные демонстрационные, регистрация не нужна. Это песочница для проверки: выберите направление, откройте продукт и вернитесь — фильтр сохранится.</p>
       <div class="try-hero__actions">
         <a data-event="audit_start" data-label="Аудит ссылки за 60 секунд" class="btn btn--dark btn--lg" href="/app/?start=audit">Аудит ссылки за 60 секунд <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
         <a data-event="cta_click" data-label="Все решения" class="btn btn--glass btn--lg" href="/showcase/">Все решения</a>
       </div>
+      <p class="try-role">Здесь проверяют продукты и сценарии. Задача, действие и итог — на каждой карточке. Каталог решений для выбора пилота — в <a href="/showcase/">витрине решений</a>.</p>
     </div>
 
     <aside class="try-panel glass" aria-label="Состав песочницы">
@@ -635,7 +640,7 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
       <div class="try-catalog__head">
         <div class="try-catalog__intro">
           <h2 class="h-section try-section-title" id="products-title">Продукты песочницы</h2>
-          <p class="muted try-catalog__hint">Выберите направление: карточки отфильтруются, счётчик обновится.</p>
+          <p class="muted try-catalog__hint">Выберите направление: карточки отфильтруются, счётчик обновится. Фильтр сохраняется после возврата из продукта.</p>
         </div>
         <p class="try-count" id="try-count" role="status" aria-live="polite" aria-atomic="true">Показано 11 из 11</p>
       </div>
@@ -660,8 +665,9 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Заявки и продажи</p>
             <h3 class="try-card__title">Пульт заявок</h3>
             <p class="try-card__desc">Очередь заявок из Telegram, сайта, почты и площадок: фильтры по каналу, скоринг, статусы и черновик КП.</p>
+            <p class="try-card__fact"><b>Задача:</b> Не терять обращения из Telegram, сайта, почты и площадок и видеть следующий шаг по каждой заявке.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Выберите канал.</li>
                 <li>Откройте заявку и посмотрите следующий шаг.</li>
@@ -669,6 +675,7 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
                 <li>Соберите черновик коммерческого предложения.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Статус заявки и счётчики меняются, черновик КП сохраняется в карточке.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/01-orders-hub/" aria-label="Открыть продукт «Пульт заявок»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=01-orders-hub#lead">Хочу такой же пилот</a>
@@ -686,8 +693,9 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Заявки и продажи</p>
             <h3 class="try-card__title">Инженерная витрина B2B</h3>
             <p class="try-card__desc">Витрина направлений, кейсы и конструктор пилота: выберите нишу, добавьте модули и сравните срок и стоимость.</p>
+            <p class="try-card__fact"><b>Задача:</b> Подобрать модули пилота и понять стоимость и срок до старта.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Выберите нишу.</li>
                 <li>Добавьте модуль и сравните срок и стоимость.</li>
@@ -695,6 +703,7 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
                 <li>Кейсы доступны через «Команды» → «Показать кейсы».</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Цена, срок и текст брифа пересчитываются сразу; бриф можно скопировать или отправить.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/02-engineering-vitrine/" aria-label="Открыть продукт «Инженерная витрина B2B»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=02-engineering-vitrine#lead">Хочу такой же пилот</a>
@@ -712,14 +721,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Документы и стройка</p>
             <h3 class="try-card__title">ПТО-Контроль КС-2/КС-3</h3>
             <p class="try-card__desc">Сверка сметы и актов КС-2/КС-3: расхождения подсвечиваются, пересчёт правок, справка КС-3 и протокол А4.</p>
+            <p class="try-card__fact"><b>Задача:</b> Найти расхождения акта КС-2 со сметой и исправить объёмы или цены.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Откройте строку с расхождением в акте.</li>
                 <li>Поправьте объём и посмотрите пересчёт.</li>
                 <li>Сформируйте справку КС-3 и протокол А4.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Расхождения подсвечены, суммы пересчитаны, справка КС-3 и протокол А4 готовы.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/03-stroyka-ks-panel/" aria-label="Открыть продукт «ПТО-Контроль КС-2/КС-3»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=03-stroyka-ks-panel#lead">Хочу такой же пилот</a>
@@ -737,14 +748,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Онлайн-запись</p>
             <h3 class="try-card__title">Онлайн-запись и ИИ-секретарь</h3>
             <p class="try-card__desc">Сетка слотов специалистов, чат ИИ-секретаря с бронью окна, пересчёт загрузки, выручки и напоминаний.</p>
+            <p class="try-card__fact"><b>Задача:</b> Записать клиента без ручной переписки и не допустить записи в занятое время.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Выберите специалиста и свободный слот.</li>
                 <li>Забронируйте окно через чат с ИИ-секретарём.</li>
                 <li>Проверьте пересчёт загрузки и выручки.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Запись появляется в журнале, занятый слот закрыт, прошедшее время недоступно.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/04-service-booking-ai/" aria-label="Открыть продукт «Онлайн-запись и ИИ-секретарь»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=04-service-booking-ai#lead">Хочу такой же пилот</a>
@@ -762,14 +775,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Данные и ИИ</p>
             <h3 class="try-card__title">Пульт директора: KPI</h3>
             <p class="try-card__desc">Выручка и чистая маржа, живой график, юнит-экономика каналов, статус API-коннекторов и утренний ИИ-брифинг.</p>
+            <p class="try-card__fact"><b>Задача:</b> Сравнить выручку, маржу и окупаемость каналов за нужный период.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Переключите период и сравните выручку и маржу.</li>
                 <li>Нажмите на график и откройте каналы.</li>
                 <li>Прочитайте утренний ИИ-брифинг и статус коннекторов.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> KPI, график, юнит-экономика и сводка пересчитываются при смене периода и выборе столбца.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/05-executive-kpi-dashboard/" aria-label="Открыть продукт «Пульт директора: KPI»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=05-executive-kpi-dashboard#lead">Хочу такой же пилот</a>
@@ -787,14 +802,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             <p class="try-card__kind">Документы и стройка</p>
             <h3 class="try-card__title">Панель снабженца</h3>
             <p class="try-card__desc">Заявки из 1С, КП поставщиков, сверка комплектации, итог с дозакупкой и черновик выбора для Google Sheets.</p>
+            <p class="try-card__fact"><b>Задача:</b> Сравнить КП поставщиков и увидеть итоговую цену с дозакупкой.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Откройте заявку из 1С и список КП.</li>
                 <li>Сравните комплектацию и найдите отличия позиций.</li>
                 <li>Посмотрите итог с дозакупкой и черновик выбора.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Фильтр по отличиям работает, итог и черновик выбора обновляются, сводка готова к выгрузке.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/showcase/06-procurement-panel/" aria-label="Открыть продукт «Панель снабженца»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=06-procurement-panel#lead">Хочу такой же пилот</a>
@@ -824,14 +841,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             </div>
             <h3 class="try-card__title">КС-2 / КС-3</h3>
             <p class="try-card__desc">Смета файлом или фото акта: проверка, готовый комплект КС-2, КС-3, письма и реестра, всё локально.</p>
+            <p class="try-card__fact"><b>Задача:</b> Подготовить комплект КС-2, КС-3, письма и реестра из сметы или акта.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Откройте страницу приложения и состав комплекта.</li>
                 <li>Попробуйте веб-демо на своей смете.</li>
                 <li>Проверьте тарифы и установку для Windows.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Комплект документов формируется локально; на странице доступны веб-демо и тарифы.</p>
             <div class="try-card__actions">
               <a data-event="cta_click" data-label="Открыть" class="btn btn--dark btn--sm" href="/tools/ks23/" aria-label="Открыть продукт «КС-2 / КС-3»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=ks23#lead">Хочу такой же пилот</a>
@@ -862,14 +881,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             </div>
             <h3 class="try-card__title">Парсеры данных</h3>
             <p class="try-card__desc">5 ниш на тестовых данных: маркетплейсы, тендеры, прайсы, контакты и отзывы с поиском, фильтрами и выгрузкой CSV.</p>
+            <p class="try-card__fact"><b>Задача:</b> Собрать данные из открытых источников в таблицу.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Выберите нишу и введите запрос в поиске.</li>
                 <li>Отфильтруйте и отсортируйте таблицу.</li>
                 <li>Скачайте выборку в CSV.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Поиск и фильтры применяются, выборка выгружается в CSV.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/tools/parser/" aria-label="Открыть продукт «Парсеры данных»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=parser#lead">Хочу такой же пилот</a>
@@ -900,14 +921,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             </div>
             <h3 class="try-card__title">Смета в Excel</h3>
             <p class="try-card__desc">Документ разобран по колонкам: правьте объёмы, строки и итог пересчитываются на ходу, спорные позиции помечаются.</p>
+            <p class="try-card__fact"><b>Задача:</b> Перенести смету в таблицу и проверить суммы.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Раскройте таблицу и измените объём в строке.</li>
                 <li>Проверьте пересчёт суммы и итога.</li>
                 <li>Скачайте проверенную таблицу в CSV.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Изменённый объём пересчитывает строку и итог, таблица выгружается в CSV.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/tools/smeta/" aria-label="Открыть продукт «Смета в Excel»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=smeta#lead">Хочу такой же пилот</a>
@@ -944,14 +967,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             </div>
             <h3 class="try-card__title">Онлайн-запись: 5 ниш</h3>
             <p class="try-card__desc">Живой виджет записи для барбершопа, автосервиса, фотостудии, стоматологии и учебного центра: услуга, время, подтверждение.</p>
+            <p class="try-card__fact"><b>Задача:</b> Показать клиенту онлайн-запись для одной из пяти ниш.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Выберите нишу и услугу в виджете.</li>
                 <li>Выберите свободное время и запишитесь.</li>
                 <li>Получите код брони и уведомление в Telegram.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> После подтверждения клиент получает код брони и уведомление.</p>
             <div class="try-card__actions">
               <a data-event="demo_open" data-label="Открыть" class="btn btn--dark btn--sm" href="/demo/ny-record/" aria-label="Открыть продукт «Онлайн-запись: 5 ниш»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=ny-record#lead">Хочу такой же пилот</a>
@@ -987,14 +1012,16 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
             </div>
             <h3 class="try-card__title">Аудит ссылки за 60 секунд</h3>
             <p class="try-card__desc">Ссылка на сайт, Telegram-канал или бота: оценка, главные дыры и план из 3 шагов. Демо бесплатно.</p>
+            <p class="try-card__fact"><b>Задача:</b> Быстро оценить сайт, Telegram-канал или бота.</p>
             <div class="try-card__steps">
-              <p class="try-card__steps-head">Что нажать и посмотреть</p>
+              <p class="try-card__steps-head">Действие: что нажать</p>
               <ul class="try-card__list">
                 <li>Вставьте ссылку на сайт, канал или бота.</li>
                 <li>Посмотрите оценку и главные дыры.</li>
                 <li>Заберите план из 3 шагов.</li>
               </ul>
             </div>
+            <p class="try-card__fact try-card__fact--out"><b>Наблюдаемый итог:</b> Показываются оценка, главные дыры и план из 3 шагов.</p>
             <div class="try-card__actions">
               <a data-event="audit_start" data-label="Открыть" class="btn btn--dark btn--sm" href="/app/?start=audit" aria-label="Открыть продукт «Аудит ссылки за 60 секунд»">Открыть <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <a data-event="cta_click" data-label="Хочу такой же пилот" class="btn btn--ghost btn--sm" href="/contacts/?task=audit#lead">Хочу такой же пилот</a>
@@ -1060,7 +1087,11 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
   const count = document.getElementById("try-count");
   if (!chips.length || !cards.length || !grid || !count) return;
 
-  const applyFilter = (value) => {
+  const STORAGE_KEY = "ds-try-filter";
+  const allowed = new Set(chips.map((chip) => chip.dataset.filter));
+
+  const applyFilter = (value, persist) => {
+    if (!allowed.has(value)) value = "all";
     let shown = 0;
     cards.forEach((card) => {
       const match = value === "all" || card.dataset.category === value;
@@ -1071,10 +1102,24 @@ button:disabled, [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
       chip.setAttribute("aria-pressed", String(chip.dataset.filter === value));
     });
     count.textContent = "Показано " + shown + " из " + cards.length;
+    if (persist) {
+      try { sessionStorage.setItem(STORAGE_KEY, value); } catch (e) {}
+      const url = new URL(window.location.href);
+      if (value === "all") url.searchParams.delete("filter");
+      else url.searchParams.set("filter", value);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
   };
 
+  const fromUrl = new URLSearchParams(window.location.search).get("filter");
+  let saved = fromUrl;
+  if (!saved) {
+    try { saved = sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
+  }
+  applyFilter(allowed.has(saved) ? saved : "all", allowed.has(saved));
+
   chips.forEach((chip, index) => {
-    chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+    chip.addEventListener("click", () => applyFilter(chip.dataset.filter, true));
     chip.addEventListener("keydown", (event) => {
       let target = -1;
       const last = chips.length - 1;
