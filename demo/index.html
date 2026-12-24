@@ -5,41 +5,110 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Демо: Вячеслав Дерябин</title>
-<meta name="description" content="Открытые демонстрации на тестовых данных: запись без звонков, сверка смет и КС-2. Можно кликать всё.">
+<meta name="description" content="Открытые демонстрации на тестовых данных: онлайн-запись и комплект КС-2 / КС-3. Можно кликать всё.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f1e8">
-<link rel="stylesheet" href="/assets/design/tokens.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/base.css?v=20261208">
-<link rel="stylesheet" href="/assets/design/light.css?v=20261219">
-<script src="/assets/design/boot.js"></script>
-<style>
-/* Hallmark / checked: 2026-12-11 / genre: technical / surface: light */
-html, body { overflow-x: clip; }
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-a:active { filter: brightness(0.92); }
-@media (prefers-reduced-motion: reduce) { .demos li a::after { transition: none; } }
-.demos{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) var(--gutter)}
-.demos h1{font-family:var(--font-display);font-size:var(--text-3xl);letter-spacing:var(--tracking-tight);text-wrap:balance;margin:0 0 var(--sp-3)}
-.demos>p{color:var(--muted);max-width:56ch;margin:0 0 var(--sp-8)}
-.demos ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
-.demos li{border-bottom:1px solid var(--line);padding:var(--sp-5) 0}
-.demos li a{display:inline-flex;align-items:baseline;gap:var(--sp-3);font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;letter-spacing:-.02em;min-height:44px}
-.demos li a::after{content:"→";font-family:var(--font-mono);color:var(--accent-ink);transition:transform var(--dur-1) var(--ease)}
-.demos li a:hover::after{transform:translateX(3px)}
-.demos li p{margin:var(--sp-1) 0 0;color:var(--muted);font-size:var(--text-base);line-height:1.6;max-width:60ch}
-.demos .note{margin-top:var(--sp-8);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);background:var(--paper-3);font-size:var(--text-md);line-height:1.6;color:var(--muted)}
-.demos .back{margin-top:var(--sp-8);font-family:var(--font-mono);font-size:var(--text-sm)}
-</style>
+<meta name="theme-color" content="#f3f5f8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="/assets/design/dy-base.css">
+<link rel="stylesheet" href="/assets/design/dy-components.css">
+<link rel="stylesheet" href="/assets/design/ds-tools.css?v=20261225a">
+<script src="/assets/design/ds-tools.js?v=20261225a"></script>
+<script defer src="/assets/design/dy-behavior.js"></script>
 </head>
-<body>
-<main class="demos">
-<h1>Демо</h1>
-<p>Открытые демонстрации на тестовых данных. Можно кликать всё: запись, слоты, подтверждения. Настоящие клиенты и их данные не используются.</p>
-<ul>
-<li><a href="/demo/ny-record/">Праздничная запись</a><p>Запись на праздник и подарочный сертификат без звонков.</p></li>
-<li><a href="/demo/sverka/">Сверка сметы и КС-2</a><p>Инструмент для строительных документов: позиции, объёмы, расхождения.</p></li>
-</ul>
-<p class="back"><a href="/">← На главную</a></p>
+<body class="ds-shell ds-page">
+<a class="dy-skip" href="#main">К содержанию</a>
+<svg class="dy-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="dy-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<div class="ds-shell ds-shell-top" id="ds-top">
+<header class="dy-header ds-header">
+  <div class="dy-container dy-header__inner">
+    <a class="dy-brand" href="/" aria-label="Дерябин, на главную"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+    <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="ds-main-nav" aria-expanded="false" aria-label="Открыть меню" data-dy-nav-toggle>
+      <svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg>
+    </button>
+    <nav class="dy-nav" id="ds-main-nav" aria-label="Разделы сайта">
+      <a class="dy-nav__link" href="/showcase/">Решения</a>
+      <a class="dy-nav__link" href="/try/" aria-current="page">Демо</a>
+      <a class="dy-nav__link" href="/portfolio/">Кейсы</a>
+      <a class="dy-nav__link" href="/tools/">Инструменты</a>
+      <a class="dy-nav__link" href="/blog/">Блог</a>
+      <a class="dy-nav__link" href="/contacts/">Контакты</a>
+      <a class="dy-btn dy-nav__action" href="/contacts/?task=ny-record#lead">Хочу такой же пилот</a>
+    </nav>
+  </div>
+</header>
+<nav class="dy-container dy-breadcrumbs ds-crumbs" aria-label="Хлебные крошки">
+  <ol><li><a href="/">Главная</a></li><li aria-current="page"><span>Демо</span></li></ol>
+</nav>
+<div class="dy-container ds-back" aria-label="Навигация назад">
+  <a class="dy-link" href="/try/">← Все демо</a>
+  <a class="dy-link" href="/tools/">Инструменты</a>
+  <a class="dy-link" href="/">На главную</a>
+</div>
+</div>
+
+<main id="main" class="ds-demo-index">
+  <div class="dy-container">
+    <p class="dy-eyebrow">Демо · тестовые данные</p>
+    <h1 class="ds-hero__title">Демо-примеры</h1>
+    <p class="ds-hero__lead">Открытые демонстрации на тестовых данных. Можно кликать всё: запись, слоты, подтверждения, сметы и комплект документов. Настоящие клиенты и их данные не используются.</p>
+    <ul class="ds-demo-list">
+      <li>
+        <h2><a class="dy-link" href="/demo/ny-record/">Онлайн-запись для 5 ниш</a></h2>
+        <p>Услуга, исполнитель, дата и время, подтверждение с кодом брони. Занятые окна недоступны, часовой пояс указан явно.</p>
+      </li>
+      <li>
+        <h2><a class="dy-link" href="/demo/ks/demo/">Комплект КС-2 / КС-3</a></h2>
+        <p>Проверка сметы и сборка КС-2, КС-3, письма и реестра. Файлы обрабатываются в браузере.</p>
+      </li>
+      <li>
+        <h2><a class="dy-link" href="/try/">Все демо и прототипы</a></h2>
+        <p>Полный каталог демо витрины: заявки, КС, запись, аналитика, снабжение и конструктор пилота.</p>
+      </li>
+    </ul>
+  </div>
 </main>
+
+<div class="ds-shell ds-shell-footer">
+<footer class="dy-footer ds-footer">
+  <div class="dy-container">
+    <div class="dy-footer__grid">
+      <div>
+        <p class="dy-footer__title">Разделы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/">Главная</a></li>
+          <li><a class="dy-footer__link" href="/showcase/">Решения</a></li>
+          <li><a class="dy-footer__link" href="/try/">Демо и прототипы</a></li>
+          <li><a class="dy-footer__link" href="/tools/">Инструменты</a></li>
+          <li><a class="dy-footer__link" href="/blog/">Блог</a></li>
+          <li><a class="dy-footer__link" href="/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Инструменты</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/tools/parser/">Парсеры данных</a></li>
+          <li><a class="dy-footer__link" href="/tools/ks23/">КС-2 / КС-3</a></li>
+          <li><a class="dy-footer__link" href="/tools/smeta/">Смета в Excel</a></li>
+          <li><a class="dy-footer__link" href="/demo/ny-record/">Онлайн-запись</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="dy-footer__title">Документы</p>
+        <ul class="dy-footer__list">
+          <li><a class="dy-footer__link" href="/privacy.html">Политика обработки данных</a></li>
+          <li><a class="dy-footer__link" href="/terms.html">Условия</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dy-footer__bottom">
+      <span>Вячеслав Дерябин · Нижний Новгород · 2026</span>
+      <span>Демо на тестовых данных · файлы обрабатываются в браузере</span>
+    </div>
+  </div>
+</footer>
+</div>
 </body>
 </html>
