@@ -132,7 +132,7 @@
       const STEP_DEG = 360 / n;
       // Непрерывный ход: 8 карточек за 56 секунд. Скорость в градусах/мс.
       const speed = STEP_DEG / 7000;
-      const links = slides.map(slide => slide.querySelector('a'));
+      const links = slides.map(slide => Array.from(slide.querySelectorAll('a[href]')));
       const loadSlideImages = (slide) => {
         if (!slide) return;
         slide.querySelectorAll("img[data-src], img[data-srcset]").forEach((img) => {
@@ -177,9 +177,27 @@
       let prefersReduce = false;
       try { prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (_) {}
 
-      const startIdx = Math.min(n - 1, Math.max(0, parseInt(carousel.dataset.start || "0", 10) || 0));
+      const savedState = (() => { try { return JSON.parse(sessionStorage.getItem("sv_carousel_v1") || "null") || {}; } catch (_) { return {}; } })();
+      let startIdx = parseInt(carousel.dataset.start || "0", 10) || 0;
+      if (Number.isInteger(savedState.index)) startIdx = savedState.index;
+      startIdx = Math.min(n - 1, Math.max(0, startIdx));
       index = startIdx;
       let spin = -startIdx * STEP_DEG;
+      let stateReady = false;
+      function persistState() {
+        if (!stateReady) return;
+        try {
+          const pauseEl = carousel.querySelector("[data-pause]");
+          const sectorEl = carousel.querySelector("[data-sector]");
+          const nicheEl = carousel.querySelector("[data-niche-input]");
+          sessionStorage.setItem("sv_carousel_v1", JSON.stringify({
+            index,
+            paused: !!(pauseEl && pauseEl.getAttribute("aria-pressed") === "true"),
+            sector: sectorEl ? sectorEl.value : "general",
+            niche: nicheEl && nicheApplied ? nicheEl.value.trim().slice(0, 80) : ""
+          }));
+        } catch (_) {}
+      }
       let spinRAF = null;
       let animRAF = null;
       let lastFrame = null;
@@ -242,7 +260,7 @@
           const dist = angularStepsFromFront(i, deg);
           const hidden = dist >= 2;
           if (front !== activeIdx) {
-            if (links[i]) links[i].tabIndex = i === activeIdx ? 0 : -1;
+            links[i].forEach((a) => { a.tabIndex = i === activeIdx ? 0 : -1; });
             slide.classList.toggle('is-active', i === activeIdx);
           }
           if (concealed[i] !== hidden) {
@@ -274,6 +292,7 @@
         if (activeIdx !== index) {
           index = activeIdx;
           syncIndicators();
+          persistState();
         }
       };
 
@@ -372,17 +391,9 @@
         animateToSpin(target);
       };
 
-      // Курсор над сценой не останавливает кольцо. Навигация Tab остаётся неподвижной.
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Tab' || carousel.contains(e.target)) keyboard = true;
-        if (keyboard && carousel.contains(e.target)) hold('focus', true);
-      }, true);
-      carousel.addEventListener('pointerdown', () => {
-        keyboard = false;
-        hold('focus', false);
-      }, true);
-      carousel.addEventListener('focusin', () => hold('focus', keyboard));
-      carousel.addEventListener("focusout", (e) => { if (!carousel.contains(e.relatedTarget)) hold("focus", false); });
+      const inViewport = (el) => !!(el && el.closest && el.closest(".fin-viewport"));
+      carousel.addEventListener("focusin", (e) => hold("focus", inViewport(e.target)));
+      carousel.addEventListener("focusout", (e) => { if (!inViewport(e.relatedTarget)) hold("focus", false); });
       document.addEventListener("visibilitychange", () => hold("hidden", document.hidden));
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((en) => hold("offscreen", !en[0].isIntersecting), { threshold: 0 }).observe(viewport);
@@ -390,14 +401,103 @@
       const pauseBtn = carousel.querySelector("[data-pause]");
       if (pauseBtn) {
         if (prefersReduce) pauseBtn.hidden = true;
+        if (savedState.paused) {
+          pauseBtn.setAttribute("aria-pressed", "true");
+          pauseBtn.setAttribute("aria-label", "Включить вращение");
+          hold('user', true);
+        }
         pauseBtn.addEventListener("click", () => {
           const on = !holds.has("user");
           pauseBtn.setAttribute("aria-pressed", String(on));
           pauseBtn.setAttribute("aria-label", on ? "Включить вращение" : "Остановить вращение");
           if (!on) hold('focus', false);
           hold('user', on);
+          persistState();
         });
       }
+
+      const sectorSelect = carousel.querySelector("[data-sector]");
+      const nicheWrap = carousel.querySelector("[data-niche-wrap]");
+      const nicheInput = carousel.querySelector("[data-niche-input]");
+      const nicheApply = carousel.querySelector("[data-niche-apply]");
+      const nicheNote = carousel.querySelector("[data-niche-note]");
+      const serviceSlides = new Map(slides.map((slide) => [slide.dataset.service, slide]));
+      let cardsData = null;
+      let readTimer = 0;
+      let nicheApplied = !!(savedState.niche && savedState.sector === "other");
+      const pauseForRead = () => {
+        hold("read", true);
+        clearTimeout(readTimer);
+        readTimer = setTimeout(() => hold("read", false), 9000);
+      };
+      const applySector = (code) => {
+        if (!cardsData || !cardsData.cards) return;
+        const sec = cardsData.sectors && Object.prototype.hasOwnProperty.call(cardsData.sectors, code) ? code : "general";
+        if (sectorSelect) sectorSelect.value = sec;
+        cardsData.cards.forEach((card) => {
+          const slide = serviceSlides.get(card.id);
+          if (!slide || !card.variants) return;
+          const variant = card.variants[sec] || card.variants.general;
+          if (!variant) return;
+          const ex = slide.querySelector("[data-example]");
+          if (ex) ex.textContent = variant.text;
+          const secLink = slide.querySelector("[data-secondary]");
+          if (secLink) {
+            secLink.textContent = variant.linkLabel;
+            secLink.setAttribute("href", variant.href);
+          }
+          const main = slide.querySelector("[data-primary]");
+          if (main) main.setAttribute("href", "/contacts/?service=" + encodeURIComponent(card.id) + "&sector=" + encodeURIComponent(sec) + "#lead");
+        });
+        const niche = nicheInput ? nicheInput.value.trim().slice(0, 80) : "";
+        if (nicheWrap) nicheWrap.hidden = sec !== "other";
+        if (nicheApply) nicheApply.hidden = sec !== "other";
+        if (nicheNote) {
+          nicheNote.hidden = !(sec === "other" && niche);
+          nicheNote.textContent = sec === "other" && niche ? "· " + niche : "";
+        }
+        persistState();
+      };
+      if (sectorSelect) {
+        if (savedState.sector && Object.prototype.hasOwnProperty.call({ general: 1, services: 1, retail: 1, construction: 1, production: 1, logistics: 1, other: 1 }, savedState.sector)) sectorSelect.value = savedState.sector;
+        if (savedState.niche && nicheInput) nicheInput.value = String(savedState.niche).slice(0, 80);
+        sectorSelect.addEventListener("pointerdown", () => hold("pick", true));
+        sectorSelect.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") hold("pick", true); });
+        sectorSelect.addEventListener("blur", () => hold("pick", false));
+        sectorSelect.addEventListener("change", () => {
+          hold("pick", false);
+          nicheApplied = false;
+          if (sectorSelect.value !== "other" && nicheInput) nicheInput.value = "";
+          pauseForRead();
+          applySector(sectorSelect.value);
+          if (sectorSelect.value === "other" && nicheInput) {
+            nicheInput.focus({ preventScroll: true });
+          }
+        });
+        if (nicheInput) {
+          nicheInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); if (nicheApply) nicheApply.click(); }
+          });
+        }
+        if (nicheApply) {
+          nicheApply.addEventListener("click", () => {
+            nicheApplied = true;
+            pauseForRead();
+            applySector("other");
+          });
+        }
+        fetch("/assets/design/cards.ru.json")
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!data || !data.cards) return;
+            cardsData = data;
+            applySector(sectorSelect.value);
+          })
+          .catch(() => {});
+      }
+      stateReady = true;
+      addEventListener("pagehide", persistState);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) persistState(); });
 
       if (prev) prev.addEventListener("click", () => go(-1));
       if (next) next.addEventListener("click", () => go(1));
@@ -447,10 +547,9 @@
           const t = document.elementFromPoint(e.clientX, e.clientY);
           const slideEl = t && t.closest ? t.closest(".fin-slide") : null;
           const a = t && t.closest ? t.closest("a[href]") : null;
-          const goBtn = t && t.closest ? t.closest(".fin-go") : null;
           if (slideEl) {
             const clickedIdx = slides.indexOf(slideEl);
-            if (clickedIdx !== -1 && clickedIdx !== index && !goBtn) {
+            if (clickedIdx !== -1 && clickedIdx !== index) {
               e.preventDefault();
               e.stopPropagation();
               go(0, clickedIdx);
@@ -557,7 +656,7 @@
           if (first) {
             first = false;
             applyTrack(spin);
-            hydrateNeighborhood(index, true);
+            hydrateNeighborhood(index, false);
             viewport.classList.add("is-in");
             spinStart();
           }
@@ -759,4 +858,21 @@
     }, { threshold: 0.12, rootMargin: "600px 0px 600px 0px" });
     revealEls.forEach((el) => io.observe(el));
   }
+  /* ── Якорь условий обслуживания: открыть details и доскроллить ── */
+  const openSupportTerms = () => {
+    const hash = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (hash !== "support-terms") return;
+    const anchor = document.getElementById("support-terms");
+    if (!anchor) return;
+    const details = anchor.closest("details");
+    if (details) details.open = true;
+    requestAnimationFrame(() => anchor.scrollIntoView({ block: "start" }));
+  };
+  window.addEventListener("hashchange", openSupportTerms);
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest && e.target.closest('a[href$="#support-terms"]');
+    if (link) setTimeout(openSupportTerms, 0);
+  });
+  openSupportTerms();
+
 })();

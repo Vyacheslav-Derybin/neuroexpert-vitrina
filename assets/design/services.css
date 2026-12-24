@@ -1,0 +1,264 @@
+/* Услуги в карусели главной: молочное стекло, оранжевый номер, предмет справа. */
+.sv-carousel {
+  --sv-ink: #1c2025;
+  --sv-ink-2: #3a4350;
+  --sv-orange: #f36a0a;
+  --sv-orange-2: #ffb14b;
+}
+.sv-carousel .sv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(14px, 4.4cqi, 24px);
+  gap: clamp(6px, 1.8cqi, 12px);
+  overflow: hidden;
+  border-radius: clamp(20px, 5.4cqi, 28px);
+  border: 1.2px solid rgba(255, 255, 255, .96);
+  background: linear-gradient(152deg, rgba(255, 255, 255, .94) 0%, rgba(245, 247, 250, .84) 46%, rgba(230, 235, 241, .9) 100%);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1.5px 0 0 rgba(255, 255, 255, .7),
+    inset 0 -2.5px 0 rgba(188, 196, 207, .55),
+    0 22px 38px -22px rgba(28, 38, 52, .32),
+    0 2px 0 rgba(255, 255, 255, .6);
+  color: var(--sv-ink);
+  transform: none;
+}
+.sv-carousel .sv-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}
+.sv-carousel .sv-card::after { display: none; }
+.sv-carousel .fin-slide.is-active .sv-card,
+.sv-carousel .sv-card:hover {
+  border-color: #fff;
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1.5px 0 0 rgba(255, 255, 255, .7),
+    inset 0 -2.5px 0 rgba(188, 196, 207, .6),
+    0 28px 44px -22px rgba(28, 38, 52, .38),
+    0 0 0 1px rgba(243, 106, 10, .12);
+}
+.sv-carousel .sv-arc {
+  position: absolute;
+  top: -12%;
+  right: -10%;
+  width: 66%;
+  height: auto;
+  fill: none;
+  stroke: #f58a35;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 0;
+}
+.sv-carousel .sv-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  align-items: center;
+  gap: 4px 6px;
+  flex: none;
+}
+.sv-carousel .sv-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sv-carousel .sv-num {
+  font-family: var(--fd, "Unbounded", "Arial Black", sans-serif);
+  font-size: clamp(26px, 7.6cqi, 38px);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.04em;
+  color: transparent;
+  background: linear-gradient(180deg, #ffb14b 0%, #f36a0a 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .95)) drop-shadow(0 2.5px 1.5px rgba(196, 84, 0, .24));
+}
+.sv-carousel .sv-title {
+  margin: 0;
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: clamp(17px, 4.1cqi, 20px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.015em;
+  color: var(--sv-ink);
+  overflow-wrap: anywhere;
+}
+.sv-carousel .sv-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(40, 52, 68, .14));
+}
+.sv-carousel .sv-example {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  min-height: 2.76em;
+  flex: none;
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: clamp(14px, 3.7cqi, 16px);
+  line-height: 1.38;
+  color: var(--sv-ink-2);
+  overflow: visible;
+}
+.sv-carousel .sv-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.sv-carousel .sv-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #15181d;
+  color: #fff;
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.sv-carousel .sv-cta:hover { background: #f36a0a; }
+.sv-carousel .sv-cta:active { transform: translateY(1px); }
+.sv-carousel .sv-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
+  color: var(--sv-ink);
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(28, 32, 37, .32);
+}
+.sv-carousel .sv-link:hover { color: #f36a0a; border-bottom-color: #f36a0a; }
+.sv-carousel .sv-cta:focus-visible,
+.sv-carousel .sv-link:focus-visible {
+  outline: 2px solid #f36a0a;
+  outline-offset: 3px;
+}
+
+/* Строка выбора сферы под стрелками */
+.sv-carousel .sv-sector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin-top: var(--sp-2);
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: 14px;
+  color: var(--sv-ink);
+}
+.sv-carousel .sv-sector-label { font-weight: 600; }
+.sv-carousel .sv-sector-dot { color: #9aa1ac; }
+.sv-carousel .sv-sector-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 40px;
+  padding: 0 34px 0 14px;
+  border: 1px solid rgba(28, 32, 37, .2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231c2025' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center / 11px 7px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+.sv-carousel .sv-sector-select:focus-visible { outline: 2px solid #f36a0a; outline-offset: 2px; }
+.sv-carousel .sv-niche { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.sv-carousel .sv-niche[hidden] { display: none; }
+.sv-carousel .sv-niche-input {
+  width: 13.5rem;
+  max-width: 60vw;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(28, 32, 37, .22);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  color: var(--sv-ink);
+}
+.sv-carousel .sv-niche-input:focus-visible { outline: 2px solid #f36a0a; outline-offset: 2px; }
+.sv-carousel .sv-niche-apply {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #15181d;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sv-carousel .sv-niche-apply[hidden] { display: none; }
+.sv-carousel .sv-niche-apply:hover { background: #f36a0a; }
+.sv-carousel .sv-niche-note { font-weight: 600; }
+.sv-carousel .sv-niche-note[hidden] { display: none; }
+.sv-carousel .sv-agent {
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--sv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sv-carousel .sv-agent:hover { color: #f36a0a; }
+.sv-carousel .sv-sector-hint {
+  margin: 2px 0 0;
+  text-align: center;
+  font-family: var(--fb, "Onest", "Segoe UI", sans-serif);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5b6470;
+}
+
+@container (width < 33rem) {
+  .sv-carousel .is-in .fin-slide:not(.is-active) .sv-card > :not(.sv-arc) { opacity: .18; }
+}
+@media (max-width: 42em) {
+  .sv-carousel .sv-card { padding: 12px 13px 12px; gap: 6px; border-radius: 22px; }
+  .sv-carousel .sv-top { grid-template-columns: minmax(0, 1fr) 37%; }
+  .sv-carousel .sv-num { font-size: clamp(24px, 8.2cqi, 32px); }
+  .sv-carousel .sv-title { font-size: 17px; }
+  .sv-carousel .sv-example { font-size: 14px; line-height: 1.34; min-height: 2.68em; }
+  .sv-carousel .sv-actions { gap: 2px 8px; }
+  .sv-carousel .sv-cta { padding: 0 16px; }
+  .sv-carousel .sv-sector { margin-top: 0; justify-content: flex-start; padding: 0 72px 0 16px; }
+  .sv-carousel .sv-agent { flex-basis: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-carousel .sv-cta, .sv-carousel .sv-link, .sv-carousel .sv-niche-apply { transition: none; }
+}
+
+.sv-carousel .fin-tick[aria-current]::before { background: #f36a0a; }

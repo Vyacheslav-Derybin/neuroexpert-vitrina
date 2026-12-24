@@ -125,6 +125,33 @@
       pkgField.value = pkgSlug;
       if (!products.has(slug)) field("source").value = source + "?package=" + pkgSlug;
     }
+    if (!products.has(slug) && !(pkgField && packages.has(pkgSlug))) {
+      const svService = (query.get("service") || "").trim();
+      const svSector = (query.get("sector") || "").trim();
+      if (svService && svSector) {
+        fetch("/assets/design/cards.ru.json")
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!data || !data.sectors || !data.cards || !Object.prototype.hasOwnProperty.call(data.sectors, svSector)) return;
+            const card = data.cards.find((item) => item.id === svService);
+            if (!card || !card.variants) return;
+            const variant = card.variants[svSector] || card.variants.general;
+            if (!variant || description.value.trim() !== "") return;
+            let draft = variant.draft;
+            if (svSector === "other") {
+              let niche = "";
+              try {
+                const saved = JSON.parse(sessionStorage.getItem("sv_carousel_v1") || "null");
+                if (saved && saved.sector === "other" && saved.niche) niche = String(saved.niche).trim().slice(0, 80);
+              } catch (_) {}
+              if (niche) draft = niche + ". " + draft;
+            }
+            description.value = draft;
+            description.dispatchEvent(new Event("input", { bubbles: true }));
+          })
+          .catch(() => {});
+      }
+    }
     campaign.forEach((value,key) => {
       const input = document.createElement("input");
       input.type = "hidden"; input.name = key; input.value = value;

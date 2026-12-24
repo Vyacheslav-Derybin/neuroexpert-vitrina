@@ -38,7 +38,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Автоматизация бизнеса и ИИ","description":"Онлайн-запись, CRM, Telegram-боты, парсеры данных, документы и внедрение ИИ для сервисного бизнеса и стройки.","url":"https://ai-deryabin.ru/","provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"}},"areaServed":"Россия","serviceType":["Онлайн-запись","Telegram-бот","CRM","ИИ-секретарь","Автоматизация бизнеса","Парсинг данных","Аудит сайта"],"offers":[{"@type":"Offer","name":"Комплект Старт","price":"55000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Бизнес","price":"90000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"},{"@type":"Offer","name":"Комплект Под ключ","price":"130000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/#prices"}]}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/onest-300700-cyrillic.woff2?v=20261215a">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/unbounded-400800-cyrillic.woff2?v=20261215a">
-<link rel="preload" as="image" fetchpriority="high" href="/assets/shots-02/nyrecord-768.webp?v=4" imagesrcset="/assets/shots-02/nyrecord-480.webp?v=4 480w, /assets/shots-02/nyrecord-768.webp?v=4 768w, /assets/shots-02/nyrecord.webp?v=4 1280w" imagesizes="(max-width: 700px) 72vw, 368px">
+<link rel="preload" as="image" type="image/svg+xml" fetchpriority="high" href="/assets/services/01-audit.svg">
 <style>
 /* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
  * inline guard layer: focus ring, horizontal containment, press states
@@ -50,6 +50,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261224a">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
+<link rel="stylesheet" href="/assets/design/services.css?v=20261224a">
 <style>
 /* Recommended package + portrait framing */
 .fin-price-row.is-rec {
@@ -881,110 +882,154 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <a class="fin-hero-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
     </p>
 
-    <div class="fin-carousel" data-carousel data-start="3" role="region" aria-roledescription="карусель" aria-label="Работы, демо и инструменты">
-      <h2 class="sr-only">Работы, демо и инструменты</h2>
+    <div class="fin-carousel sv-carousel" data-carousel data-start="0" role="region" aria-roledescription="карусель" aria-label="Восемь услуг: аудит, интерфейсы, CRM, автоматизация, внедрение ИИ, аналитика, сопровождение, под ключ">
+      <h2 class="sr-only">Услуги: восемь направлений автоматизации бизнеса</h2>
 
-      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки. Листайте стрелками, мышью или свайпом">
+      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки услуг. Листайте стрелками, мышью или свайпом">
         <ul class="fin-track" data-track>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="1 из 8: Арсенал">
-            <a class="fin-card fin-card--dark" href="/portfolio/#arsenal">
-              <div class="fin-bar"><span class="fin-live"><i aria-hidden="true"></i>Live</span></div>
-              <div class="fin-shot"><img data-src="/assets/shots-02/arsenal-main-v2.webp?v=1" data-srcset="/assets/shots-02/arsenal-main-v2-480.webp 480w, /assets/shots-02/arsenal-main-v2-768.webp 768w, /assets/shots-02/arsenal-main-v2.webp?v=1 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Арсенал: главная страница — подбор материала по отрасли" width="1280" height="800" loading="lazy" decoding="async"><img loading="lazy" class="fin-shot-pip" data-src="/assets/shots-02/arsenal-catalog-v2.webp" data-srcset="/assets/shots-02/arsenal-catalog-v2-480.webp 480w, /assets/shots-02/arsenal-catalog-v2.webp 768w" sizes="184px" alt="Арсенал: каталог продукции" width="768" height="480" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Арсенал</h3>
-                <p>Корпоративный портал: каталог, подбор по отрасли и заявки для поставщика химии.</p>
-                <span class="fin-go">Смотреть кейс <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <li class="fin-slide" data-service="audit" aria-roledescription="слайд" aria-label="1 из 8: Аудит">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">01</span>
+                  <h3 class="sv-title">Аудит</h3>
+                </div>
+                <img class="sv-art" src="/assets/services/01-audit.svg" width="256" height="256" alt="" loading="eager" decoding="async" fetchpriority="high">
               </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="2 из 8: Заявки из разных каналов">
-            <a class="fin-card" href="/showcase/01-orders-hub/">
-              <div class="fin-bar"><b>Демо</b></div>
-              <div class="fin-shot"><img data-src="/assets/showcase/shots/01-orders-hub.webp" data-srcset="/assets/showcase/shots/01-orders-hub-480.webp 480w, /assets/showcase/shots/01-orders-hub-768.webp 768w, /assets/showcase/shots/01-orders-hub.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Заявки из разных каналов: общая очередь, фильтры и карточка заявки" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Заявки из разных каналов</h3>
-                <p>Telegram, почта, сайт и чат в одной очереди: фильтры, статусы и карточка заявки.</p>
-                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="3 из 8: Приложение КС-2 / КС-3">
-            <article class="fin-card">
-              <div class="fin-bar"><b class="fin-live2">Обновлено</b></div>
-              <a class="fin-shot-link" href="/demo/ks/" aria-label="Приложение КС-2 / КС-3: личный кабинет, смета и акты">
-                <div class="fin-shot"><img data-src="/assets/shots-02/ks-hero.webp?v=3" data-srcset="/assets/shots-02/ks-hero-480.webp?v=3 480w, /assets/shots-02/ks-hero-768.webp?v=3 768w, /assets/shots-02/ks-hero.webp?v=3 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="КС-2 / КС-3: смета, акты и документы проекта в личном кабинете" width="1280" height="800" loading="lazy" decoding="async"></div>
-              </a>
-              <div class="fin-body">
-                <h3>КС-2 / КС-3</h3>
-                <p>Загрузил смету и акты, получил готовый комплект по образцам заказчика: проверка, печать A4, всё локально. 7 дней бесплатно, потом 1 490 ₽ в месяц.</p>
-                <p class="fin-go-row"><a class="fin-go" href="/demo/ks/">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="fin-go fin-go--alt" href="/tools/ks23/">Условия подписки</a></p>
+              <p class="sv-example" data-example>Проверьте сайт или Telegram за 60 секунд.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=audit&amp;sector=general#lead" aria-label="Обсудить услугу «Аудит»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/app/?start=audit">Проверить ссылку</a>
               </div>
             </article>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="4 из 8: Онлайн-запись">
-            <a class="fin-card" href="/demo/ny-record/">
-              <div class="fin-bar"><b>Демо</b></div>
-              <div class="fin-shot"><img src="/assets/shots-02/nyrecord.webp?v=4" srcset="/assets/shots-02/nyrecord-480.webp?v=4 480w, /assets/shots-02/nyrecord-768.webp?v=4 768w, /assets/shots-02/nyrecord.webp?v=4 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Демо онлайн-записи: 5 ниш с выбором услуги и времени" width="1280" height="800" loading="eager" decoding="async" fetchpriority="high"></div>
-              <div class="fin-body">
-                <h3>Онлайн-запись</h3>
-                <p>Демо для 5 ниш: клиент выбирает услугу и время, заявка уходит администратору.</p>
-                <span class="fin-go">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <li class="fin-slide" data-service="interfaces" aria-roledescription="слайд" aria-label="2 из 8: Интерфейсы">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">02</span>
+                  <h3 class="sv-title">Интерфейсы</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/02-interfaces.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="5 из 8: Парсеры данных">
-            <a class="fin-card" href="/tools/parser/">
-              <div class="fin-bar"><b>Парсеры</b></div>
-              <div class="fin-shot"><img data-src="/assets/shots-02/parser.webp?v=5" data-srcset="/assets/shots-02/parser-480.webp?v=5 480w, /assets/shots-02/parser-768.webp?v=5 768w, /assets/shots-02/parser.webp?v=5 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Парсеры данных: 5 ниш, таблица с фильтрами и CSV" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Парсеры данных</h3>
-                <p>5 ниш: маркетплейсы, тендеры, прайсы, контакты, отзывы. Поиск, фильтры и CSV.</p>
-                <span class="fin-go">Открыть пример <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="6 из 8: Arbarea Mobile">
-            <a class="fin-card" href="/portfolio/#arbarea">
-              <div class="fin-bar"><b>PWA</b></div>
-              <div class="fin-shot"><img data-src="/assets/case-arbarea.webp?v=1" data-srcset="/assets/case-arbarea-480.webp 480w, /assets/case-arbarea-768.webp 768w, /assets/case-arbarea.webp?v=1 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Каталог Arbarea" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Arbarea Mobile</h3>
-                <p>Каталог, оплата в Т-Банк, доставка на карте и ИИ-консультант.</p>
-                <span class="fin-go">Смотреть кейс <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </a>
-          </li>
-
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="7 из 8: Аудит">
-            <article class="fin-card">
-              <div class="fin-bar"><b>Аудит</b></div>
-              <a class="fin-shot-link" href="/app/?start=audit" aria-label="Аудит: открыть проверку ссылки">
-                <div class="fin-shot"><img data-src="/assets/shots-02/audit-live.webp?v=4" data-srcset="/assets/shots-02/audit-live-480.webp?v=4 480w, /assets/shots-02/audit-live-768.webp?v=4 768w, /assets/shots-02/audit-live.webp?v=4 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Аудит сайта: отчёт с 12 проверками" width="1280" height="800" loading="lazy" decoding="async"></div>
-              </a>
-              <div class="fin-body">
-                <h3>Аудит ссылки за 60 сек</h3>
-                <p>Сайт, Telegram-канал или бот: оценка, главные дыры и план из 3 шагов. Демо бесплатно, полный ZIP-отчёт: 500 ₽.</p>
-                <p class="fin-go-row"><a class="fin-go" href="/app/?start=audit">Проверить ссылку <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+              <p class="sv-example" data-example>Клиент сам выбирает услугу и время.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=interfaces&amp;sector=general#lead" aria-label="Обсудить услугу «Интерфейсы»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/demo/ny-record/#booking">Демо записи</a>
               </div>
             </article>
           </li>
 
-          <li class="fin-slide" aria-roledescription="слайд" aria-label="8 из 8: Внедрение ИИ в бизнес-процессы">
-            <a class="fin-card" href="/ai/">
-              <div class="fin-bar"><b>Локально</b></div>
-              <div class="fin-shot"><img data-src="/assets/shots-02/ai.webp" data-srcset="/assets/shots-02/ai-480.webp 480w, /assets/shots-02/ai-768.webp 768w, /assets/shots-02/ai.webp 1280w" sizes="(max-width: 700px) 72vw, 368px" alt="Внедрение ИИ" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="fin-body">
-                <h3>Локальный ИИ</h3>
-                <p>Локальные модели на вашем сервере. Решение за человеком.</p>
-                <span class="fin-go">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <li class="fin-slide" data-service="crm" aria-roledescription="слайд" aria-label="3 из 8: CRM">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">03</span>
+                  <h3 class="sv-title">CRM</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/03-crm.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-            </a>
+              <p class="sv-example" data-example>Все обращения и статусы в одном окне.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=crm&amp;sector=general#lead" aria-label="Обсудить услугу «CRM»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/showcase/01-orders-hub/">Открыть заявки</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="fin-slide" data-service="automation" aria-roledescription="слайд" aria-label="4 из 8: Автоматизация">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">04</span>
+                  <h3 class="sv-title">Автоматизация</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/04-automation.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-example" data-example>Данные из разных источников попадают в таблицу.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=automation&amp;sector=general#lead" aria-label="Обсудить услугу «Автоматизация»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/tools/parser/#demo">Сбор данных</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="fin-slide" data-service="ai" aria-roledescription="слайд" aria-label="5 из 8: Внедрение ИИ">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">05</span>
+                  <h3 class="sv-title">Внедрение ИИ</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/05-ai.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-example" data-example>ИИ находит ответы в документах компании.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=ai&amp;sector=general#lead" aria-label="Обсудить услугу «Внедрение ИИ»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/ai/">Как внедряем ИИ</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="fin-slide" data-service="analytics" aria-roledescription="слайд" aria-label="6 из 8: Аналитика">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">06</span>
+                  <h3 class="sv-title">Аналитика</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/06-analytics.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-example" data-example>Следите за выручкой, расходами и прибылью.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=analytics&amp;sector=general#lead" aria-label="Обсудить услугу «Аналитика»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/showcase/05-executive-kpi-dashboard/">Пример сводки</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="fin-slide" data-service="support" aria-roledescription="слайд" aria-label="7 из 8: Сопровождение">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">07</span>
+                  <h3 class="sv-title">Сопровождение</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/07-support.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-example" data-example>Слежу за работой системы и выпускаю обновления.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=support&amp;sector=general#lead" aria-label="Обсудить услугу «Сопровождение»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/#support-terms">Поддержка</a>
+              </div>
+            </article>
+          </li>
+
+          <li class="fin-slide" data-service="turnkey" aria-roledescription="слайд" aria-label="8 из 8: Под ключ">
+            <article class="fin-card sv-card">
+              <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+              <div class="sv-top">
+                <div class="sv-head">
+                  <span class="sv-num" aria-hidden="true">08</span>
+                  <h3 class="sv-title">Под ключ</h3>
+                </div>
+                <img class="sv-art" data-src="/assets/services/08-turnkey.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-example" data-example>Свяжу сайт, заявки и отчёты в одну систему.</p>
+              <div class="sv-actions">
+                <a class="sv-cta" data-primary href="/contacts/?service=turnkey&amp;sector=general#lead" aria-label="Обсудить услугу «Под ключ»">Обсудить</a>
+                <a class="sv-link" data-secondary href="/#prices">Комплекты</a>
+              </div>
+            </article>
           </li>
 
         </ul>
@@ -992,18 +1037,30 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
       <div class="fin-ctrl">
         <div class="fin-arrows">
-          <button class="fin-arrow" type="button" data-prev aria-label="Предыдущая работа"><svg aria-hidden="true"><use href="#i-arrow" style="transform:rotate(180deg);transform-origin:12px 12px"/></svg></button>
+          <button class="fin-arrow" type="button" data-prev aria-label="Предыдущая услуга"><svg aria-hidden="true"><use href="#i-arrow" style="transform:rotate(180deg);transform-origin:12px 12px"/></svg></button>
           <span class="fin-count" data-count aria-live="polite">01 / 08</span>
-          <button class="fin-arrow" type="button" data-next aria-label="Следующая работа"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="fin-arrow" type="button" data-next aria-label="Следующая услуга"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
-        <div class="fin-ticks" data-ticks role="group" aria-label="Выбор слайда"></div>
+        <div class="fin-ticks" data-ticks role="group" aria-label="Выбор услуги"></div>
       </div>
 
-      <div class="fin-sheetline" aria-hidden="true">
-        <span>Лист 01 / Главная</span>
-        <span>56.3269° N / 44.0959° E</span>
-        <span>Нижний Новгород</span>
+      <div class="sv-sector" data-sector-ui>
+        <label class="sv-sector-label" for="sv-sector-select">Мой бизнес</label>
+        <span class="sv-sector-dot" aria-hidden="true">·</span>
+        <select class="sv-sector-select" id="sv-sector-select" data-sector>
+          <option value="general">Все сферы</option>
+          <option value="services">Услуги</option>
+          <option value="retail">Торговля</option>
+          <option value="construction">Строительство</option>
+          <option value="production">Производство</option>
+          <option value="logistics">Логистика</option>
+          <option value="other">Другое</option>
+        </select>
+        <span class="sv-niche-note" data-niche-note hidden></span>
+        <label class="sv-niche" data-niche-wrap hidden>Чем вы занимаетесь?<input type="text" class="sv-niche-input" data-niche-input maxlength="80" autocomplete="off" placeholder="Например, ремонт спецтехники"></label>
+        <button type="button" class="sv-niche-apply" data-niche-apply hidden>Применить</button>
+        <button type="button" class="sv-agent" data-agw-open="main">Уточнить задачу с агентом</button>
       </div>
     </div>
   </div>
@@ -1080,6 +1137,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
             <div class="fin-price-row"><span>Парсинг: комплексы источников</span><b>от 25 000 ₽</b></div>
             <div class="fin-price-row"><span>Документ или смета в таблицу</span><b>от 5 000 ₽</b></div>
             <div class="fin-price-row"><span>Сверки и отчёты по расписанию</span><b>от 10 000 ₽/мес</b></div>
+            <span id="support-terms" class="fin-anchor" aria-hidden="true"></span>
             <h3 class="fin-subhead">Обслуживание по договору</h3>
             <div class="fin-price-row"><span>Договор на обслуживание: мониторинг, обновления, мелкие правки</span><b>от 3 000 ₽/мес</b></div>
             <div class="fin-price-row"><span>Доработки и новые функции</span><b>по смете</b></div>
@@ -1383,7 +1441,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 </noscript>
 
 <script src="/assets/design/title-build.js?v=20261215b" defer></script>
-<script src="/assets/design/final.js?v=20261224b" defer></script>
+<script src="/assets/design/final.js?v=20261224c" defer></script>
 <script src="/assets/design/reviews.js?v=4" defer></script>
 <script src="/assets/agent/agent.js?v=20261224a" defer></script>
 <script>
