@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Статус и метрики витрины — Вячеслав Дерябин</title>
-<meta name="description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик, индексация и инциденты в реальном времени.">
+<title>Пульт витрины: что происходит на сайте ai-deryabin.ru | Вячеслав Дерябин</title>
+<meta name="description" content="Понятный пульт мониторинга сайта ai-deryabin.ru: посетители, просмотры, заявки, работа страниц, поиск Google и Яндекса простыми словами и в реальном времени.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Статус и метрики витрины — Вячеслав Дерябин">
-<meta property="og:description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик, индексация и инциденты.">
+<meta property="og:title" content="Пульт витрины — что происходит на сайте ai-deryabin.ru">
+<meta property="og:description" content="Посетители, просмотры, заявки, работа страниц и поиск: главные метрики сайта простыми словами.">
 <meta property="og:url" content="https://ai-deryabin.ru/status/">
 <meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-main.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Вячеслав Дерябин">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Статус и метрики витрины — Вячеслав Дерябин">
-<meta name="twitter:description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик и индексация.">
+<meta name="twitter:title" content="Пульт витрины — что происходит на сайте ai-deryabin.ru">
+<meta name="twitter:description" content="Посетители, просмотры, заявки, работа страниц и поиск: главные метрики сайта простыми словами.">
 <meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-main.jpg">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -27,16 +27,16 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261225a">
-<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261225a">
-<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261225a">
-<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261225a">
-<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
-<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
-<link rel="stylesheet" href="/assets/monitor/status.css?v=20261225a">
-<script defer src="/assets/design/site-nav.js?v=20261225a"></script>
-<script defer src="/assets/monitor/status.js?v=20261225a"></script>
-<script defer src="/assets/monitor/beacon.js?v=20261225a"></script>
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261226a">
+<link rel="stylesheet" href="/assets/monitor/status.css?v=20261226a">
+<script defer src="/assets/design/site-nav.js?v=20261226a"></script>
+<script defer src="/assets/monitor/status.js?v=20261226a"></script>
+<script defer src="/assets/monitor/beacon.js?v=20261226a"></script>
 </head>
 <body class="ds-page dy-three">
 
@@ -62,159 +62,223 @@
   <a class="sn-cta" href="/contacts/#lead">Обсудить задачу</a>
  </div>
 </header>
-<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li aria-current="page"><span title="Статус">Статус</span></li></ol></nav>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li aria-current="page"><span>Пульт витрины</span></li></ol></nav>
 
 <main id="main" class="st-main">
 
 <section class="st-hero" aria-labelledby="st-title">
- <h1 id="st-title" class="st-title">Статус и метрики витрины</h1>
- <p class="st-lead">Мониторинг ai-deryabin.ru: здоровье маршрутов, трафик, индексация и инциденты.</p>
- <div class="st-controls">
-  <button type="button" id="st-refresh" class="st-btn" aria-live="polite">
-   <svg class="st-btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10a7 7 0 1 1-1.4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 2v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   Обновить
-  </button>
-  <span id="st-ago" class="st-ago" aria-live="polite"></span>
+ <div class="st-hero-copy">
+  <h1 id="st-title" class="st-title">Пульт витрины</h1>
+  <p class="st-lead">Что происходит на сайте: сколько людей заходит, работают ли страницы, приходят ли заявки и что с поиском. Все цифры настоящие, их собирает мониторинг сайта.</p>
  </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-overall-title">
- <h2 id="st-overall-title" class="visually-hidden">Общий статус</h2>
- <div id="st-overall" class="st-overall st-skeleton" aria-busy="true">
-  <div class="st-overall-badge" data-status="loading" aria-label="Статус загружается"></div>
-  <div class="st-overall-info">
-   <span class="st-overall-label">Статус сайта</span>
-   <span class="st-overall-value" id="st-overall-text">Загрузка...</span>
-  </div>
-  <div class="st-overall-time">
-   <span class="st-overall-label">Замер</span>
-   <time id="st-generated" class="st-overall-value">—</time>
-  </div>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-summary-title">
- <h2 id="st-summary-title" class="st-section-title">Сводка проверок</h2>
- <div id="st-summary" class="st-cards st-skeleton" aria-busy="true">
-  <div class="st-card"><span class="st-card-value" id="st-routes-total">—</span><span class="st-card-label">Маршрутов</span></div>
-  <div class="st-card"><span class="st-card-value" id="st-routes-ok">—</span><span class="st-card-label">OK</span></div>
-  <div class="st-card"><span class="st-card-value" id="st-routes-failed">—</span><span class="st-card-label">Ошибок</span></div>
-  <div class="st-card"><span class="st-card-value" id="st-avg-ms">—</span><span class="st-card-label">Среднее, мс</span></div>
-  <div class="st-card"><span class="st-card-value" id="st-max-ms">—</span><span class="st-card-label">Макс, мс</span></div>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-checks-title">
- <h2 id="st-checks-title" class="st-section-title">Маршруты</h2>
- <div class="st-table-wrap">
-  <table id="st-checks" class="st-table" aria-describedby="st-checks-title">
-   <thead><tr><th scope="col">Маршрут</th><th scope="col">Статус</th><th scope="col">мс</th><th scope="col">OK</th></tr></thead>
-   <tbody id="st-checks-body"><tr class="st-skeleton"><td colspan="4">Загрузка...</td></tr></tbody>
-  </table>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-worker-title">
- <h2 id="st-worker-title" class="st-section-title">Воркер</h2>
- <div id="st-worker" class="st-worker st-skeleton" aria-busy="true">
-  <dl class="st-dl">
-   <dt>Версия</dt><dd id="st-worker-version">—</dd>
-   <dt>Модель</dt><dd id="st-worker-model">—</dd>
-   <dt>Флаги</dt><dd id="st-worker-flags">—</dd>
-  </dl>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-traffic-title">
- <h2 id="st-traffic-title" class="st-section-title">Трафик Cloudflare (7 дней)</h2>
- <div id="st-traffic" class="st-traffic st-skeleton" aria-busy="true">
-  <div class="st-cards st-cards-traffic">
-   <div class="st-card"><span class="st-card-value" id="st-cf-requests">—</span><span class="st-card-label">Запросов</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-cf-pageviews">—</span><span class="st-card-label">Просмотров</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-cf-cache">—</span><span class="st-card-label">Кэш, %</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-cf-5xx">—</span><span class="st-card-label">5xx</span></div>
-  </div>
-  <figure class="st-spark-fig">
-   <figcaption class="st-spark-caption">Динамика запросов</figcaption>
-   <svg id="st-spark" class="st-spark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-label="Спарклайн запросов за 7 дней" role="img"></svg>
-  </figure>
-  <div class="st-countries">
-   <span class="st-countries-label">Топ стран:</span>
-   <span id="st-cf-countries" class="st-countries-list">—</span>
-  </div>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-visits-title">
- <h2 id="st-visits-title" class="st-section-title">Посещаемость сайта</h2>
- <div id="st-visits" class="st-traffic st-skeleton" aria-busy="true">
-  <div class="st-cards st-cards-traffic">
-   <div class="st-card"><span class="st-card-value" id="st-vis-today-uv">—</span><span class="st-card-label">Посетителей сегодня</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-vis-today-pv">—</span><span class="st-card-label">Просмотров сегодня</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-vis-7d-uv">—</span><span class="st-card-label">Посетителей за 7 дней</span></div>
-   <div class="st-card"><span class="st-card-value" id="st-vis-7d-pv">—</span><span class="st-card-label">Просмотров за 7 дней</span></div>
-  </div>
-  <figure class="st-spark-fig">
-   <figcaption class="st-spark-caption">По дням: просмотры и посетители (7 дней)</figcaption>
-   <div id="st-vis-bars" class="st-vis-bars" role="img" aria-label="Столбцы просмотров и посетителей по дням"></div>
-   <div class="st-vis-legend" aria-hidden="true">
-    <span><i class="st-vis-swatch st-vis-swatch-pv"></i>Просмотры</span>
-    <span><i class="st-vis-swatch st-vis-swatch-uv"></i>Посетители</span>
+ <div class="st-hero-side">
+  <div id="st-overall" class="st-overall" data-status="loading" aria-live="polite">
+   <span class="st-overall-dot" aria-hidden="true"></span>
+   <div class="st-overall-copy">
+    <span class="st-overall-label">Состояние сайта</span>
+    <span class="st-overall-text" id="st-overall-text">Проверяем…</span>
+    <span class="st-overall-sub" id="st-overall-sub"></span>
    </div>
-  </figure>
-  <div class="st-vis-grid">
-   <div><span class="st-countries-label">Топ страниц (7 дней):</span><ul id="st-vis-pages" class="st-vis-list"></ul></div>
-   <div><span class="st-countries-label">Источники:</span><ul id="st-vis-refs" class="st-vis-list"></ul></div>
-   <div><span class="st-countries-label">Страны:</span><ul id="st-vis-countries" class="st-vis-list"></ul></div>
   </div>
-  <p id="st-vis-note" class="st-vis-note"></p>
- </div>
-</section>
-
-<section class="st-section" aria-labelledby="st-seo-title">
- <h2 id="st-seo-title" class="st-section-title">SEO</h2>
- <div id="st-seo" class="st-seo st-skeleton" aria-busy="true">
-  <div class="st-seo-block">
-   <h3 class="st-seo-sub">Google Search Console</h3>
-   <dl class="st-dl">
-    <dt>Проиндексировано</dt><dd id="st-gsc-indexed">—</dd>
-    <dt>Не проиндексировано</dt><dd id="st-gsc-not-indexed">—</dd>
-    <dt>Показы</dt><dd id="st-gsc-impressions">—</dd>
-    <dt>Клики</dt><dd id="st-gsc-clicks">—</dd>
-   </dl>
-   <div id="st-gsc-reasons" class="st-reasons"></div>
-  </div>
-  <div class="st-seo-block">
-   <h3 class="st-seo-sub">Яндекс Вебмастер</h3>
-   <p id="st-yandex" class="st-yandex-note">—</p>
+  <div class="st-controls">
+   <button type="button" id="st-refresh" class="st-btn">
+    <svg class="st-btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10a7 7 0 1 1-1.4-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17 2v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Обновить
+   </button>
+   <span id="st-ago" class="st-ago" aria-live="polite"></span>
   </div>
  </div>
 </section>
 
-<section class="st-section" aria-labelledby="st-leads-title">
- <h2 id="st-leads-title" class="st-section-title">Заявки</h2>
- <div id="st-leads" class="st-leads st-skeleton" aria-busy="true">
-  <dl class="st-dl st-dl-inline">
-   <dt>Сегодня</dt><dd id="st-leads-today">—</dd>
-   <dt>За 7 дней</dt><dd id="st-leads-7d">—</dd>
-   <dt>Последняя</dt><dd id="st-leads-last">—</dd>
-  </dl>
+<section class="st-section" aria-labelledby="st-main-title">
+ <div class="st-section-head">
+  <h2 id="st-main-title" class="st-section-title">Главное сейчас</h2>
+  <p class="st-section-sub">Каждая метрика на своей карточке. Подробности спрятаны в блоках ниже.</p>
+ </div>
+ <div id="st-cards" class="st-grid st-skeleton" aria-busy="true">
+
+  <article class="st-metric" data-accent="arc" aria-labelledby="st-c-visitors">
+   <h3 id="st-c-visitors" class="st-metric-title">Посетители сегодня</h3>
+   <p class="st-metric-value"><span id="st-vis-today-uv">…</span><span class="st-metric-unit">чел.</span></p>
+   <p class="st-metric-sub">За 7 дней: <strong id="st-vis-7d-uv">…</strong> чел.</p>
+   <svg id="st-spark-visitors" class="st-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <p class="st-metric-foot">Уникальные посетители по собственному счётчику сайта</p>
+  </article>
+
+  <article class="st-metric" data-accent="arc" aria-labelledby="st-c-views">
+   <h3 id="st-c-views" class="st-metric-title">Просмотры страниц</h3>
+   <p class="st-metric-value"><span id="st-vis-today-pv">…</span><span class="st-metric-unit">раз</span></p>
+   <p class="st-metric-sub">За 7 дней: <strong id="st-vis-7d-pv">…</strong> раз</p>
+   <svg id="st-spark-views" class="st-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <p class="st-metric-foot">Сколько раз открывали страницы сайта за сегодня</p>
+  </article>
+
+  <article class="st-metric" aria-labelledby="st-c-leads">
+   <h3 id="st-c-leads" class="st-metric-title">Заявки с сайта</h3>
+   <p class="st-metric-value"><span id="st-leads-today">…</span><span class="st-metric-unit">сегодня</span></p>
+   <p class="st-metric-sub">За 7 дней: <strong id="st-leads-7d">…</strong></p>
+   <p class="st-metric-foot" id="st-leads-note">Заявки приходят в Telegram из формы и чат-ассистента</p>
+  </article>
+
+  <article class="st-metric" id="st-card-routes" aria-labelledby="st-c-routes">
+   <h3 id="st-c-routes" class="st-metric-title">Страницы сайта</h3>
+   <p class="st-metric-value"><span id="st-routes-value">…</span></p>
+   <p class="st-metric-sub" id="st-routes-sub">Проверяем доступность…</p>
+   <p class="st-metric-foot"><span id="st-routes-note"></span><br><button type="button" class="st-metric-more" data-open="routes-panel">Открыть все страницы</button></p>
+  </article>
+
+  <article class="st-metric" id="st-card-errors" aria-labelledby="st-c-errors">
+   <h3 id="st-c-errors" class="st-metric-title">Ошибки у посетителей</h3>
+   <p class="st-metric-value"><span id="st-errors-24h">…</span><span class="st-metric-unit">за сутки</span></p>
+   <p class="st-metric-sub">Сбои скриптов в браузере</p>
+   <p class="st-metric-foot" id="st-errors-note">…</p>
+  </article>
+
+  <article class="st-metric" aria-labelledby="st-c-seo">
+   <h3 id="st-c-seo" class="st-metric-title">Поиск Google</h3>
+   <p class="st-metric-value"><span id="st-seo-value">…</span><span class="st-metric-unit">страниц в поиске</span></p>
+   <p class="st-metric-sub" id="st-seo-sub">…</p>
+   <p class="st-metric-foot"><span id="st-seo-note">…</span><br><button type="button" class="st-metric-more" data-open="seo-panel">Подробнее о поиске</button></p>
+  </article>
+
  </div>
 </section>
 
-<section class="st-section" aria-labelledby="st-errors-title">
- <h2 id="st-errors-title" class="st-section-title">Клиентские ошибки</h2>
- <div id="st-errors" class="st-errors st-skeleton" aria-busy="true">
-  <p class="st-errors-count">Ошибок за 24 ч: <strong id="st-errors-24h">—</strong></p>
-  <ul id="st-errors-list" class="st-errors-list" aria-label="Последние ошибки"></ul>
+<section class="st-section" aria-labelledby="st-more-title">
+ <div class="st-section-head">
+  <h2 id="st-more-title" class="st-section-title">Подробности</h2>
+  <p class="st-section-sub">Нажмите на строку, чтобы раскрыть. В свёрнутом виде только итог.</p>
  </div>
-</section>
+ <div class="st-panels">
 
-<section class="st-section" aria-labelledby="st-incidents-title">
- <h2 id="st-incidents-title" class="st-section-title">Инциденты</h2>
- <ul id="st-incidents" class="st-incidents st-skeleton" aria-busy="true" aria-label="Список инцидентов">
-  <li class="st-incident-empty">Загрузка...</li>
- </ul>
+  <details class="st-panel" id="visits-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Посещаемость по дням</span>
+    <span class="st-panel-hint" id="st-visits-hint">просмотры и посетители за 7 дней</span>
+   </summary>
+   <div class="st-panel-body">
+    <div class="st-vis-legend" aria-hidden="true">
+     <span><i class="st-swatch st-swatch-arc"></i>Просмотры</span>
+     <span><i class="st-swatch st-swatch-ink"></i>Посетители</span>
+    </div>
+    <div id="st-vis-bars" class="st-vis-bars" role="img" aria-label="Столбцы просмотров и посетителей по дням"></div>
+    <div class="st-vis-grid">
+     <div><h3 class="st-mini-title">Топ страниц</h3><ul id="st-vis-pages" class="st-list"></ul></div>
+     <div><h3 class="st-mini-title">Откуда пришли</h3><ul id="st-vis-refs" class="st-list"></ul></div>
+     <div><h3 class="st-mini-title">Страны</h3><ul id="st-vis-countries" class="st-list"></ul></div>
+    </div>
+    <p id="st-vis-note" class="st-note"></p>
+   </div>
+  </details>
+
+  <details class="st-panel" id="routes-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Все страницы сайта</span>
+    <span class="st-panel-hint" id="st-routes-summary">загружаем…</span>
+   </summary>
+   <div class="st-panel-body">
+    <p class="st-note">Каждую страницу проверяем раз в 30 минут: открывается ли и за сколько. Хорошо: до 1 секунды. Медленно: больше 3 секунд.</p>
+    <div class="st-table-wrap">
+     <table class="st-table">
+      <thead><tr><th scope="col">Страница</th><th scope="col">Состояние</th><th scope="col">Ответ</th></tr></thead>
+      <tbody id="st-checks-body"><tr><td colspan="3">Загрузка…</td></tr></tbody>
+     </table>
+    </div>
+   </div>
+  </details>
+
+  <details class="st-panel" id="traffic-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Нагрузка и стабильность</span>
+    <span class="st-panel-hint" id="st-traffic-hint">Cloudflare, 7 дней</span>
+   </summary>
+   <div class="st-panel-body">
+    <div class="st-cards">
+     <div class="st-stat"><span class="st-stat-label">Обращений к сайту</span><span class="st-stat-value" id="st-cf-requests">…</span><span class="st-stat-foot">включая роботов и файлы</span></div>
+     <div class="st-stat"><span class="st-stat-label">Успешных ответов</span><span class="st-stat-value" id="st-cf-success">…</span><span class="st-stat-foot">страница открылась</span></div>
+     <div class="st-stat"><span class="st-stat-label">Отдано из кэша</span><span class="st-stat-value" id="st-cf-cache">…</span><span class="st-stat-foot">быстрая копия страницы</span></div>
+     <div class="st-stat" data-status="warn"><span class="st-stat-label">Ошибки сервера</span><span class="st-stat-value" id="st-cf-5xx">…</span><span class="st-stat-foot">сайт не ответил вовремя</span></div>
+     <div class="st-stat"><span class="st-stat-label">Ненайденные адреса</span><span class="st-stat-value" id="st-cf-4xx">…</span><span class="st-stat-foot">обычно сканеры и старые ссылки</span></div>
+    </div>
+    <div>
+     <h3 class="st-mini-title">Из чего состоят ответы сайта</h3>
+     <div id="st-cf-bar" class="st-stack" role="img" aria-label="Доли успешных и ошибочных ответов"></div>
+     <ul id="st-cf-legend" class="st-legend-list"></ul>
+    </div>
+    <figure class="st-spark-fig">
+     <figcaption class="st-mini-title">Обращения по дням</figcaption>
+     <svg id="st-spark-requests" class="st-spark st-spark-wide" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </figure>
+    <p class="st-note">Чаще всего запросы приходили из: <span id="st-cf-countries">…</span>. Сюда входят и роботы поисковых систем.</p>
+   </div>
+  </details>
+
+  <details class="st-panel" id="seo-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Поиск: Google и Яндекс</span>
+    <span class="st-panel-hint" id="st-seo-hint">загружаем…</span>
+   </summary>
+   <div class="st-panel-body">
+    <p class="st-note">Показы: сайт показали в результатах поиска. Клики: по нему перешли. CTR: доля переходов от показов. Позиция: средняя строка выдачи, чем меньше, тем выше.</p>
+    <div class="st-cards">
+     <div class="st-stat" data-status="ok"><span class="st-stat-label">Страниц в поиске</span><span class="st-stat-value" id="st-gsc-indexed">…</span><span class="st-stat-foot">Google уже показывает</span></div>
+     <div class="st-stat" data-status="warn"><span class="st-stat-label">Пока не в поиске</span><span class="st-stat-value" id="st-gsc-not-indexed">…</span><span class="st-stat-foot">причины ниже</span></div>
+     <div class="st-stat"><span class="st-stat-label">Показы</span><span class="st-stat-value" id="st-gsc-impressions">…</span><span class="st-stat-foot" id="st-gsc-period">…</span></div>
+     <div class="st-stat"><span class="st-stat-label">Клики</span><span class="st-stat-value" id="st-gsc-clicks">…</span><span class="st-stat-foot">переходы из поиска</span></div>
+     <div class="st-stat"><span class="st-stat-label">CTR</span><span class="st-stat-value" id="st-gsc-ctr">…</span><span class="st-stat-foot">клики от показов</span></div>
+     <div class="st-stat"><span class="st-stat-label">Средняя позиция</span><span class="st-stat-value" id="st-gsc-position">…</span><span class="st-stat-foot">в выдаче Google</span></div>
+    </div>
+    <div class="st-two-col">
+     <div>
+      <h3 class="st-mini-title">Почему страницы не в поиске</h3>
+      <ul id="st-gsc-reasons" class="st-list"></ul>
+     </div>
+     <div>
+      <h3 class="st-mini-title">Топ-запросы</h3>
+      <div class="st-table-wrap st-table-wrap-sm">
+       <table class="st-table st-table-queries">
+        <thead><tr><th scope="col">Запрос</th><th scope="col">Показы</th><th scope="col">Клики</th></tr></thead>
+        <tbody id="st-gsc-queries"><tr><td colspan="3">Загрузка…</td></tr></tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+    <div>
+     <h3 class="st-mini-title">Яндекс</h3>
+     <p id="st-yandex" class="st-note">…</p>
+    </div>
+   </div>
+  </details>
+
+  <details class="st-panel" id="tech-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Для разработчика</span>
+    <span class="st-panel-hint">воркер, доступность, HTTPS, снимок</span>
+   </summary>
+   <div class="st-panel-body">
+    <dl class="st-dl">
+     <dt>Версия воркера</dt><dd id="st-worker-version">…</dd>
+     <dt>Модель чат-ассистента</dt><dd id="st-worker-model">…</dd>
+     <dt>Сервисы воркера</dt><dd id="st-worker-flags">…</dd>
+     <dt>Доступность за 24 ч / 7 дн / 30 дн</dt><dd id="st-uptime">…</dd>
+     <dt>Сертификат HTTPS</dt><dd id="st-tls">…</dd>
+     <dt>Sitemap</dt><dd id="st-sitemap">…</dd>
+     <dt>Последний замер</dt><dd id="st-tech-generated">…</dd>
+    </dl>
+   </div>
+  </details>
+
+  <details class="st-panel" id="incidents-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Журнал сбоев</span>
+    <span class="st-panel-hint" id="st-incidents-hint">…</span>
+   </summary>
+   <div class="st-panel-body">
+    <ul id="st-incidents" class="st-incident-list"><li>Загрузка…</li></ul>
+   </div>
+  </details>
+
+ </div>
 </section>
 
 <div id="st-error-banner" class="st-error-banner" role="alert" hidden>
@@ -223,7 +287,7 @@
 </div>
 
 <div id="st-stale-banner" class="st-stale-banner" role="status" hidden>
- Данные устарели (обновлены более 45 минут назад)
+ Данные устарели: последний замер был больше 45 минут назад. Скоро придёт новый.
 </div>
 
 </main>
@@ -236,6 +300,8 @@
    <a href="/portfolio/">Кейсы</a>
    <a href="/tools/">Инструменты</a>
    <a href="/contacts/">Контакты</a>
+   <a href="/status/">Статус сайта</a>
+   <a href="/privacy.html">Политика</a>
   </nav>
   <small>© 2024–2026 Вячеслав Дерябин</small>
  </div>
