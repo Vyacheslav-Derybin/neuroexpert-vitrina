@@ -1291,6 +1291,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
           <video id="fin-avatar" muted loop playsinline poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture preload="none" aria-label="Вячеслав Дерябин — видео-аватар в полный рост">
+            <source data-src="/assets/avatar-fullbody-mobile.mp4" type="video/mp4" media="(max-width: 600px)">
+            <source data-src="/assets/avatar-fullbody.webm" type="video/webm">
             <source data-src="/assets/avatar-fullbody.mp4" type="video/mp4">
           </video>
           <img class="fin-portrait-fallback" data-avatar-fallback src="/assets/avatar-fullbody-poster.jpg" alt="Вячеслав Дерябин" width="1080" height="1920" hidden>
@@ -1548,7 +1550,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   var figure=about.querySelector(".fin-portrait");
   var v=about.querySelector("video#fin-avatar");
   if(!figure||!v) return;
-  var source=v.querySelector("source");
+  var sources=v.querySelectorAll("source");
   var sub=about.querySelector("[data-avatar-subs]");
   var fallback=about.querySelector("[data-avatar-fallback]");
   var soundBtn=about.querySelector("[data-avatar-sound]");
@@ -1583,8 +1585,15 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   }
   function ensureSource(){
     if(failed) return;
-    if(source&&!source.getAttribute("src")&&source.getAttribute("data-src")){
-      source.setAttribute("src", source.getAttribute("data-src"));
+    var changed=false;
+    for(var i=0;i<sources.length;i++){
+      var s=sources[i];
+      if(!s.getAttribute("src") && s.getAttribute("data-src")){
+        s.setAttribute("src", s.getAttribute("data-src"));
+        changed=true;
+      }
+    }
+    if(changed){
       try{ v.load(); }catch(e){}
       applyRate();
     }
@@ -1697,8 +1706,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   v.addEventListener("pause", syncUI);
   v.addEventListener("volumechange", syncUI);
   v.addEventListener("ratechange", applyRate);
-  v.addEventListener("error", function(){ if(v.getAttribute("src")||(source&&source.getAttribute("src"))) fail(); });
-  if(source) source.addEventListener("error", function(){ if(source.getAttribute("src")) fail(); });
+  v.addEventListener("error", function(){ for(var i=0;i<sources.length;i++){ if(sources[i].getAttribute("src")){ fail(); return; } } });
   v.addEventListener("click", togglePause);
   if(soundBtn) soundBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleSound(); });
   if(pauseBtn) pauseBtn.addEventListener("click", function(e){ e.stopPropagation(); togglePause(); });
