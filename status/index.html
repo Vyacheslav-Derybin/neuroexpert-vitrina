@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статус и метрики витрины — Вячеслав Дерябин</title>
+<meta name="description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик, индексация и инциденты в реальном времени.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Статус и метрики витрины — Вячеслав Дерябин">
+<meta property="og:description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик, индексация и инциденты.">
+<meta property="og:url" content="https://ai-deryabin.ru/status/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-main.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Статус и метрики витрины — Вячеслав Дерябин">
+<meta name="twitter:description" content="Мониторинг сайта ai-deryabin.ru: статус маршрутов, время ответа, трафик и индексация.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-main.jpg">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fefefe">
+<link rel="canonical" href="https://ai-deryabin.ru/status/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
+<link rel="stylesheet" href="/assets/monitor/status.css?v=20261225a">
+<script defer src="/assets/design/site-nav.js?v=20261225a"></script>
+<script defer src="/assets/monitor/status.js?v=20261225a"></script>
+<script defer src="/assets/monitor/beacon.js?v=20261225a"></script>
+</head>
+<body class="ds-page dy-three">
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="sn-head">
+ <div class="sn-box">
+  <a class="sn-mark" href="/" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+   <a href="/showcase/">Решения</a>
+   <a href="/#prices">Цены и сроки</a>
+   <a href="/#tasks">Примеры на странице</a>
+   <a href="/try/">Все демо</a>
+   <a href="/portfolio/">Кейсы</a>
+   <a href="/tools/">Инструменты</a>
+   <a href="/blog/">Блог</a>
+   <a href="/contacts/">Контакты</a>
+   <a class="sn-mobile-only" href="/#quick-audit">Аудит за 60 секунд</a>
+   <a class="sn-mobile-only" href="/contacts/#lead">Обсудить задачу</a>
+  </nav>
+  <a class="sn-audit" href="/#quick-audit">Аудит за 60 секунд</a>
+  <a class="sn-cta" href="/contacts/#lead">Обсудить задачу</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li aria-current="page"><span title="Статус">Статус</span></li></ol></nav>
+
+<main id="main" class="st-main">
+
+<section class="st-hero" aria-labelledby="st-title">
+ <h1 id="st-title" class="st-title">Статус и метрики витрины</h1>
+ <p class="st-lead">Мониторинг ai-deryabin.ru: здоровье маршрутов, трафик, индексация и инциденты.</p>
+ <div class="st-controls">
+  <button type="button" id="st-refresh" class="st-btn" aria-live="polite">
+   <svg class="st-btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10a7 7 0 1 1-1.4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 2v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   Обновить
+  </button>
+  <span id="st-ago" class="st-ago" aria-live="polite"></span>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-overall-title">
+ <h2 id="st-overall-title" class="visually-hidden">Общий статус</h2>
+ <div id="st-overall" class="st-overall st-skeleton" aria-busy="true">
+  <div class="st-overall-badge" data-status="loading" aria-label="Статус загружается"></div>
+  <div class="st-overall-info">
+   <span class="st-overall-label">Статус сайта</span>
+   <span class="st-overall-value" id="st-overall-text">Загрузка...</span>
+  </div>
+  <div class="st-overall-time">
+   <span class="st-overall-label">Замер</span>
+   <time id="st-generated" class="st-overall-value">—</time>
+  </div>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-summary-title">
+ <h2 id="st-summary-title" class="st-section-title">Сводка проверок</h2>
+ <div id="st-summary" class="st-cards st-skeleton" aria-busy="true">
+  <div class="st-card"><span class="st-card-value" id="st-routes-total">—</span><span class="st-card-label">Маршрутов</span></div>
+  <div class="st-card"><span class="st-card-value" id="st-routes-ok">—</span><span class="st-card-label">OK</span></div>
+  <div class="st-card"><span class="st-card-value" id="st-routes-failed">—</span><span class="st-card-label">Ошибок</span></div>
+  <div class="st-card"><span class="st-card-value" id="st-avg-ms">—</span><span class="st-card-label">Среднее, мс</span></div>
+  <div class="st-card"><span class="st-card-value" id="st-max-ms">—</span><span class="st-card-label">Макс, мс</span></div>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-checks-title">
+ <h2 id="st-checks-title" class="st-section-title">Маршруты</h2>
+ <div class="st-table-wrap">
+  <table id="st-checks" class="st-table" aria-describedby="st-checks-title">
+   <thead><tr><th scope="col">Маршрут</th><th scope="col">Статус</th><th scope="col">мс</th><th scope="col">OK</th></tr></thead>
+   <tbody id="st-checks-body"><tr class="st-skeleton"><td colspan="4">Загрузка...</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-worker-title">
+ <h2 id="st-worker-title" class="st-section-title">Воркер</h2>
+ <div id="st-worker" class="st-worker st-skeleton" aria-busy="true">
+  <dl class="st-dl">
+   <dt>Версия</dt><dd id="st-worker-version">—</dd>
+   <dt>Модель</dt><dd id="st-worker-model">—</dd>
+   <dt>Флаги</dt><dd id="st-worker-flags">—</dd>
+  </dl>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-traffic-title">
+ <h2 id="st-traffic-title" class="st-section-title">Трафик Cloudflare (7 дней)</h2>
+ <div id="st-traffic" class="st-traffic st-skeleton" aria-busy="true">
+  <div class="st-cards st-cards-traffic">
+   <div class="st-card"><span class="st-card-value" id="st-cf-requests">—</span><span class="st-card-label">Запросов</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-cf-pageviews">—</span><span class="st-card-label">Просмотров</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-cf-cache">—</span><span class="st-card-label">Кэш, %</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-cf-5xx">—</span><span class="st-card-label">5xx</span></div>
+  </div>
+  <figure class="st-spark-fig">
+   <figcaption class="st-spark-caption">Динамика запросов</figcaption>
+   <svg id="st-spark" class="st-spark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-label="Спарклайн запросов за 7 дней" role="img"></svg>
+  </figure>
+  <div class="st-countries">
+   <span class="st-countries-label">Топ стран:</span>
+   <span id="st-cf-countries" class="st-countries-list">—</span>
+  </div>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-visits-title">
+ <h2 id="st-visits-title" class="st-section-title">Посещаемость сайта</h2>
+ <div id="st-visits" class="st-traffic st-skeleton" aria-busy="true">
+  <div class="st-cards st-cards-traffic">
+   <div class="st-card"><span class="st-card-value" id="st-vis-today-uv">—</span><span class="st-card-label">Посетителей сегодня</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-vis-today-pv">—</span><span class="st-card-label">Просмотров сегодня</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-vis-7d-uv">—</span><span class="st-card-label">Посетителей за 7 дней</span></div>
+   <div class="st-card"><span class="st-card-value" id="st-vis-7d-pv">—</span><span class="st-card-label">Просмотров за 7 дней</span></div>
+  </div>
+  <figure class="st-spark-fig">
+   <figcaption class="st-spark-caption">По дням: просмотры и посетители (7 дней)</figcaption>
+   <div id="st-vis-bars" class="st-vis-bars" role="img" aria-label="Столбцы просмотров и посетителей по дням"></div>
+   <div class="st-vis-legend" aria-hidden="true">
+    <span><i class="st-vis-swatch st-vis-swatch-pv"></i>Просмотры</span>
+    <span><i class="st-vis-swatch st-vis-swatch-uv"></i>Посетители</span>
+   </div>
+  </figure>
+  <div class="st-vis-grid">
+   <div><span class="st-countries-label">Топ страниц (7 дней):</span><ul id="st-vis-pages" class="st-vis-list"></ul></div>
+   <div><span class="st-countries-label">Источники:</span><ul id="st-vis-refs" class="st-vis-list"></ul></div>
+   <div><span class="st-countries-label">Страны:</span><ul id="st-vis-countries" class="st-vis-list"></ul></div>
+  </div>
+  <p id="st-vis-note" class="st-vis-note"></p>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-seo-title">
+ <h2 id="st-seo-title" class="st-section-title">SEO</h2>
+ <div id="st-seo" class="st-seo st-skeleton" aria-busy="true">
+  <div class="st-seo-block">
+   <h3 class="st-seo-sub">Google Search Console</h3>
+   <dl class="st-dl">
+    <dt>Проиндексировано</dt><dd id="st-gsc-indexed">—</dd>
+    <dt>Не проиндексировано</dt><dd id="st-gsc-not-indexed">—</dd>
+    <dt>Показы</dt><dd id="st-gsc-impressions">—</dd>
+    <dt>Клики</dt><dd id="st-gsc-clicks">—</dd>
+   </dl>
+   <div id="st-gsc-reasons" class="st-reasons"></div>
+  </div>
+  <div class="st-seo-block">
+   <h3 class="st-seo-sub">Яндекс Вебмастер</h3>
+   <p id="st-yandex" class="st-yandex-note">—</p>
+  </div>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-leads-title">
+ <h2 id="st-leads-title" class="st-section-title">Заявки</h2>
+ <div id="st-leads" class="st-leads st-skeleton" aria-busy="true">
+  <dl class="st-dl st-dl-inline">
+   <dt>Сегодня</dt><dd id="st-leads-today">—</dd>
+   <dt>За 7 дней</dt><dd id="st-leads-7d">—</dd>
+   <dt>Последняя</dt><dd id="st-leads-last">—</dd>
+  </dl>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-errors-title">
+ <h2 id="st-errors-title" class="st-section-title">Клиентские ошибки</h2>
+ <div id="st-errors" class="st-errors st-skeleton" aria-busy="true">
+  <p class="st-errors-count">Ошибок за 24 ч: <strong id="st-errors-24h">—</strong></p>
+  <ul id="st-errors-list" class="st-errors-list" aria-label="Последние ошибки"></ul>
+ </div>
+</section>
+
+<section class="st-section" aria-labelledby="st-incidents-title">
+ <h2 id="st-incidents-title" class="st-section-title">Инциденты</h2>
+ <ul id="st-incidents" class="st-incidents st-skeleton" aria-busy="true" aria-label="Список инцидентов">
+  <li class="st-incident-empty">Загрузка...</li>
+ </ul>
+</section>
+
+<div id="st-error-banner" class="st-error-banner" role="alert" hidden>
+ <p id="st-error-msg">Не удалось загрузить данные</p>
+ <button type="button" id="st-retry" class="st-btn st-btn-sm">Повторить</button>
+</div>
+
+<div id="st-stale-banner" class="st-stale-banner" role="status" hidden>
+ Данные устарели (обновлены более 45 минут назад)
+</div>
+
+</main>
+
+<footer class="sn-foot">
+ <div class="sn-box">
+  <a class="sn-mark" href="/">ДЕРЯБИН</a>
+  <nav class="sn-links" aria-label="Ссылки в подвале">
+   <a href="/showcase/">Решения</a>
+   <a href="/portfolio/">Кейсы</a>
+   <a href="/tools/">Инструменты</a>
+   <a href="/contacts/">Контакты</a>
+  </nav>
+  <small>© 2024–2026 Вячеслав Дерябин</small>
+ </div>
+</footer>
+
+</body>
+</html>
