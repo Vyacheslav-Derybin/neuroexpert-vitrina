@@ -65,7 +65,20 @@
   --dy-error-bg: #fdecee;
   --dy-disabled-bg: #e7eaf0;
   --dy-disabled-ink: #566270;
+  /* Crystal surface: единая кромка, неон карусели и живое полотно. */
+  --dy-stroke: rgb(20 33 52 / 14%);
+  --dy-stroke-strong: rgb(20 33 52 / 24%);
+  --dy-stroke-hover: #ff7408;
+  --dy-neon: #ff7408;
+  --dy-neon-soft: rgb(255 116 8 / 18%);
+  --dy-neon-halo: rgb(255 116 8 / 42%);
+  --dy-neon-tint: rgb(255 116 8 / 7%);
+  --dy-surface-shadow: inset 0 1px 0 rgb(255 255 255 / 88%), 0 14px 34px -24px rgb(22 38 62 / 38%);
+  --dy-surface-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 92%), 0 20px 40px -24px rgb(22 38 62 / 44%), 0 0 24px -8px var(--dy-neon-halo);
+  --dy-surface-ring: 0 0 0 2px var(--dy-stroke-hover), 0 0 22px -4px var(--dy-neon-soft);
+  --dy-canvas: #f3f5f8;
   --dy-cols: 4;
+  --dy-z-canvas: -1;
   --dy-z-header: 40;
   --dy-z-dialog: 100;
   --dy-z-skip: 200;

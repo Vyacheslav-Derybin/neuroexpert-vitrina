@@ -329,6 +329,8 @@ ${FAVICON}
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=${ASSET_V}">
+<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>
@@ -532,6 +534,8 @@ ${FAVICON}
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=${ASSET_V}">
+<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>

@@ -569,7 +569,8 @@ vec3 render(vec3 ro,vec3 rd){
    if(h.id==-3){
       float g=exp(-sq((p.x+3.1-6.2*info.y)*4.7));
       vec3 body=mix(vec3(1.,.245,.001),vec3(.31,.018,.0002),1.-nv);
-      vec3 lit=body*(.68+.48*env.r)+env*(.015+.27*edge)+vec3(1.,.77,.25)*g;
+      vec3 lit=body*(.78+.52*env.r)+env*(.015+.29*edge)+vec3(1.,.77,.25)*g;
+      lit+=vec3(1.,.5,.1)*(edge*.44+.06);
       lit+=vec3(.94,.52,.139)*band(n.y,-.615,.095,.113);
       lit+=vec3(1.,.90,.69)*band(dot(n,normalize(vec3(-.43,.8,.42))),.90,.018,.036);
       color+=weight*lit;break;
@@ -597,6 +598,8 @@ vec3 render(vec3 ro,vec3 rd){
      }else{
        float f=.065+.935*pow(1.-(exitG?abs(dot(n,next)):nv),5.);
        color+=weight*f*mix(env,min(env,vec3(.93)),exitG?.76:.33);
+       color+=weight*vec3(1.,.5,.14)*.05*f*env.r;
+       if(bounce==0)color+=weight*vec3(1.,.52,.16)*.028*pow(nv,3.);
        weight*=1.-f;
        rd=next;inside=exitG?-1:i;
      }
@@ -613,8 +616,8 @@ vec3 render(vec3 ro,vec3 rd){
    diff*=1.-.145*sat(-n.y*.88+n.x*.43-.15);
    vec3 surface=diff*ao*base;
    if(mat==4)surface=env*.89;
-   else if(mat==3)surface=base*(diff+.02+.082*env.x)*ao+(.019+.26*edge)*env+vec3(.091,.027,0.)*(1.-nv);
-   else surface+=env*(.027+.135*edge);
+   else if(mat==3)surface=base*(diff+.06+.1*env.x)*ao+(.03+.34*edge)*env+vec3(.14,.05,.008)*(1.-nv)+vec3(1.,.72,.22)*pow(edge,1.6)*.2;
+   else surface+=env*(.027+.135*edge)+vec3(1.,.56,.18)*.036*env.r*max(0.,.45+.55*n.x);
    color+=weight*surface;break;
  }
  return color;
@@ -653,6 +656,17 @@ void main(){
    }
    rgb=acc/mass;
  }
+ // Тёплый bloom оранжевой дуги и неона: только яркие оранжевые пиксели.
+ vec3 bloom=vec3(0.);
+ vec2 bdelta=delta*vec2(5.,9.);
+ for(int i=0;i<8;i++){
+   float f=float(i);
+   vec2 offset=vec2(cos(2.4*f),sin(2.4*f))*sqrt((f+.5)*.125);
+   vec3 s=texture(frame,uv+offset*bdelta).rgb;
+   float warm=smoothstep(.58,.9,s.r)*smoothstep(.28,.55,s.g)*(1.-smoothstep(.22,.46,s.b));
+   bloom+=s*warm;
+ }
+ rgb+=bloom*vec3(1.,.52,.18)*.021;
  fragColor=vec4(rgb,1.);
 }
 `;
