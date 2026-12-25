@@ -396,14 +396,14 @@
         await new Promise((resolve,reject) => {
           const css = document.createElement("link");
           css.rel = "stylesheet";
-          css.href = "/assets/agent/agent.css?v=20261225a";
+          css.href = "/assets/agent/agent.css?v=20261225b";
           css.onload = resolve;
           css.onerror = reject;
           document.head.append(css);
         });
         await new Promise((resolve,reject) => {
           const script = document.createElement("script");
-          script.src = "/assets/agent/agent.js?v=20261225a";
+          script.src = "/assets/agent/agent.js?v=20261225b";
           script.onload = resolve;
           script.onerror = reject;
           document.head.append(script);

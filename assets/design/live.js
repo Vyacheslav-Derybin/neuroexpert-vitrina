@@ -16,7 +16,7 @@
 
   var N = 72;
   var SETS = { glass: '/assets/anim/dark/', drawing: '/assets/anim/light/' };
-  var FV = '?v=20261225a'; /* кеш-ключ нарезки — обновить под новое видео */
+  var FV = '?v=20261225b'; /* кеш-ключ нарезки — обновить под новое видео */
   var FRAMES = false;     /* видео №1 снято: ждём новое; нарезали -> true */
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
