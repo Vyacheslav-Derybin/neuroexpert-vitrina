@@ -285,3 +285,70 @@ body.dy-three {
 .dy-three .catalog-note :is(span, strong) { color: var(--cr-graphite); border-color: var(--cr-line); }
 .dy-three :is(.sn-head a.sn-audit, .sn-actions a.sn-primary, .sn-lead button.sn-submit) { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
 .dy-three :is(.sn-head a.sn-audit, .sn-actions a.sn-primary, .sn-lead button.sn-submit):hover { background: var(--dy-action-hover); color: var(--cr-graphite); }
+
+/* S07 · Теплица: остаточные legacy-цвета сведены к трём базовым (керамика/графит/дуга).
+   Только body.dy-three; изображения и инлайновые SVG-иллюстрации не затрагиваются. */
+body.dy-three .demo-bar { border-bottom-color: rgb(254 254 254 / 8%); }
+body.dy-three .demo-tag { color: var(--cr-ceramic); }
+body.dy-three .demo-dot { background: var(--cr-arc); box-shadow: 0 0 0 4px rgb(255 131 0 / 20%); }
+body.dy-three .mode-switch { background: rgb(254 254 254 / 8%); border-color: rgb(254 254 254 / 12%); }
+body.dy-three .mode-btn { color: var(--cr-ceramic); }
+body.dy-three .admin-launch-btn { background: var(--cr-arc); border-color: rgb(254 254 254 / 22%); color: var(--cr-graphite); }
+body.dy-three .admin-launch-btn:hover { background: var(--cr-arc); color: var(--cr-graphite); }
+body.dy-three .header { background: rgb(254 254 254 / 92%); border-bottom-color: rgb(50 56 59 / 18%); }
+body.dy-three .brand-icon { background: var(--cr-arc); color: var(--cr-graphite); }
+body.dy-three .nav { color: var(--cr-graphite); }
+body.dy-three .btn-outline { background: var(--cr-ceramic); color: var(--cr-graphite); border-color: rgb(50 56 59 / 18%); }
+body.dy-three .btn-outline:hover { border-color: var(--cr-graphite); color: var(--cr-graphite); }
+body.dy-three .btn-soft { background: rgb(255 131 0 / 14%); color: var(--cr-graphite); }
+body.dy-three .btn-soft:hover { background: rgb(255 131 0 / 22%); color: var(--cr-graphite); }
+body.dy-three .btn-danger { background: rgb(255 131 0 / 12%); color: var(--cr-graphite); }
+body.dy-three .btn-danger:hover { background: rgb(255 131 0 / 20%); }
+body.dy-three .cart-count { background: var(--cr-arc); color: var(--cr-graphite); }
+body.dy-three #heroConsultBtn { background: rgb(254 254 254 / 10%) !important; color: var(--cr-ceramic) !important; border-color: rgb(254 254 254 / 28%) !important; }
+body.dy-three #heroConsultBtn:hover { background: var(--cr-ceramic) !important; color: var(--cr-graphite) !important; border-color: var(--cr-ceramic) !important; }
+body.dy-three .hero-badge { background: rgb(254 254 254 / 12%); border-color: rgb(254 254 254 / 16%); color: var(--cr-ceramic); }
+body.dy-three .hero-sub { color: rgb(254 254 254 / 82%); }
+body.dy-three .hero-stats { border-top-color: rgb(254 254 254 / 14%); }
+body.dy-three .hero-stat strong { color: var(--cr-ceramic); }
+body.dy-three .hero-stat span { color: rgb(254 254 254 / 72%); }
+body.dy-three .hero-float { background: rgb(254 254 254 / 95%); color: var(--cr-graphite); }
+body.dy-three .filter-group { border-bottom-color: rgb(50 56 59 / 18%); }
+body.dy-three .chip { background: var(--cr-ceramic); color: var(--cr-graphite); border-color: rgb(50 56 59 / 18%); }
+body.dy-three .chip.active { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
+body.dy-three .select-input,
+body.dy-three .text-input,
+body.dy-three .textarea-input { background: var(--cr-ceramic); color: var(--cr-graphite); border-color: rgb(50 56 59 / 18%); }
+body.dy-three .card:hover { border-color: rgb(50 56 59 / 34%); }
+body.dy-three .card-media { background: rgb(50 56 59 / 7%); }
+body.dy-three .badge { background: rgb(50 56 59 / 7%); color: var(--cr-graphite); box-shadow: 0 2px 6px rgb(50 56 59 / 8%); }
+body.dy-three .badge.badge-hit,
+body.dy-three .badge.badge-new { background: var(--cr-arc); color: var(--cr-graphite); }
+body.dy-three .badge.badge-pro { background: var(--cr-graphite); color: var(--cr-ceramic); }
+body.dy-three .catalog-note { background: rgb(255 131 0 / 14%); color: var(--cr-graphite); border-color: rgb(50 56 59 / 18%); }
+body.dy-three .old-price { color: rgb(50 56 59 / 55%); }
+body.dy-three .empty-state { background: var(--cr-ceramic); }
+body.dy-three .footer h4 { color: var(--cr-ceramic); }
+body.dy-three .footer p,
+body.dy-three .footer li { color: rgb(254 254 254 / 78%); }
+body.dy-three .footer strong { color: var(--cr-ceramic) !important; }
+body.dy-three .footer-grid { border-bottom-color: rgb(254 254 254 / 10%); }
+body.dy-three .footer-bottom { color: rgb(254 254 254 / 62%); }
+body.dy-three .backdrop { background: rgb(50 56 59 / 56%); }
+body.dy-three .modal,
+body.dy-three .drawer { background: var(--cr-ceramic); }
+body.dy-three .modal-close { border-color: rgb(50 56 59 / 18%); background: var(--cr-ceramic); color: var(--cr-graphite); }
+body.dy-three .modal-close:hover { background: rgb(50 56 59 / 7%); }
+body.dy-three .pd-media img,
+body.dy-three .cart-item img { background: rgb(50 56 59 / 7%); }
+body.dy-three .pd-spec-row { border-bottom-color: rgb(50 56 59 / 18%); }
+body.dy-three .cart-item { border-bottom-color: rgb(50 56 59 / 18%); }
+body.dy-three .qty-ctrl button { background: var(--cr-ceramic); color: var(--cr-graphite); }
+body.dy-three .admin-table th,
+body.dy-three .admin-table td { border-bottom-color: rgb(50 56 59 / 18%); }
+body.dy-three .toast { background: var(--cr-graphite); color: var(--cr-ceramic); border-left-color: var(--cr-arc); }
+body.dy-three .btn-primary,
+body.dy-three .btn-accent { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
+body.dy-three .btn-primary:hover,
+body.dy-three .btn-accent:hover { background: var(--dy-action-hover); color: var(--cr-graphite); }
+body.dy-three .range-input { background: transparent; }
