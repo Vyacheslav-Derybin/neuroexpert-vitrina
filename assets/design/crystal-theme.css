@@ -241,3 +241,136 @@ body.dy-three { background-color: var(--cr-ceramic) !important; }
   .dy-three :where(.dy-btn, button) { transition: none; }
   .dy-three :where(.dy-btn, button):active { transform: none; }
 }
+
+/* ---------- S02/S06 · добивка трёх цветов Crystal: site-nav, шапка/герой главной (вне #fin-title и .fin-hero-bg), карусель ---------- */
+
+/* site-nav на страницах с .dy-three (блог, ИИ, портфолио, инструменты, контакты) */
+body.dy-three :is(.sn-head,.sn-crumb,.sn-foot,.sn-lead,.sn-actions,.sn-directory,.sn-return){
+  --sn-ink:#32383B;--sn-muted:#32383B;
+  --sn-edge:color-mix(in srgb,#32383B 18%,#FEFEFE);
+  --sn-orange:#FF8300;--sn-focus:#32383B;
+  color:#32383B;
+}
+body.dy-three .sn-head{background:rgb(254 254 254 / 94%);border-bottom-color:var(--sn-edge);box-shadow:none}
+body.dy-three .sn-head .sn-menu a:is([aria-current],:hover),
+body.dy-three .sn-foot .sn-links a:hover,
+body.dy-three .sn-actions a.sn-secondary:hover{background:color-mix(in srgb,#FF8300 14%,#FEFEFE);color:#32383B}
+body.dy-three .sn-head a.sn-audit,
+body.dy-three .sn-actions a.sn-primary,
+body.dy-three .sn-lead button.sn-submit{background:#FF8300;border-color:#32383B;color:#32383B}
+body.dy-three .sn-head a.sn-audit:hover,
+body.dy-three .sn-actions a.sn-primary:hover,
+body.dy-three .sn-lead button.sn-submit:hover{background:color-mix(in srgb,#FF8300 88%,#FEFEFE);color:#32383B}
+body.dy-three .sn-crumb,
+body.dy-three .sn-crumb li+li::before{color:#32383B}
+body.dy-three .sn-actions a.sn-secondary{border-color:#32383B;background:#FEFEFE;color:#32383B}
+body.dy-three .sn-foot{background:#FEFEFE;border-top-color:var(--sn-edge)}
+body.dy-three .sn-foot small{color:#32383B}
+body.dy-three .sn-lead,
+body.dy-three .sn-directory{background:#FEFEFE;border-color:var(--sn-edge);box-shadow:0 16px 48px rgb(50 56 59 / 6%)}
+body.dy-three .sn-lead :is(input:not([type=checkbox]),textarea,select),
+body.dy-three .sn-directory input{border-color:#32383B;background:#FEFEFE;color:#32383B}
+body.dy-three .sn-lead input[type=checkbox]{accent-color:#32383B}
+body.dy-three .sn-lead a{color:#32383B}
+body.dy-three .sn-lead button:disabled{background:color-mix(in srgb,#32383B 10%,#FEFEFE);color:#32383B}
+body.dy-three .sn-lead [role=status],
+body.dy-three .sn-lead [role=status][data-error]{color:#32383B}
+body.dy-three .agw .agw-launch:not([hidden]){border-color:var(--sn-edge);background:#FEFEFE;color:#32383B;box-shadow:0 4px 18px rgb(50 56 59 / 10%)}
+body.dy-three .agw .agw-launch-ic{color:#32383B;background:color-mix(in srgb,#FF8300 14%,#FEFEFE)}
+body.dy-three .sn-lead .sn-hint,
+body.dy-three .sn-directory .sn-count{color:#32383B}
+body.dy-three :is(.fin-contact-btn,.bl-btn-primary){background:#FF8300;color:#32383B;border-color:#32383B;box-shadow:inset 0 0 0 1px #32383B}
+body.dy-three .sn-directory input::placeholder,
+body.dy-three .sn-lead :is(input,textarea)::placeholder{color:#32383B;opacity:.72}
+body.dy-three .sn-deferred :is([role=status],a){background:#FEFEFE;border-color:var(--sn-edge);color:#32383B}
+body.dy-three .sn-deferred :focus-visible{outline:3px solid #32383B;outline-offset:3px}
+body.dy-three .sn-head .sn-menu[data-open]{background:#FEFEFE;border-color:var(--sn-edge);box-shadow:0 18px 56px rgb(50 56 59 / 16%)}
+body.dy-three .sn-head button.sn-toggle{border-color:var(--sn-edge);color:#32383B}
+body.dy-three .sn-head .sn-menu a{color:#32383B}
+
+/* главная: шапка, фон-обёртки и соседи H1 (сам H1 и .fin-hero-bg не затронуты) */
+.fin-head,
+.wf-field,
+.fin-hero > .fin-hero-living,
+.fin-hero-in > :not(#fin-title){
+  --ink:#32383B;--ink-2:#32383B;--ink-3:#32383B;--ink-4:#32383B;--muted:#32383B;
+  --line:color-mix(in srgb,#32383B 18%,#FEFEFE);
+  --line-2:color-mix(in srgb,#32383B 34%,#FEFEFE);
+  --line-3:color-mix(in srgb,#32383B 34%,#FEFEFE);
+  --blue:#32383B;--blue-deep:#32383B;--blue-2:#32383B;
+  --blue-soft:color-mix(in srgb,#32383B 7%,#FEFEFE);
+  --frame:#32383B;--frame-strong:#32383B;
+  --frame-line:color-mix(in srgb,#32383B 18%,#FEFEFE);
+  --frame-soft:color-mix(in srgb,#FF8300 14%,#FEFEFE);
+  --frame-glow:transparent;--frame-on-dark:#32383B;
+  --frame-shadow:none;--frame-shadow-lg:0 12px 32px -14px rgb(50 56 59 / 22%);
+  --paper:#FEFEFE;--paper-2:#FEFEFE;--paper-3:#FEFEFE;--panel:#FEFEFE;--white:#FEFEFE;
+  --dark:#32383B;--dark-2:#32383B;
+  --sv-ink:#32383B;--sv-ink-2:#32383B;--sv-orange:#FF8300;--sv-orange-2:#FF8300;
+  --dy-ink:#32383B;--dy-copy:#32383B;--dy-muted:#32383B;
+  --dy-line:color-mix(in srgb,#32383B 18%,#FEFEFE);
+  --dy-control-line:#32383B;
+  --dy-action:#FF8300;--dy-action-hover:color-mix(in srgb,#FF8300 88%,#FEFEFE);
+  --dy-action-down:color-mix(in srgb,#FF8300 92%,#FEFEFE);--dy-on-action:#32383B;
+  --dy-amber-art:#FF8300;--dy-amber-ink:#32383B;
+  --dy-amber-bg:color-mix(in srgb,#FF8300 14%,#FEFEFE);
+  --dy-link:#32383B;--dy-focus:#32383B;
+  --dy-hero-blue:#32383B;--dy-ok:#32383B;--dy-error:#32383B;
+  --dy-stroke:rgb(50 56 59 / 14%);--dy-stroke-strong:rgb(50 56 59 / 24%);--dy-stroke-hover:#FF8300;
+  --dy-neon:#FF8300;--dy-neon-soft:rgb(255 131 0 / 18%);--dy-neon-halo:rgb(255 131 0 / 42%);--dy-neon-tint:rgb(255 131 0 / 7%);
+  --dy-ok-bg:rgb(50 56 59 / 7%);--dy-error-bg:rgb(50 56 59 / 7%);--dy-disabled-bg:rgb(50 56 59 / 8%);--dy-disabled-ink:#32383B;
+  --dy-shadow:inset 0 1px 2px #FEFEFE, 0 7px 22px -12px rgb(50 56 59 / 18%);
+  --dy-raised:0 24px 44px -24px rgb(50 56 59 / 31%), 0 4px 11px -5px rgb(50 56 59 / 7%), inset 0 1px 2px #FEFEFE;
+  --dy-surface-shadow:inset 0 1px 0 rgb(254 254 254 / 88%), 0 14px 34px -24px rgb(50 56 59 / 38%);
+  --dy-surface-shadow-hover:inset 0 1px 0 rgb(254 254 254 / 92%), 0 20px 40px -24px rgb(50 56 59 / 44%), 0 0 24px -8px var(--dy-neon-halo);
+  --dy-canvas:#FEFEFE;
+  color:#32383B;
+}
+.fin-head a,.fin-head .fin-nav a,.fin-head span,.fin-head button{color:#32383B}
+.fin-head a.fin-nav-cta{background:#FF8300;color:#32383B;border:1px solid #32383B;border-radius:999px}
+.fin-head a.fin-nav-cta:hover{background:color-mix(in srgb,#FF8300 88%,#FEFEFE);color:#32383B}
+a.skip.dy-skip{background:#32383B;color:#FEFEFE}
+.fin-hero-in > .fin-hero-price a,
+.fin-hero-in > .fin-hero-cta .fin-hero-audit{color:#32383B}
+.fin-hero-in > .fin-hero-cta .dy-btn--primary{background:#FF8300;color:#32383B;border-color:#32383B}
+.fin-hero-in > .fin-hero-cta .dy-btn--primary:hover{background:color-mix(in srgb,#FF8300 88%,#FEFEFE);color:#32383B}
+.fin-hero-in > .fin-hero-cta .dy-btn--secondary{background:#FEFEFE;color:#32383B;border-color:#32383B}
+.fin-hero-in > .fin-hero-cta .dy-btn--secondary:hover{background:color-mix(in srgb,#32383B 7%,#FEFEFE);color:#32383B}
+.fin-hero-in > .fin-carousel .sv-card{color:#32383B;border-color:#FEFEFE;background:linear-gradient(152deg,rgb(254 254 254 / .94) 0%,rgb(254 254 254 / .84) 46%,rgb(254 254 254 / .9) 100%);box-shadow:0 12px 32px -14px rgb(50 56 59 / 22%)}
+.fin-hero-in > .fin-carousel .sv-card::before{background:linear-gradient(118deg,rgb(254 254 254 / .72) 0%,rgb(254 254 254 / 0) 38%)}
+.fin-hero-in > .fin-carousel .sv-num{background:#FF8300;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.fin-hero-in > .fin-carousel .sv-cta{background:#32383B;color:#FEFEFE}
+.fin-hero-in > .fin-carousel .sv-cta:hover{background:#FF8300;color:#32383B}
+.fin-hero-in > .fin-carousel .sv-link{color:#32383B;border-bottom-color:rgb(50 56 59 / 32%)}
+.fin-hero-in > .fin-carousel .sv-link:hover{color:#32383B;border-bottom-color:#FF8300}
+.fin-hero-in > .fin-carousel .fin-tick::before{background:#32383B}
+.fin-hero-in > .fin-carousel .fin-tick:hover::before{background:#32383B}
+.fin-hero-in > .fin-carousel .fin-tick[aria-current="true"]::before{background:#FF8300;box-shadow:none}
+.fin-hero-in > .fin-carousel .fin-arrow:hover{background:#32383B;color:#FEFEFE}
+.fin-hero-in > .fin-carousel .fin-arrow:focus-visible{outline-color:#32383B}
+.fin-hero-in > .sv-sector .sv-sector-dot{color:#32383B}
+.fin-hero-in > .sv-sector .sv-sector-select{border-color:color-mix(in srgb,#32383B 34%,#FEFEFE);background:#FEFEFE;color:#32383B}
+.fin-hero-in > .sv-sector .sv-niche-input{border-color:color-mix(in srgb,#32383B 34%,#FEFEFE);background:#FEFEFE;color:#32383B}
+.fin-hero-in > .sv-sector .sv-niche-apply{background:#32383B;color:#FEFEFE}
+.fin-hero-in > .sv-sector .sv-niche-apply:hover{background:#FF8300;color:#32383B}
+
+/* showcase (03 и др.): .panel-clean брал голубоватый градиент из components.css, в т.ч. на ≤480px */
+body.dy-three .panel-clean,
+body.dy-three.pg-page .panel-clean{
+  background:linear-gradient(160deg,rgb(254 254 254 / .98) 0%,rgb(254 254 254 / .95) 100%);
+}
+/* .tabs в components.css носит голубоватую тень (rgba(26,38,60)/rgba(168,182,206)) — на 390 это видно */
+body.dy-three .tabs{
+  background:#FEFEFE;
+  box-shadow:0 8px 20px -16px rgb(50 56 59 / 22%);
+}
+/* tokens-glass.css: голубоватые тени и конец градиента .glass (rgba(236,242,250)) — на /try/ давали синеву */
+body.dy-three{
+  --shadow-soft:0 12px 28px -20px rgb(50 56 59 / 28%), 0 1px 2px rgb(50 56 59 / 4%);
+  --shadow-glass:0 24px 48px -28px rgb(50 56 59 / 34%), 0 2px 6px -2px rgb(50 56 59 / 8%);
+  --shadow-lift:0 32px 56px -28px rgb(50 56 59 / 42%), 0 8px 18px -12px rgb(50 56 59 / 16%);
+  --shadow-inset-glass:inset 0 2px 0 rgb(254 254 254 / 95%), inset 0 -2px 0 rgb(50 56 59 / 10%);
+}
+body.dy-three .glass{
+  background:linear-gradient(155deg,rgb(254 254 254 / .94) 0%,rgb(254 254 254 / .94) 46%,rgb(254 254 254 / .96) 100%);
+}
