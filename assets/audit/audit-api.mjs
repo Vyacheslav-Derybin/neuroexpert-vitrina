@@ -1,7 +1,12 @@
-// Same-origin адаптер к Link Audit Hub (worker.mjs → /api/link-audit).
-// Сервис синхронный: POST возвращает готовый краткий отчёт, GET — тот же отчёт по id.
+// Same-origin адаптер к Link Audit Hub (worker.mjs → /api/link-audit → audit-service).
+// Протокол синхронный: POST /api/link-audit возвращает готовый краткий отчёт (demo),
+// audit_id, quota и price_rub; GET /api/link-audit/{audit_id} — тот же отчёт по id.
+// Промежуточных статусов, этапов и плана сервер не отдаёт, поэтому клиент показывает
+// только прошедшее время до ответа. Ключ запроса передаётся как request_id.
 
 const STORE_KEY='dy-audit-session-v1';
+const DEFAULT_LIMIT_TEXT='Бесплатно · 1 проверка в сутки';
+const REQUEST_TIMEOUT_MS=95000;
 
 function readStore(storage){
   try{
@@ -23,6 +28,19 @@ function clip(value,limit=2000){
   const text=String(value??'');
   return text.length>limit?text.slice(0,limit)+'…':text;
 }
+function plural(n,one,few,many){
+  const a=Math.abs(n)%100,b=a%10;
+  if(a>10&&a<20)return many;
+  if(b>1&&b<5)return few;
+  if(b===1)return one;
+  return many;
+}
+function formatWhen(ms){
+  const d=new Date(Number(ms)||Date.now());
+  try{
+    return new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).format(d);
+  }catch{return d.toLocaleString('ru-RU')}
+}
 function formatChecked(value){
   const text=String(value??'').trim();
   const m=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(text);
@@ -34,37 +52,55 @@ function formatDuration(sec){
   if(n>=60)return Math.ceil(n/60)+' мин';
   return n+' с';
 }
+function resetText(quota){
+  const retry=Number(quota?.retry_after_sec);
+  if(Number.isFinite(retry)&&retry>0)return formatWhen(Date.now()+retry*1000);
+  const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(quota?.reset_at||''));
+  if(m)return `${m[4]}:${m[5]} ${m[3]}.${m[2]} (время сервера)`;
+  return '';
+}
 const SEVERITY={critical:'Критично',high:'Важно',medium:'Средне',low:'Мелочь'};
+const METRIC_STATUS={ok:'норма',warn:'внимание',fail:'проблема',info:'инфо'};
+const WORKER_ERRORS={
+  origin:'Запрос отклонён: откройте проверку на странице ai-deryabin.ru.',
+  too_large:'Слишком большой запрос.',
+  bad_json:'Сервис не принял запрос.',
+  method:'Метод запроса не поддерживается.',
+  not_found:'Сервис проверки не найден.',
+  server_error:'Сервис диагностики временно недоступен. Попробуйте ещё раз через минуту.',
+  not_configured:'Сервис диагностики временно недоступен.',
+};
 
-export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage}={}){
-  const request=(url,init)=>fetchImpl?fetchImpl(url,init):fetch(url,init);
+export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage,timeoutMs=REQUEST_TIMEOUT_MS,now=()=>Date.now()}={}){
   let sequence=0;
   let priceRub=null;
   let quota=null;
+  const rawFetch=(url,init)=>fetchImpl?fetchImpl(url,init):fetch(url,init);
 
   function quotaText(){
-    if(!quota||!Number.isFinite(quota.used)||!Number.isFinite(quota.limit))return '';
-    let text=`Проверок за сегодня: ${quota.used} из ${quota.limit}.`;
-    if(quota.used>=quota.limit)text+=' Лимит исчерпан, следующая попытка — после сброса лимита.';
-    return text;
+    if(!quota||!Number.isFinite(quota.used)||!Number.isFinite(quota.limit))return DEFAULT_LIMIT_TEXT;
+    const left=Math.max(0,quota.limit-quota.used);
+    if(left>0)return `Бесплатно · ${quota.limit} ${plural(quota.limit,'проверка','проверки','проверок')} в сутки. Осталось сегодня: ${left}.`;
+    const when=resetText(quota);
+    return 'Сегодня проверка уже использована.'+(when?` Следующая попытка — ${when}.`:' Следующая попытка — после сброса суточного лимита.');
   }
   function applyQuota(data){
     if(data&&data.quota&&typeof data.quota==='object'){
-      quota=data.quota;
+      quota={...data.quota};
+      if(Number.isFinite(Number(data.retry_after_sec)))quota.retry_after_sec=Number(data.retry_after_sec);
       if(Number.isFinite(Number(data.price_rub)))priceRub=Number(data.price_rub);
       api.limitText=quotaText();
-    }else if(Number.isFinite(Number(data?.price_rub))){
-      priceRub=Number(data.price_rub);
+      return true;
     }
+    if(Number.isFinite(Number(data?.price_rub)))priceRub=Number(data.price_rub);
+    return false;
   }
-  async function parseJson(res){
-    try{
-      const text=await res.text();
-      return text?JSON.parse(text):null;
-    }catch{return null}
+  function jsonFrom(res,text){
+    if(typeof text==='string'){try{return text?JSON.parse(text):null}catch{return null}}
+    return null;
   }
   function limitMessage(data,res){
-    const base=clip(data?.message||data?.detail||'',400);
+    const base=clip(data?.message||data?.detail||'',400).trim();
     const retry=Number(data?.retry_after_sec)||Number(res?.headers?.get?.('retry-after'))||0;
     if(base){
       if(retry>0&&!/через|следующ/i.test(base))return `${base} Следующая попытка — через ${formatDuration(retry)}.`;
@@ -75,22 +111,60 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
       :'Лимит проверок на сегодня исчерпан. Попробуйте позже.';
   }
   function failedMessage(data,res){
-    const base=clip(data?.message||data?.detail||data?.error||'',400);
+    const base=clip(data?.message||data?.detail||'',400).trim();
     if(base)return base;
+    const code=WORKER_ERRORS[String(data?.error||'')];
+    if(code)return code;
     if(res&&res.status>=500)return 'Сервис диагностики временно недоступен. Попробуйте ещё раз через минуту.';
-    if(res&&res.status===429)return 'Лимит проверок на сегодня исчерпан. Попробуйте позже.';
+    if(res&&res.status===400)return 'Проверьте ссылку: она должна быть публичной и корректной.';
     return 'Не удалось выполнить проверку. Проверьте ссылку и попробуйте ещё раз.';
   }
   function reportFrom(data){
     const demo=data?.demo;
     return demo&&typeof demo==='object'&&!Array.isArray(demo)?demo:null;
   }
+  function networkFailure(timedOut){
+    return timedOut
+      ?{state:'timeout',message:'Сервис не ответил вовремя. Проверьте соединение и попробуйте ещё раз.'}
+      :{state:'offline',message:'Нет связи с сервисом проверки. Проверьте интернет и попробуйте ещё раз.'};
+  }
+  async function call(url,init,{signal}={}){
+    const ctl=new AbortController();
+    let timedOut=false;
+    const timer=setTimeout(()=>{timedOut=true;ctl.abort()},Math.max(10,Number(timeoutMs)||REQUEST_TIMEOUT_MS));
+    const onAbort=()=>ctl.abort();
+    if(signal)signal.addEventListener?.('abort',onAbort,{once:true});
+    try{
+      const res=await rawFetch(url,{...init,signal:ctl.signal});
+      if(!res)return {offline:true};
+      let text='';
+      if(typeof res.text==='function')text=await res.text();
+      else if(res.json)text=JSON.stringify(await res.json());
+      return {res,data:jsonFrom(res,text)};
+    }catch(err){
+      if(timedOut)return {timedOut:true};
+      if(signal?.aborted)throw err;
+      return {offline:true};
+    }finally{
+      clearTimeout(timer);
+      if(signal)signal.removeEventListener?.('abort',onAbort);
+    }
+  }
 
   const api={
-    limitText:'Проверка бесплатная и без входа. Дневной лимит покажу после запуска.',
+    limitText:DEFAULT_LIMIT_TEXT,
+    get exhausted(){
+      return !!(quota&&Number.isFinite(quota.used)&&Number.isFinite(quota.limit)&&quota.used>=quota.limit);
+    },
     get savedUrl(){
       const saved=readStore(storage);
       return typeof saved.url==='string'?saved.url:'';
+    },
+    lastResult(){
+      const saved=readStore(storage);
+      if(sizeofReport(saved.report)&&typeof saved.id==='string'&&saved.id)
+        return {id:saved.id,report:saved.report,serverMs:Number(saved.savedAt)||now()};
+      return null;
     },
     remember(url){
       const saved=readStore(storage);
@@ -98,83 +172,78 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
     },
     restore(){
       const saved=readStore(storage);
-      if(!saved||typeof saved.id!=='string'||!saved.id||!saved.report||typeof saved.report!=='object')return null;
-      if(saved.quota)quota=saved.quota;
+      if(saved.quota&&typeof saved.quota==='object'){quota={...saved.quota};api.limitText=quotaText();}
       if(Number.isFinite(Number(saved.price_rub)))priceRub=Number(saved.price_rub);
-      api.limitText=quotaText();
+      if(!sizeofReport(saved.report)||typeof saved.id!=='string'||!saved.id)return null;
       sequence+=1;
-      return {id:saved.id,sequence,serverMs:Date.now(),state:'done',report:saved.report};
+      const serverMs=Number(saved.savedAt)||now();
+      return {id:saved.id,sequence,serverMs,receivedAt:serverMs,state:'done',report:saved.report};
     },
     async start(url,{requestKey,signal}={}){
       const localId=requestKey||('local-'+crypto.randomUUID());
-      writeStore(storage,{url});
-      let res;
-      try{
-        res=await request('/api/link-audit',{
-          method:'POST',
-          headers:{'content-type':'application/json','accept':'application/json'},
-          credentials:'same-origin',
-          body:JSON.stringify({url}),
-          signal
-        });
-      }catch(err){
-        if(err&&err.name==='AbortError')throw err;
-        throw err;
-      }
-      const data=await parseJson(res);
+      writeStore(storage,{...readStore(storage),url});
+      const out=await call('/api/link-audit',{
+        method:'POST',
+        headers:{'content-type':'application/json','accept':'application/json'},
+        credentials:'same-origin',
+        body:JSON.stringify({url,request_id:localId}),
+      },{signal});
       sequence+=1;
-      const serverMs=Date.now();
+      const serverMs=now();
+      if(out.offline||out.timedOut)return {id:localId,sequence,serverMs,...networkFailure(out.timedOut)};
+      const {res,data}=out;
       if(res.ok&&data&&data.ok){
         const report=reportFrom(data);
         applyQuota(data);
-        if(!report){
-          return {id:localId,sequence,serverMs,state:'failed',message:'Сервис не вернул отчёт. Попробуйте ещё раз.'};
-        }
-        if(typeof data.audit_id!=='string'||!data.audit_id){
+        if(!report)return {id:localId,sequence,serverMs,state:'failed',message:'Сервис не вернул отчёт. Попробуйте ещё раз.'};
+        if(typeof data.audit_id!=='string'||!data.audit_id)
           return {id:localId,sequence,serverMs,state:'failed',message:'Сервис не вернул идентификатор проверки.'};
-        }
         const id=data.audit_id;
-        writeStore(storage,{url,id,report,price_rub:priceRub,quota});
-        return {id,sequence,serverMs,state:'done',message:'',report};
+        writeStore(storage,{url,id,report,quota,price_rub:priceRub,savedAt:serverMs});
+        return {id,sequence,serverMs,receivedAt:serverMs,state:'done',message:'',report};
       }
       if(res.status===429){
         applyQuota(data);
+        if(!quota)quota={used:1,limit:1};
+        writeStore(storage,{...readStore(storage),url,quota});
         return {id:localId,sequence,serverMs,state:'limited',message:limitMessage(data,res)};
       }
-      if(res.status===404){
-        return {id:localId,sequence,serverMs,state:'expired',message:'Отчёт не найден или срок его хранения истёк.'};
-      }
+      if(res.status===404)return {id:localId,sequence,serverMs,state:'expired',message:'Отчёт не найден или срок его хранения истёк.'};
+      if(res.status===400||res.status===422)return {id:localId,sequence,serverMs,state:'invalid',message:failedMessage(data,res)};
       return {id:localId,sequence,serverMs,state:'failed',message:failedMessage(data,res)};
     },
     async status(id,{signal}={}){
-      const res=await request('/api/link-audit/'+encodeURIComponent(id),{
+      const out=await call('/api/link-audit/'+encodeURIComponent(id),{
         method:'GET',
         headers:{'accept':'application/json'},
         credentials:'same-origin',
         cache:'no-store',
-        signal
-      });
-      const data=await parseJson(res);
+      },{signal});
       sequence+=1;
-      const serverMs=Date.now();
+      const serverMs=now();
+      if(out.offline||out.timedOut)return {id,sequence,serverMs,...networkFailure(out.timedOut)};
+      const {res,data}=out;
       if(res.ok&&data&&data.ok){
         const report=reportFrom(data);
         applyQuota(data);
         if(!report)return {id,sequence,serverMs,state:'failed',message:'Сервис не вернул отчёт.'};
-        return {id,sequence,serverMs,state:'done',message:'',report};
+        writeStore(storage,{...readStore(storage),id,report,savedAt:serverMs});
+        return {id,sequence,serverMs,receivedAt:serverMs,state:'done',message:'',report};
       }
       if(res.status===404)return {id,sequence,serverMs,state:'expired',message:'Отчёт не найден или срок его хранения истёк.'};
-      if(res.status===429)return {id,sequence,serverMs,state:'limited',message:limitMessage(data,res)};
+      if(res.status===429){applyQuota(data);return {id,sequence,serverMs,state:'limited',message:limitMessage(data,res)};}
       return {id,sequence,serverMs,state:'failed',message:failedMessage(data,res)};
     },
-    renderReport(container,report){
+    renderReport(container,report,options={}){
       if(!container||!report||typeof report!=='object')throw new TypeError('Нет отчёта');
       const wrap=h('article','dy-report');
       const id=clip(report.id||'',120);
-      const checked=formatChecked(report.checked_at);
+      const checkedAt=Number.isFinite(Number(options.receivedAt))
+        ?formatWhen(Number(options.receivedAt))
+        :formatChecked(report.checked_at);
       const meta=[];
       if(report.format_label)meta.push(clip(report.format_label,80));
-      if(checked)meta.push('Проверено: '+checked);
+      if(checkedAt)meta.push('Проверено: '+checkedAt);
       if(Number(report.duration_ms)>0)meta.push('Заняло '+(Math.round(Number(report.duration_ms)/100)/10).toString().replace('.',',')+' с');
 
       if(report.url){
@@ -185,7 +254,7 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
       }
       if(meta.length)wrap.append(h('p','dy-report-meta',meta.join(' · ')));
       if(report.verdict)wrap.append(h('p','dy-report-verdict',clip(report.verdict,600)));
-      if(report.partial)wrap.append(h('p','dy-report-note','Часть данных недоступна: отчёт неполный.'));
+      if(report.partial)wrap.append(h('p','dy-report-note','Проверка неполная: часть данных недоступна, оценка ниже полной.'));
 
       const scores=report.scores;
       if(scores&&Number.isFinite(Number(scores.total))){
@@ -196,13 +265,40 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
         wrap.append(score);
       }
 
-      const findings=Array.isArray(report.findings)?report.findings.slice(0,5):[];
-      if(findings.length){
+      const metrics=Array.isArray(report.metrics)?report.metrics.filter(m=>m&&typeof m==='object').slice(0,5):[];
+      if(metrics.length){
         const block=h('section','dy-report-block');
-        block.append(h('h4','dy-report-sub', 'Что нашёл'));
+        block.append(h('h4','dy-report-sub','Что показала проверка'));
+        const list=h('ul','dy-report-metrics');
+        for(const metric of metrics){
+          const li=h('li','dy-report-metric');
+          li.append(h('span','dy-report-metric-label',clip(metric.label||metric.key,120)));
+          if(metric.value!==undefined&&metric.value!==null&&String(metric.value)!=='')
+            li.append(h('span','dy-report-metric-value',clip(metric.value,120)));
+          const status=METRIC_STATUS[String(metric.status||'').toLowerCase()];
+          if(status)li.append(h('span','dy-report-metric-status',status));
+          list.append(li);
+        }
+        block.append(list);
+        wrap.append(block);
+      }
+
+      const findings=Array.isArray(report.findings)?report.findings: [];
+      const seenFinding=new Set();
+      const shownFindings=[];
+      for(const item of findings){
+        if(!item||typeof item!=='object')continue;
+        const key=[String(item.title||'').trim(),String(item.recommendation||'').trim()].join('|');
+        if(seenFinding.has(key))continue;
+        seenFinding.add(key);
+        shownFindings.push(item);
+        if(shownFindings.length>=5)break;
+      }
+      if(shownFindings.length){
+        const block=h('section','dy-report-block');
+        block.append(h('h4','dy-report-sub','Что нашёл'));
         const list=h('ul','dy-report-findings');
-        for(const item of findings){
-          if(!item||typeof item!=='object')continue;
+        for(const item of shownFindings){
           const li=h('li','dy-report-finding');
           const title=h('div','dy-report-finding-head');
           const sev=SEVERITY[String(item.severity||'').toLowerCase()];
@@ -222,7 +318,16 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
         wrap.append(block);
       }
 
-      const actions=Array.isArray(report.recommendations_top3)?report.recommendations_top3.slice(0,3).filter(x=>typeof x==='string'&&x.trim()):[];
+      const seenAction=new Set();
+      const actions=[];
+      for(const raw of Array.isArray(report.recommendations_top3)?report.recommendations_top3:[]){
+        if(typeof raw!=='string')continue;
+        const text=raw.trim();
+        if(!text||seenAction.has(text))continue;
+        seenAction.add(text);
+        actions.push(text);
+        if(actions.length>=3)break;
+      }
       if(actions.length){
         const block=h('section','dy-report-block');
         block.append(h('h4','dy-report-sub','Что сделать в первую очередь'));
@@ -251,23 +356,30 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
       const task=id?'Исправления по отчёту аудита '+id:'Исправления по отчёту аудита';
       discuss.href='/contacts/?task='+encodeURIComponent(task);
       discuss.textContent='Обсудить исправления';
-      const again=h('button','dy-report-again','Проверить другую ссылку');
-      again.type='button';
-      again.addEventListener('click',()=>{
-        const root=document.getElementById('quick-audit');
-        const saved=readStore(storage);
-        writeStore(storage,saved.url?{url:saved.url}:{});
-        container.replaceChildren();
-        const phase=root?.querySelector('[data-phase]');
-        if(phase)phase.textContent='';
-        const field=root?.querySelector('input');
-        if(field){field.value='';field.readOnly=false;field.focus();field.dispatchEvent(new Event('input',{bubbles:true}))}
-      });
-      links.append(discuss,again);
+      links.append(discuss);
+      if(api.exhausted){
+        links.append(h('p','dy-report-note','Проверка другой ссылки станет доступна после сброса лимита.'));
+      }else{
+        const again=h('button','dy-report-again','Проверить другую ссылку');
+        again.type='button';
+        again.addEventListener('click',()=>{
+          const saved=readStore(storage);
+          writeStore(storage,{...(saved.quota?{quota:saved.quota}:{}),...(saved.url?{url:saved.url}:{})});
+          if(typeof options.onAgain==='function')options.onAgain();
+          container.replaceChildren();
+          const field=document.getElementById('audit-url');
+          if(field){field.value='';field.readOnly=false;field.focus();field.dispatchEvent(new Event('input',{bubbles:true}))}
+        });
+        links.append(again);
+      }
       wrap.append(links);
 
       container.replaceChildren(wrap);
     }
   };
   return api;
+}
+
+function sizeofReport(report){
+  return !!(report&&typeof report==='object'&&!Array.isArray(report)&&Object.keys(report).length);
 }

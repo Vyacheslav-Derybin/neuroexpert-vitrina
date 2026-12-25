@@ -1321,15 +1321,27 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         <form novalidate>
           <label for="audit-url">Ссылка на сайт или публичный канал</label>
           <div class="dy-audit-row">
-            <input id="audit-url" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required placeholder="example.ru или t.me/channel" aria-describedby="audit-hint audit-error">
+            <input id="audit-url" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" required placeholder="example.ru или t.me/channel" aria-describedby="audit-format audit-hint audit-error">
             <button type="submit" disabled>Старт</button>
           </div>
+          <p id="audit-format" class="dy-audit-format">Сайт или публичный Telegram-канал. Приватные приглашения, IP-адреса и ссылки с логином не проверяются.</p>
           <div id="audit-hint"></div>
           <div id="audit-error" role="alert"></div>
         </form>
-        <p data-phase role="status" aria-atomic="true"></p>
-        <p data-clock aria-live="off"></p>
-        <button type="button" data-retry hidden>Проверить состояние</button>
+        <button type="button" class="dy-audit-last" data-open-last hidden>Открыть последний результат</button>
+        <div class="dy-audit-state" data-state data-status="idle" hidden>
+          <span class="dy-audit-state-icon" aria-hidden="true">
+            <svg data-icon="waiting" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <svg data-icon="done" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16 9.6"/></svg>
+            <svg data-icon="error" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 21.4 20H2.6L12 3.6z"/><path d="M12 9.6v4.6"/><path d="M12 17.2h.01"/></svg>
+          </span>
+          <div class="dy-audit-state-body">
+            <p class="dy-audit-state-title" data-state-title></p>
+            <p class="dy-audit-phase" data-phase role="status" aria-atomic="true"></p>
+            <p class="dy-audit-clock" data-clock aria-live="off"></p>
+          </div>
+          <button type="button" data-retry hidden>Повторить</button>
+        </div>
         <div data-result></div>
         <a data-backup href="/app/?start=audit" hidden>Открыть проверку в приложении</a>
         <noscript><p class="dy-audit-noscript">Для проверки по ссылке нужен JavaScript. <a href="/app/?start=audit">Открыть проверку в приложении</a>.</p></noscript>

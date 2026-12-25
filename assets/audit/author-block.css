@@ -104,117 +104,12 @@
 }
 
 #about #quick-audit { margin-top: 16px; max-width: 44rem; }
-#quick-audit h2 {
-  margin: 0 0 6px;
-  font-family: var(--fd);
-  font-size: clamp(21px, 2.2vw, 27px);
-  line-height: 1.15;
-  color: var(--dy-ink);
-}
-#quick-audit .dy-audit-lead {
-  margin: 0 0 12px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-#quick-audit label { margin-bottom: 6px; font-size: 13.5px; }
-#quick-audit #audit-hint { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
-#quick-audit #audit-error { margin-top: 6px; font-size: 13px; line-height: 1.45; }
-#quick-audit [data-phase] { margin-top: 10px; font-weight: 600; }
-#quick-audit [data-clock] { margin-top: 2px; color: var(--ink-2); }
-#quick-audit [data-retry] { margin-top: 8px; }
-#quick-audit [data-backup] {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--dy-link);
-}
-#quick-audit .dy-audit-noscript { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
 
 #about .fin-about-links {
   margin: 10px 0 0;
   font-size: 13.5px;
   color: var(--ink-3);
 }
-
-#quick-audit [data-result] { margin-top: 14px; }
-#quick-audit .dy-report {
-  padding: 16px;
-  border: 1px solid var(--dy-line);
-  border-radius: var(--dy-r-card);
-  background: var(--dy-paper);
-  box-shadow: var(--dy-shadow);
-  color: var(--dy-copy);
-}
-#quick-audit .dy-report-url { margin: 0 0 4px; font-size: 14px; overflow-wrap: anywhere; }
-#quick-audit .dy-report-meta { margin: 0 0 8px; font-size: 12.5px; color: var(--dy-muted); }
-#quick-audit .dy-report-verdict { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
-#quick-audit .dy-report-score { margin: 0 0 8px; font-weight: 600; }
-#quick-audit .dy-report-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--dy-muted); }
-#quick-audit .dy-report-block { margin-top: 10px; }
-#quick-audit .dy-report-sub {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--dy-muted);
-}
-#quick-audit .dy-report-findings { display: grid; gap: 8px; }
-#quick-audit .dy-report-finding {
-  padding: 10px 12px;
-  border: 1px solid var(--dy-line);
-  border-radius: 12px;
-  background: var(--dy-ceramic);
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-#quick-audit .dy-report-finding-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-#quick-audit .dy-report-sev {
-  padding: 2px 8px;
-  border-radius: var(--dy-r-pill);
-  background: var(--dy-amber-bg);
-  color: var(--dy-amber-ink);
-  font-size: 11px;
-  font-weight: 700;
-}
-#quick-audit .dy-report-finding p { margin: 4px 0 0; }
-#quick-audit .dy-report-actions {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding-left: 20px;
-  list-style: decimal;
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-#quick-audit .dy-report-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-#quick-audit .dy-report-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--dy-r-control);
-  background: var(--dy-action);
-  color: var(--dy-on-action);
-  font-size: 14px;
-  font-weight: 700;
-}
-#quick-audit .dy-report-cta:hover { background: var(--dy-action-hover); }
-#quick-audit .dy-report-again {
-  flex: 0 1 auto;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--dy-control-line);
-  border-radius: var(--dy-r-control);
-  background: var(--dy-paper);
-  color: var(--dy-ink);
-  font-size: 14px;
-  font-weight: 600;
-}
-#quick-audit .dy-report-again:hover:enabled { background: var(--dy-ceramic); }
 
 @media (max-width: 760px) {
   #about.fin-about {
@@ -243,8 +138,6 @@
   #about .fin-about-role { font-size: 13px; line-height: 1.45; }
   #about .fin-avatar-caption { min-height: 0; margin-top: 6px; font-size: 12px; line-height: 1.4; }
   #about #quick-audit { margin-top: 0; max-width: none; }
-  #quick-audit h2 { font-size: 20px; }
-  #quick-audit .dy-audit-lead { margin-bottom: 10px; font-size: 14px; }
   #about .fin-about-links { margin-top: 0; }
 }
 
