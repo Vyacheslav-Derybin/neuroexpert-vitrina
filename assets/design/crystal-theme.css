@@ -3,6 +3,28 @@
    Палитра: #FEFEFE (керамика) · #32383B (графит) · #FF8300 (дуга). Шрифт: Manrope.
    Запрещено применять .dy-three к #fin-title, .fin-hero и их родителям: только отдельные секции вне H1. */
 
+
+/* Мост старых имён (contacts.css, tokens-glass.css) на три цвета — только внутри .dy-three */
+.dy-three {
+  --ink: var(--cr-graphite);
+  --ink-2: var(--cr-graphite);
+  --ink-text: var(--cr-graphite);
+  --blue-deep: var(--cr-graphite);
+  --blue: var(--cr-graphite);
+  --paper: var(--cr-ceramic);
+  --paper-2: var(--cr-ceramic);
+  --frame: var(--cr-line);
+  --frame-soft: var(--cr-line);
+  --frame-strong: var(--cr-line-strong);
+  --frame-aura: transparent;
+  --dark: var(--cr-graphite);
+  --sn-ink: var(--cr-graphite);
+  --sn-muted: var(--cr-graphite);
+  --sn-edge: var(--cr-line);
+  --sn-orange: var(--cr-arc);
+  --bl-ink-2: var(--cr-graphite);
+}
+
 .dy-three {
   --cr-ceramic: #FEFEFE;
   --cr-graphite: #32383B;
