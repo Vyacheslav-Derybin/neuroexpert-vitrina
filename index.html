@@ -1314,8 +1314,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <div class="fin-about-head">
         <h3>Вячеслав Дерябин</h3>
         <p class="fin-about-role">Автоматизирую бизнес-процессы и внедряю ИИ: интерфейсы, CRM, агенты и интеграции.</p>
-        <p class="fin-avatar-caption" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</p>
       </div>
+      <p class="fin-avatar-caption" data-avatar-subs aria-live="polite" aria-atomic="true" aria-label="Субтитры видео-аватара">Привет, я Вячеслав.</p>
       <section id="quick-audit" aria-labelledby="audit-title">
         <h2 id="audit-title">Проверьте сайт или Telegram-канал</h2>
         <p class="dy-audit-lead">Вставьте ссылку. Покажу, что мешает клиенту оставить заявку и что исправить в первую очередь.</p>
@@ -1539,7 +1539,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <script src="/assets/design/final.js?v=20261225a" defer></script>
 <script src="/assets/services/crystal.js?v=20261225a" defer></script>
 <script src="/assets/design/reviews.js?v=4" defer></script>
-<script src="/assets/agent/agent.js?v=20261225a" defer></script>
+<script src="/assets/agent/agent.js?v=20261225b" defer></script>
+<script type="module" src="/assets/agent/agent-audit.mjs?v=20261225a"></script>
 <script>
 (function(){
   var about=document.getElementById("about");
@@ -1556,9 +1557,9 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
   var RATE=0.85;
   var cues=[
-    {s:0,e:1.1,t:"Привет, я Вячеслав."},
-    {s:1.1,e:5.1,t:"Ставь ссылку на сайт или канал, за 60 секунд покажу оценку, главные дыры и три шага, что исправить первым."},
-    {s:5.1,e:8.0,t:"Нажми «Проверить бесплатно»."}
+    {s:0,e:1.2,t:"Привет, я Вячеслав."},
+    {s:1.2,e:6.45,t:"Вставьте ссылку на сайт или открытый канал. Покажу, что исправить первым."},
+    {s:6.45,e:8.05,t:"Нажмите «Старт»."}
   ];
   var firstText=cues[0].t, lastText=cues[cues.length-1].t;
   var failed=false, soundEverOn=false, autoplayAllowed=true, subLoop=false;
@@ -1648,6 +1649,13 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     syncUI();
   }
   function human(){ autoplayAllowed=true; }
+  function pauseForChat(){ autoplayAllowed=false; stop(); }
+  window.DyAvatar={
+    pause:pauseForChat,
+    pauseForChat:pauseForChat,
+    isPlaying:function(){ return !v.paused; },
+    soundOn:function(){ return !v.muted; }
+  };
   function toggleSound(){
     if(failed) return;
     human();
