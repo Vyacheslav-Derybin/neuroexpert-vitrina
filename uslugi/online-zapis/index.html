@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-запись клиентов: запись, напоминания и журнал</title>
+<meta name="description" content="Интерфейс онлайн-записи: клиент выбирает время, получает напоминание, вы видите журнал записей. Демонстрация, цены и сроки внедрения.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Онлайн-запись клиентов: запись, напоминания и журнал">
+<meta property="og:description" content="Клиент сам выбирает услугу и время, получает напоминание. Вы видите журнал записей и расписание специалистов. Бесплатное демо до оплаты.">
+<meta property="og:url" content="https://ai-deryabin.ru/uslugi/online-zapis/">
+<meta property="og:image" content="https://ai-deryabin.ru/assets/og/og-uslugi.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Онлайн-запись клиентов: запись, напоминания и журнал">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Онлайн-запись клиентов: запись, напоминания и журнал">
+<meta name="twitter:description" content="Клиент сам выбирает услугу и время, получает напоминание. Вы видите журнал записей и расписание специалистов.">
+<meta name="twitter:image" content="https://ai-deryabin.ru/assets/og/og-uslugi.jpg">
+<meta name="twitter:image:alt" content="Онлайн-запись клиентов: запись, напоминания и журнал">
+<link rel="canonical" href="https://ai-deryabin.ru/uslugi/online-zapis/">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FEFEFE">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261225b">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261225b">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261225b">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225s12">
+<link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225b">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261225s12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Онлайн-запись клиентов","url":"https://ai-deryabin.ru/uslugi/online-zapis/","description":"Интерфейс онлайн-записи: клиент выбирает время, получает напоминание, владелец ведёт журнал записей.","areaServed":"Россия","inLanguage":"ru","audience":{"@type":"BusinessAudience"},"provider":{"@type":"Organization","name":"Вячеслав Дерябин"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги онлайн-записи","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Интерфейс онлайн-записи"},"priceSpecification":{"@type":"PriceSpecification","price":"35000","priceCurrency":"RUB"}}]}} </script>
+<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225b">
+<style>
+.st-captcha-free{font-size:13px;}
+</style>
+<script src="/assets/design/dy-canvas.js?v=20261225b" defer></script>
+<script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
+</head>
+<body class="ds-page ds-uslugi dy-three">
+
+<a class="dy-skip" href="#main">Перейти к содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+</svg>
+
+<header class="sn-head">
+ <div class="sn-box">
+  <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
+  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+   <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
+   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+   <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+   <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+   <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
+   <a class="sn-mobile-only" href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+   <a class="sn-mobile-only" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+   <a class="sn-mobile-only" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+   <button type="button" class="sn-mobile-only" data-agw-open="main" data-event="cta_click" data-label="Чат с агентом">Чат с агентом</button>
+  </nav>
+  <a class="sn-audit" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+  <a class="sn-cta" href="/contacts/?service=online-zapis#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+ </div>
+</header>
+<nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Онлайн-запись клиентов">Онлайн-запись</span></li></ol></nav>
+
+<main id="main">
+
+<section class="ds-hero" aria-labelledby="zapis-title">
+  <div class="ds-wrap ds-hero__in">
+    <span class="dy-eyebrow">Услуга · Онлайн-запись</span>
+    <h1 class="dy-h1" id="zapis-title">Онлайн-запись клиентов: запись, напоминания и журнал</h1>
+    <p class="ds-hero__lead">Клиент сам выбирает услугу, дату и время на сайте, подтверждает запись и получает напоминание. Вы видите все заявки в одном журнале и расписание специалистов — без звонков и ручного переноса.</p>
+    <ul class="ds-tags" aria-label="Что входит">
+      <li>выбор услуги, даты и времени клиентом</li>
+      <li>уведомления о записи и напоминания заранее</li>
+      <li>журнал записей и расписание специалистов</li>
+      <li>диалог с ИИ-секретарём на тестовых данных</li>
+    </ul>
+    <p class="ds-hero__money"><span>Интерфейс онлайн-записи <b>от 35 000 ₽</b></span><span>ИИ-ассистент записи (слоты, напоминания) <b>от 25 000 ₽</b></span><span>Комплект «Старт» с админ-панелью и уведомлениями <b>от 55 000 ₽</b>, 7–10 дней</span></p>
+    <div class="ds-actions">
+      <a class="dy-btn dy-btn--primary" href="/contacts/?service=online-zapis#lead">Обсудить задачу</a>
+      <a class="dy-btn dy-btn--secondary" href="/showcase/04-service-booking-ai/" data-event="demo_open" data-label="Демо записи">Посмотреть демо записи</a>
+      <a class="dy-btn dy-btn--ghost" href="/blog/online-zapis/" data-event="read" data-label="Статья про запись">Читать статью про запись</a>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section ds-section--flush" aria-labelledby="how-title">
+  <div class="ds-wrap">
+    <h2 class="dy-sr-only" id="how-title">Как работает онлайн-запись</h2>
+    <ol class="ds-flow">
+      <li>
+        <span class="ds-flow__step">01 · Выбор</span>
+        <p class="ds-flow__title">Клиент выбирает услугу и время</span>
+        <p>На сайте открывается календарь со свободными слотами. Клиент выбирает услугу, дату и удобное время — без ожидания ответа по телефону.</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">02 · Подтверждение</span>
+        <p class="ds-flow__title">Запись подтверждается автоматически</span>
+        <p>Клиент получает уведомление о успешной записи. Вы видите новую заявку в журнале записей сразу.</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">03 · Напоминание</span>
+        <p class="ds-flow__title">Напоминание перед визитом</span>
+        <p>За день и за несколько часов до записи клиент получает напоминание — меньше переносов и «пропусков».</p>
+      </li>
+      <li>
+        <span class="ds-flow__step">04 · Журнал</span>
+        <p class="ds-flow__title">Все записи в одном месте</span>
+        <p>Вы видите расписание специалистов, историю записей и отчёты по посещаемости. Перенос данных и настройка — после договора.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="options-title">
+  <div class="ds-wrap">
+    <h2 class="dy-h2" id="options-title">Варианты и сроки</h2>
+    <table class="ds-table">
+      <thead>
+        <tr><th scope="col">Что включаем</th><th scope="col">Стоимость</th><th scope="col">Срок</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Интерфейс онлайн-записи</b>: выбор услуги, даты, времени клиентом</td>
+          <td>от 35 000 ₽</td>
+          <td>3–5 дней</td>
+        </tr>
+        <tr>
+          <td><b>ИИ-ассистент записи</b>: слоты, напоминания клиентам</td>
+          <td>от 25 000 ₽</td>
+          <td>3–5 дней</td>
+        </tr>
+        <tr>
+          <td><b>Комплект «Старт»</b>: интерфейс записи + админ-панель + уведомления</td>
+          <td>от 55 000 ₽</td>
+          <td>7–10 дней</td>
+        </tr>
+        <tr>
+          <td><b>Комплект «Бизнес»</b>: «Старт» + CRM, напоминания и отчёты</td>
+          <td>от 90 000 ₽</td>
+          <td>2–3 недели</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="ds-note">Точную смету фиксируем в договоре до старта. Бесплатное демо на тестовых данных показывает, как работает запись, до оплаты.</p>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="why-title">
+  <div class="ds-wrap">
+    <h2 class="dy-h2" id="why-title">Для кого подходит</h2>
+    <ul class="ds-list">
+      <li><b>Студии, салоны, клиники</b> — клиенты записываются онлайн, вы ведёте расписание.</li>
+      <li><b>Мастера и фрилансеры</b> — запись без звонков, напоминания клиентам автоматически.</li>
+      <li><b>Сервисные компании</b> — журнал заявок, история клиентов, отчёты по посещаемости.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="next-title">
+  <div class="ds-wrap">
+    <h2 class="dy-h2" id="next-title">Связанные решения</h2>
+    <div class="ds-cards">
+      <a class="ds-card" href="/showcase/04-service-booking-ai/">
+        <h3 class="dy-h3">Демо: онлайн-запись и ИИ-секретарь</h3>
+        <p>Расписание, сценарии ИИ, журнал записей на тестовых данных.</p>
+      </a>
+      <a class="ds-card" href="/uslugi/telegram-bot/">
+        <h3 class="dy-h3">Telegram-бот для записи</h3>
+        <p>Приём заявок и уведомления клиентам в Telegram.</p>
+      </a>
+      <a class="ds-card" href="/uslugi/crm-admin-panel/">
+        <h3 class="dy-h3">CRM и админ-панель</h3>
+        <p>База клиентов, история, выгрузка и отчёты.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" aria-labelledby="cta-title">
+  <div class="ds-wrap ds-actions">
+    <h2 class="dy-h2" id="cta-title">Обсудить запись для вашего бизнеса</h2>
+    <p class="ds-hero__lead">Опишите один процесс — я предложу, что проверить в бесплатном демо до оплаты. Не заполняйте Имя, Telegram, телефон или почту в открытых полях.</p>
+    <a class="dy-btn dy-btn--primary" href="/contacts/?service=online-zapis#lead">Обсудить задачу</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="sn-foot"><div class="sn-box"><div><a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a><small>© 2026 Вячеслав Дерябин, самозанятый</small></div><div class="sn-links"><a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a><a href="/try/" data-event="demo_open" data-label="Все демо">Все демо</a><a href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Telegram">Telegram</a><a href="/privacy.html" data-event="cta_click" data-label="Политика">Политика</a><a href="/terms.html" data-event="cta_click" data-label="Условия">Условия</a><a href="/dogovor/" data-event="cta_click" data-label="Договор">Договор</a></div></div></footer>
+
+<script src="/assets/design/site-nav.js?v=20261226a" defer></script>
+<script src="/assets/design/dy-behavior.js?v=20261225s12" defer></script>
+<script src="/assets/agent/agent.js?v=20261225s12" defer></script>
+</body>
+</html>
