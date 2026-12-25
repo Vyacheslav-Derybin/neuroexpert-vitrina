@@ -107,8 +107,13 @@
     if (!pkg) return { ok: false, error: "unknown-package" };
     const entry = "pkg:" + id;
     state.pkg = { id: pkg.id, title: pkg.title, from: pkg.from, fromText: pkg.fromText, term: pkg.term, includes: pkg.includes, limits: pkg.limits, revision: c.version };
+    state.card = null;
+    state.task = null;
+    state.calc = null;
+    state.audit = null;
     state.brief = null;
     state.entry = entry;
+    setAutoText(`Комплект «${pkg.title}» — ${pkg.fromText}, срок ${pkg.term}. ${pkg.includes}`, false);
     touch();
     emit("package");
     return { ok: true };
@@ -130,6 +135,7 @@
       if (niche) task = niche + ". " + task;
     }
     state.card = { sector, service, sectorTitle, serviceTitle, task };
+    state.pkg = null;
     state.task = null;
     state.calc = null;
     state.audit = null;
@@ -149,6 +155,7 @@
     const entry = "task:" + slug;
     if (!force && conflict(entry)) return { ok: false, conflict: true };
     state.task = { slug: item.slug, title: item.title, extra: item.extra || "" };
+    state.pkg = null;
     state.card = null;
     state.calc = null;
     state.audit = null;
@@ -166,6 +173,7 @@
     if (!force && conflict(entry)) return { ok: false, conflict: true };
     const ref = String((q && q.ref) || "").replace(/[^\w.-]/g, "").slice(0, 64);
     state.audit = { ref };
+    state.pkg = null;
     state.card = null;
     state.task = null;
     state.calc = null;
@@ -226,6 +234,7 @@
     const entry = "calc:" + (calc.niche || "calc");
     if (!force && conflict(entry)) return { ok: false, conflict: true };
     state.calc = calc;
+    state.pkg = null;
     state.card = null;
     state.task = null;
     state.audit = null;
