@@ -353,3 +353,9 @@ a.skip.dy-skip{background:#32383B;color:#FEFEFE}
 .fin-hero-in > .sv-sector .sv-niche-input{border-color:color-mix(in srgb,#32383B 34%,#FEFEFE);background:#FEFEFE;color:#32383B}
 .fin-hero-in > .sv-sector .sv-niche-apply{background:#32383B;color:#FEFEFE}
 .fin-hero-in > .sv-sector .sv-niche-apply:hover{background:#FF8300;color:#32383B}
+
+/* showcase (03 и др.): .panel-clean брал голубоватый градиент из components.css, в т.ч. на ≤480px */
+body.dy-three .panel-clean,
+body.dy-three.pg-page .panel-clean{
+  background:linear-gradient(160deg,rgb(254 254 254 / .98) 0%,rgb(254 254 254 / .95) 100%);
+}
