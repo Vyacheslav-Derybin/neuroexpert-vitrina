@@ -29,3 +29,24 @@ for(const state of ['done','failed','expired','limited','cancelled']){
 const c=clock();c.accept({...e,planMs:null});time+=15000;
 assert.match(c.view().text,/15 с/);
 console.log('OK · план, уточнение, округление, фон, задержка, ранний ответ, ошибки, порядок статусов');
+// Синхронный протокол: до ответа сервера показывается только прошедшее время.
+let localTime = 1000;
+const d = auditClock(() => localTime);
+assert.equal(d.view().state, 'starting');
+assert.equal(d.view().text, 'Запускаю проверку…');
+assert.equal(d.begin(), true);
+assert.equal(d.view().text, 'Идёт проверка · прошло 0 с');
+localTime = 3900;
+assert.equal(d.view().seconds, 2);
+assert.equal(d.view().text, 'Идёт проверка · прошло 2 с');
+assert.equal(d.begin(), false);
+assert.equal(d.accept({...e, id: 'd', sequence: 1, state: 'done', serverMs: 5000}), true);
+assert.equal(d.view().state, 'done');
+assert.equal(d.accept({...e, id: 'd', sequence: 2, state: 'done', serverMs: 6000}), false);
+for (const [state, text] of [['invalid', /Ссылка не принята/], ['offline', /Нет связи/], ['timeout', /не ответил/]]) {
+  const f = auditClock(() => 0);
+  f.accept({...e, id: 'f', state, sequence: 1, serverMs: 1000});
+  assert.equal(f.view().state, state);
+  assert.match(f.view().text, text);
+}
+console.log('OK · локальный отсчёт до ответа и состояния invalid/offline/timeout');
