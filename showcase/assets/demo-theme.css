@@ -1,0 +1,234 @@
+/* S07 · изолированный слой темы трёх цветов для демо, прототипов и инструментов.
+   Подключать после crystal-theme.css; действует только внутри .dy-three.
+   Палитра: #FEFEFE (керамика) · #32383B (графит) · #FF8300 (дуга). Шрифт: Manrope. */
+
+body.dy-three,
+.dy-three body {
+  --bg-studio: var(--cr-ceramic);
+  --bg: var(--cr-ceramic);
+  --bg-page: var(--cr-ceramic);
+  --bg-surface: var(--cr-ceramic);
+  --bg-subtle: var(--cr-fill);
+  --surface: var(--cr-ceramic);
+  --surface-2: var(--cr-ceramic);
+  --panel: var(--cr-ceramic);
+  --card: var(--cr-ceramic);
+  --paper: var(--cr-ceramic);
+  --glass: rgb(254 254 254 / 94%);
+  --glass-strong: var(--cr-ceramic);
+  --glass-line: var(--cr-line);
+  --edge: var(--cr-line);
+  --edge-strong: var(--cr-graphite);
+  --ceramic: var(--cr-ceramic);
+  --ceramic-hi: var(--cr-ceramic);
+  --ink: var(--cr-graphite);
+  --ink-2: var(--cr-graphite);
+  --ink-3: var(--cr-graphite);
+  --ink-muted: var(--cr-graphite);
+  --ink-inverse: var(--cr-ceramic);
+  --text: var(--cr-graphite);
+  --text-primary: var(--cr-graphite);
+  --text-secondary: var(--cr-graphite);
+  --text-muted: var(--cr-graphite);
+  --muted: var(--cr-graphite);
+  --sub: var(--cr-graphite);
+  --title: var(--cr-graphite);
+  --lead: var(--cr-graphite);
+  --line: var(--cr-line);
+  --rule: var(--cr-line);
+  --border: var(--cr-line);
+  --border-subtle: var(--cr-line);
+  --border-strong: var(--cr-graphite);
+  --accent: var(--cr-arc);
+  --acc: var(--cr-arc);
+  --primary: var(--cr-arc);
+  --accent-hover: var(--dy-action-hover);
+  --accent-hi: var(--cr-arc);
+  --accent-lo: var(--cr-arc);
+  --accent-soft: var(--cr-arc-soft);
+  --accent-soft-border: var(--cr-arc);
+  --accent-ink: var(--cr-graphite);
+  --on-accent: var(--cr-graphite);
+  --soft: var(--cr-fill);
+  --tint: var(--cr-arc-soft);
+  --hover: var(--cr-fill);
+  --press: var(--cr-arc-soft);
+  --success: var(--cr-graphite);
+  --ok: var(--cr-graphite);
+  --ok-fg: var(--cr-graphite);
+  --ok-bg: var(--cr-fill);
+  --warning: var(--cr-graphite);
+  --warn-bg: var(--cr-fill);
+  --danger: var(--cr-graphite);
+  --err-bg: var(--cr-arc-soft);
+  --status-success: var(--cr-graphite);
+  --status-success-bg: var(--cr-fill);
+  --status-success-border: var(--cr-graphite);
+  --status-warning: var(--cr-graphite);
+  --status-warning-bg: var(--cr-fill);
+  --status-warning-border: var(--cr-graphite);
+  --status-danger: var(--cr-graphite);
+  --status-danger-bg: var(--cr-arc-soft);
+  --status-danger-border: var(--cr-graphite);
+  --focus: var(--cr-graphite);
+  --focus-halo: var(--cr-line);
+  --scrim: rgb(50 56 59 / 55%);
+  --bar: var(--cr-graphite);
+  --chart-bar: color-mix(in srgb, var(--cr-graphite) 24%, var(--cr-ceramic));
+  --chart-bar-hover: color-mix(in srgb, var(--cr-graphite) 40%, var(--cr-ceramic));
+  --chart-line: var(--cr-graphite);
+  --ff-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --ff-display2: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --ff-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --ff-mono: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+}
+
+/* Главная кнопка с оранжевой заливкой всегда с графитовой надписью. */
+.dy-three :is(.btn--dark, .btn--accent, .btn--primary, .cta, .want, .sc-pilot) {
+  background: var(--cr-arc);
+  border-color: var(--cr-graphite);
+  color: var(--cr-graphite);
+}
+.dy-three :is(.btn--dark, .btn--accent, .btn--primary, .cta, .want, .sc-pilot):hover {
+  background: var(--dy-action-hover);
+  color: var(--cr-graphite);
+}
+.dy-three :is(.btn--dark, .btn--accent, .btn--primary, .cta, .want, .sc-pilot) :is(span, svg) {
+  color: var(--cr-graphite);
+}
+
+/* Встроенные формы демо: поля и контраст. */
+.dy-three :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  color: var(--cr-graphite);
+  caret-color: var(--cr-graphite);
+}
+.dy-three :where(.btn, button, a) { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+
+/* Токены общего листа final.css / inner.css / site-nav.css — только внутри .dy-three. */
+body.dy-three {
+  --paper: var(--cr-ceramic);
+  --paper-2: var(--cr-ceramic);
+  --paper-3: var(--cr-fill);
+  --panel: var(--cr-ceramic);
+  --white: var(--cr-ceramic);
+  --ink-4: var(--cr-graphite);
+  --line-2: var(--cr-line);
+  --line-3: color-mix(in srgb, var(--cr-graphite) 38%, var(--cr-ceramic));
+  --grid: color-mix(in srgb, var(--cr-graphite) 6%, var(--cr-ceramic));
+  --grid-2: color-mix(in srgb, var(--cr-graphite) 9%, var(--cr-ceramic));
+  --blue: var(--cr-arc);
+  --blue-deep: var(--cr-graphite);
+  --blue-2: var(--cr-arc);
+  --blue-soft: var(--cr-arc-soft);
+  --frame: var(--cr-graphite);
+  --frame-strong: var(--cr-graphite);
+  --frame-line: var(--cr-line);
+  --frame-soft: var(--cr-fill);
+  --frame-glow: var(--cr-line);
+  --frame-on-dark: var(--cr-ceramic);
+  --frame-shadow: 0 0 0 1px var(--cr-line);
+  --frame-shadow-lg: var(--cr-raised);
+  --frame-aura: inset 0 1px 0 var(--cr-ceramic);
+  --frame-aura-hover: var(--cr-raised);
+  --steel: var(--cr-line);
+  --steel-2: var(--cr-line);
+  --dark: var(--cr-graphite);
+  --dark-2: var(--cr-graphite);
+  --green: var(--cr-graphite);
+  --green-soft: var(--cr-fill);
+  --danger: var(--cr-graphite);
+  --amber: var(--cr-arc);
+  --amber-deep: var(--cr-graphite);
+  --shadow-s: 0 10px 24px -16px rgb(50 56 59 / 30%);
+  --shadow-m: 0 28px 60px -38px rgb(50 56 59 / 36%);
+  --shadow-l: 0 48px 90px -50px rgb(50 56 59 / 40%);
+  --metal: var(--cr-line);
+  --metal-e1: var(--cr-line);
+  --metal-e2: var(--cr-line);
+  --metal-e3: var(--cr-line);
+  --metal-e4: var(--cr-line);
+  --metal-e5: var(--cr-line);
+  --metal-e6: var(--cr-line);
+  --metal-e7: var(--cr-line);
+  --metal-e8: var(--cr-line);
+  --metal-e9: var(--cr-graphite);
+  --metal-shadow: rgb(50 56 59 / 36%);
+  --dark-line: var(--cr-graphite);
+  --on-dark-90: var(--cr-ceramic);
+  --on-dark-82: var(--cr-ceramic);
+  --on-dark-66: var(--cr-ceramic);
+  --on-dark-62: var(--cr-ceramic);
+  --on-dark-55: var(--cr-ceramic);
+  --sn-ink: var(--cr-graphite);
+  --sn-muted: var(--cr-graphite);
+  --sn-edge: var(--cr-line);
+  --sn-orange: var(--cr-arc);
+  --sn-orange-ink: var(--cr-graphite);
+  --success-soft: var(--cr-fill);
+  --success-ink: var(--cr-graphite);
+  --warning-soft: var(--cr-fill);
+  --warning-ink: var(--cr-graphite);
+  --danger-soft: var(--cr-arc-soft);
+  --danger-ink: var(--cr-graphite);
+  /* прототип 06 */
+  --on-bar: var(--cr-ceramic);
+  --on-bar-muted: var(--cr-ceramic);
+  --bar-hover: var(--cr-graphite);
+  --acc-hover: var(--dy-action-hover);
+  --acc-soft: var(--cr-arc-soft);
+  --acc-bd: var(--cr-arc);
+  --on-acc: var(--cr-graphite);
+  --ok-fg: var(--cr-graphite);
+  --ok-bd: var(--cr-graphite);
+  --warn-fg: var(--cr-graphite);
+  --warn-bd: var(--cr-graphite);
+  --err-fg: var(--cr-graphite);
+  --err-bd: var(--cr-graphite);
+}
+
+/* Фон листа на страницах инструментов — керамика вместо голубой подложки. */
+.dy-three .wf-atmosphere {
+  background:
+    radial-gradient(ellipse at 50% 18%, var(--cr-ceramic) 3%, transparent 66%),
+    linear-gradient(145deg, color-mix(in srgb, var(--cr-graphite) 5%, var(--cr-ceramic)), var(--cr-ceramic) 54%, color-mix(in srgb, var(--cr-graphite) 3%, var(--cr-ceramic)));
+}
+.dy-three .wf-atmosphere::after { opacity: .22; }
+
+/* Шапка и блок заявки site-nav внутри .dy-three: графит и дуга вместо старых оттенков. */
+.dy-three :is(.sn-head, .sn-crumb, .sn-foot, .sn-lead, .sn-actions, .sn-directory, .sn-return) {
+  --sn-ink: var(--cr-graphite);
+  --sn-muted: var(--cr-graphite);
+  --sn-edge: var(--cr-line);
+  --sn-orange: var(--cr-arc);
+  --sn-focus: var(--cr-graphite);
+}
+.dy-three :is(.sn-head, .sn-foot) .sn-menu a:is([aria-current], :hover),
+.dy-three .sn-actions a.sn-secondary:hover {
+  background: var(--cr-arc-soft);
+  color: var(--cr-graphite);
+}
+.dy-three .sn-lead a { color: var(--cr-graphite); }
+.dy-three .sn-lead input[type="checkbox"] { accent-color: var(--cr-graphite); }
+.dy-three .agw-launch { background: var(--cr-ceramic); border-color: var(--cr-line); color: var(--cr-graphite); }
+.dy-three :is(.agw, .agw-launch, .agw-launch-name, .agw-launch-txt) { color: var(--cr-graphite); }
+.dy-three .agw-launch-ic { color: var(--cr-graphite); background: var(--cr-arc-soft); border-color: var(--cr-line); }
+
+/* Теплица (демо интернет-магазина): тёмные панели демо → графит, акцент → дуга. */
+body.dy-three {
+  --primary-hover: var(--dy-action-hover);
+  --primary-soft: var(--cr-arc-soft);
+  --surface-soft: var(--cr-fill);
+  --accent-hover: var(--dy-action-hover);
+}
+.dy-three .demo-bar,
+.dy-three .footer,
+.dy-three .toast { background: var(--cr-graphite); color: var(--cr-ceramic); }
+.dy-three .hero-card { background: var(--cr-graphite); color: var(--cr-ceramic); }
+.dy-three .hero-card .hero-content { background: linear-gradient(125deg, var(--cr-graphite) 0%, var(--cr-graphite) 65%, color-mix(in srgb, var(--cr-graphite) 88%, var(--cr-ceramic)) 100%); }
+.dy-three .mode-btn.active { background: var(--cr-ceramic); color: var(--cr-graphite); }
+.dy-three .admin-launch-btn { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
+.dy-three .step-item strong { color: var(--cr-graphite); }

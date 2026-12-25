@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src data: 'self'; img-src data:">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Демо личного кабинета оптовика: заказ из Excel, договорные цены, проверка строк, КП в PDF и воронка Битрикс24.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -481,8 +481,10 @@ dialog.quote-modal{width:min(812px,100% - 32px);max-height:90dvh;padding-top:16p
  #print::after{content:'Демо';position:fixed;inset:42% 0 auto;opacity:.1;color:var(--ink);font-weight:700;font-size:102pt;text-align:center;transform:rotate(-30deg)}
 }
 </style>
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
+<link rel="stylesheet" href="/showcase/assets/demo-theme.css?v=20261225a">
 </head>
-<body>
+<body class="dy-three">
 <div id="screen"></div>
 <div class="mark" aria-hidden="true"></div>
 <dialog id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName"></dialog>

@@ -48,12 +48,16 @@ body { overflow-x: clip; margin: 0; }
 }
 </style>
 <link rel="stylesheet" href="/assets/design/ds-showcase.css">
+<script defer src="/assets/lead/catalog.js?v=20261225a"></script>
+<script defer src="/assets/lead/lead-store.js?v=20261225a"></script>
 <script defer src="/assets/design/dy-behavior.js"></script>
 <script defer src="/assets/design/ds-showcase.js"></script>
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
+<link rel="stylesheet" href="/showcase/assets/demo-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 </head>
-<body class="pg-page">
+<body class="pg-page dy-three">
 <div class="bg-living" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 
@@ -67,7 +71,7 @@ body { overflow-x: clip; margin: 0; }
       <a class="dy-nav__link" href="/try/"><span class="dy-tag dy-tag--amber">Демо</span></a>
       <a class="dy-nav__link sc-shell__back" href="/try/">← Назад к примерам</a>
       <button class="dy-btn dy-btn--ghost dy-btn--small-label sc-shell__reset" type="button" data-sc-reset>Сбросить демо</button>
-      <a class="dy-btn sc-shell__cta" href="/contacts/?task=02-engineering-vitrine#lead">Хочу такой же пилот</a>
+      <a class="dy-btn sc-shell__cta" href="/contacts/#lead" data-pilot-calc>Хочу такой же пилот</a>
     </nav>
   </div>
 </header>
@@ -275,7 +279,7 @@ body { overflow-x: clip; margin: 0; }
         <div class="pg-cta">
           <p>Нужен такой же контур под ваш процесс?</p>
           <div class="pg-actions">
-            <a class="btn btn--dark btn--sm" href="/contacts/?task=02-engineering-vitrine#lead">Хочу такой же пилот</a>
+            <a class="btn btn--dark btn--sm" href="/contacts/#lead" data-pilot-calc>Хочу такой же пилот</a>
             <a class="btn btn--glass btn--sm" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить в Telegram</a>
           </div>
         </div>
@@ -318,7 +322,7 @@ body { overflow-x: clip; margin: 0; }
         </div>
         <div class="pg-actions">
           <a class="btn btn--dark btn--sm" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Обсудить похожую задачу</a>
-          <a class="btn btn--glass btn--sm" href="/contacts/?task=02-engineering-vitrine#lead">Хочу такой же пилот</a>
+          <a class="btn btn--glass btn--sm" href="/contacts/#lead" data-pilot-calc>Хочу такой же пилот</a>
         </div>
       </div>
     </div>
@@ -682,6 +686,7 @@ body { overflow-x: clip; margin: 0; }
     setMetricValue("modules", "m-modules", String(calc.chosen.length));
     setMetricValue("cases", "m-cases", String(CASES.length));
     panelStatus.textContent = "Модулей: " + calc.chosen.length + ", срок: " + calc.totalDays + " дн., стоимость: " + fmtRub(calc.price);
+    saveState();
   }
 
   function renderAll() {
@@ -1042,7 +1047,13 @@ body { overflow-x: clip; margin: 0; }
     if (cmd === "calc") { runCalc(); return; }
     if (cmd === "brief") { applyToBrief(cmdTrigger); return; }
     if (cmd === "cases") { openCases(null, cmdTrigger); return; }
-    if (cmd === "reset-demo") { resetDemo(); cmdTrigger.focus({ preventScroll: true }); return; }
+    if (cmd === "reset-demo") {
+      if (hasChanges() && !window.confirm("Сбросить демо? Выбранные модули, расчёт и описание будут потеряны.")) {
+        cmdTrigger.focus({ preventScroll: true });
+        return;
+      }
+      resetDemo(); cmdTrigger.focus({ preventScroll: true }); return;
+    }
   }
 
   /* ---------- Слушатели ---------- */
@@ -1189,6 +1200,46 @@ body { overflow-x: clip; margin: 0; }
       runAiCommand(chip.getAttribute("data-ai-quick"));
       if (!aiWrap.hidden) aiInput.focus({ preventScroll: true });
     });
+  });
+
+  function hasChanges() {
+    if (state.niche !== "service" || state.industry || state.briefMode !== "topic") return true;
+    const def = defaultChecks();
+    return NICHE_ORDER.some((k) => NICHES[k].modules.some((m) => state.checks[k][m.id] !== def[k][m.id]));
+  }
+
+  function pilotCalcPayload() {
+    const calc = calcNiche(state.niche);
+    if (!calc.chosen.length) return null;
+    return {
+      niche: state.niche,
+      nicheTitle: calc.niche.title,
+      modules: calc.chosen.map((m) => ({ id: m.id, name: m.name, days: m.days })),
+      days: calc.totalDays,
+      price: calc.price,
+      revision: "02-" + calc.niche.code.replace(/[^A-Za-z0-9]+/g, "-").replace(/-+$/, "")
+    };
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-pilot-calc]");
+    if (!link) return;
+    const payload = pilotCalcPayload();
+    if (!payload) {
+      e.preventDefault();
+      toast("Выберите хотя бы один модуль для брифа");
+      return;
+    }
+    if (!window.DyLead || typeof window.DyLead.applyCalc !== "function") return;
+    let res = window.DyLead.applyCalc(payload);
+    if (res && res.conflict) {
+      const replace = window.confirm("В черновике уже есть ваш текст. Заменить его расчётом пилота «" + payload.nicheTitle + "»?");
+      if (replace) res = window.DyLead.applyCalc(payload, { force: true });
+      else { toast("Черновик сохранён: расчёт не заменил ваш текст"); return; }
+    }
+    if (res && res.ok) {
+      try { sessionStorage.setItem("ev-pilot-brief-v1", JSON.stringify({ niche: state.niche, checks: state.checks, applied: state.applied, industry: state.industry })); } catch (err) {}
+    }
   });
 
   restoreState();
