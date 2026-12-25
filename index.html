@@ -372,7 +372,7 @@ document.documentElement.classList.add("fin-js");
   }
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные задачи: от 5 000 ₽; ИИ-секретарь и агенты от 35 000 ₽; внедрение ИИ: пилот от 70 000 ₽, внедрение в ваш контур — от 150 000 ₽; обслуживание системы от 3 000 ₽/мес; сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}}]}</script>
 <style id="mobile-first">
 /* ai-deryabin.ru — мобильный первый экран и сокращённая главная (2026-12-24) */
 .fin-wrap { padding-inline: var(--pad); }
@@ -755,6 +755,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <link rel="stylesheet" href="/assets/design/home-ds-tokens.css?v=20261225a">
 <link rel="stylesheet" href="/assets/design/home-ds.css?v=20261225a">
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225s06">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 </head>
 <body>
@@ -819,7 +820,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     <nav class="fin-nav" aria-label="Разделы">
       <a href="#prices">Цены и сроки</a>
       <a href="#tasks">Демо</a>
-      <a href="/app/?start=audit">Аудит за 60 секунд</a>
+      <a href="#quick-audit">Аудит за 60 секунд</a>
       <a href="/contacts/">Контакты</a>
       <a class="fin-nav-cta" href="/contacts/#lead">Обсудить задачу</a>
     </nav>
@@ -838,7 +839,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   <div class="fin-mnav" id="fin-mnav" hidden>
     <a href="#prices">Цены и сроки <span>01</span></a>
     <a href="#tasks">Демо <span>02</span></a>
-    <a href="/app/?start=audit">Аудит за 60 секунд <span>03</span></a>
+    <a href="#quick-audit">Аудит за 60 секунд <span>03</span></a>
     <a href="/contacts/">Контакты <span>04</span></a>
     <a href="/contacts/#lead">Обсудить задачу <span>05</span></a>
     <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>06</span></button>
@@ -890,7 +891,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     <p class="fin-hero-cta">
       <a class="dy-btn dy-btn--primary fin-contact-btn" href="/contacts/#lead">Обсудить задачу <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="dy-btn dy-btn--secondary fin-hero-demo" href="#tasks">Посмотреть демо <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="fin-hero-audit dy-link" href="/app/?start=audit">Аудит за 60 секунд</a>
+      <a class="fin-hero-audit dy-link" href="#quick-audit">Аудит за 60 секунд</a>
     </p>
 
     <div class="sv-sector sv-sector--hero" data-sector-ui>
@@ -929,7 +930,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
               <p class="sv-example" data-example>Проверьте сайт или Telegram за 60 секунд.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=audit&amp;sector=general#lead" aria-label="Обсудить услугу «Аудит»">Обсудить</a>
-                <a class="sv-link" data-secondary href="/app/?start=audit">Проверить ссылку</a>
+                <a class="sv-link" data-secondary href="/#quick-audit">Проверить ссылку</a>
               </div>
             </article>
           </li>
@@ -962,7 +963,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/03-crm.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>Все обращения и статусы в одном окне.</p>
+              <p class="sv-example" data-example>Очередь входящих заявок из четырёх каналов и статусы.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=crm&amp;sector=general#lead" aria-label="Обсудить услугу «CRM»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/showcase/01-orders-hub/">Открыть заявки</a>
@@ -980,7 +981,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/04-automation.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>Данные из разных источников попадают в таблицу.</p>
+              <p class="sv-example" data-example>Данные из разных источников собираются в таблицу.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=automation&amp;sector=general#lead" aria-label="Обсудить услугу «Автоматизация»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/tools/parser/#demo">Сбор данных</a>
@@ -998,7 +999,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/05-ai.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>ИИ находит ответы в документах компании.</p>
+              <p class="sv-example" data-example>Внедрение ИИ: аудит процесса и пилот на одном участке.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=ai&amp;sector=general#lead" aria-label="Обсудить услугу «Внедрение ИИ»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/ai/">Как внедряем ИИ</a>
@@ -1016,7 +1017,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/06-analytics.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>Следите за выручкой, расходами и прибылью.</p>
+              <p class="sv-example" data-example>Выручка, чистая маржа и каналы продаж в одной сводке.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=analytics&amp;sector=general#lead" aria-label="Обсудить услугу «Аналитика»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/showcase/05-executive-kpi-dashboard/">Пример сводки</a>
@@ -1034,7 +1035,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/07-support.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>Слежу за работой системы и выпускаю обновления.</p>
+              <p class="sv-example" data-example>После запуска: мониторинг, обновления и мелкие правки по договору.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=support&amp;sector=general#lead" aria-label="Обсудить услугу «Сопровождение»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/#support-terms">Поддержка</a>
@@ -1052,7 +1053,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
                 </div>
                 <img class="sv-art" data-src="/assets/services/08-turnkey.svg" width="256" height="256" alt="" loading="lazy" decoding="async">
               </div>
-              <p class="sv-example" data-example>Свяжу сайт, заявки и отчёты в одну систему.</p>
+              <p class="sv-example" data-example>Комплект «Под ключ»: от заявки до отчёта.</p>
               <div class="sv-actions">
                 <a class="sv-cta" data-primary href="/contacts/?service=turnkey&amp;sector=general#lead" aria-label="Обсудить услугу «Под ключ»">Обсудить</a>
                 <a class="sv-link" data-secondary href="/#prices">Комплекты</a>
@@ -1077,7 +1078,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 </section>
 
 
-<section class="fin-sec fin-sec--tasks" id="tasks" aria-labelledby="tasks-title">
+<section class="fin-sec fin-sec--tasks dy-three" id="tasks" aria-labelledby="tasks-title">
   <div class="fin-wrap">
     <div class="fin-sec-head">
       <h2 id="tasks-title" class="dy-h2">Что автоматизируем?</h2>
@@ -1096,7 +1097,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </div>
 </section>
 
-<section class="fin-sec" id="prices">
+<section class="fin-sec dy-three" id="prices">
   <div class="fin-wrap">
     <div class="fin-sec-head">
       <h2 class="dy-h2">Цены и сроки</h2>
@@ -1114,13 +1115,13 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <article class="fin-price-col fin-plan is-rec dy-card dy-card--tariff dy-card--selected">
         <h3 class="fin-plan-name dy-card__title"><span><em class="fin-rec">Для команды продаж</em>Бизнес</span><b class="fin-plan-price dy-num">от 90 000 ₽</b></h3>
         <p class="fin-plan-term dy-meta">2–3 недели</p>
-        <p class="fin-plan-desc dy-card__text">Старт + CRM, напоминания клиентам и отчёты.</p>
+        <p class="fin-plan-desc dy-card__text">Комплект «Старт» и CRM: напоминания клиентам и отчёты.</p>
         <a class="dy-btn dy-btn--primary fin-plan-btn" href="/contacts/?package=business#lead">Обсудить Бизнес <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="fin-price-col fin-plan dy-card dy-card--tariff">
         <h3 class="fin-plan-name dy-card__title"><span>Под ключ</span><b class="fin-plan-price dy-num">от 130 000 ₽</b></h3>
         <p class="fin-plan-term dy-meta">3–4 недели</p>
-        <p class="fin-plan-desc dy-card__text">Бизнес + ИИ-секретарь, агенты и интеграции.</p>
+        <p class="fin-plan-desc dy-card__text">Комплект «Бизнес» и ИИ-секретарь, агенты и интеграции.</p>
         <a class="dy-btn dy-btn--primary fin-plan-btn" href="/contacts/?package=turnkey#lead">Обсудить под ключ <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
@@ -1190,7 +1191,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </div>
 </section>
 
-<section class="fin-sec" id="reviews">
+<section class="fin-sec dy-three" id="reviews">
   <div class="fin-wrap">
     <div class="fin-sec-head">
       <h2 class="dy-h2">Отзывы и проверка</h2>
@@ -1352,7 +1353,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </div>
 </section>
 
-<section class="fin-sec" id="faq">
+<section class="fin-sec dy-three" id="faq">
   <div class="fin-wrap">
     <div class="fin-sec-head">
       <h2 class="dy-h2">Вопросы и ответы</h2>
@@ -1366,7 +1367,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       </details>
       <details class="dy-accordion__item">
         <summary class="dy-accordion__trigger">Сколько стоит и как быстро?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-        <div class="dy-accordion__panel"><p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные модули: от 5 000 ₽, ИИ-секретарь и агенты от 35 000 ₽, внедрение ИИ: пилот от 70 000 ₽, обслуживание системы от 3 000 ₽/мес, сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта.</p></div>
+        <div class="dy-accordion__panel"><p>Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные задачи: от 5 000 ₽; ИИ-секретарь и агенты от 35 000 ₽; внедрение ИИ: пилот от 70 000 ₽, внедрение в ваш контур — от 150 000 ₽; обслуживание системы от 3 000 ₽/мес; сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта.</p></div>
       </details>
       <details class="dy-accordion__item">
         <summary class="dy-accordion__trigger">Как договор и оплата?<svg class="dy-icon dy-accordion__icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -1381,7 +1382,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 </section>
 
 </div><!-- /wf-sheet -->
-<section class="fin-sec" id="contacts">
+<section class="fin-sec dy-three" id="contacts">
   <div class="fin-wrap">
     <div class="fin-contact">
       <h2>Начнём с бесплатного аудита и демо</h2>
@@ -1391,7 +1392,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         <a class="dy-btn dy-btn--secondary fin-contact-ghost" href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Написать Вячеславу в Telegram</a>
       </div>
       <details class="fin-fold fin-brief-fold" data-brief-fold>
-        <summary>Собрать заявку по модулям</summary>
+        <summary>Собрать бриф</summary>
         <div class="fin-fold-body">
           <style>[data-brief] .lead-brief-terms{margin:10px 0 0;font:600 13.5px/1.45 Manrope,system-ui,"Segoe UI",sans-serif;color:#32383B}[data-brief] .lead-brief-terms:empty{display:none}[data-brief] .lead-brief-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[data-brief] .lead-brief-continue{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;font:700 14px/1.25 Manrope,system-ui,"Segoe UI",sans-serif;color:#32383B;background:#FF8300;border:1.5px solid #32383B;border-radius:999px;text-decoration:none}[data-brief] .lead-brief-continue:focus-visible{outline:3px solid #32383B;outline-offset:2px;box-shadow:0 0 0 5px #FEFEFE}</style>
           <p class="fin-fold-note">Проверьте текст, затем откроется черновик в Telegram. Отправить его нужно самостоятельно.</p>
@@ -1447,7 +1448,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
 </main>
 
-<footer class="fin-foot">
+<footer class="fin-foot dy-three">
   <div class="fin-wrap fin-foot-in">
     <span>Вячеслав Дерябин / Нижний Новгород / 2026</span>
     <div class="fin-foot-links">
@@ -1466,6 +1467,64 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </div>
 </footer>
 
+<style id="home-theme">
+/* S06 · главная вне защищённой области: три цвета темы (.dy-three), Manrope. */
+.dy-three {
+  --cr-ceramic: #FEFEFE;
+  --cr-graphite: #32383B;
+  --cr-arc: #FF8300;
+  --cr-line: color-mix(in srgb, #32383B 18%, #FEFEFE);
+  --cr-line-strong: color-mix(in srgb, #32383B 34%, #FEFEFE);
+  --cr-fill: color-mix(in srgb, #32383B 8%, #FEFEFE);
+  --cr-arc-soft: color-mix(in srgb, #FF8300 14%, #FEFEFE);
+  --cr-shadow: 0 12px 32px -14px rgb(50 56 59 / 22%);
+  --cr-raised: 0 20px 40px -24px rgb(50 56 59 / 28%), 0 4px 10px -4px rgb(50 56 59 / 12%);
+  --ink: #32383B; --ink-2: #32383B; --ink-3: #32383B; --ink-4: #32383B; --muted: #32383B;
+  --blue: #32383B; --blue-deep: #32383B; --blue-2: #32383B; --blue-soft: var(--cr-arc-soft);
+  --accent: #FF8300; --accent-ink: #32383B;
+  --dark: #FF8300; --dark-2: #FF8300; --dark-line: #32383B;
+  --paper: #FEFEFE; --paper-2: #FEFEFE; --paper-3: #FEFEFE; --panel: #FEFEFE; --white: #FEFEFE;
+  --green: #32383B; --green-soft: #FEFEFE;
+  --danger: #32383B; --danger-line: #32383B; --danger-bg: color-mix(in srgb, #FF8300 10%, #FEFEFE);
+  --line: var(--cr-line); --line-2: #32383B; --line-3: #32383B;
+  --frame: var(--cr-line); --frame-strong: #32383B; --frame-line: var(--cr-line);
+  --frame-soft: var(--cr-arc-soft); --frame-glow: var(--cr-arc-soft); --frame-on-dark: #32383B;
+  --frame-shadow: var(--cr-shadow); --frame-shadow-lg: var(--cr-raised);
+  --frame-aura: var(--cr-shadow); --frame-aura-hover: var(--cr-raised);
+  --shadow-s: var(--cr-shadow); --shadow-m: var(--cr-raised); --shadow-l: var(--cr-raised);
+  --steel: var(--cr-line); --steel-2: #32383B;
+  background-color: #FEFEFE;
+  color: #32383B;
+  font-family: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+}
+.dy-three :where(.dy-btn, button, .fin-contact-btn, .fin-contact-ghost) { font-family: 'Manrope', system-ui, 'Segoe UI', sans-serif; }
+.dy-three .fin-contact-btn,
+.dy-three a.fin-contact-btn,
+.dy-three button.fin-contact-btn { color: #32383B; background: #FF8300; border-color: #32383B; box-shadow: none; }
+.dy-three .fin-contact-btn:hover,
+.dy-three a.fin-contact-btn:hover,
+.dy-three button.fin-contact-btn:hover { color: #32383B; background: color-mix(in srgb, #FF8300 88%, #FEFEFE); border-color: #32383B; }
+.dy-three .fin-contact-ghost { color: #32383B; background: #FEFEFE; border-color: #32383B; box-shadow: none; }
+.dy-three .fin-contact-ghost:hover { color: #32383B; background: var(--cr-fill); border-color: #32383B; }
+.dy-three .fin-rec { color: #32383B; background: var(--cr-arc-soft); border-color: #32383B; }
+.dy-three .fin-brief-chip { color: #32383B; background: transparent; border-color: #32383B; }
+.dy-three .fin-brief-chip:hover,
+.dy-three .fin-brief-chip[aria-pressed="true"] { color: #32383B; background: var(--cr-arc-soft); border-color: #32383B; box-shadow: none; }
+.dy-three .fin-sec-num { color: #32383B; border-color: var(--cr-line-strong); }
+.dy-three .fin-sec-num:before { background: #FF8300; box-shadow: none; }
+.dy-three .fin-brief-input,
+.dy-three .fin-brief-preview { color: #32383B; background: #FEFEFE; border-color: var(--cr-line-strong); }
+.dy-three .fin-brief-input::placeholder { color: #32383B; opacity: .8; }
+.dy-three .fin-review-photo { background: #FEFEFE; }
+.dy-three .fin-review-status { color: #32383B; }
+.dy-three .fin-go { color: #32383B; background: #FEFEFE; border-color: #32383B; }
+.dy-three .fin-go:hover { color: #32383B; background: var(--cr-fill); }
+.dy-three .fin-fold,
+.dy-three .fin-ai-line,
+.dy-three .dy-accordion__item { border-color: var(--cr-line); }
+.dy-three .fin-brief-copy { color: #32383B; border-color: #32383B; }
+.dy-three .fin-brief-copy:hover { background: var(--cr-fill); }
+</style>
 <noscript>
   <style>
    .fin-viewport{height:auto!important;perspective:none!important}

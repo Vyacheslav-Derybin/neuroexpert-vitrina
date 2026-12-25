@@ -425,13 +425,6 @@
       let cardsData = null;
       let readTimer = 0;
       let nicheApplied = !!(savedState.niche && savedState.sector === "other");
-      const sectorDemoLead = { services: "interfaces", retail: "interfaces", construction: "automation", production: "automation" };
-      const focusSectorDemo = (code) => {
-        const serviceId = sectorDemoLead[code];
-        if (!serviceId) return;
-        const idx = slides.findIndex((slide) => slide.dataset.service === serviceId);
-        if (idx >= 0) go(0, idx);
-      };
       const pauseForRead = () => {
         hold("read", true);
         clearTimeout(readTimer);
@@ -449,12 +442,34 @@
           const ex = slide.querySelector("[data-example]");
           if (ex) ex.textContent = variant.text;
           const secLink = slide.querySelector("[data-secondary]");
+          const oneAction = !!(variant.duplicate || !variant.href);
           if (secLink) {
-            secLink.textContent = variant.linkLabel;
-            secLink.setAttribute("href", variant.href);
+            if (oneAction) {
+              secLink.style.display = "none";
+              secLink.hidden = true;
+              secLink.setAttribute("aria-hidden", "true");
+              secLink.removeAttribute("href");
+              secLink.tabIndex = -1;
+            } else {
+              secLink.style.display = "";
+              secLink.hidden = false;
+              secLink.removeAttribute("aria-hidden");
+              secLink.removeAttribute("tabindex");
+              secLink.textContent = variant.linkLabel;
+              secLink.setAttribute("href", variant.href);
+            }
           }
           const main = slide.querySelector("[data-primary]");
-          if (main) main.setAttribute("href", "/contacts/?service=" + encodeURIComponent(card.id) + "&sector=" + encodeURIComponent(sec) + "#lead");
+          if (main) {
+            main.setAttribute("href", "/contacts/?service=" + encodeURIComponent(card.id) + "&sector=" + encodeURIComponent(sec) + "#lead");
+            if (oneAction && variant.cta) {
+              main.textContent = variant.cta;
+              main.setAttribute("aria-label", variant.cta);
+            } else {
+              main.textContent = "Обсудить";
+              main.setAttribute("aria-label", "Обсудить услугу «" + card.title + "»");
+            }
+          }
         });
         const niche = nicheInput ? nicheInput.value.trim().slice(0, 80) : "";
         if (nicheWrap) nicheWrap.hidden = sec !== "other";
@@ -478,7 +493,6 @@
           nicheApplied = false;
           pauseForRead();
           applySector(sectorSelect.value);
-          focusSectorDemo(sectorSelect.value);
           if (sectorSelect.value === "other" && nicheInput) {
             nicheInput.focus({ preventScroll: true });
           }
@@ -501,7 +515,6 @@
             if (!data || !data.cards) return;
             cardsData = data;
             applySector(sectorSelect.value);
-            focusSectorDemo(sectorSelect.value);
           })
           .catch(() => {});
       }
