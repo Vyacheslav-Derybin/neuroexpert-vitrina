@@ -232,3 +232,56 @@ body.dy-three {
 .dy-three .mode-btn.active { background: var(--cr-ceramic); color: var(--cr-graphite); }
 .dy-three .admin-launch-btn { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
 .dy-three .step-item strong { color: var(--cr-graphite); }
+
+/* Токены подложек панелей (panel-glass.css) и значки статусов — только три цвета. */
+body.dy-three {
+  --pg-tint-01: rgb(50 56 59 / 32%);
+  --pg-tint-02: rgb(50 56 59 / 24%);
+  --pg-tint-03: rgb(50 56 59 / 22%);
+  --pg-tint-04: rgb(50 56 59 / 28%);
+  --pg-tint-05: rgb(50 56 59 / 22%);
+  --pg-tint-06: rgb(254 254 254 / 97%);
+  --pg-tint-07: rgb(255 131 0 / 24%);
+  --pg-tint-08: rgb(255 131 0 / 26%);
+  --pg-tint-09: rgb(255 131 0 / 12%);
+  --pg-tint-10: rgb(254 254 254 / 50%);
+  --pg-tint-11: rgb(254 254 254 / 58%);
+  --pg-tint-12: rgb(254 254 254 / 60%);
+  --pg-tint-13: rgb(254 254 254 / 62%);
+  --pg-tint-14: rgb(254 254 254 / 66%);
+  --pg-tint-15: rgb(254 254 254 / 68%);
+  --pg-tint-16: rgb(254 254 254 / 72%);
+  --pg-tint-17: rgb(254 254 254 / 74%);
+  --pg-tint-18: rgb(254 254 254 / 76%);
+  --pg-tint-19: rgb(254 254 254 / 78%);
+  --pg-tint-20: rgb(254 254 254 / 82%);
+  --pg-tint-21: rgb(254 254 254 / 84%);
+  --pg-tint-22: rgb(254 254 254 / 86%);
+  --pg-tint-23: rgb(254 254 254 / 94%);
+  --pg-tint-24: rgb(254 254 254 / 95%);
+  --pg-tint-25: rgb(254 254 254 / 96%);
+  --pg-tint-26: rgb(254 254 254 / 98%);
+  --pg-tint-27: rgb(50 56 59 / 38%);
+  --pg-tint-28: rgb(50 56 59 / 6%);
+  --pg-tint-29: rgb(50 56 59 / 8%);
+  --pg-tint-30: rgb(50 56 59 / 10%);
+  --pg-tint-31: rgb(50 56 59 / 24%);
+}
+.dy-three .badge {
+  background: var(--cr-fill);
+  border-color: var(--cr-line);
+  color: var(--cr-graphite);
+}
+.dy-three .badge.badge--accent { background: var(--cr-arc-soft); border-color: var(--cr-graphite); color: var(--cr-graphite); }
+.dy-three .badge:is(.badge--success, .badge--warning, .badge--danger) { background: var(--cr-fill); border-color: var(--cr-graphite); color: var(--cr-graphite); }
+
+/* Теплица (демо магазина): точечные правила собственной палитры. */
+.dy-three .demo-dot { background: var(--cr-arc); }
+.dy-three .hero-media { background: var(--cr-graphite); }
+.dy-three .cat-tile { color: var(--cr-graphite); background: var(--cr-ceramic); border-color: var(--cr-line); }
+.dy-three .cat-tile > div { color: var(--cr-graphite); border-color: var(--cr-line); }
+.dy-three .badge-pro { background: var(--cr-graphite); color: var(--cr-ceramic); }
+.dy-three .catalog-note { color: var(--cr-graphite); border-color: var(--cr-line); }
+.dy-three .catalog-note :is(span, strong) { color: var(--cr-graphite); border-color: var(--cr-line); }
+.dy-three :is(.sn-head a.sn-audit, .sn-actions a.sn-primary, .sn-lead button.sn-submit) { background: var(--cr-arc); color: var(--cr-graphite); border-color: var(--cr-graphite); }
+.dy-three :is(.sn-head a.sn-audit, .sn-actions a.sn-primary, .sn-lead button.sn-submit):hover { background: var(--dy-action-hover); color: var(--cr-graphite); }
