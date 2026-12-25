@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#FEFEFE">
 <meta name="robots" content="noindex,nofollow">
 <title>Дизайн-система Дерябина — компоненты и образцы</title>
 <meta name="description" content="Служебная страница образцов дизайн-системы витрины: токены, компоненты, состояния и асинхронные сценарии.">
@@ -14,9 +14,10 @@
 <link rel="stylesheet" href="/assets/design/dy-components.css">
 <script defer src="/assets/design/dy-behavior.js"></script>
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 </head>
-<body class="dy-doc">
+<body class="dy-doc dy-three">
 <a class="dy-skip" href="#main">Перейти к содержанию</a>
 
 <svg class="dy-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -38,6 +39,8 @@
   <symbol id="dy-i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
   <symbol id="dy-i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="dy-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="dy-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="dy-i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 19h16"/></symbol>
 </svg>
 
 <header class="dy-header">
@@ -48,6 +51,7 @@
     </button>
     <nav class="dy-nav" id="dy-doc-nav" aria-label="Разделы страницы">
       <a class="dy-nav__link" href="#tokens">Токены</a>
+      <a class="dy-nav__link" href="#theme">Тема</a>
       <a class="dy-nav__link" href="#buttons">Кнопки</a>
       <a class="dy-nav__link" href="#forms">Формы</a>
       <a class="dy-nav__link" href="#cards">Карточки</a>
@@ -63,9 +67,10 @@
   <header class="dy-stack dy-stack--lg">
     <p class="dy-eyebrow">Служебная страница · noindex</p>
     <h1 class="dy-h1">Дизайн-система: компоненты и состояния</h1>
-    <p class="dy-lead">Образцы для раздела 04 ТЗ: токены, типографика, кнопки, формы, карточки, таблицы, диалог, аккордеон и асинхронные состояния. Страница закрыта от индексации и не входит в меню и карту сайта.</p>
+    <p class="dy-lead">Образцы для раздела 04 ТЗ и темы раздела T: три цвета #FEFEFE, #32383B, #FF8300, Manrope, знаки статусов и состояния. Стили темы изолированы скоупом <code class="dy-code">.dy-three</code> и не затрагивают главный заголовок. Страница закрыта от индексации.</p>
     <div class="dy-cluster">
       <span class="dy-tag dy-tag--amber">Manrope</span>
+      <span class="dy-tag">#FEFEFE · #32383B · #FF8300</span>
       <span class="dy-tag">Контейнер 1248 px</span>
       <span class="dy-tag">Шаг 4 px</span>
       <span class="dy-tag">Кнопки и поля от 44 px</span>
@@ -84,28 +89,14 @@
     </div>
     <div class="dy-doc-grid">
       <div class="dy-doc-panel">
-        <h3 class="dy-doc-panel__title">Цвет</h3>
+        <h3 class="dy-doc-panel__title">Цвет · три значения</h3>
         <div class="dy-grid dy-grid--auto" style="grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))">
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#f3f5f8"></span><span class="dy-swatch__name">Фон</span><span class="dy-swatch__value">#F3F5F8</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ffffff"></span><span class="dy-swatch__name">Поверхность</span><span class="dy-swatch__value">#FFFFFF</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#f9f8f6"></span><span class="dy-swatch__name">Керамика</span><span class="dy-swatch__value">#F9F8F6</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#14171c"></span><span class="dy-swatch__name">Заголовок</span><span class="dy-swatch__value">#14171C</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#3e4855"></span><span class="dy-swatch__name">Текст</span><span class="dy-swatch__value">#3E4855</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#566270"></span><span class="dy-swatch__name">Метаданные</span><span class="dy-swatch__value">#566270</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#17191e"></span><span class="dy-swatch__name">Действие</span><span class="dy-swatch__value">#17191E</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#313842"></span><span class="dy-swatch__name">Наведение</span><span class="dy-swatch__value">#313842</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#0a0c10"></span><span class="dy-swatch__name">Нажатие</span><span class="dy-swatch__value">#0A0C10</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ff7408"></span><span class="dy-swatch__name">Акцент</span><span class="dy-swatch__value">#FF7408</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#a63e00"></span><span class="dy-swatch__name">Акцент текстом</span><span class="dy-swatch__value">#A63E00</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#fff3e7"></span><span class="dy-swatch__name">Акцент фоном</span><span class="dy-swatch__value">#FFF3E7</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#284b9f"></span><span class="dy-swatch__name">Синий заголовка</span><span class="dy-swatch__value">#284B9F</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#204fa3"></span><span class="dy-swatch__name">Ссылки</span><span class="dy-swatch__value">#204FA3</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#164fc8"></span><span class="dy-swatch__name">Фокус</span><span class="dy-swatch__value">#164FC8</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#10623d"></span><span class="dy-swatch__name">Успех</span><span class="dy-swatch__value">#10623D</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#ac2432"></span><span class="dy-swatch__name">Ошибка</span><span class="dy-swatch__value">#AC2432</span></div>
-          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#758190"></span><span class="dy-swatch__name">Граница поля</span><span class="dy-swatch__value">#758190</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#FEFEFE"></span><span class="dy-swatch__name">Белая керамика</span><span class="dy-swatch__value">#FEFEFE</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#32383B"></span><span class="dy-swatch__name">Графит кромки</span><span class="dy-swatch__value">#32383B</span></div>
+          <div class="dy-swatch"><span class="dy-swatch__chip" style="background:#FF8300"></span><span class="dy-swatch__name">Оранжевая дуга</span><span class="dy-swatch__value">#FF8300</span></div>
         </div>
-        <p class="dy-meta">Контраст проверен программно: текст на фоне и поверхностях — от 5,69:1, крупный текст и границы — от 3,96:1, белый текст на кнопке — 17,58:1.</p>
+        <p class="dy-small"><strong>Керамика</strong> — страница, поля, карточки, панели. <strong>Графит</strong> — заголовки, текст, цены, ссылки, границы, фокус. <strong>Оранжевый</strong> — одна ключевая кнопка, выбранный элемент, индикатор этапа и короткое подчёркивание.</p>
+        <p class="dy-meta">Контраст проверен программно: графит на керамике — <strong>11,80:1</strong>, графит на оранжевом — <strong>4,82:1</strong>, керамика на оранжевом — <strong>2,45:1</strong>. Поэтому основная кнопка оранжевая с графитовой надписью и контуром; мелкий оранжевый текст на белом и белый текст на оранжевом не применяются. Полутона — только смешение трёх цветов.</p>
       </div>
       <div class="dy-doc-panel">
         <h3 class="dy-doc-panel__title">Типографика · Manrope</h3>
@@ -120,10 +111,10 @@
         <h3 class="dy-doc-panel__title">Сетка, форма, движение</h3>
         <p class="dy-small">Колонок: 4 до 767 px, 8 на 768–1199 px, 12 от 1200 px. Поля 16–48 px, межколонник 16–24 px, шаг 4 px, контейнер 1248 px.</p>
         <div class="dy-grid" style="gap:8px" aria-hidden="true">
-          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ff7408"></span>
-          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
-          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
-          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#ffe0c7"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#FF8300"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#32383B"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#32383B"></span>
+          <span style="grid-column:span 3;height:14px;border-radius:4px;background:#32383B"></span>
         </div>
         <div class="dy-doc-row">
           <span class="dy-tag">Радиус поля 14 px</span>
@@ -141,6 +132,186 @@
           <span class="dy-tag">650 ms — перелистывание</span>
         </div>
         <p class="dy-meta">При <code class="dy-code">prefers-reduced-motion: reduce</code> тайминги обнуляются, анимации отключаются.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТЕМА CRYSTAL: ТРИ ЦВЕТА, ЗНАКИ СТАТУСОВ, СОСТОЯНИЯ -->
+  <section class="dy-doc-section" id="theme" aria-labelledby="theme-title">
+    <div class="dy-section-head">
+      <div class="dy-section-head__text">
+        <p class="dy-eyebrow">01a · Тема Crystal</p>
+        <h2 class="dy-h2" id="theme-title">Три цвета, знаки статусов и состояния</h2>
+        <p class="dy-lead">Тема раздела T подключается файлом <code class="dy-code">assets/design/crystal-theme.css</code> и работает только внутри скоупа <code class="dy-code">.dy-three</code>. Переменные <code class="dy-code">--dy-*</code> переопределяются локально; <code class="dy-code">:root</code> и заголовок главной не меняются.</p>
+      </div>
+    </div>
+    <div class="dy-doc-grid">
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Кнопка, ссылка, выбранный элемент</h3>
+        <div class="dy-doc-row">
+          <div class="dy-doc-state"><span class="dy-doc-label">Ключевая</span><button class="dy-btn dy-btn--primary" type="button">Обсудить задачу</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Вторичная</span><button class="dy-btn dy-btn--secondary" type="button">Смотреть демо</button></div>
+          <div class="dy-doc-state"><span class="dy-doc-label">Недоступна</span><button class="dy-btn dy-btn--primary" type="button" disabled>Обсудить задачу</button></div>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-doc-label">Ссылки</span>
+          <a class="dy-link" href="#theme">Обычная</a>
+          <a class="dy-link" href="#theme">Посещённая</a>
+          <a class="dy-link is-hover" href="#theme">Наведение</a>
+          <a class="dy-link is-focus" href="#theme">Фокус</a>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-doc-label">Выбор</span>
+          <button class="dy-filter__chip" type="button" aria-pressed="false">Все</button>
+          <button class="dy-filter__chip" type="button" aria-pressed="true">Выбрано</button>
+          <span class="dy-selection-sample">Выделенный текст</span>
+        </div>
+        <p class="dy-meta">Ссылки графитовые с подчёркиванием, у посещённых не появляется фиолетовый. Оранжевый — только заливка ключевой кнопки и выбранного элемента.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Знаки статусов: форма и подпись</h3>
+        <div class="dy-doc-row">
+          <span class="dy-status dy-status--ok">Готово</span>
+          <span class="dy-status dy-status--error">Ошибка: сервер не ответил</span>
+          <span class="dy-status dy-status--wait">Ожидание: сверка реквизитов</span>
+        </div>
+        <div class="dy-message dy-message--ok" role="status">
+          <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-check"></use></svg>
+          <div class="dy-message__body"><strong class="dy-message__title">Готово</strong><span class="dy-message__text">Отчёт сформирован, файл можно открыть.</span></div>
+        </div>
+        <div class="dy-message dy-message--error" role="alert">
+          <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-alert"></use></svg>
+          <div class="dy-message__body"><strong class="dy-message__title">Ошибка</strong><span class="dy-message__text">Причина: сервер не ответил. Проверьте соединение и повторите попытку.</span><button class="dy-btn dy-btn--secondary dy-btn--small-label" type="button"><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-retry"></use></svg>Повторить</button></div>
+        </div>
+        <div class="dy-message" role="status">
+          <svg class="dy-message__icon dy-icon" aria-hidden="true"><use href="#dy-i-clock"></use></svg>
+          <div class="dy-message__body"><strong class="dy-message__title">Ожидание</strong><span class="dy-message__text">Этап 2 из 3 — сверка реквизитов. Обновится автоматически.</span></div>
+        </div>
+        <p class="dy-meta">Цвет не единственный признак: галочка, треугольник и часы различают статусы в монохромной печати.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Оболочка · полная шапка</h3>
+        <header class="dy-header dy-header--sample">
+          <div class="dy-container dy-header__inner">
+            <a class="dy-brand" href="#theme"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+            <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="theme-nav-full" aria-expanded="false" aria-label="Открыть меню"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg></button>
+            <nav class="dy-nav" id="theme-nav-full" aria-label="Полная шапка">
+              <a class="dy-nav__link" href="/" aria-current="page">Главная</a>
+              <a class="dy-nav__link" href="/showcase/">Решения</a>
+              <a class="dy-nav__link" href="/demo/">Демо</a>
+              <a class="dy-nav__link" href="/portfolio/">Кейсы</a>
+              <a class="dy-nav__link" href="/tools/">Инструменты</a>
+              <a class="dy-nav__link" href="/blog/">Блог</a>
+              <a class="dy-nav__link" href="/contacts/">Контакты</a>
+              <a class="dy-btn dy-nav__action" href="/contacts/">Обсудить задачу</a>
+            </nav>
+          </div>
+        </header>
+        <p class="dy-meta">На узком экране второстепенные ссылки уходят в меню. Пункт текущей страницы подчёркнут оранжевой линией.</p>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Оболочка · компактная шапка и панель демо</h3>
+        <header class="dy-header dy-header--compact dy-header--sample">
+          <div class="dy-container dy-header__inner">
+            <a class="dy-brand" href="#theme"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин</a>
+            <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="theme-nav-compact" aria-expanded="false" aria-label="Открыть меню"><svg class="dy-icon" aria-hidden="true"><use href="#dy-i-menu"></use></svg></button>
+            <nav class="dy-nav" id="theme-nav-compact" aria-label="Компактная шапка">
+              <a class="dy-nav__link" href="/">Главная</a>
+              <a class="dy-nav__link" href="/showcase/">Решения</a>
+              <a class="dy-nav__link" href="/demo/">Демо</a>
+              <a class="dy-nav__link" href="/portfolio/">Кейсы</a>
+              <a class="dy-nav__link" href="/tools/">Инструменты</a>
+              <a class="dy-nav__link" href="/blog/">Блог</a>
+              <a class="dy-nav__link" href="/contacts/">Контакты</a>
+              <a class="dy-btn dy-nav__action" href="/contacts/">Обсудить задачу</a>
+            </nav>
+          </div>
+        </header>
+        <div class="dy-bar" role="region" aria-label="Панель рабочего прототипа">
+          <span class="dy-bar__name">Запись на приём · демо</span>
+          <span class="dy-bar__spacer"></span>
+          <a class="dy-bar__link" href="/demo/">Демо</a>
+          <a class="dy-bar__link" href="/showcase/">Назад к примерам</a>
+          <a class="dy-btn dy-btn--small-label" href="/contacts/">Хочу такой же пилот</a>
+        </div>
+        <div class="dy-doc-row">
+          <span class="dy-tooltip"><span class="dy-tooltip__bubble" role="tooltip" id="theme-tip">Цена фиксируется в смете</span></span>
+          <span class="dy-doc-label">Тултип</span>
+        </div>
+        <div class="dy-popup" role="dialog" aria-label="Пример попапа">
+          <span class="dy-popup__title">Попап</span>
+          <span class="dy-small">Керамика, графитовая кромка и тень из графита. Закрывается по Escape, фокус возвращается к кнопке.</span>
+          <div class="dy-cluster"><button class="dy-btn dy-btn--primary dy-btn--small-label" type="button">Продолжить</button><button class="dy-btn dy-btn--ghost dy-btn--small-label" type="button">Отмена</button></div>
+        </div>
+      </div>
+      <div class="dy-doc-panel">
+        <h3 class="dy-doc-panel__title">Форма: автозаполнение и ошибка</h3>
+        <div class="dy-field">
+          <label class="dy-field__label" for="theme-email">Email</label>
+          <input class="dy-field__control" id="theme-email" name="email" type="email" value="name@example.ru" autocomplete="email">
+          <p class="dy-field__hint">Автозаполнение: фон керамика, текст графит, без жёлтой и синей заливки браузера.</p>
+        </div>
+        <div class="dy-field">
+          <label class="dy-field__label" for="theme-phone">Телефон</label>
+          <input class="dy-field__control" id="theme-phone" name="phone" type="tel" value="+7 900" aria-invalid="true" aria-describedby="theme-phone-error">
+          <p class="dy-field__error" id="theme-phone-error"><svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#dy-i-alert"></use></svg><span>Причина: не хватает цифр. Ошибка подписана текстом.</span></p>
+        </div>
+        <fieldset>
+          <legend class="dy-field__label">Выбранная строка</legend>
+          <div class="dy-choices" style="margin-top:.5rem">
+            <label class="dy-choice"><input type="radio" name="theme-row" value="1" checked><span class="dy-choice__body"><span class="dy-choice__title">Строка выбрана</span><span class="dy-choice__text">Оранжевая левая кромка, обводка и доступное состояние</span></span></label>
+            <label class="dy-choice"><input type="radio" name="theme-row" value="2"><span class="dy-choice__body"><span class="dy-choice__title">Строка не выбрана</span><span class="dy-choice__text">Белая поверхность с графитовой кромкой</span></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="dy-doc-panel" style="grid-column:1/-1">
+        <h3 class="dy-doc-panel__title">График: форма, штриховка, прямые подписи</h3>
+        <svg class="dy-chart" viewBox="0 0 520 236" role="img" aria-labelledby="theme-chart-title theme-chart-desc">
+          <title id="theme-chart-title">Пример серий за неделю</title>
+          <desc id="theme-chart-desc">Столбцы со штриховкой, сплошная линия с круглыми маркерами, пунктирная с квадратными и точечная с треугольными. Серии различимы без цвета.</desc>
+          <defs>
+            <pattern id="dy-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#32383B" stroke-width="2"></line>
+            </pattern>
+          </defs>
+          <line class="dy-chart__axis" x1="36" y1="184" x2="506" y2="184"></line>
+          <line class="dy-chart__grid" x1="36" y1="140" x2="506" y2="140"></line>
+          <line class="dy-chart__grid" x1="36" y1="96" x2="506" y2="96"></line>
+          <line class="dy-chart__grid" x1="36" y1="52" x2="506" y2="52"></line>
+          <rect class="dy-chart__bar" x="70" y="120" width="34" height="64"></rect>
+          <rect class="dy-chart__bar" x="140" y="104" width="34" height="80"></rect>
+          <rect class="dy-chart__bar" x="210" y="112" width="34" height="72"></rect>
+          <rect class="dy-chart__bar" x="280" y="86" width="34" height="98"></rect>
+          <rect class="dy-chart__bar dy-chart__bar--solid" x="350" y="72" width="34" height="112"></rect>
+          <path class="dy-chart__line--solid" d="M87 132 L157 114 L227 118 L297 90 L367 74"></path>
+          <circle class="dy-chart__dot" cx="87" cy="132" r="4.5"></circle>
+          <circle class="dy-chart__dot" cx="157" cy="114" r="4.5"></circle>
+          <circle class="dy-chart__dot" cx="227" cy="118" r="4.5"></circle>
+          <circle class="dy-chart__dot" cx="297" cy="90" r="4.5"></circle>
+          <circle class="dy-chart__arc" cx="367" cy="74" r="5"></circle>
+          <path class="dy-chart__line--dashed" d="M87 150 L157 146 L227 138 L297 126 L367 118"></path>
+          <rect class="dy-chart__square" x="82" y="145" width="10" height="10"></rect>
+          <rect class="dy-chart__square" x="152" y="141" width="10" height="10"></rect>
+          <rect class="dy-chart__square" x="222" y="133" width="10" height="10"></rect>
+          <rect class="dy-chart__square" x="292" y="121" width="10" height="10"></rect>
+          <rect class="dy-chart__square" x="362" y="113" width="10" height="10"></rect>
+          <path class="dy-chart__line--dotted" d="M87 166 L157 158 L227 152 L297 144 L367 136"></path>
+          <polygon class="dy-chart__tri" points="87,161 92,170 82,170"></polygon>
+          <polygon class="dy-chart__tri" points="157,153 162,162 152,162"></polygon>
+          <polygon class="dy-chart__tri" points="227,147 232,156 222,156"></polygon>
+          <polygon class="dy-chart__tri" points="297,139 302,148 292,148"></polygon>
+          <polygon class="dy-chart__tri" points="367,131 372,140 362,140"></polygon>
+          <text x="412" y="72">Обработано · 68</text>
+          <text x="412" y="100">В работе · 12</text>
+          <text x="412" y="128">Отклонено · 4</text>
+          <text x="70" y="204">Пн</text>
+          <text x="140" y="204">Вт</text>
+          <text x="210" y="204">Ср</text>
+          <text x="280" y="204">Чт</text>
+          <text x="350" y="204">Пт</text>
+          <text x="36" y="222">Значения условные · серии различаются штриховкой, линией и формой маркера</text>
+        </svg>
+        <p class="dy-meta">В монохромной печати серии различаются формой маркера (круг, квадрат, треугольник), штриховкой и прямыми подписями; выбранная точка выделена оранжевым.</p>
       </div>
     </div>
   </section>
@@ -887,6 +1058,7 @@
         <p class="dy-footer__title">На этой странице</p>
         <ul class="dy-footer__list">
           <li><a class="dy-footer__link" href="#tokens">Токены</a></li>
+          <li><a class="dy-footer__link" href="#theme">Тема</a></li>
           <li><a class="dy-footer__link" href="#buttons">Кнопки</a></li>
           <li><a class="dy-footer__link" href="#async">Состояния</a></li>
         </ul>
