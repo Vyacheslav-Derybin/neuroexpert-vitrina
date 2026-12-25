@@ -352,3 +352,57 @@ body.dy-three .btn-accent { background: var(--cr-arc); color: var(--cr-graphite)
 body.dy-three .btn-primary:hover,
 body.dy-three .btn-accent:hover { background: var(--dy-action-hover); color: var(--cr-graphite); }
 body.dy-three .range-input { background: transparent; }
+
+/* S10 · демо кабинетов (kp-bitrix24, opt-kabinet, opt-kabinet-v2): собственные переменные шаблона
+   сведены к трём цветам Crystal; статусы и тёмный блок .cta (sverka) — без посторонних оттенков. */
+body.dy-three {
+  --canvas: var(--cr-ceramic);
+  --good: var(--cr-fill);
+  --ok-soft: var(--cr-fill);
+  --warn: var(--cr-graphite);
+  --warn-soft: var(--cr-arc-soft);
+  --shade: rgb(50 56 59 / 12%);
+  --veil: rgb(50 56 59 / 44%);
+  --accent-press: var(--dy-action-down);
+  --orange: var(--cr-arc);
+  --lid: color-mix(in srgb, var(--cr-arc) 62%, var(--cr-ceramic));
+  --tape: color-mix(in srgb, var(--cr-graphite) 18%, var(--cr-ceramic));
+  --carton: color-mix(in srgb, var(--cr-graphite) 10%, var(--cr-ceramic));
+  --wheel: var(--cr-graphite);
+  --shadow: color-mix(in srgb, var(--cr-graphite) 18%, var(--cr-ceramic));
+  --mono: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='478' height='322' viewBox='0 0 478 322'%3E%3Ctext x='32' y='100' fill='%2332383B' fill-opacity='.67' font-family='sans-serif' font-size='15' font-weight='500' transform='rotate(-25 32 100)'%3E%D0%94%D0%95%D0%9C%D0%9E %C2%B7 ai-deryabin.ru%3C/text%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2332383B' stroke-width='1.8'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+}
+body.dy-three :is(.ok, .tag.ok, .notice.ok) { background: var(--cr-fill); color: var(--cr-graphite); }
+body.dy-three :is(.warn, .tag.warn, .notice.warn, .danger, .tag.danger, .notice.danger, .issue) { background: var(--cr-arc-soft); color: var(--cr-graphite); }
+
+/* Иллюстрация коробов в opt-kabinet задаёт цвета атрибутами fill/stroke — переводим их на палитру темы. */
+body.dy-three svg [fill="#302b25"] { fill: var(--cr-graphite); }
+body.dy-three svg [stroke="#302b25"] { stroke: var(--cr-graphite); }
+body.dy-three svg [fill="#3d3731"] { fill: var(--cr-graphite); }
+body.dy-three svg [fill="#211f1d"] { fill: var(--cr-graphite); }
+body.dy-three svg [fill="#312f2b"] { fill: color-mix(in srgb, var(--cr-graphite) 88%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#43382c"] { fill: color-mix(in srgb, var(--cr-graphite) 76%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#434039"] { fill: color-mix(in srgb, var(--cr-graphite) 80%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#f1ddc0"] { fill: var(--cr-ceramic); }
+body.dy-three svg [fill="#e2bd90"] { fill: color-mix(in srgb, var(--cr-graphite) 11%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#c69c71"] { fill: color-mix(in srgb, var(--cr-graphite) 27%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#ded9ce"] { fill: color-mix(in srgb, var(--cr-graphite) 34%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#e3dfd7"] { fill: color-mix(in srgb, var(--cr-graphite) 18%, var(--cr-ceramic)); }
+body.dy-three svg [stroke="#e3dfd7"] { stroke: color-mix(in srgb, var(--cr-graphite) 18%, var(--cr-ceramic)); }
+body.dy-three svg [fill="#c2410c"] { fill: var(--cr-arc); }
+body.dy-three svg [fill="#fcfcfb"] { fill: var(--cr-ceramic); }
+
+/* sverka: .cta в light.css имеет специфичность выше — возвращаем оранжевый блок с графитовой надписью. */
+body.dy-three .cta {
+  background: var(--cr-arc);
+  border-color: var(--cr-graphite);
+  color: var(--cr-graphite);
+  box-shadow: var(--cr-raised);
+}
+body.dy-three .cta :is(h2, p) { color: var(--cr-graphite); }
+body.dy-three .cta .btn.p { background: var(--cr-ceramic); border-color: var(--cr-graphite); color: var(--cr-graphite); }
+body.dy-three svg [stroke="#43382c"] { stroke: color-mix(in srgb, var(--cr-graphite) 76%, var(--cr-ceramic)); }
+body.dy-three svg [stroke="#f1ddc0"] { stroke: var(--cr-ceramic); }
+body.dy-three .cta .btn { box-shadow: 0 12px 26px -16px rgb(50 56 59 / 60%); }
