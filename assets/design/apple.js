@@ -8,7 +8,7 @@
   'use strict';
   if (document.querySelector('.hero, .page-hero, main > section:first-of-type:not(.hv)')) {
     var ls = document.createElement('script');
-    ls.src = '/assets/design/live.js?v=20261221';
+    ls.src = '/assets/design/live.js?v=20261225a';
     ls.defer = true;
     document.head.appendChild(ls);
   }
