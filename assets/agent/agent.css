@@ -1476,3 +1476,383 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   S05 · Три цвета Crystal (#FEFEFE / #32383B / #FF8300), Manrope,
+   новые элементы диалога и блока автора. Скоуп: .agw и #about.fin-about.
+   Глобальных правил для :root, body, h1, * нет.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.agw {
+  --agw-border: #32383B;
+  --agw-border-strong: #32383B;
+  --agw-ink: #32383B;
+  --agw-ink-2: #32383B;
+  --agw-ink-3: #32383B;
+  --agw-ink-4: #32383B;
+  --agw-accent: #FF8300;
+  --agw-accent-deep: #32383B;
+  --agw-on-accent: #32383B;
+  --agw-surface: #FEFEFE;
+  --agw-surface-2: #FEFEFE;
+  --agw-bubble: color-mix(in srgb, #FEFEFE 88%, #32383B);
+  --agw-field: #FEFEFE;
+  --agw-soft: color-mix(in srgb, #FF8300 14%, #FEFEFE);
+  --agw-grid: transparent;
+  --agw-line: color-mix(in srgb, #32383B 18%, #FEFEFE);
+  --agw-line-2: color-mix(in srgb, #32383B 34%, #FEFEFE);
+  --agw-line-3: #32383B;
+  --agw-danger: #32383B;
+  --agw-danger-bg: color-mix(in srgb, #FF8300 12%, #FEFEFE);
+  --agw-ok: #32383B;
+  --agw-ok-soft: #FEFEFE;
+  --agw-focus: #32383B;
+  --agw-drop: 0 24px 60px -24px rgb(50 56 59 / 30%);
+  --agw-shadow: var(--agw-drop);
+  --agw-shadow-rest: 0 0 0 1px rgb(50 56 59 / 10%), 0 14px 32px -22px rgb(50 56 59 / 30%);
+  --agw-shadow-hover: 0 24px 48px -28px rgb(50 56 59 / 36%);
+  --agw-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332383B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --ff: "Manrope", system-ui, "Segoe UI", sans-serif;
+  --fd: "Manrope", system-ui, "Segoe UI", sans-serif;
+  --frame-aura: none;
+  --shadow-s: 0 8px 20px -14px rgb(50 56 59 / 30%);
+  --shadow-m: 0 16px 36px -24px rgb(50 56 59 / 30%);
+  --blue: #FF8300;
+  --white: #FEFEFE;
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+.agw .agw-title,
+.agw .agw-launch-name,
+.agw .agw-lead-title,
+.agw .agw-done-title {
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+.agw .agw-launch:focus-visible,
+.agw .agw-close:focus-visible,
+.agw .agw-chip:focus-visible,
+.agw .agw-send:focus-visible,
+.agw .agw-submit:focus-visible,
+.agw .agw-btn:focus-visible,
+.agw .agw-input:focus-visible,
+.agw .agw-mode:focus-visible,
+.agw .agw-back:focus-visible {
+  outline: 3px solid #32383B;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #FEFEFE;
+}
+
+.agw .agw-chip--primary,
+.agw .agw-submit {
+  background: #FF8300;
+  border-color: #32383B;
+  color: #32383B;
+  font-weight: 700;
+}
+
+.agw .agw-chip--primary:hover,
+.agw .agw-submit:hover,
+.agw .agw-send:hover {
+  background: color-mix(in srgb, #FF8300 86%, #FEFEFE);
+  color: #32383B;
+}
+
+.agw .agw-send {
+  background: #FF8300;
+  border: 1px solid #32383B;
+  color: #32383B;
+}
+
+.agw .agw-chip:hover,
+.agw .agw-btn--ghost:hover {
+  border-color: #32383B;
+  background: color-mix(in srgb, #FF8300 14%, #FEFEFE);
+  color: #32383B;
+}
+
+.agw .agw-submit:hover,
+.agw .agw-btn:hover {
+  color: #32383B;
+}
+
+.agw .agw-mode {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--agw-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--agw-ink);
+  font: 600 12px/1.2 "Manrope", system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.agw .agw-mode[aria-pressed="true"] {
+  background: #FF8300;
+  border-color: #32383B;
+  color: #32383B;
+}
+
+.agw .agw-context {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3);
+  border: 1px solid var(--agw-line-2);
+  border-radius: 14px;
+  background: #FEFEFE;
+}
+
+.agw .agw-context-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #32383B;
+}
+
+.agw .agw-context .agw-chips {
+  margin-top: var(--sp-2);
+}
+
+.agw .agw-draft-input {
+  width: 100%;
+  min-height: 148px;
+  padding: 12px 14px;
+  border: 1.5px solid #32383B;
+  border-radius: 14px;
+  background: #FEFEFE;
+  color: #32383B;
+  font: 500 16px/1.45 "Manrope", system-ui, "Segoe UI", sans-serif;
+  resize: vertical;
+}
+
+.agw .agw-draft-input:focus-visible {
+  outline: 3px solid #32383B;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #FEFEFE;
+}
+
+.agw .agw-draft-note {
+  margin: var(--sp-2) 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #32383B;
+}
+
+.agw .agw-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.agw .agw-draft-actions .agw-submit,
+.agw .agw-draft-actions .agw-btn {
+  flex: 1 1 200px;
+}
+
+.agw .agw-lead-head {
+  margin-bottom: var(--sp-2);
+}
+
+.agw .agw-draft-actions .agw-btn--ghost {
+  background: #FEFEFE;
+  border-color: #32383B;
+  color: #32383B;
+}
+
+.agw .agw-sl-sub,
+.agw .agw-role {
+  color: #32383B;
+}
+
+.agw .agw-msg--user {
+  background: #32383B;
+  color: #FEFEFE;
+}
+
+.agw .agw-chip--primary {
+  padding-inline: 18px;
+}
+
+@media (max-width: 640px) {
+  .agw .agw-route {
+    flex: none;
+  }
+
+  .agw .agw-head {
+    flex: none;
+  }
+
+  .agw .agw-body {
+    min-height: 0;
+  }
+
+  .agw .agw-compose {
+    flex: none;
+  }
+
+  .agw .agw-foot {
+    flex: none;
+  }
+
+  .agw .agw-title {
+    font-size: 18px;
+  }
+
+  .agw .agw-role {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .agw .agw-input {
+    min-height: 48px;
+    padding: 10px 14px;
+    line-height: 1.4;
+  }
+
+  .agw .agw-send {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .agw .agw-mode {
+    min-height: 44px;
+  }
+}
+
+/* Блок автора: три цвета без затрагивания заголовка H1 (секция ниже hero). */
+html body #about.fin-about {
+  border-top-color: #32383B;
+  color: #32383B;
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+html body #about.fin-about .fin-about-head h3,
+html body #about.fin-about .fin-about-role,
+html body #about.fin-about .fin-about-links,
+html body #about.fin-about .fin-avatar-caption,
+html body #about.fin-about .fin-portrait figcaption {
+  color: #32383B;
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+html body #about.fin-about .fin-about-links a {
+  color: #32383B;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html body #about.fin-about .fin-portrait-ctrl .fin-avatar-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-color: #32383B;
+  background: #FEFEFE;
+  color: #32383B;
+  font-family: "Manrope", system-ui, "Segoe UI", sans-serif;
+}
+
+html body #about.fin-about .fin-portrait-ctrl .fin-avatar-btn:hover {
+  background: #FF8300;
+  border-color: #32383B;
+  color: #32383B;
+}
+
+html body #about.fin-about .fin-portrait-ctrl .fin-avatar-btn:focus-visible {
+  outline: 3px solid #32383B;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #FEFEFE;
+}
+
+html body #about.fin-about .fin-avatar-caption {
+  min-height: 2.9em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  html body #about.fin-about .fin-portrait-ctrl .fin-avatar-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  html body #about.fin-about .fin-avatar-caption {
+    min-height: 2.8em;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agw .agw-mode {
+    transition: none;
+  }
+}
+
+
+/* S05 · перекрытие общих !important-правил dy-surface и цветов заголовков внутри виджета */
+.agw .agw-title,
+.agw .agw-lead-title,
+.agw .agw-done-title {
+  color: #32383B;
+}
+
+.agw .agw-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.agw .agw-input,
+.agw .agw-draft-input {
+  border: 1.5px solid #32383B !important;
+  border-radius: 14px !important;
+  background-color: #FEFEFE !important;
+  box-shadow: none !important;
+  color: #32383B !important;
+}
+
+.agw .agw-input:hover,
+.agw .agw-input:focus,
+.agw .agw-input:focus-visible,
+.agw .agw-draft-input:hover,
+.agw .agw-draft-input:focus,
+.agw .agw-draft-input:focus-visible {
+  border-color: #32383B !important;
+  box-shadow: 0 0 0 2px #FEFEFE, 0 0 0 4px #32383B !important;
+  outline: none !important;
+}
+
+.agw .agw-input::placeholder,
+.agw .agw-draft-input::placeholder {
+  color: #32383B;
+  opacity: 0.72;
+}
+
+html body #about.fin-about .fin-portrait video,
+html body #about.fin-about .fin-portrait-fallback {
+  background: #FEFEFE;
+  filter: none;
+}
+
+
+/* S05 · на телефоне субтитры идут под именем на всю ширину, форма ниже и не сдвигается */
+@media (max-width: 760px) {
+  html body #about.fin-about .fin-avatar-caption {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+    min-height: 2.8em;
+  }
+
+  html body #about.fin-about #quick-audit {
+    grid-row: 3;
+  }
+
+  html body #about.fin-about .fin-about-links {
+    grid-row: 4;
+  }
+}
