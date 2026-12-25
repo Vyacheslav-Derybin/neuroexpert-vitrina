@@ -10,18 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f5f0;
-      --surface: #ffffff;
-      --surface-soft: #efede6;
-      --text: #18231d;
-      --muted: #5a665f;
-      --border: #dfddd3;
-      --primary: #1f4d3a;
-      --primary-hover: #173a2b;
-      --primary-soft: #e6efe9;
-      --accent: #c86d3b;
-      --accent-hover: #b25c2d;
-      --danger: #b43c32;
+      --bg: #FEFEFE;
+      --surface: #FEFEFE;
+      --surface-soft: #FEFEFE;
+      --text: #32383B;
+      --muted: #32383B;
+      --border: #FEFEFE;
+      --primary: #32383B;
+      --primary-hover: #32383B;
+      --primary-soft: #FEFEFE;
+      --accent: #FF8300;
+      --accent-hover: #FF8300;
+      --danger: #FF8300;
       --shadow-sm: 0 2px 8px rgba(24, 35, 29, 0.05);
       --shadow-md: 0 12px 32px rgba(24, 35, 29, 0.08);
       --shadow-lg: 0 24px 64px rgba(15, 25, 20, 0.18);
@@ -59,8 +59,8 @@
 
     /* Demo Top Bar */
     .demo-bar {
-      background: #14201a;
-      color: #e9eee9;
+      background: #32383B;
+      color: #FEFEFE;
       font-size: 13px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
@@ -76,13 +76,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #c8d6cd;
+      color: #FEFEFE;
     }
     .demo-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: #5fd194;
+      background: #FF8300;
       box-shadow: 0 0 0 4px rgba(95, 209, 148, 0.2);
     }
     .demo-controls {
@@ -101,7 +101,7 @@
     .mode-btn {
       border: 0;
       background: transparent;
-      color: #cbd5cf;
+      color: #FEFEFE;
       font-size: 12px;
       font-weight: 600;
       padding: 5px 12px;
@@ -110,8 +110,8 @@
       transition: all .2s;
     }
     .mode-btn.active {
-      background: #ffffff;
-      color: #14201a;
+      background: #FEFEFE;
+      color: #32383B;
     }
     .admin-launch-btn {
       border: 1px solid rgba(255,255,255,0.22);
@@ -177,7 +177,7 @@
       gap: 24px;
       font-size: 14px;
       font-weight: 500;
-      color: #36433c;
+      color: #32383B;
     }
     .nav a:hover { color: var(--primary); }
     .header-actions {
@@ -215,10 +215,10 @@
     }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
-    .btn-soft:hover { background: #d7e6dc; }
+    .btn-soft:hover { background: #FEFEFE; }
     .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
-    .btn-danger { background: #f8e5e3; color: var(--danger); }
-    .btn-danger:hover { background: #f0d0cd; }
+    .btn-danger { background: #FEFEFE; color: var(--danger); }
+    .btn-danger:hover { background: #FEFEFE; }
     .cart-btn { position: relative; }
     .cart-count {
       background: var(--accent);
@@ -244,7 +244,7 @@
       min-height: 500px;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      background: #17271f;
+      background: #32383B;
       color: #fff;
       box-shadow: var(--shadow-md);
     }
@@ -255,7 +255,7 @@
       justify-content: center;
       position: relative;
       z-index: 2;
-      background: linear-gradient(125deg, #16281f 0%, #1d3c2d 65%, #224433 100%);
+      background: linear-gradient(125deg, #32383B 0%, #32383B 65%, #32383B 100%);
     }
     .hero-badge {
       display: inline-flex;
@@ -268,7 +268,7 @@
       font-weight: 600;
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.16);
-      color: #d9ece0;
+      color: #FEFEFE;
       margin-bottom: 22px;
     }
     .hero h1 {
@@ -278,7 +278,7 @@
     }
     .hero-sub {
       font-size: 16px;
-      color: #d2ddd6;
+      color: #FEFEFE;
       max-width: 520px;
       margin: 0 0 30px;
     }
@@ -304,12 +304,12 @@
     }
     .hero-stat span {
       font-size: 12px;
-      color: #c2d1c7;
+      color: #FEFEFE;
     }
     .hero-media {
       position: relative;
       min-height: 360px;
-      background: #233c30;
+      background: #32383B;
     }
     .hero-media img {
       width: 100%;
@@ -432,7 +432,7 @@
     .filter-group {
       margin-bottom: 18px;
       padding-bottom: 16px;
-      border-bottom: 1px solid #efede6;
+      border-bottom: 1px solid #FEFEFE;
     }
     .filter-group:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
     .filter-label {
@@ -515,12 +515,12 @@
     .card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5cd;
+      border-color: #FEFEFE;
     }
     .card-media {
       position: relative;
       aspect-ratio: 4 / 3;
-      background: #eceae3;
+      background: #FEFEFE;
       overflow: hidden;
       cursor: pointer;
     }
@@ -553,7 +553,7 @@
     }
     .badge-hit { background: var(--accent); color: #fff; }
     .badge-new { background: var(--primary); color: #fff; }
-    .badge-pro { background: #1e2d3b; color: #fff; }
+    .badge-pro { background: #32383B; color: #fff; }
     .card-body {
       padding: 16px;
       display: flex;
@@ -616,7 +616,7 @@
       color: var(--text);
     }
     .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); }
-    .old-price { font-size: 13px; color: #8c958f; text-decoration: line-through; }
+    .old-price { font-size: 13px; color: #32383B; text-decoration: line-through; }
     .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -625,11 +625,11 @@
     .catalog-note {
       margin-top: 20px;
       background: var(--primary-soft);
-      border: 1px dashed #9fc0ac;
+      border: 1px dashed #FEFEFE;
       border-radius: 14px;
       padding: 14px 18px;
       font-size: 13px;
-      color: #214031;
+      color: #32383B;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -701,8 +701,8 @@
 
     /* Footer */
     .footer {
-      background: #14201a;
-      color: #d6dfd8;
+      background: #32383B;
+      color: #FEFEFE;
       margin-top: 40px;
       padding: 46px 0 28px;
     }
@@ -714,7 +714,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     .footer h4 { color: #fff; font-size: 14px; margin-bottom: 14px; }
-    .footer p, .footer li { font-size: 13px; color: #b5c3b9; margin: 0 0 8px; list-style: none; }
+    .footer p, .footer li { font-size: 13px; color: #FEFEFE; margin: 0 0 8px; list-style: none; }
     .footer ul { padding: 0; margin: 0; }
     .footer-bottom {
       padding-top: 20px;
@@ -723,7 +723,7 @@
       gap: 12px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: #8fa195;
+      color: #32383B;
     }
 
     /* Modals & Drawers */
@@ -801,7 +801,7 @@
       aspect-ratio: 4/3;
       object-fit: cover;
       border-radius: 14px;
-      background: #eceae3;
+      background: #FEFEFE;
       margin-bottom: 16px;
     }
     .pd-specs {
@@ -815,7 +815,7 @@
       gap: 12px;
       padding: 9px 13px;
       font-size: 13px;
-      border-bottom: 1px solid #f0eee7;
+      border-bottom: 1px solid #FEFEFE;
     }
     .pd-spec-row:last-child { border-bottom: 0; }
     .pd-spec-row span { color: var(--muted); }
@@ -866,14 +866,14 @@
       grid-template-columns: 72px 1fr;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid #efede6;
+      border-bottom: 1px solid #FEFEFE;
     }
     .cart-item img {
       width: 72px;
       height: 58px;
       object-fit: cover;
       border-radius: 8px;
-      background: #eceae3;
+      background: #FEFEFE;
     }
     .cart-item-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
     .cart-item-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
@@ -918,7 +918,7 @@
     .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .admin-table th, .admin-table td {
       padding: 10px 8px;
-      border-bottom: 1px solid #efede6;
+      border-bottom: 1px solid #FEFEFE;
       text-align: left;
       vertical-align: middle;
     }
@@ -952,14 +952,14 @@
       max-width: 360px;
     }
     .toast {
-      background: #14201a;
+      background: #32383B;
       color: #fff;
       padding: 12px 16px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 500;
       box-shadow: var(--shadow-lg);
-      border-left: 4px solid #5fd194;
+      border-left: 4px solid #FF8300;
       animation: slideIn .2s ease;
     }
     @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -1667,11 +1667,11 @@
     window.handleImgError = function (img, shape, label) {
       img.onerror = null;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8efe9"/><stop offset="100%" stop-color="#d2dfd5"/></linearGradient></defs>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEFEFE"/><stop offset="100%" stop-color="#FEFEFE"/></linearGradient></defs>
         <rect width="600" height="450" fill="url(#g)"/>
-        <g transform="translate(180,105) scale(7.5)" fill="none" stroke="#1f4d3a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">${getShapeSvgPath(shape)}</g>
-        <text x="300" y="340" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#1f4d3a">${esc(label || 'Теплица')}</text>
-        <text x="300" y="370" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#4f6458">Схема каркаса · Замените фото на своё</text>
+        <g transform="translate(180,105) scale(7.5)" fill="none" stroke="#32383B" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">${getShapeSvgPath(shape)}</g>
+        <text x="300" y="340" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#32383B">${esc(label || 'Теплица')}</text>
+        <text x="300" y="370" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#32383B">Схема каркаса · Замените фото на своё</text>
       </svg>`;
       img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     };
