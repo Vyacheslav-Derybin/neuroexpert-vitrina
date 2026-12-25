@@ -406,3 +406,11 @@ body.dy-three .cta .btn.p { background: var(--cr-ceramic); border-color: var(--c
 body.dy-three svg [stroke="#43382c"] { stroke: color-mix(in srgb, var(--cr-graphite) 76%, var(--cr-ceramic)); }
 body.dy-three svg [stroke="#f1ddc0"] { stroke: var(--cr-ceramic); }
 body.dy-three .cta .btn { box-shadow: 0 12px 26px -16px rgb(50 56 59 / 60%); }
+/* sverka: тёплые оттенки site-nav/шапки из light.css (в т.ч. мобильное меню) — на графит и керамику. */
+body.dy-three .site-nav { background: rgb(50 56 59 / 4%); }
+@media (max-width: 980px) {
+  body.dy-three .site-nav { background: rgb(254 254 254 / 98%); border-bottom-color: var(--cr-line); box-shadow: var(--cr-raised); }
+}
+body.dy-three .site-nav a[aria-current] { background: var(--cr-ceramic); color: var(--cr-graphite); box-shadow: 0 1px 2px rgb(50 56 59 / 8%); }
+body.dy-three .header-cta { background: var(--cr-graphite); color: var(--cr-ceramic); box-shadow: 0 10px 22px -14px rgb(50 56 59 / 55%); }
+body.dy-three .header-cta:hover { background: var(--cr-arc); color: var(--cr-graphite); }
