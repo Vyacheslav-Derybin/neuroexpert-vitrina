@@ -543,3 +543,93 @@
   .pf-case:hover,
   .pf-case:focus-within { transform: none; }
 }
+
+/* ── Crystal 2.0: три цвета и Manrope только внутри .dy-three ─────────
+   Переменные final.css/workflow.css (синие, зелёные, голубые рамки) переопределяются
+   в скоупе body.dy-three: глобальные значения и главная не затрагиваются. */
+body.dy-three {
+  --paper: #FEFEFE;
+  --paper-2: #FEFEFE;
+  --paper-3: color-mix(in srgb, #32383B 8%, #FEFEFE);
+  --ink: #32383B;
+  --ink-2: #32383B;
+  --ink-3: #32383B;
+  --ink-4: #32383B;
+  --line: color-mix(in srgb, #32383B 18%, #FEFEFE);
+  --line-2: color-mix(in srgb, #32383B 30%, #FEFEFE);
+  --line-3: color-mix(in srgb, #32383B 45%, #FEFEFE);
+  --blue: #32383B;
+  --blue-deep: #32383B;
+  --blue-2: #32383B;
+  --blue-soft: color-mix(in srgb, #32383B 8%, #FEFEFE);
+  --green: #32383B;
+  --green-soft: color-mix(in srgb, #32383B 8%, #FEFEFE);
+  --live-glow: color-mix(in srgb, #FF8300 30%, #FEFEFE);
+  --frame: color-mix(in srgb, #32383B 32%, #FEFEFE);
+  --frame-strong: #32383B;
+  --frame-line: color-mix(in srgb, #32383B 18%, #FEFEFE);
+  --frame-soft: color-mix(in srgb, #32383B 6%, #FEFEFE);
+  --frame-aura: 0 14px 32px -22px rgb(50 56 59 / 22%);
+  --frame-aura-hover: 0 20px 44px -24px rgb(50 56 59 / 34%);
+  --steel-2: #32383B;
+  --dark: #32383B;
+  --shadow-s: 0 10px 24px -16px rgb(50 56 59 / 35%);
+  --on-dark-55: rgb(254 254 254 / 72%);
+  --fm: "Manrope", system-ui, "Segoe UI", sans-serif;
+  --dy-code: "Manrope", system-ui, "Segoe UI", sans-serif;
+  --pf-text: #32383B;
+  --pf-prod: #32383B;
+  --pf-prod-line: #32383B;
+  --pf-demo-line: #32383B;
+  --pf-tool-line: color-mix(in srgb, #32383B 40%, #FEFEFE);
+}
+body.dy-three .pf-r-state--prod i,
+body.dy-three .pf-state--prod i { background: var(--cr-arc); box-shadow: none; }
+body.dy-three .pf-filter button[aria-pressed="true"] {
+  color: var(--cr-graphite);
+  background: var(--cr-arc);
+  box-shadow: none;
+}
+body.dy-three .pf-filter button[aria-pressed="true"] span { color: var(--cr-graphite); }
+body.dy-three .pf-title { text-shadow: 0 1px 0 rgb(254 254 254 / 60%), 0 12px 26px rgb(50 56 59 / 18%); }
+body.dy-three .pf-lead,
+body.dy-three .pf-facts dd { text-shadow: none; }
+body.dy-three .pf-case h3,
+body.dy-three .pf-stat b { text-shadow: none; }
+
+/* Фон первого экрана: прежний голубой .wf-atmosphere заменён керамикой с графитовой тенью. */
+body.dy-three .pf-hero .wf-atmosphere {
+  background:
+    radial-gradient(48% 36% at 50% 18%, #FEFEFE 0%, rgb(254 254 254 / 0%) 70%),
+    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, #32383B 4%, #FEFEFE) 0%, #FEFEFE 72%);
+  animation: none;
+}
+body.dy-three .pf-hero .wf-atmosphere::after { opacity: .16; }
+
+
+/* ── Технологии: свёрнуто до запроса ─────────────────────────────── */
+.pf-tech { margin: 12px 0 0; }
+.pf-tech summary {
+  display: inline-flex; align-items: center; min-height: 32px;
+  cursor: pointer; font-family: var(--fm); font-size: 11px; color: var(--ink-3);
+  list-style: none;
+}
+.pf-tech summary::-webkit-details-marker { display: none; }
+.pf-tech summary::after { content: " +"; }
+.pf-tech[open] summary::after { content: " −"; }
+.pf-tech .pf-stack { margin: 4px 0 0; }
+
+/* ── Оригинал отзыва по запросу ──────────────────────────────────── */
+.pf-orig {
+  min-height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px;
+}
+.pf-orig-dialog {
+  width: min(92vw, 560px); max-height: 92vh; padding: 18px;
+  border: 1px solid var(--cr-line, #d9dadb); border-radius: 18px;
+  background: #FEFEFE; color: #32383B;
+}
+.pf-orig-dialog::backdrop { background: rgb(50 56 59 / 55%); }
+.pf-orig-title { margin: 0 0 10px; font-weight: 700; }
+.pf-orig-img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 12px; border: 1px solid var(--cr-line, #d9dadb); }
+.pf-orig-actions { display: flex; justify-content: flex-end; margin-top: 12px; }

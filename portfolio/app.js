@@ -138,4 +138,28 @@
       }, { passive: true });
     });
   }
+
+  /* ── Оригинал отзыва по запросу, с возвратом фокуса ──── */
+
+  const origDialog = document.getElementById("pf-orig-dialog");
+  const origImg = origDialog ? origDialog.querySelector(".pf-orig-img") : null;
+  let origTrigger = null;
+
+  if (origDialog && origImg) {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pf-orig");
+      if (!btn || typeof origDialog.showModal !== "function") return;
+      origTrigger = btn;
+      origImg.src = btn.dataset.orig || "";
+      origImg.alt = btn.dataset.origAlt || "Фото из отзыва клиента";
+      origDialog.showModal();
+    });
+    origDialog.addEventListener("click", (e) => {
+      if (e.target === origDialog) origDialog.close();
+    });
+    origDialog.addEventListener("close", () => {
+      if (origTrigger) origTrigger.focus();
+      origTrigger = null;
+    });
+  }
 })();

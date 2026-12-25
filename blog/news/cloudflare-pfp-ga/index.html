@@ -27,22 +27,23 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Вячеслав Дерябин">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#FEFEFE">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Блог ai-deryabin.ru" href="/feed.xml">
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
-<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=20261225a">
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Cloudflare открыла общий доступ к Programmable Flow Protection для защиты UDP-трафика","description":"Cloudflare вывела Programmable Flow Protection в общий доступ: фильтрация UDP-трафика программируется на C и исполняется на сети провайдера.","image":["https://ai-deryabin.ru/assets/og/og-blog.jpg"],"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"ru-RU","articleSection":"Инфраструктура","author":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"mainEntityOfPage":"https://ai-deryabin.ru/blog/news/cloudflare-pfp-ga/","citation":"https://blog.cloudflare.com/programmable-flow-protection-ga/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://ai-deryabin.ru/blog/"},{"@type":"ListItem","position":3,"name":"Инфраструктура","item":"https://ai-deryabin.ru/blog/news/cloudflare-pfp-ga/"}]}</script>
-<script defer src="/assets/design/site-nav.js?v=20261225a"></script>
+<script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 <script defer src="/assets/blog/blog-article.js?v=20261225a"></script>
 </head>
-<body class="bl-pub-page">
+<body class="bl-pub-page dy-three">
 <a class="skip" href="#main">К содержанию</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -65,7 +66,7 @@
    <a href="/blog/" aria-current="page">Блог</a>
    <a href="/contacts/">Контакты</a>
   </nav>
-  <a class="sn-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
+  <a class="sn-audit" href="/#quick-audit">Аудит за 60 секунд</a>
  </div>
 </header>
 <nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/blog/">Блог</a></li><li aria-current="page"><span>Инфраструктура</span></li></ol></nav>
@@ -98,7 +99,7 @@
         <li><a href="#source">Первоисточник</a></li>
       </ol>
     </details>
-    <figure class="bl-pub-cover"><svg class="bl-cover-svg" viewBox="0 0 640 360" role="presentation" focusable="false" aria-hidden="true"><defs><linearGradient id="cgcloudflarepfpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5ff"/><stop offset="1" stop-color="#fff7ee"/></linearGradient></defs><rect width="640" height="360" fill="url(#cgcloudflarepfpg)"/><path d="M0 120h640M0 240h640M213 0v360M427 0v360" stroke="#e4e9f2" stroke-width="1" fill="none"/><path d="M170 200C250 200 250 110 330 110M330 220c80 0 80-40 150-40" fill="none" stroke="#3a57cd" stroke-width="4" stroke-dasharray="7 7"/><rect x="58" y="156" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="86" cy="184" r="12" fill="#3a57cd"/><rect x="108" y="178" width="64" height="9" rx="4" fill="#3a57cd"/><rect x="80" y="210" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="80" y="226" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="264" y="64" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="292" cy="92" r="12" fill="#ff7c00"/><rect x="314" y="86" width="64" height="9" rx="4" fill="#14171c"/><rect x="286" y="118" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="286" y="134" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="474" y="142" width="122" height="86" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="500" cy="168" r="10" fill="#1f9d63"/><rect x="520" y="162" width="52" height="9" rx="4" fill="#1f9d63"/><rect x="496" y="192" width="76" height="8" rx="4" fill="#dfe4ee"/><rect x="496" y="208" width="52" height="8" rx="4" fill="#dfe4ee"/></svg></figure>
+    <figure class="bl-pub-cover"><svg class="bl-cover-svg" viewBox="0 0 640 360" role="presentation" focusable="false" aria-hidden="true"><defs><linearGradient id="cgcloudflarepfpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FEFEFE"/><stop offset="1" stop-color="#FF8300" stop-opacity=".14"/></linearGradient></defs><rect width="640" height="360" fill="url(#cgcloudflarepfpg)"/><path d="M0 120h640M0 240h640M213 0v360M427 0v360" stroke="#32383B" stroke-opacity=".12" stroke-width="1" fill="none"/><path d="M170 200C250 200 250 110 330 110M330 220c80 0 80-40 150-40" fill="none" stroke="#32383B" stroke-opacity=".45" stroke-width="4" stroke-dasharray="7 7"/><rect x="58" y="156" width="150" height="96" rx="18" fill="#FEFEFE" stroke="#32383B" stroke-opacity=".28" stroke-width="2"/><circle cx="86" cy="184" r="12" fill="#32383B"/><rect x="108" y="178" width="64" height="9" rx="4" fill="#32383B" fill-opacity="1"/><rect x="80" y="210" width="104" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/><rect x="80" y="226" width="72" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/><rect x="264" y="64" width="150" height="96" rx="18" fill="#FEFEFE" stroke="#32383B" stroke-opacity=".28" stroke-width="2"/><circle cx="292" cy="92" r="12" fill="#FF8300"/><rect x="314" y="86" width="64" height="9" rx="4" fill="#32383B" fill-opacity="1"/><rect x="286" y="118" width="104" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/><rect x="286" y="134" width="72" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/><rect x="474" y="142" width="122" height="86" rx="18" fill="#FEFEFE" stroke="#32383B" stroke-opacity=".28" stroke-width="2"/><circle cx="500" cy="168" r="10" fill="#32383B"/><rect x="520" y="162" width="52" height="9" rx="4" fill="#32383B" fill-opacity="1"/><rect x="496" y="192" width="76" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/><rect x="496" y="208" width="52" height="8" rx="4" fill="#32383B" fill-opacity="0.18"/></svg></figure>
     <div class="bl-prose">
 <h2 id="what">Что произошло</h2>
 <p>Programmable Flow Protection стала общедоступной для клиентов Magic Transit. Технология позволяет описать на C программу, которая по каждому пакету решает, пропустить UDP-трафик или отбросить; код проверяется верификатором и исполняется на сети Cloudflare до попадания трафика в инфраструктуру клиента.</p>
@@ -117,12 +118,12 @@
     <footer class="bl-pub-foot">
       <section class="bl-next" aria-labelledby="bl-next-title">
         <p class="bl-kicker">Следующий шаг</p>
-        <h2 id="bl-next-title">Аудит сайта</h2>
+        <h2 id="bl-next-title">Проверить свой сайт</h2>
         <p>Проверить, что мешает сайту приносить заявки.</p>
         <div class="bl-next-actions">
-          <a class="bl-btn" href="/#about">Аудит сайта <svg class="bl-icon bl-icon-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="bl-btn" href="/#quick-audit">Проверить свой сайт <svg class="bl-icon bl-icon-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="bl-btn-ghost" href="/contacts/?task=ai">Обсудить задачу</a>
-          <a class="bl-text-link" href="/#about">Проверить свой сайт</a>
+          <a class="bl-text-link" href="/#quick-audit">Проверить свой сайт</a>
         </div>
       </section>
       <section class="bl-related" aria-labelledby="bl-related-title">

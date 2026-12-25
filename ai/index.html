@@ -25,7 +25,7 @@
 <link rel="canonical" href="https://ai-deryabin.ru/ai/">
 <meta name="author" content="Вячеслав Дерябин">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#FEFEFE">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -38,9 +38,15 @@
 <link rel="stylesheet" href="/assets/agent/agent.css?v=20261225a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Внедрение ИИ в бизнес-процессы","url":"https://ai-deryabin.ru/ai/","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"about":["локальные языковые модели","база знаний и векторный поиск","контурные надстройки и защита данных","внедрение ИИ в бизнес-процессы"]}</script>
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<style>
+.ai-tech { margin: 10px 0 0; font-size: 14px; }
+.ai-tech summary { cursor: pointer; font-weight: 600; }
+.ai-tech p { margin: 6px 0 0; }
+</style>
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 </head>
-<body class="ds-page ds-ai">
+<body class="ds-page ds-ai dy-three">
 
 <a class="dy-skip" href="#main">Перейти к содержанию</a>
 
@@ -61,7 +67,7 @@
  <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
  <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
  </nav>
- <a class="sn-audit" href="/app/?start=audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
+ <a class="sn-audit" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
  </div>
 </header>
 <nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Внедрение ИИ">ИИ</span></li></ol></nav>
@@ -81,9 +87,9 @@
     </ul>
     <p class="ds-hero__money"><span>Пилот <b>от 70 000 ₽</b></span><span>Внедрение в контур <b>от 150 000 ₽</b></span><span>Сопровождение ИИ-контура <b>от 15 000 ₽/мес</b></span></p>
     <div class="ds-actions">
-      <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
-      <a class="dy-btn dy-btn--secondary" href="/contacts/?service=ai#lead">Оставить заявку</a>
-      <a class="dy-btn dy-btn--ghost" href="#stack">Стек и защита <svg class="dy-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="dy-btn dy-btn--primary" href="/contacts/?service=ai#lead">Обсудить задачу</a>
+      <a class="dy-btn dy-btn--secondary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+      <a class="dy-btn dy-btn--ghost" href="#stack">Как это устроено <svg class="dy-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -152,41 +158,47 @@
 <section class="ds-section" id="stack" aria-labelledby="stack-title">
   <div class="ds-wrap">
     <div class="ds-section__head">
-      <span class="dy-eyebrow">03 · Стек</span>
-      <h2 class="dy-h2" id="stack-title">Стек и защита данных</h2>
-      <p class="ds-section__lead">Каждый слой сначала простыми словами, рядом название технологии: видно, что будет работать и где лежат данные. Стек держу простым: меньше отдельных серверов, меньше мест, где что-то сломается.</p>
+      <span class="dy-eyebrow">03 · Устройство</span>
+      <h2 class="dy-h2" id="stack-title">Как это устроено и что защищено</h2>
+      <p class="ds-section__lead">Сначала простыми словами: что будет работать и где лежат данные. Названия технологий убраны под «Технические детали» — они нужны только тем, кто будет принимать систему.</p>
     </div>
 
     <div class="ds-feature-grid">
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">Локальные модели</h3><span class="ds-feature__tag">Ollama / vLLM</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Локальные модели</h3></div>
         <p>Открытая языковая модель запускается на вашем сервере: запросы и ответы не уходят в облачные сервисы. Для пилота хватит одного простого запуска, под нагрузкой ставим серверный вариант для многих запросов сразу.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: Ollama на пилоте, vLLM при большой нагрузке.</p></details>
       </article>
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">База знаний</h3><span class="ds-feature__tag">RAG / pgvector</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">База знаний</h3></div>
         <p>Регламенты, инструкции, договоры и прайсы собираются в одну базу: ИИ отвечает по ним и показывает, из какого документа взят ответ. Векторный поиск живёт внутри вашей обычной базы данных, отдельная векторная база не нужна.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: поиск по смыслу (RAG) внутри PostgreSQL, расширение pgvector.</p></details>
       </article>
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">Данные и интеграции</h3><span class="ds-feature__tag">PostgreSQL / API</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Данные и интеграции</h3></div>
         <p>Клиенты, сделки и документы остаются в вашей базе. ИИ работает с CRM, таблицами, почтой и Telegram только через разрешённые операции, а не напрямую с таблицами.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: PostgreSQL, обмен через API.</p></details>
       </article>
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">Контурные надстройки</h3><span class="ds-feature__tag">Guardrails</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Контурные надстройки</h3></div>
         <p>Правила вокруг модели: фильтр запросов и ответов, маскирование персональных данных из ответов, запрет действий без подтверждения сотрудника и список разрешённых инструментов.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: правила вокруг модели (guardrails).</p></details>
       </article>
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">Защита и безопасность</h3><span class="ds-feature__tag">роли / журнал</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Защита и безопасность</h3></div>
         <p>Доступы по ролям, журнал каждого запроса, шифрование трафика внутри контура и резервные копии. Сервер оформлен на вас, доступы мои не нужны.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: разграничение доступа по ролям, журнал запросов, шифрование трафика.</p></details>
       </article>
       <article class="ds-feature">
-        <div class="ds-feature__row"><h3 class="ds-feature__title">Запуск и сопровождение</h3><span class="ds-feature__tag">Python / Docker</span></div>
+        <div class="ds-feature__row"><h3 class="ds-feature__title">Запуск и сопровождение</h3></div>
         <p>Каждый сервис в отдельном контейнере: базу, модель и журнал можно обновить независимо. Исходный код и доступы передаю вам по договору.</p>
+        <details class="ai-tech"><summary>Технические детали</summary><p>Технологии: Python, контейнеры Docker.</p></details>
       </article>
     </div>
 
-    <p class="ds-note">Почему так: поиск по документам внутри PostgreSQL дешевле отдельной векторной базы и проще в резервном копировании. Ollama на пилоте дешевле и проще, vLLM подключается, когда запросов становится много.</p>
+    <p class="ds-note">Почему так: меньше отдельных серверов — проще резервное копирование и меньше мест, где что-то ломается.</p>
     <div class="ds-actions" style="margin-top:var(--dy-s5)">
-      <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
+      <a class="dy-btn dy-btn--primary" href="/contacts/?service=ai#lead">Обсудить задачу</a>
       <a class="dy-btn dy-btn--secondary" href="#prices">Сразу к ценам</a>
     </div>
   </div>
@@ -227,10 +239,38 @@
   </div>
 </section>
 
+<section class="ds-section" id="limits" aria-labelledby="limits-title">
+  <div class="ds-wrap">
+    <div class="ds-section__head">
+      <span class="dy-eyebrow">05 · Ограничения</span>
+      <h2 class="dy-h2" id="limits-title">Чего внедрение ИИ не делает</h2>
+      <p class="ds-section__lead">Честные границы до старта: что понадобится от вас и где заканчивается моя работа.</p>
+    </div>
+    <div class="ds-cards">
+      <div class="ds-card">
+        <h3 class="ds-card__title">Нужно железо</h3>
+        <p>Локальной модели нужен сервер с видеокартой. Он оформляется на вас и остаётся вашим; без него закрытые данные в облако не отдаю.</p>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title">Нужны документы</h3>
+        <p>ИИ отвечает по вашим регламентам, договорам и прайсам. Если знаний нет в документах, ответа не будет — сначала собираем базу.</p>
+      </div>
+      <div class="ds-card">
+        <h3 class="ds-card__title">Решение за сотрудником</h3>
+        <p>Деньги, договоры и клиентов ИИ готовит, а подтверждает человек. Полностью автоматического режима без контроля не делаю.</p>
+      </div>
+    </div>
+    <div class="ds-actions" style="margin-top:var(--dy-s5)">
+      <a class="dy-btn dy-btn--primary" href="/contacts/?service=ai#lead">Обсудить задачу</a>
+      <a class="dy-btn dy-btn--secondary" href="/tools/#agent-lineup">Посмотреть демо</a>
+    </div>
+  </div>
+</section>
+
 <section class="ds-section" id="prices" aria-labelledby="prices-title">
   <div class="ds-wrap">
     <div class="ds-section__head">
-      <span class="dy-eyebrow">05 · Стоимость</span>
+      <span class="dy-eyebrow">06 · Стоимость</span>
       <h2 class="dy-h2" id="prices-title">Стоимость внедрения</h2>
       <p class="ds-section__lead">Ориентиры ниже считаем после аудита процесса и фиксируем смету в договоре до старта. Демо и пилот можно остановить после показа результата.</p>
     </div>
@@ -261,13 +301,13 @@
   <div class="ds-wrap">
     <div class="ds-lead-block">
       <div class="ds-section__head" style="margin-bottom:var(--dy-s4)">
-        <span class="dy-eyebrow">06 · Следующее действие</span>
+        <span class="dy-eyebrow">07 · Следующее действие</span>
         <h2 class="dy-h2" id="start-title">Опишите один процесс: покажу, что можно автоматизировать</h2>
         <p class="ds-section__lead">Расскажите, где сотрудники теряют время и какие документы участвуют. Скажу, что получится сделать локально, сколько это стоит и за какой срок. Если задача не моя, скажу прямо.</p>
       </div>
       <div class="ds-actions">
-        <a class="dy-btn dy-btn--primary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Обсудить внедрение</a>
-        <a class="dy-btn dy-btn--secondary" href="/contacts/?service=ai#lead">Оставить заявку</a>
+        <a class="dy-btn dy-btn--primary" href="/contacts/?service=ai#lead">Обсудить задачу</a>
+        <a class="dy-btn dy-btn--secondary" href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg class="dy-icon" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
         <a class="dy-btn dy-btn--ghost" href="mailto:neuroexpertv.d@gmail.com?subject=%D0%92%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D0%98%20%D0%B2%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B">Написать на почту</a>
       </div>
       <p class="dy-meta" style="margin-top:var(--dy-s4)">Точная стоимость после разбора процесса, ориентиры в <a href="#prices">разделе цен выше</a> и в <a href="/#prices">общем прайсе</a>. Данные из ваших документов не публикуются и не передаются третьим лицам.</p>

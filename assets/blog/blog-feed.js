@@ -7,6 +7,8 @@
 
   var PAGE_SIZE = 6;
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".bl-card"));
+  var featuredCard = grid.querySelector('.bl-card[data-featured]');
+  var featuredBlock = document.querySelector(".bl-featured");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".bl-chip"));
   var form = document.getElementById("bl-controls");
   var search = document.getElementById("bl-q");
@@ -17,7 +19,7 @@
   var pager = document.getElementById("bl-pager");
   var feedSection = document.getElementById("feed");
   var robots = document.querySelector('meta[name="robots"]');
-  var TYPE_LABEL = { news: "Новости", articles: "Разборы", cases: "Кейсы" };
+  var TYPE_LABEL = { news: "Новости", articles: "Разборы" };
 
   function normalize(value) {
     return String(value || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
@@ -59,6 +61,9 @@
 
   function isFiltered(s) {
     return Boolean(s.q) || s.type !== "all" || s.theme !== "all" || s.page > 1;
+  }
+  function isSearching(s) {
+    return Boolean(s.q) || s.type !== "all" || s.theme !== "all";
   }
 
   function updateRobots() {
@@ -103,23 +108,29 @@
   }
 
   function reasonText() {
-    if (state.type === "cases") return "Кейсов пока нет: материалы этого формата появятся после согласования реальных результатов.";
     var parts = [];
     if (state.q) parts.push("по запросу «" + state.q + "»");
     if (state.theme !== "all") parts.push("в рубрике «" + themeLabel(state.theme) + "»");
     if (state.type !== "all") parts.push("в формате «" + (TYPE_LABEL[state.type] || state.type) + "»");
-    if (parts.length) return "Ничего не найдено " + parts.join(" ") + ". Проверьте раскладку или сократите запрос, затем сбросьте фильтры.";
-    return "Материалов нет. Сбросьте фильтры или загляните позже.";
+    if (parts.length) return "Попробуйте сократить запрос или снять фильтр.";
+    return "Сбросьте фильтры или загляните позже.";
   }
 
   function apply() {
     var words = normalize(state.q).split(" ").filter(Boolean);
-    var matched = cards.filter(function (card) {
+    var searching = isSearching(state);
+    /* Без поиска и фильтров главный материал остаётся закреплённым сверху; при активном поиске
+       он уходит в выдачу и возвращается ровно один раз, если совпал с запросом. */
+    var pool = cards.filter(function (card) {
+      return !card.hasAttribute("data-featured") || searching;
+    });
+    var matched = pool.filter(function (card) {
       var typeOk = state.type === "all" || card.getAttribute("data-type") === state.type;
       var themeOk = state.theme === "all" || card.getAttribute("data-theme") === state.theme;
       var textOk = !words.length || words.every(function (w) { return card._blText.indexOf(w) !== -1; });
       return typeOk && themeOk && textOk;
     });
+    if (featuredBlock) featuredBlock.hidden = searching;
     var pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
     if (state.page > pages) { state.page = pages; syncUrl("replace"); }
     var from = (state.page - 1) * PAGE_SIZE;
@@ -131,7 +142,7 @@
 
     if (result) {
       if (!matched.length) {
-        result.textContent = "Ничего не найдено";
+        result.textContent = "Подходящих материалов нет";
       } else {
         var text = "Показано " + slice.length + " из " + matched.length + " материалов";
         if (pages > 1) text += " · страница " + state.page + " из " + pages;

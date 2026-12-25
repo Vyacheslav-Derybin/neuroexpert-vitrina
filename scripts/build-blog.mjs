@@ -12,7 +12,7 @@ const ROOT = path.resolve(HERE, "..");
 export const SITE = "https://ai-deryabin.ru";
 export const CONTENT_DATE = "2026-12-24";
 const AUTHOR = "Вячеслав Дерябин";
-const ASSET_V = "20261224a";
+const ASSET_V = "20261225a";
 
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const attr = (s) => esc(s).replace(/'/g, "&#39;");
@@ -47,7 +47,7 @@ export function renderHeader() {
    <a href="/blog/" aria-current="page">Блог</a>
    <a href="/contacts/">Контакты</a>
   </nav>
-  <a class="sn-audit" href="/app/?start=audit">Аудит за 60 секунд</a>
+  <a class="sn-audit" href="/#quick-audit">Аудит за 60 секунд</a>
  </div>
 </header>`;
 }
@@ -117,36 +117,41 @@ export function categoryLabel(content, id) {
 
 export function coverSvg(kind, seed = "x") {
   const id = "cg" + String(seed).replace(/[^a-z0-9]/gi, "").slice(0, 14);
-  const head = `<svg class="bl-cover-svg" viewBox="0 0 640 360" role="presentation" focusable="false" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5ff"/><stop offset="1" stop-color="#fff7ee"/></linearGradient></defs><rect width="640" height="360" fill="url(#${id})"/><path d="M0 120h640M0 240h640M213 0v360M427 0v360" stroke="#e4e9f2" stroke-width="1" fill="none"/>`;
+  const G = "#32383B", C = "#FEFEFE", A = "#FF8300";
+  const panel = (x, y, w, h, rx = 24) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${C}" stroke="${G}" stroke-opacity=".28" stroke-width="2"/>`;
+  const bar = (x, y, w, h, op = 0.18, rx = h / 2, fill = G) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" fill-opacity="${op}"/>`;
+  const head = `<svg class="bl-cover-svg" viewBox="0 0 640 360" role="presentation" focusable="false" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C}"/><stop offset="1" stop-color="${A}" stop-opacity=".14"/></linearGradient></defs><rect width="640" height="360" fill="url(#${id})"/><path d="M0 120h640M0 240h640M213 0v360M427 0v360" stroke="${G}" stroke-opacity=".12" stroke-width="1" fill="none"/>`;
   const end = "</svg>";
-  const doc = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="${x + 22}" y="${y + 24}" width="${Math.round(w * 0.36)}" height="10" rx="5" fill="#3a57cd"/><rect x="${x + 22}" y="${y + 56}" width="${w - 44}" height="8" rx="4" fill="#dfe4ee"/><rect x="${x + 22}" y="${y + 78}" width="${w - 70}" height="8" rx="4" fill="#dfe4ee"/><rect x="${x + 22}" y="${y + 100}" width="${w - 54}" height="8" rx="4" fill="#dfe4ee"/>`;
+  const doc = (x, y, w, h) => `${panel(x, y, w, h, 18)}${bar(x + 22, y + 24, Math.round(w * 0.36), 10, 1, 5)}${bar(x + 22, y + 56, w - 44, 8)}${bar(x + 22, y + 78, w - 70, 8)}${bar(x + 22, y + 100, w - 54, 8)}`;
   if (kind === "analytics") {
-    return `${head}<rect x="72" y="54" width="496" height="252" rx="24" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="104" y="84" width="120" height="10" rx="5" fill="#3a57cd"/><rect x="104" y="106" width="74" height="8" rx="4" fill="#dfe4ee"/><g><rect x="112" y="206" width="38" height="66" rx="9" fill="#cdd8ff"/><rect x="166" y="176" width="38" height="96" rx="9" fill="#aebfff"/><rect x="220" y="150" width="38" height="122" rx="9" fill="#7d95ee"/><rect x="274" y="188" width="38" height="84" rx="9" fill="#aebfff"/><rect x="328" y="132" width="38" height="140" rx="9" fill="#3a57cd"/><rect x="382" y="160" width="38" height="112" rx="9" fill="#7d95ee"/><rect x="436" y="118" width="38" height="154" rx="9" fill="#ffb15c"/></g><path d="M131 190 185 158 239 136 293 170 347 112 401 140 455 98" fill="none" stroke="#ff7c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="455" cy="98" r="7" fill="#ff7c00" stroke="#ffffff" stroke-width="3"/></svg>`;
+    const cols = [[112, 206, 66, 0.2], [166, 176, 96, 0.34], [220, 150, 122, 0.5], [274, 188, 84, 0.34], [328, 132, 140, 1], [382, 160, 112, 0.5], [436, 118, 154, 0.34]];
+    const bars = cols.map(([x, y, h, op], i) => bar(x, y, 38, h, op, 9, i === 6 ? A : G)).join("");
+    return `${head}${panel(72, 54, 496, 252)}${bar(104, 84, 120, 10, 1, 5)}${bar(104, 106, 74, 8)}${bars}<path d="M131 190 185 158 239 136 293 170 347 112 401 140 455 98" fill="none" stroke="${A}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="455" cy="98" r="7" fill="${A}" stroke="${C}" stroke-width="3"/>${end}`;
   }
   if (kind === "booking") {
     const cells = [];
     for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
       const x = 104 + c * 36, y = 128 + r * 40;
       const hl = (r === 1 && c === 2) || (r === 2 && c === 4) || (r === 3 && c === 1);
-      cells.push(`<rect x="${x}" y="${y}" width="28" height="28" rx="8" fill="${hl ? "#3a57cd" : "#eef1f7"}"/>`);
+      cells.push(`<rect x="${x}" y="${y}" width="28" height="28" rx="8" fill="${hl ? A : G}" fill-opacity="${hl ? 1 : 0.1}"/>`);
     }
-    return `${head}<rect x="84" y="48" width="340" height="264" rx="24" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="108" y="72" width="112" height="10" rx="5" fill="#3a57cd"/><rect x="108" y="94" width="64" height="8" rx="4" fill="#dfe4ee"/>${cells.join("")}<rect x="454" y="96" width="114" height="52" rx="14" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="470" y="112" width="58" height="8" rx="4" fill="#3a57cd"/><rect x="470" y="126" width="36" height="8" rx="4" fill="#dfe4ee"/><rect x="454" y="160" width="114" height="52" rx="14" fill="#fff2e6" stroke="#ffd2a6" stroke-width="2"/><rect x="470" y="176" width="58" height="8" rx="4" fill="#b85a00"/><rect x="470" y="190" width="36" height="8" rx="4" fill="#ffb15c"/><circle cx="511" cy="264" r="30" fill="#1f9d63"/><path d="M498 264l9 9 17-18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `${head}${panel(84, 48, 340, 264)}${bar(108, 72, 112, 10, 1, 5)}${bar(108, 94, 64, 8)}${cells.join("")}${panel(454, 96, 114, 52, 14)}${bar(470, 112, 58, 8, 1, 4)}${bar(470, 126, 36, 8)}<rect x="454" y="160" width="114" height="52" rx="14" fill="${A}" fill-opacity=".14" stroke="${A}" stroke-opacity=".55" stroke-width="2"/>${bar(470, 176, 58, 8, 1, 4)}${bar(470, 190, 36, 8)}<circle cx="511" cy="264" r="30" fill="${G}"/><path d="M498 264l9 9 17-18" fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${end}`;
   }
   if (kind === "assistant") {
-    return `${head}${doc(64, 56, 214, 248)}<rect x="320" y="74" width="244" height="70" rx="18" fill="#3a57cd"/><rect x="342" y="94" width="150" height="9" rx="4" fill="#ffffff" opacity=".9"/><rect x="342" y="113" width="104" height="9" rx="4" fill="#ffffff" opacity=".65"/><rect x="320" y="166" width="196" height="58" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="342" y="184" width="130" height="9" rx="4" fill="#dfe4ee"/><rect x="342" y="202" width="86" height="9" rx="4" fill="#dfe4ee"/><rect x="320" y="246" width="150" height="48" rx="16" fill="#fff2e6"/><rect x="342" y="264" width="92" height="9" rx="4" fill="#ffb15c"/><circle cx="524" cy="270" r="20" fill="#ff7c00"/><path d="M516 270l6 6 11-12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `${head}${doc(64, 56, 214, 248)}<rect x="320" y="74" width="244" height="70" rx="18" fill="${G}"/>${bar(342, 94, 150, 9, 1, 4, C)}${bar(342, 113, 104, 9, 0.65, 4, C)}${panel(320, 166, 196, 58, 18)}${bar(342, 184, 130, 9)}${bar(342, 202, 86, 9)}<rect x="320" y="246" width="150" height="48" rx="16" fill="${A}" fill-opacity=".16"/>${bar(342, 264, 92, 9, 1, 4, A)}<circle cx="524" cy="270" r="20" fill="${A}"/><path d="M516 270l6 6 11-12" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${end}`;
   }
   if (kind === "audit") {
-    const rows = [0, 1, 2, 3, 4].map((i) => `<circle cx="112" cy="${118 + i * 36}" r="10" fill="${i < 4 ? "#1f9d63" : "#e4e9f2"}"/><path d="M${107 + 0} ${118 + i * 36}l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="${i < 4 ? 1 : 0}"/><rect x="136" y="${112 + i * 36}" width="${160 - i * 14}" height="9" rx="4" fill="#dfe4ee"/>`).join("");
-    return `${head}<rect x="72" y="52" width="286" height="256" rx="24" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="98" y="76" width="112" height="10" rx="5" fill="#3a57cd"/>${rows}<circle cx="478" cy="180" r="78" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><path d="M478 118a62 62 0 1 1-44 18" fill="none" stroke="#ff7c00" stroke-width="12" stroke-linecap="round"/><path d="M462 178l12 12 22-24" fill="none" stroke="#14171c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const rows = [0, 1, 2, 3, 4].map((i) => `<circle cx="112" cy="${118 + i * 36}" r="10" fill="${G}" fill-opacity="${i < 4 ? 1 : 0.12}"/><path d="M107 ${118 + i * 36}l4 4 7-8" fill="none" stroke="${C}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="${i < 4 ? 1 : 0}"/>${bar(136, 112 + i * 36, 160 - i * 14, 9, 0.18, 4)}`).join("");
+    return `${head}${panel(72, 52, 286, 256)}${bar(98, 76, 112, 10, 1, 5)}${rows}<circle cx="478" cy="180" r="78" fill="${C}" stroke="${G}" stroke-opacity=".28" stroke-width="2"/><path d="M478 118a62 62 0 1 1-44 18" fill="none" stroke="${A}" stroke-width="12" stroke-linecap="round"/><path d="M462 178l12 12 22-24" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${end}`;
   }
   if (kind === "docs") {
-    return `${head}<rect x="64" y="56" width="512" height="248" rx="24" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="88" y="80" width="464" height="34" rx="10" fill="#eef2ff"/><rect x="104" y="92" width="82" height="9" rx="4" fill="#3a57cd"/><rect x="226" y="92" width="66" height="9" rx="4" fill="#3a57cd"/><rect x="330" y="92" width="72" height="9" rx="4" fill="#3a57cd"/><rect x="438" y="92" width="58" height="9" rx="4" fill="#3a57cd"/>${[0, 1, 2, 3].map((r) => `<rect x="88" y="${130 + r * 38}" width="464" height="1" fill="#e4e9f2"/><rect x="104" y="${142 + r * 38}" width="96" height="9" rx="4" fill="#dfe4ee"/><rect x="226" y="${142 + r * 38}" width="60" height="9" rx="4" fill="#dfe4ee"/><rect x="330" y="${142 + r * 38}" width="68" height="9" rx="4" fill="${r === 1 ? "#ffd2a6" : "#dfe4ee"}"/><rect x="438" y="${142 + r * 38}" width="54" height="9" rx="4" fill="#dfe4ee"/>`).join("")}<rect x="500" y="24" width="76" height="36" rx="12" fill="#ff7c00"/><rect x="516" y="37" width="44" height="10" rx="5" fill="#ffffff"/></svg>`;
+    return `${head}${panel(64, 56, 512, 248)}${bar(88, 80, 464, 34, 0.08, 10)}${bar(104, 92, 82, 9, 1, 4)}${bar(226, 92, 66, 9, 1, 4)}${bar(330, 92, 72, 9, 1, 4)}${bar(438, 92, 58, 9, 1, 4)}${[0, 1, 2, 3].map((r) => `<rect x="88" y="${130 + r * 38}" width="464" height="1" fill="${G}" fill-opacity=".14"/>${bar(104, 142 + r * 38, 96, 9, 0.18, 4)}${bar(226, 142 + r * 38, 60, 9, 0.18, 4)}${bar(330, 142 + r * 38, 68, 9, r === 1 ? 0.4 : 0.18, 4, r === 1 ? A : G)}${bar(438, 142 + r * 38, 54, 9, 0.18, 4)}`).join("")}<rect x="500" y="24" width="76" height="36" rx="12" fill="${A}"/>${bar(516, 37, 44, 10, 1, 5, G)}${end}`;
   }
   if (kind === "flow") {
-    return `${head}<path d="M170 200C250 200 250 110 330 110M330 220c80 0 80-40 150-40" fill="none" stroke="#3a57cd" stroke-width="4" stroke-dasharray="7 7"/><rect x="58" y="156" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="86" cy="184" r="12" fill="#3a57cd"/><rect x="108" y="178" width="64" height="9" rx="4" fill="#3a57cd"/><rect x="80" y="210" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="80" y="226" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="264" y="64" width="150" height="96" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="292" cy="92" r="12" fill="#ff7c00"/><rect x="314" y="86" width="64" height="9" rx="4" fill="#14171c"/><rect x="286" y="118" width="104" height="8" rx="4" fill="#dfe4ee"/><rect x="286" y="134" width="72" height="8" rx="4" fill="#dfe4ee"/><rect x="474" y="142" width="122" height="86" rx="18" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><circle cx="500" cy="168" r="10" fill="#1f9d63"/><rect x="520" y="162" width="52" height="9" rx="4" fill="#1f9d63"/><rect x="496" y="192" width="76" height="8" rx="4" fill="#dfe4ee"/><rect x="496" y="208" width="52" height="8" rx="4" fill="#dfe4ee"/></svg>`;
+    return `${head}<path d="M170 200C250 200 250 110 330 110M330 220c80 0 80-40 150-40" fill="none" stroke="${G}" stroke-opacity=".45" stroke-width="4" stroke-dasharray="7 7"/>${panel(58, 156, 150, 96, 18)}<circle cx="86" cy="184" r="12" fill="${G}"/>${bar(108, 178, 64, 9, 1, 4)}${bar(80, 210, 104, 8)}${bar(80, 226, 72, 8)}${panel(264, 64, 150, 96, 18)}<circle cx="292" cy="92" r="12" fill="${A}"/>${bar(314, 86, 64, 9, 1, 4)}${bar(286, 118, 104, 8)}${bar(286, 134, 72, 8)}${panel(474, 142, 122, 86, 18)}<circle cx="500" cy="168" r="10" fill="${G}"/>${bar(520, 162, 52, 9, 1, 4)}${bar(496, 192, 76, 8)}${bar(496, 208, 52, 8)}${end}`;
   }
   // "ai": документ и модуль ответа
-  return `${head}${doc(64, 52, 236, 256)}<path d="M322 180h44" stroke="#3a57cd" stroke-width="5" stroke-linecap="round"/><path d="m356 166 16 14-16 14" fill="none" stroke="#3a57cd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="386" y="86" width="196" height="188" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/><rect x="386" y="86" width="196" height="48" rx="22" fill="#eef2ff"/><rect x="408" y="104" width="72" height="10" rx="5" fill="#3a57cd"/><circle cx="548" cy="110" r="9" fill="#ff7c00"/><rect x="408" y="156" width="144" height="9" rx="4" fill="#dfe4ee"/><rect x="408" y="178" width="116" height="9" rx="4" fill="#dfe4ee"/><rect x="408" y="200" width="132" height="9" rx="4" fill="#dfe4ee"/><rect x="408" y="232" width="86" height="26" rx="13" fill="#3a57cd"/><rect x="424" y="242" width="52" height="6" rx="3" fill="#ffffff"/></svg>`;
+  return `${head}${doc(64, 52, 236, 256)}<path d="M322 180h44" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="m356 166 16 14-16 14" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${panel(386, 86, 196, 188, 22)}${bar(408, 104, 72, 10, 1, 5)}<circle cx="548" cy="110" r="9" fill="${A}"/>${bar(408, 156, 144, 9)}${bar(408, 178, 116, 9)}${bar(408, 200, 132, 9)}${bar(408, 232, 86, 26, 1, 13, G)}${bar(424, 242, 52, 6, 1, 3, C)}${end}`;
 }
 
 export function coverKind(item) {
@@ -209,17 +214,18 @@ export function buildFeed(content) {
 
 const ICON = (name, cls = "bl-icon") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-function renderCard(card, content) {
+function renderCard(card, content, opts = {}) {
   const label = card.kind === "news" ? categoryLabel(content, card.category) : card.tag;
   const kind = coverKind(card);
   const search = [card.title, card.desc, card.benefit, card.search].join(" ").toLowerCase().replace(/ё/g, "е");
   const foot = card.kind === "news"
     ? `<a class="bl-source" href="${attr(card.source.url)}" target="_blank" rel="noopener">Источник: ${esc(card.source.name)} ${ICON("ext", "bl-icon bl-icon-s")}</a>`
     : `<span class="bl-read">${esc(card.read || `${card.readMinutes} минут чтения`)}</span>`;
-  return `<article class="bl-card" data-type="${card.kind === "news" ? "news" : "articles"}" data-theme="${attr(card.theme)}" data-date="${attr(card.date)}" data-id="${attr(card.id)}" data-search="${attr(search)}">
+  const badge = opts.featured ? `<span class="bl-badge">Главный материал</span>` : "";
+  return `<article class="bl-card" data-type="${card.kind === "news" ? "news" : "articles"}" data-theme="${attr(card.theme)}" data-date="${attr(card.date)}" data-id="${attr(card.id)}" data-search="${attr(search)}"${opts.featured ? ' data-featured="1" hidden' : ""}>
   <div class="bl-card-cover">${coverSvg(kind, card.id)}</div>
   <div class="bl-card-body">
-    <p class="bl-card-meta"><span class="bl-tag">${esc(label)}</span><time datetime="${attr(card.date)}">${esc(ruDate(card.date))}</time></p>
+    <p class="bl-card-meta">${badge}<span class="bl-tag">${esc(label)}</span><time datetime="${attr(card.date)}">${esc(ruDate(card.date))}</time></p>
     <h3 class="bl-card-title"><a class="bl-card-link" href="${attr(card.url)}">${esc(card.title)}</a></h3>
     <p class="bl-card-benefit">${esc(card.benefit)}</p>
     <div class="bl-card-foot"><span class="bl-card-more">Читать ${ICON("arrow", "bl-icon bl-icon-s")}</span>${foot}</div>
@@ -236,18 +242,16 @@ function chip(filter, value, label, count, active) {
 }
 
 function renderFilters(content, feed) {
-  const typeCounts = { all: feed.length, news: 0, articles: 0, cases: 0 };
+  const typeCounts = { all: feed.length, news: 0, articles: 0 };
   const themeCounts = new Map();
   for (const c of feed) {
     typeCounts[c.kind === "news" ? "news" : "articles"] += 1;
     themeCounts.set(c.theme, (themeCounts.get(c.theme) || 0) + 1);
   }
-  const format = [
-    chip("type", "all", "Все", typeCounts.all, true),
-    chip("type", "news", "Новости", typeCounts.news, false),
-    chip("type", "articles", "Разборы", typeCounts.articles, false),
-    chip("type", "cases", "Кейсы", typeCounts.cases, false)
-  ].join("\n        ");
+  const formatChips = [chip("type", "all", "Все", typeCounts.all, true)];
+  if (typeCounts.news) formatChips.push(chip("type", "news", "Новости", typeCounts.news, false));
+  if (typeCounts.articles) formatChips.push(chip("type", "articles", "Разборы", typeCounts.articles, false));
+  const format = formatChips.join("\n        ");
   const themes = [];
   for (const c of content.categories) {
     const n = themeCounts.get(c.id) || 0;
@@ -262,7 +266,7 @@ export function renderFeedPage(content) {
   const { format, themes } = renderFilters(content, feed);
   const pages = Math.max(1, Math.ceil(feed.length / 6));
   const featureCover = coverSvg(coverKind(featured), "featured-" + featured.id);
-  const cards = feed.map((c) => renderCard(c, content)).join("\n");
+  const cards = feed.map((c) => renderCard(c, content)).join("\n") + "\n" + renderCard(featured, content, { featured: true });
 
   const pager = pages > 1
     ? `<a class="bl-page-link" href="/blog/" aria-disabled="true">${ICON("arrow", "bl-icon bl-icon-s bl-flip")} Назад</a><a class="bl-page-num" href="/blog/" aria-current="page">1</a>${Array.from({ length: pages - 1 }, (_, i) => `<a class="bl-page-num" href="/blog/?page=${i + 2}">${i + 2}</a>`).join("")}<a class="bl-page-link" href="/blog/?page=2" rel="next">Далее ${ICON("arrow", "bl-icon bl-icon-s")}</a>`
@@ -324,19 +328,20 @@ export function renderFeedPage(content) {
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="${AUTHOR}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#FEFEFE">
 ${FAVICON}
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=${ASSET_V}">
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 <script defer src="/assets/blog/blog-feed.js?v=${ASSET_V}"></script>
 </head>
-<body class="bl-feed-page">
+<body class="bl-feed-page dy-three">
 <a class="skip" href="#main">К содержанию</a>
 ${SPRITE}
 ${renderHeader()}
@@ -396,12 +401,13 @@ ${renderHeader()}
       </div>
     </form>
     <p class="bl-result" id="bl-result" role="status" aria-live="polite">Показано ${feed.length} материалов</p>
+    <p class="bl-count-note" id="bl-count-note">Счётчик и фильтры считают материалы ленты. Главный материал закреплён выше и появляется в выдаче, когда совпадает с поиском или рубрикой.</p>
     <div class="bl-grid" id="bl-grid">
 ${cards}
     </div>
     <div class="bl-empty" id="bl-empty" hidden>
       <h2>Ничего не найдено</h2>
-      <p id="bl-empty-reason">По выбранным условиям материалов нет. Измените запрос или сбросьте фильтры.</p>
+      <p id="bl-empty-reason">Измените запрос или рубрику либо верните всю ленту.</p>
       <a class="bl-btn" id="bl-reset" href="/blog/">Сбросить фильтры</a>
     </div>
     <nav class="bl-pager" id="bl-pager" aria-label="Страницы ленты">${pager}</nav>
@@ -529,19 +535,20 @@ export function renderPublication(pub) {
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="${esc(AUTHOR)}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#FEFEFE">
 ${FAVICON}
 <link rel="stylesheet" href="/assets/design/tokens-glass.css">
 <link rel="stylesheet" href="/assets/design/site-nav.css?v=20261224a">
 <link rel="stylesheet" href="/assets/blog/blog-redesign.css?v=${ASSET_V}">
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225a">
 <script src="/assets/design/dy-canvas.js?v=20261225a" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 <script defer src="/assets/blog/blog-article.js?v=${ASSET_V}"></script>
 </head>
-<body class="bl-pub-page${isExample ? " bl-example-page" : ""}">
+<body class="bl-pub-page dy-three${isExample ? " bl-example-page" : ""}">
 <a class="skip" href="#main">К содержанию</a>
 ${SPRITE}
 ${renderHeader()}
@@ -580,7 +587,7 @@ ${pub.body}
         <div class="bl-next-actions">
           <a class="bl-btn" href="${attr(pub.service.href)}"${/^https?:/.test(pub.service.href) ? ' target="_blank" rel="noopener"' : ""}>${esc(pub.service.label)} ${ICON("arrow", "bl-icon bl-icon-s")}</a>
           <a class="bl-btn-ghost" href="${attr(pub.contact || "/contacts/")}">Обсудить задачу</a>
-          <a class="bl-text-link" href="/#about">Проверить свой сайт</a>
+          <a class="bl-text-link" href="/#quick-audit">Проверить свой сайт</a>
         </div>
       </section>
       ${relatedHtml}
@@ -597,11 +604,11 @@ ${renderFooter()}
 /* ── Новости ──────────────────────────────────────────────────────────── */
 
 const NEWS_SERVICE = {
-  agents: { label: "ИИ-ассистент в Telegram", href: "/tools/#agent-lineup", note: "Посмотреть демо ассистента для пяти ниш и сценарий ответов." },
-  business: { label: "Аудит процесса", href: "/contacts/?task=ai", note: "Обсудить один процесс и что в нём можно автоматизировать." },
-  models: { label: "Внедрение ИИ в процесс", href: "/contacts/?task=ai", note: "Начать с пилота на одном участке и измерить результат." },
-  tools: { label: "Демо и инструменты", href: "/tools/", note: "Посмотреть рабочие примеры автоматизации на тестовых данных." },
-  infra: { label: "Аудит сайта", href: "/#about", note: "Проверить, что мешает сайту приносить заявки." }
+  agents: { label: "Открыть демо ассистента", href: "/tools/#agent-lineup", note: "Сценарий ответов ассистента для пяти ниш." },
+  business: { label: "Обсудить задачу", href: "/contacts/?task=ai", note: "Разобрать один процесс и что в нём можно автоматизировать." },
+  models: { label: "Обсудить задачу", href: "/contacts/?task=ai", note: "Начать с пилота на одном участке и измерить результат." },
+  tools: { label: "Посмотреть демо", href: "/try/", note: "Рабочие примеры автоматизации на тестовых данных." },
+  infra: { label: "Проверить свой сайт", href: "/#quick-audit", note: "Проверить, что мешает сайту приносить заявки." }
 };
 
 function newsBody(it) {
@@ -805,6 +812,17 @@ function main() {
   }
   write("assets/blog/digest.json", renderDigest(content));
   write("feed.xml", renderFeedXml(content, feedModel));
+
+  const newsDir = path.join(ROOT, "blog", "news");
+  if (fs.existsSync(newsDir)) {
+    const keep = new Set(content.items.map((it) => it.id));
+    for (const d of fs.readdirSync(newsDir, { withFileTypes: true })) {
+      if (d.isDirectory() && !keep.has(d.name)) {
+        fs.rmSync(path.join(newsDir, d.name), { recursive: true, force: true });
+        console.warn("удалена устаревшая страница новости: " + d.name);
+      }
+    }
+  }
 
   const sitemapPath = path.join(ROOT, "sitemap.xml");
   if (fs.existsSync(sitemapPath)) {
