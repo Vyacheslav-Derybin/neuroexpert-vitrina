@@ -48,15 +48,15 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261225s12">
-<link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
-<link rel="stylesheet" href="/assets/design/services.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261225b">
-<link rel="stylesheet" href="/assets/audit/audit-form.css?v=20261225b">
-<link rel="stylesheet" href="/assets/audit/author-block.css?v=20261225b">
-<link rel="stylesheet" href="/assets/services/crystal.css?v=20261225b">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/services.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261226a">
+<link rel="stylesheet" href="/assets/audit/audit-form.css?v=20261226a">
+<link rel="stylesheet" href="/assets/audit/author-block.css?v=20261226a">
+<link rel="stylesheet" href="/assets/services/crystal.css?v=20261226a">
 <style>
 /* Recommended package + portrait framing */
 .fin-price-row.is-rec {
@@ -755,13 +755,14 @@ html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
 html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
 </style>
-<link rel="stylesheet" href="/assets/design/home-ds-tokens.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/home-ds.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225b">
-<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225s06">
-<link rel="stylesheet" href="/assets/design/qa-menu-20261225.css?v=20261225s12">
-<script src="/assets/design/dy-canvas.js?v=20261225b" defer></script>
-<script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
+<link rel="stylesheet" href="/assets/design/home-ds-tokens.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/home-ds.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/qa-menu-20261225.css?v=20261226a">
+<link rel="stylesheet" href="/assets/design/head-fix-20261226.css?v=20261226a">
+<script src="/assets/design/dy-canvas.js?v=20261226a" defer></script>
+<script src="/assets/monitor/beacon.js?v=20261226a" defer></script>
 </head>
 <body>
 
@@ -819,16 +820,14 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   <div class="fin-head-in">
     <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
       <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ai-deryabin.ru</span>
+      <span class="fin-domain">ДЕРЯБИН</span>
     </a>
 
     <nav class="fin-nav" aria-label="Разделы">
       <a href="/showcase/">Решения</a>
-      <a href="#prices">Цены и сроки</a>
-      <a href="#tasks">Примеры на странице</a>
-      <a href="/try/">Все демо</a>
+      <a href="#prices">Цены</a>
+      <a href="/try/">Демо</a>
       <a href="/portfolio/">Кейсы</a>
-      <a href="/tools/">Инструменты</a>
       <a href="/blog/">Блог</a>
       <a href="/contacts/">Контакты</a>
       <a class="fin-nav-audit" href="#quick-audit">Аудит за 60 секунд</a>
@@ -849,16 +848,15 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
 <div class="fin-mnav" id="fin-mnav" hidden>
   <a href="/showcase/">Решения <span>01</span></a>
-  <a href="#prices">Цены и сроки <span>02</span></a>
-  <a href="#tasks">Примеры на странице <span>03</span></a>
-  <a href="/try/">Все демо <span>04</span></a>
-  <a href="/portfolio/">Кейсы <span>05</span></a>
-  <a href="/tools/">Инструменты <span>06</span></a>
-  <a href="/blog/">Блог <span>07</span></a>
-  <a href="/contacts/">Контакты <span>08</span></a>
-  <a class="fin-mnav-cta" href="#quick-audit">Аудит за 60 секунд <span>09</span></a>
-  <a class="fin-mnav-cta" href="/contacts/#lead">Обсудить задачу <span>10</span></a>
-  <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>11</span></button>
+  <a href="#prices">Цены <span>02</span></a>
+  <a href="/try/">Демо <span>03</span></a>
+  <a href="/portfolio/">Кейсы <span>04</span></a>
+  <a href="/blog/">Блог <span>05</span></a>
+  <a href="/contacts/">Контакты <span>06</span></a>
+  <a href="/tools/">Инструменты <span>07</span></a>
+  <a class="fin-mnav-cta fin-mnav-audit" href="#quick-audit">Аудит за 60 секунд <span>08</span></a>
+  <a class="fin-mnav-cta fin-mnav-primary" href="/contacts/#lead">Обсудить задачу <span>09</span></a>
+  <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>10</span></button>
 </div>
 
 <main id="main">
@@ -1441,9 +1439,9 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           <a class="lead-brief-continue" data-brief-continue href="/contacts/#lead">Продолжить в форме</a>
         </div>
       </div>
-      <script src="/assets/lead/catalog.js?v=20261225s12" defer></script>
-      <script src="/assets/lead/lead-store.js?v=20261225s12" defer></script>
-      <script src="/assets/lead/brief-bridge.js?v=20261225s03" defer></script>
+      <script src="/assets/lead/catalog.js?v=20261226a" defer></script>
+      <script src="/assets/lead/lead-store.js?v=20261226a" defer></script>
+      <script src="/assets/lead/brief-bridge.js?v=20261226a" defer></script>
 
       <div class="fin-contact-actions">
             <a class="fin-contact-btn" data-contact-tg href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Открыть черновик в Telegram</a>
@@ -1554,12 +1552,12 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 </noscript>
 
 <script type="application/json" id="reviews-data">[{"name": "Илья Крутцов", "project": "Арсенал, arsenalcom.ru", "text": "Нужен был портал, где каталог работает как инструмент, а не лежит мертвым списком: фильтры, подбор продукции по отрасли и форма заявки. Получилось именно так. Покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом. Отдельно отмечу скорость правок: задачи по порталу закрывали быстро и без бесконечных согласований.", "rating": 5, "photos": ["/assets/reviews/kruttcov.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}, {"name": "Татьяна Конева", "project": "Arbarea Workshop, приложение мастерской", "text": "Для мастерской сделали приложение: каталог изделий из дерева, онлайн-оплата и доставка, которую клиент видит на карте. Заказы теперь собираются в одном месте, а не теряются в переписках. Удобно, что приложение открывается по ссылке на телефоне, ничего устанавливать не нужно. Клиенты стали чаще доходить до оформления заказа.", "rating": 5, "photos": ["/assets/reviews/koneva.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}]</script>
-<script src="/assets/design/title-build.js?v=20261225b" defer></script>
-<script src="/assets/design/final.js?v=20261225s12" defer></script>
-<script src="/assets/services/crystal.js?v=20261225b" defer></script>
-<script src="/assets/design/reviews.js?v=20261225s12" defer></script>
-<script src="/assets/agent/agent.js?v=20261225s12" defer></script>
-<script type="module" src="/assets/agent/agent-audit.mjs?v=20261225b"></script>
+<script src="/assets/design/title-build.js?v=20261226a" defer></script>
+<script src="/assets/design/final.js?v=20261226a" defer></script>
+<script src="/assets/services/crystal.js?v=20261226a" defer></script>
+<script src="/assets/design/reviews.js?v=20261226a" defer></script>
+<script src="/assets/agent/agent.js?v=20261226a" defer></script>
+<script type="module" src="/assets/agent/agent-audit.mjs?v=20261226a"></script>
 <script>
 (function(){
   var about=document.getElementById("about");
@@ -1770,7 +1768,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   }
 })();
 </script>
-<script type="module" src="/assets/audit/audit-boot.mjs?v=20261225b"></script>
+<script type="module" src="/assets/audit/audit-boot.mjs?v=20261226a"></script>
 <script>
 /* Возврат с демо: восстановить выбранную карточку и сферу после подгрузки cards.ru.json. */
 (function () {
