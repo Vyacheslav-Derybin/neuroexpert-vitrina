@@ -109,7 +109,7 @@
   }
   function lead() {
     const form = document.querySelector("form[data-sn-form]");
-    if (!form) return;
+    if (!form || form.dataset.leadEngine === "v2") return;
     const field = name => form.elements.namedItem(name);
     const description = field("description");
     const pkgField = field("package");

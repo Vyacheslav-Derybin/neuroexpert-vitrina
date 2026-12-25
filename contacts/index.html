@@ -49,6 +49,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <link rel="stylesheet" href="/assets/design/contacts.css?v=20261225a">
+<link rel="stylesheet" href="/assets/lead/lead.css?v=20261225s03">
 <link rel="stylesheet" href="/assets/design/ds-pages-shell.css?v=20261225a">
 <link rel="stylesheet" href="/assets/design/ds-pages-print.css?v=20261225a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://ai-deryabin.ru/"},{"@type":"ListItem","position":2,"name":"Контакты","item":"https://ai-deryabin.ru/contacts/"}]}</script>
@@ -101,51 +102,111 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   </div>
 </section>
 
-<section class="sn-lead contacts-form" id="lead" aria-labelledby="sn-lead-title">
+<section class="sn-lead contacts-form lead-scope" id="lead" aria-labelledby="sn-lead-title">
  <h2 id="sn-lead-title">Обсудим вашу задачу</h2>
  <p>Опишите один процесс. Я предложу, что проверить в бесплатном демо до оплаты.</p>
- <form data-sn-form data-label="Контакты" method="post" action="/api/lead" novalidate>
+
+ <div class="lead-draft" data-lead-summary hidden>
+  <div class="lead-draft-head" data-lead-summary-head><h3 class="lead-draft-title">Ваш выбор</h3></div>
+  <dl class="lead-draft-list" data-lead-summary-list></dl>
+  <p class="lead-draft-note" data-lead-summary-note hidden>Цена и срок — ориентир из общего прайса. Демонстрационный расчёт уточняется после проверки задачи; до отправки смета не подтверждена.</p>
+  <div class="lead-draft-actions">
+   <button type="button" class="lead-btn lead-btn--quiet" data-lead-clear-selection>Очистить выбор</button>
+  </div>
+ </div>
+
+ <div class="lead-conflict" data-lead-conflict hidden role="alert">
+  <p data-lead-conflict-text>В черновике уже есть описание задачи.</p>
+  <div class="lead-conflict-actions">
+   <button type="button" class="lead-btn lead-btn--primary" data-lead-conflict-replace>Заменить черновик</button>
+   <button type="button" class="lead-btn" data-lead-conflict-keep>Оставить прежний текст</button>
+  </div>
+ </div>
+
+ <form class="lead-form" data-sn-form data-lead-form data-lead-engine="v2" data-label="Контакты" method="post" action="/api/lead" novalidate>
  <input type="hidden" name="source" value="/contacts/">
- <input type="hidden" name="task" value="">
- <label class="sn-hp" aria-hidden="true">Не заполняйте<input name="hp" tabindex="-1" autocomplete="off"></label>
- <label>Имя<input name="name" id="sn-name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться" aria-describedby="sn-name-err"><span class="sn-err" id="sn-name-err" hidden></span></label>
- <label>Telegram, телефон или почта<input name="contact" id="sn-contact" required minlength="3" maxlength="160" placeholder="@username, телефон или почта" autocomplete="tel" aria-describedby="sn-contact-err"><span class="sn-err" id="sn-contact-err" hidden></span></label>
- <label class="sn-span">Задача<textarea name="description" id="sn-description" rows="3" required minlength="3" maxlength="1500" aria-describedby="sn-task-hint sn-desc-err" placeholder="Что вы хотите автоматизировать?"></textarea><span class="sn-err" id="sn-desc-err" hidden></span></label>
- <p class="sn-hint sn-span" id="sn-task-hint">Например, хочу собирать заявки с сайта и из Telegram в одном окне</p>
- <label class="sn-span sn-consent"><input type="checkbox" required name="consent" id="sn-consent" aria-describedby="sn-consent-err"><span>Соглашаюсь на обработку данных по <a data-event="cta_click" data-label="политике" href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a data-event="cta_click" data-label="условия заказа" href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
- <p class="sn-err sn-span" id="sn-consent-err" hidden></p>
- <div class="sn-span sn-send"><button type="submit" class="sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button><span class="sn-reply">Отвечу в течение рабочего дня</span></div>
- <details class="sn-span sn-more" id="sn-more">
-  <summary id="sn-more-sum">Дополнительно: комплект, модули, ссылка</summary>
+ <div class="lead-hp" aria-hidden="true"><label>Не заполняйте<input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
+
+ <div class="lead-field">
+  <label for="lead-name">Имя</label>
+  <input class="lead-input" name="name" id="lead-name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться" aria-describedby="lead-name-hint lead-name-err">
+  <p class="lead-hint" id="lead-name-hint">Имя для ответа: можно только имя.</p>
+  <span class="lead-err" id="lead-name-err" hidden></span>
+ </div>
+
+ <div class="lead-field">
+  <label for="lead-contact">Telegram, телефон или почта</label>
+  <input class="lead-input" name="contact" id="lead-contact" required minlength="3" maxlength="160" placeholder="@username, +7 900 000-00-00 или name@site.ru" autocomplete="tel" aria-describedby="lead-contact-hint lead-contact-err">
+  <p class="lead-hint" id="lead-contact-hint">Один любой канал для ответа.</p>
+  <span class="lead-err" id="lead-contact-err" hidden></span>
+ </div>
+
+ <div class="lead-field lead-span">
+  <label for="lead-description">Задача</label>
+  <textarea name="description" id="lead-description" rows="4" required minlength="3" maxlength="1500" aria-describedby="lead-desc-hint lead-desc-err" placeholder="Что вы хотите автоматизировать?"></textarea>
+  <p class="lead-hint" id="lead-desc-hint">Например: хочу собирать заявки с сайта и из Telegram в одном окне. Текст из выбранной услуги можно дополнить или переписать.</p>
+  <span class="lead-err" id="lead-desc-err" hidden></span>
+ </div>
+
+ <div class="lead-field lead-span lead-consent-field">
+  <label class="lead-consent" for="lead-consent"><input type="checkbox" required name="consent" id="lead-consent" aria-describedby="lead-consent-hint lead-consent-err"><span>Соглашаюсь на обработку данных по <a href="/privacy.html" target="_blank" rel="noopener">политике</a> и принимаю <a href="/terms.html" target="_blank" rel="noopener">условия заказа</a>.</span></label>
+  <p class="lead-hint" id="lead-consent-hint">Отправка возможна только с отмеченным согласием.</p>
+  <p class="lead-err" id="lead-consent-err" hidden></p>
+ </div>
+
+ <details class="sn-span sn-more" id="lead-more">
+  <summary id="lead-more-sum">Дополнительно: комплект, ниша, ссылка</summary>
   <div class="sn-more-body">
-   <label>Комплект (необязательно)<select name="package" id="sn-package" autocomplete="off"><option value="">Не выбран</option><option value="start">Старт</option><option value="business">Бизнес</option><option value="turnkey">Под ключ</option></select></label>
-   <fieldset class="sn-mods">
-    <legend>Модули (необязательно)</legend>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="интерфейс онлайн-записи"><span>Онлайн-запись</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="интеграция с готовой CRM"><span>Интеграция с готовой CRM</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="разработка админки"><span>Разработка админки</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="ИИ-ассистент в Telegram"><span>ИИ-ассистент в Telegram</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="ИИ-секретарь и агент поддержки"><span>ИИ-секретарь и агент поддержки</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="парсеры данных"><span>Парсеры данных</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="КС-2/КС-3 и сметы"><span>КС-2 / КС-3 и сметы</span></label>
-    <label class="sn-mod"><input type="checkbox" name="modules" value="внедрение ИИ в бизнес-процессы"><span>Внедрение ИИ в процессы</span></label>
-   </fieldset>
-   <label class="sn-url">Ссылка на сайт (необязательно)<input type="url" name="url" id="sn-url" placeholder="site.ru или https://site.ru" maxlength="1000" autocomplete="url" aria-describedby="sn-url-err"><span class="sn-err" id="sn-url-err" hidden></span></label>
+   <div class="lead-field">
+    <label for="lead-package">Комплект (необязательно)</label>
+    <select name="package" id="lead-package" autocomplete="off"><option value="">Не выбран</option><option value="start">Старт — от 55 000 ₽, 7–10 дней</option><option value="business">Бизнес — от 90 000 ₽, 2–3 недели</option><option value="turnkey">Под ключ — от 130 000 ₽, 3–4 недели</option></select>
+    <p class="lead-hint">Цена и срок комплекта видны сразу после выбора.</p>
+   </div>
+   <div class="lead-field" data-lead-niche-field hidden>
+    <label for="lead-niche">Ваша сфера или ниша</label>
+    <input class="lead-input" name="niche" id="lead-niche" type="text" maxlength="80" autocomplete="off" placeholder="Например: клиника, автосервис, стройка">
+    <p class="lead-hint">Если выбрано «Другое» — подскажите сферу словами.</p>
+   </div>
+   <div class="lead-field sn-url">
+    <label for="lead-url">Ссылка на сайт (необязательно)</label>
+    <input class="lead-input" type="url" name="url" id="lead-url" placeholder="site.ru или https://site.ru" maxlength="1000" autocomplete="url" aria-describedby="lead-url-hint lead-url-err">
+    <p class="lead-hint" id="lead-url-hint">Можно без ссылки: аудит обсудим в переписке.</p>
+    <span class="lead-err" id="lead-url-err" hidden></span>
+   </div>
   </div>
  </details>
+
+ <div class="lead-span lead-send">
+  <button type="submit" class="lead-btn lead-btn--primary sn-submit" data-event="cta_click" data-label="Отправить заявку">Отправить заявку</button>
+  <span class="sn-reply">Отвечу в течение рабочего дня</span>
+ </div>
+ <p class="lead-response lead-span" id="lead-result" role="status" tabindex="-1" aria-live="polite"></p>
  </form>
- <p id="sn-result" role="status" tabindex="-1" aria-live="polite"></p>
- <div id="sn-handoff" class="sn-handoff">
-  <p class="sn-handoff-title">Черновик сообщения</p>
-  <p class="sn-draft" id="sn-draft" aria-live="polite"></p>
-  <div class="sn-handoff-actions">
-   <a class="sn-tg-ghost" id="sn-tg-personal" href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать лично Вячеславу" target="_blank" rel="noopener">Написать лично Вячеславу</a>
-   <button type="button" class="sn-copy" id="sn-copy" data-event="cta_click" data-label="Скопировать задачу">Скопировать задачу</button>
-   <a class="sn-tg-bot" id="sn-tg-bot" href="https://t.me/ai_deryabin_bot" data-event="cta_click" data-label="Открыть бота" target="_blank" rel="noopener">Открыть бота</a>
+
+ <div class="lead-handoff" data-lead-handoff>
+  <p class="lead-handoff-title">Черновик сообщения</p>
+  <pre class="lead-draft-preview" id="lead-draft" aria-live="polite"></pre>
+  <div class="lead-handoff-actions">
+   <button type="button" class="lead-btn" id="lead-copy" data-event="cta_click" data-label="Скопировать задачу">Скопировать задачу</button>
+   <a class="lead-btn" id="lead-tg-bot" href="https://t.me/ai_deryabin_bot" data-event="cta_click" data-label="Открыть бота" target="_blank" rel="noopener">Открыть бота</a>
+   <a class="lead-btn lead-btn--quiet" id="lead-tg-personal" href="https://t.me/Deryabin_ai" data-event="cta_click" data-label="Написать лично Вячеславу" target="_blank" rel="noopener">Написать лично Вячеславу</a>
   </div>
-  <p class="sn-handoff-note">«Написать лично Вячеславу» открывает личный чат без готового текста: скопируйте черновик кнопкой и вставьте в сообщение. «Открыть бота» передаёт черновик автоматически. Телефон и почта в ссылку не попадают.</p>
+  <p class="lead-handoff-note">«Написать лично Вячеславу» открывает личный чат без готового текста: скопируйте черновик кнопкой и вставьте в сообщение. «Открыть бота» передаёт черновик автоматически. Контакты в ссылку не попадают. Переход в мессенджер не считается отправленной заявкой.</p>
+  <div><button type="button" class="lead-btn lead-btn--quiet" data-lead-new>Создать новую заявку</button></div>
  </div>
 </section>
+
+<section class="lead-prices-sec lead-scope" id="prices" aria-labelledby="lead-prices-title">
+ <div class="fin-wrap">
+  <div class="lead-prices-head">
+   <h2 id="lead-prices-title">Стоимость и сроки</h2>
+   <span class="lead-eyebrow">Цены / Прайс</span>
+   <p>Три комплекта и отдельные услуги. Разовые работы и регулярные платежи — раздельно. Точную смету фиксируем в договоре до старта.</p>
+  </div>
+  <div data-lead-prices></div>
+ </div>
+</section>
+
 <section class="fin-sec" id="channels">
   <div class="fin-wrap">
     <div class="fin-sec-head">
@@ -306,5 +367,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
  <button type="button" class="agw-launch" aria-label="Открыть чат с агентом Вячеслава" aria-haspopup="dialog" data-agw-open="main" data-event="cta_click" data-label="Открыть чат"><img class="agw-launch-face" src="/assets/agent/agent-avatar-20261219-160.webp" alt="" width="42" height="42" loading="lazy" decoding="async"><span class="agw-launch-txt">Агент Вячеслава</span></button>
  <a href="/contacts/#lead" data-event="cta_click" data-label="Открыть контакты" hidden>Открыть контакты</a>
 </div>
+<script src="/assets/lead/catalog.js?v=20261225s03" defer></script>
+<script src="/assets/lead/lead-store.js?v=20261225s03" defer></script>
+<script src="/assets/lead/lead-form.js?v=20261225s03" defer></script>
 </body>
 </html>
