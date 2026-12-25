@@ -359,3 +359,18 @@ body.dy-three .panel-clean,
 body.dy-three.pg-page .panel-clean{
   background:linear-gradient(160deg,rgb(254 254 254 / .98) 0%,rgb(254 254 254 / .95) 100%);
 }
+/* .tabs в components.css носит голубоватую тень (rgba(26,38,60)/rgba(168,182,206)) — на 390 это видно */
+body.dy-three .tabs{
+  background:#FEFEFE;
+  box-shadow:0 8px 20px -16px rgb(50 56 59 / 22%);
+}
+/* tokens-glass.css: голубоватые тени и конец градиента .glass (rgba(236,242,250)) — на /try/ давали синеву */
+body.dy-three{
+  --shadow-soft:0 12px 28px -20px rgb(50 56 59 / 28%), 0 1px 2px rgb(50 56 59 / 4%);
+  --shadow-glass:0 24px 48px -28px rgb(50 56 59 / 34%), 0 2px 6px -2px rgb(50 56 59 / 8%);
+  --shadow-lift:0 32px 56px -28px rgb(50 56 59 / 42%), 0 8px 18px -12px rgb(50 56 59 / 16%);
+  --shadow-inset-glass:inset 0 2px 0 rgb(254 254 254 / 95%), inset 0 -2px 0 rgb(50 56 59 / 10%);
+}
+body.dy-three .glass{
+  background:linear-gradient(155deg,rgb(254 254 254 / .94) 0%,rgb(254 254 254 / .94) 46%,rgb(254 254 254 / .96) 100%);
+}
