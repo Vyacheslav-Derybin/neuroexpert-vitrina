@@ -1,0 +1,117 @@
+/* S03 · /contacts/: приведение страницы к трём цветам Crystal (#FEFEFE · #32383B · #FF8300).
+   Подключается последним на странице контактов; скоуп только body.ds-contacts, глобальных правил нет. */
+
+body.ds-contacts {
+  background-color: #FEFEFE;
+  color: #32383B;
+}
+
+/* site-nav.css заново объявляет старые --sn-* на контейнерах — переводим их на три цвета */
+body.ds-contacts :is(.sn-head, .sn-crumb, .sn-foot, .sn-lead, .sn-actions, .sn-directory, .sn-return) {
+  --sn-ink: #32383B;
+  --sn-muted: #32383B;
+  --sn-edge: rgb(50 56 59 / 18%);
+  --sn-orange: #FF8300;
+  --sn-focus: #32383B;
+  --ff-body: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  color: #32383B;
+}
+
+body.ds-contacts .sn-head {
+  background: rgb(254 254 254 / 94%);
+  border-bottom-color: rgb(50 56 59 / 18%);
+  box-shadow: 0 3px 14px rgb(50 56 59 / 6%);
+}
+body.ds-contacts .sn-head .sn-menu a:is([aria-current], :hover),
+body.ds-contacts .sn-foot .sn-links a:hover,
+body.ds-contacts .sn-actions a.sn-secondary:hover {
+  background: transparent;
+  color: #32383B;
+  box-shadow: inset 0 -2px #FF8300;
+}
+body.ds-contacts .sn-head a.sn-audit,
+body.ds-contacts .sn-actions a.sn-primary,
+body.ds-contacts .sn-actions a.sn-primary:hover,
+body.ds-contacts .sn-head a.sn-audit:hover {
+  background: #FF8300;
+  color: #32383B;
+  border-color: #32383B;
+}
+body.ds-contacts .sn-head button.sn-toggle {
+  background: #FEFEFE;
+  border-color: #32383B;
+  color: #32383B;
+}
+body.ds-contacts .sn-crumb a,
+body.ds-contacts .sn-foot small,
+body.ds-contacts .sn-foot a {
+  color: #32383B;
+}
+
+/* Форма и ссылки внутри неё */
+body.ds-contacts .sn-lead a { color: #32383B; }
+body.ds-contacts .sn-lead [role="status"],
+body.ds-contacts #lead-result { color: #32383B; }
+body.ds-contacts .sn-lead input[type="checkbox"] { accent-color: #32383B; }
+body.ds-contacts .sn-lead :is(input, textarea, select) {
+  color: #32383B;
+  background: #FEFEFE;
+  border-color: #32383B;
+}
+body.ds-contacts .sn-lead button:disabled {
+  background: rgb(50 56 59 / 18%);
+  color: #32383B;
+}
+body.ds-contacts .sn-lead.contacts-form {
+  background: #FEFEFE;
+  border-color: rgb(50 56 59 / 18%);
+  box-shadow: 0 14px 34px -24px rgb(50 56 59 / 32%);
+}
+
+/* Тексты секций контактов: графит вместо старых синих/серых значений */
+body.ds-contacts .contacts-main :is(p, li, h2, h3, strong, span, small, summary) {
+  color: #32383B;
+}
+body.ds-contacts .contacts-main .fin-sec-lead,
+body.ds-contacts .contacts-main .fin-sec-num,
+body.ds-contacts .contacts-main .fin-legal,
+body.ds-contacts .contacts-main .fin-contact-lead,
+body.ds-contacts .contacts-main .fin-step-num,
+body.ds-contacts .contacts-main .fin-subhead {
+  color: #32383B;
+  border-color: rgb(50 56 59 / 34%);
+}
+body.ds-contacts .contacts-main .contacts-kicker {
+  color: #32383B;
+  background: #FF8300;
+  border-color: #32383B;
+}
+body.ds-contacts .contacts-main .fin-step,
+body.ds-contacts .contacts-main .contacts-panel,
+body.ds-contacts .contacts-main .contacts-card,
+body.ds-contacts .contacts-main .fin-faq details {
+  border-color: rgb(50 56 59 / 18%);
+  background: #FEFEFE;
+}
+body.ds-contacts .contacts-main .contacts-card:hover,
+body.ds-contacts .contacts-main .contacts-card:focus-visible {
+  border-color: #FF8300;
+}
+
+/* Главная карточка Telegram: белая надпись на графите */
+body.ds-contacts .contacts-main .contacts-card--main { background: #32383B; border-color: #32383B; color: #FEFEFE; }
+body.ds-contacts .contacts-main .contacts-card--main:hover { background: #32383B; }
+body.ds-contacts .contacts-main .contacts-card--main .contacts-card-body span { color: rgb(254 254 254 / 82%); }
+body.ds-contacts .contacts-main .contacts-card--main .contacts-ic-wrap { color: #FEFEFE; border-color: rgb(254 254 254 / 18%); }
+body.ds-contacts .contacts-main .contacts-card .contacts-arrow { color: #32383B; }
+body.ds-contacts .contacts-main .contacts-card--main .contacts-arrow { color: #FEFEFE; }
+
+/* Кнопка чата (assets/agent/agent.css подключается лениво): на /contacts/ — те же три цвета */
+body.ds-contacts .agw .agw-launch {
+  background: #FEFEFE !important;
+  color: #32383B !important;
+  border-color: #32383B !important;
+}
+body.ds-contacts .agw .agw-launch :is(span, div) { color: #32383B !important; }
+body.ds-contacts .agw { color: #32383B !important; background-color: transparent !important; }
+body.ds-contacts .agw > a { color: #32383B !important; background-color: transparent !important; }

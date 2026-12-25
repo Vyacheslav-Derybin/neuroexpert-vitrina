@@ -84,6 +84,9 @@ if (Object.keys(sectors).length !== 7) errors.push("Сфер должно быт
 if (Object.keys(services).length !== 8) errors.push("Услуг должно быть 8: " + Object.keys(services).length);
 if (Object.keys(pairs).length !== 56) errors.push("Пар должно быть 56: " + Object.keys(pairs).length);
 for (const s of Object.keys(sectors)) for (const v of Object.keys(services)) if (!pairs[`${s}|${v}`]) errors.push("Нет пары " + s + "|" + v);
+for (const [key, p] of Object.entries(pairs)) {
+  if (p.service === "audit" && p.address2 !== "/#quick-audit") errors.push(`Пара ${key}: адрес аудита на главной должен быть /#quick-audit, а не ${p.address2}`);
+}
 if (Object.keys(tasks).length !== 11) errors.push("Кодов задач должно быть 11: " + Object.keys(tasks).length);
 if (prices.packages.length !== 3) errors.push("Комплектов должно быть 3");
 const expectPkg = { start: [55000, "7–10 дней"], business: [90000, "2–3 недели"], turnkey: [130000, "3–4 недели"] };
