@@ -48,7 +48,7 @@ html, body { overflow-x: clip; }
 a:active, button:active { filter: brightness(0.92); }
 button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261225b">
+<link rel="stylesheet" href="/assets/agent/agent.css?v=20261225s11">
 <link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css">
 <link rel="stylesheet" href="/assets/design/services.css?v=20261225b">
 <link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261225b">
@@ -80,7 +80,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   border-radius: 999px;
   background: var(--blue-deep);
   color: var(--white);
-  font-family: var(--fm);
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-style: normal;
   font-weight: 600;
@@ -155,7 +156,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   border-radius: 999px;
   background: color-mix(in srgb, var(--white) 90%, transparent);
   color: var(--ink);
-  font: 600 11.5px/1 var(--fm, Consolas, monospace);
+  font: 600 11.5px/1 var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   box-shadow: 0 8px 20px -12px var(--metal-shadow);
   -webkit-backdrop-filter: blur(8px);
@@ -411,7 +413,7 @@ document.documentElement.classList.add("fin-js");
   background: none;
   border: 0;
 }
-.fin-mnav button.fin-mnav-chat span { font-family: var(--fm); font-size: 11px; color: var(--ink-3); }
+.fin-mnav button.fin-mnav-chat span { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-3); }
 .fin-mnav button.fin-mnav-chat:hover { background: var(--frame-soft); }
 
 .fin-hero-price {
@@ -541,14 +543,15 @@ document.documentElement.classList.add("fin-js");
   box-shadow: var(--frame-shadow);
 }
 .fin-plan-price {
-  font-family: var(--fm);
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
   font-weight: 600;
   color: var(--blue-deep);
   white-space: nowrap;
 }
 .fin-plan .fin-rec { margin: 0 0 4px; }
-.fin-plan-term { margin: 2px 0 0; font-family: var(--fm); font-size: 12px; color: var(--ink-3); }
+.fin-plan-term { margin: 2px 0 0; font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-3); }
 .fin-plan-desc { margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); flex: 1; }
 .fin-plan-btn { justify-content: center; width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
 
@@ -579,7 +582,7 @@ document.documentElement.classList.add("fin-js");
   width: 28px;
   height: 28px;
   flex: none;
-  font-family: var(--fm);
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
   font-size: 18px;
   font-weight: 500;
   color: var(--blue-deep);
@@ -623,7 +626,7 @@ document.documentElement.classList.add("fin-js");
   border-radius: var(--r);
   box-shadow: var(--frame-aura);
 }
-.fin-case-kicker { font-family: var(--fm); font-size: 11px; color: var(--blue-deep); }
+.fin-case-kicker { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--blue-deep); }
 .fin-case h3 { margin: 8px 0; font-size: 19px; line-height: 1.25; }
 .fin-case p { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 .fin-case-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
@@ -756,6 +759,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <link rel="stylesheet" href="/assets/design/home-ds.css?v=20261225b">
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225b">
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225s06">
+<link rel="stylesheet" href="/assets/design/qa-menu-20261225.css?v=20261225s12">
 <script src="/assets/design/dy-canvas.js?v=20261225b" defer></script>
 </head>
 <body>
@@ -818,10 +822,15 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     </a>
 
     <nav class="fin-nav" aria-label="Разделы">
+      <a href="/showcase/">Решения</a>
       <a href="#prices">Цены и сроки</a>
-      <a href="#tasks">Демо</a>
-      <a href="#quick-audit">Аудит за 60 секунд</a>
+      <a href="#tasks">Примеры на странице</a>
+      <a href="/try/">Все демо</a>
+      <a href="/portfolio/">Кейсы</a>
+      <a href="/tools/">Инструменты</a>
+      <a href="/blog/">Блог</a>
       <a href="/contacts/">Контакты</a>
+      <a class="fin-nav-audit" href="#quick-audit">Аудит за 60 секунд</a>
       <a class="fin-nav-cta" href="/contacts/#lead">Обсудить задачу</a>
     </nav>
 
@@ -833,18 +842,23 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async">
     </a>
 
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
-
-  <div class="fin-mnav" id="fin-mnav" hidden>
-    <a href="#prices">Цены и сроки <span>01</span></a>
-    <a href="#tasks">Демо <span>02</span></a>
-    <a href="#quick-audit">Аудит за 60 секунд <span>03</span></a>
-    <a href="/contacts/">Контакты <span>04</span></a>
-    <a href="/contacts/#lead">Обсудить задачу <span>05</span></a>
-    <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>06</span></button>
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav" aria-label="Открыть меню"><i aria-hidden="true"></i><span>Меню</span></button>
   </div>
 </header>
+
+<div class="fin-mnav" id="fin-mnav" hidden>
+  <a href="/showcase/">Решения <span>01</span></a>
+  <a href="#prices">Цены и сроки <span>02</span></a>
+  <a href="#tasks">Примеры на странице <span>03</span></a>
+  <a href="/try/">Все демо <span>04</span></a>
+  <a href="/portfolio/">Кейсы <span>05</span></a>
+  <a href="/tools/">Инструменты <span>06</span></a>
+  <a href="/blog/">Блог <span>07</span></a>
+  <a href="/contacts/">Контакты <span>08</span></a>
+  <a class="fin-mnav-cta" href="#quick-audit">Аудит за 60 секунд <span>09</span></a>
+  <a class="fin-mnav-cta" href="/contacts/#lead">Обсудить задачу <span>10</span></a>
+  <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>11</span></button>
+</div>
 
 <main id="main">
 <div class="wf-sheet">
@@ -1129,6 +1143,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
     <details class="fin-fold fin-price-more" id="price-more">
       <summary>Отдельные модули, документы и обслуживание</summary>
       <div class="fin-fold-body">
+        <p class="fin-price-aim">Отдельные задачи — от 5 000 ₽: <b>документ или смета в таблицу</b>. Модули — от 15 000 ₽.</p>
         <div class="fin-prices">
           <div class="fin-price-col">
             <h3>Модули по отдельности</h3>
@@ -1345,8 +1360,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           <button type="button" data-retry hidden>Повторить</button>
         </div>
         <div data-result></div>
-        <a data-backup href="/app/?start=audit" hidden>Открыть проверку в приложении</a>
-        <noscript><p class="dy-audit-noscript">Для проверки по ссылке нужен JavaScript. <a href="/app/?start=audit">Открыть проверку в приложении</a>.</p></noscript>
+        <a data-backup href="/#quick-audit" hidden>Открыть проверку в приложении</a>
+        <noscript><p class="dy-audit-noscript">Для проверки по ссылке нужен JavaScript.</p></noscript>
       </section>
       <p class="fin-about-links"><a href="/portfolio/">Портфолио</a> · <a href="/tools/">Инструменты</a> · <a href="/blog/">Блог</a> · <a href="https://t.me/Deryabin_ai" target="_blank" rel="noopener">Telegram</a></p>
       </div>
@@ -1425,8 +1440,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           <a class="lead-brief-continue" data-brief-continue href="/contacts/#lead">Продолжить в форме</a>
         </div>
       </div>
-      <script src="/assets/lead/catalog.js?v=20261225s03" defer></script>
-      <script src="/assets/lead/lead-store.js?v=20261225s10" defer></script>
+      <script src="/assets/lead/catalog.js?v=20261225s11" defer></script>
+      <script src="/assets/lead/lead-store.js?v=20261225s11" defer></script>
       <script src="/assets/lead/brief-bridge.js?v=20261225s03" defer></script>
 
       <div class="fin-contact-actions">
@@ -1536,11 +1551,12 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </style>
 </noscript>
 
+<script type="application/json" id="reviews-data">[{"name": "Илья Крутцов", "project": "Арсенал, arsenalcom.ru", "text": "Нужен был портал, где каталог работает как инструмент, а не лежит мертвым списком: фильтры, подбор продукции по отрасли и форма заявки. Получилось именно так. Покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом. Отдельно отмечу скорость правок: задачи по порталу закрывали быстро и без бесконечных согласований.", "rating": 5, "photos": ["/assets/reviews/kruttcov.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}, {"name": "Татьяна Конева", "project": "Arbarea Workshop, приложение мастерской", "text": "Для мастерской сделали приложение: каталог изделий из дерева, онлайн-оплата и доставка, которую клиент видит на карте. Заказы теперь собираются в одном месте, а не теряются в переписках. Удобно, что приложение открывается по ссылке на телефоне, ничего устанавливать не нужно. Клиенты стали чаще доходить до оформления заказа.", "rating": 5, "photos": ["/assets/reviews/koneva.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}]</script>
 <script src="/assets/design/title-build.js?v=20261225b" defer></script>
-<script src="/assets/design/final.js?v=20261225b" defer></script>
+<script src="/assets/design/final.js?v=20261225s12" defer></script>
 <script src="/assets/services/crystal.js?v=20261225b" defer></script>
-<script src="/assets/design/reviews.js?v=4" defer></script>
-<script src="/assets/agent/agent.js?v=20261225b" defer></script>
+<script src="/assets/design/reviews.js?v=20261225s11" defer></script>
+<script src="/assets/agent/agent.js?v=20261225s12" defer></script>
 <script type="module" src="/assets/agent/agent-audit.mjs?v=20261225b"></script>
 <script>
 (function(){

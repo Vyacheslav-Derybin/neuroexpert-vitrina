@@ -5,7 +5,7 @@
 // только прошедшее время до ответа. Ключ запроса передаётся как request_id.
 
 const STORE_KEY='dy-audit-session-v1';
-const DEFAULT_LIMIT_TEXT='Бесплатно · 1 проверка в сутки';
+const DEFAULT_LIMIT_TEXT='Бесплатно · 1 проверка в сутки. Доступно сегодня: 1.';
 const REQUEST_TIMEOUT_MS=95000;
 
 function readStore(storage){
@@ -80,7 +80,7 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
   function quotaText(){
     if(!quota||!Number.isFinite(quota.used)||!Number.isFinite(quota.limit))return DEFAULT_LIMIT_TEXT;
     const left=Math.max(0,quota.limit-quota.used);
-    if(left>0)return `Бесплатно · ${quota.limit} ${plural(quota.limit,'проверка','проверки','проверок')} в сутки. Осталось сегодня: ${left}.`;
+    if(left>0)return `Бесплатно · ${quota.limit} ${plural(quota.limit,'проверка','проверки','проверок')} в сутки. Доступно сегодня: ${left}.`;
     const when=resetText(quota);
     return 'Сегодня проверка уже использована.'+(when?` Следующая попытка — ${when}.`:' Следующая попытка — после сброса суточного лимита.');
   }

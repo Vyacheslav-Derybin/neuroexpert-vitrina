@@ -243,7 +243,7 @@ body.ds-page :is(.fin-contact-btn, .fin-contact-ghost, .ds-btn, .sn-primary, .sn
 .ds-feature { display: flex; flex-direction: column; gap: var(--dy-s2); min-width: 0; padding: var(--dy-s5); background: var(--dy-paper); border: 1px solid var(--dy-line); border-radius: var(--dy-r-card); box-shadow: var(--dy-shadow); }
 .ds-feature__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--dy-s2); }
 .ds-feature__title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--dy-ink); }
-.ds-feature__tag { font-family: var(--dy-code); font-size: .8125rem; font-weight: 600; color: var(--dy-amber-ink); white-space: nowrap; }
+.ds-feature__tag { font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: .8125rem; font-weight: 600; color: var(--dy-amber-ink); white-space: nowrap; }
 .ds-feature p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--dy-copy); }
 .ds-check { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .ds-check li { display: flex; align-items: flex-start; gap: .5rem; font-size: .9375rem; line-height: 1.5; color: var(--dy-copy); }
@@ -402,7 +402,7 @@ body.ds-page .contacts-main .sn-lead.contacts-form .sn-handoff {
   border-color: var(--dy-line);
   border-radius: var(--dy-r-card);
 }
-body.ds-page .contacts-main .sn-lead.contacts-form .sn-draft { font-family: var(--dy-code); color: var(--dy-copy); background: var(--dy-paper); border-color: var(--dy-line); }
+body.ds-page .contacts-main .sn-lead.contacts-form .sn-draft { font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; color: var(--dy-copy); background: var(--dy-paper); border-color: var(--dy-line); }
 body.ds-page .contacts-main .sn-lead.contacts-form .sn-tg-ghost,
 body.ds-page .contacts-main .sn-lead.contacts-form .sn-copy {
   border-color: var(--dy-control-line);
@@ -436,7 +436,7 @@ body.ds-portfolio .fin-sec-num { color: var(--dy-amber-ink); }
 body.ds-portfolio .pf-reg { border-top: 1px solid var(--dy-line); }
 body.ds-portfolio .pf-reg li { border-bottom: 1px solid var(--dy-line); }
 body.ds-portfolio .pf-reg a:hover { background: var(--dy-ceramic); }
-body.ds-portfolio .pf-r-num { font-family: var(--dy-code); color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-r-num { font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; color: var(--dy-amber-ink); }
 body.ds-portfolio .pf-r-name { font-family: var(--dy-font); color: var(--dy-ink); }
 body.ds-portfolio .pf-r-kind,
 body.ds-portfolio .pf-r-year { font-family: var(--dy-font); color: var(--dy-muted); }
@@ -462,7 +462,7 @@ body.ds-portfolio .pf-case {
 body.ds-portfolio .pf-case:hover,
 body.ds-portfolio .pf-case:focus-within { border-color: var(--dy-control-line); box-shadow: var(--dy-raised); }
 body.ds-portfolio .pf-case::after { display: none; }
-body.ds-portfolio .pf-num { font-family: var(--dy-code); color: var(--dy-amber-ink); }
+body.ds-portfolio .pf-num { font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; color: var(--dy-amber-ink); }
 body.ds-portfolio .pf-state { font-family: var(--dy-font); font-weight: 700; }
 body.ds-portfolio .pf-case h3 { font-family: var(--dy-font); color: var(--dy-ink); }
 body.ds-portfolio .pf-meta { font-family: var(--dy-font); color: var(--dy-muted); }
@@ -538,4 +538,14 @@ body.ds-portfolio .pf-open svg { width: 1.1rem; height: 1.1rem; fill: none; stro
   .ds-flow { grid-template-columns: minmax(0, 1fr); }
   .ds-lead-block { padding: var(--dy-s5); }
   .ds-price__row b { white-space: normal; }
+}
+
+/* QA 25.12.2026: подписи разделов/контактов — Manrope + табличные цифры. */
+.fin-sec-num,
+.fin-svc-num,
+.dy-eyebrow,
+.fin-count,
+.fin-sec-num::before {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
 }

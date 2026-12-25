@@ -36,14 +36,14 @@
     const button = document.querySelector(".sn-toggle");
     const panel = document.getElementById("sn-menu");
     if (!button || !panel) return;
-    const narrow = matchMedia("(max-width:1020px)");
+    const narrow = matchMedia("(max-width:1220px)");
     const opened = () => panel.hasAttribute("data-open");
-    const links = Array.from(panel.querySelectorAll("a[href]"));
+    const getLinks = () => Array.from(panel.querySelectorAll('a[href],button:not([disabled]):not([hidden])')).filter(el => el.offsetParent !== null);
     const change = (open, restore = false) => {
       button.setAttribute("aria-expanded", String(open));
       button.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
       panel.toggleAttribute("data-open", open);
-      if (open) links[0].focus();
+      if (open) { const first = getLinks()[0]; if (first) first.focus(); }
       else if (restore) button.focus();
     };
     button.addEventListener("click", () => change(!opened(), opened()));
@@ -53,7 +53,7 @@
         event.preventDefault();
         change(false, true);
       } else if (event.key === "Tab") {
-        const choices = [button].concat(links);
+        const choices = [button].concat(getLinks());
         const index = choices.indexOf(document.activeElement);
         event.preventDefault();
         choices[(index + (event.shiftKey ? -1 : 1) + choices.length) % choices.length].focus();

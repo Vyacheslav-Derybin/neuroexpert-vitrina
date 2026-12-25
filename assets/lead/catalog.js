@@ -1063,7 +1063,7 @@ window.DyCatalog = {
   },
   "audit": {
    "slug": "audit",
-   "demo": "/app/?start=audit",
+   "demo": "/#quick-audit",
    "direct": "/contacts/?task=audit#lead",
    "title": "Разобрать результаты проверки ссылки",
    "extra": "Проверить фильтр, возврат, доставку"

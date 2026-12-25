@@ -256,20 +256,35 @@
       if (list) list.hidden = true;
       if (summary) summary.hidden = true;
       if (empty) empty.hidden = false;
-      return;
+      try { window.dispatchEvent(new CustomEvent("dy:reviews-rendered", { detail: { count: 0 } })); } catch (_) {}
+      return reviews.length;
     }
-    if (!list) return;
+    if (!list) return reviews.length;
     list.textContent = "";
     reviews.forEach((item) => list.appendChild(buildCard(item)));
     list.hidden = false;
     renderSummary(reviews);
     if (empty) empty.hidden = true;
+    try { window.dispatchEvent(new CustomEvent("dy:reviews-rendered", { detail: { count: reviews.length } })); } catch (_) {}
+    return reviews.length;
   };
 
-  fetch("/assets/reviews.json?v=1")
-    .then((response) => (response.ok ? response.json() : []))
-    .then(render)
-    .catch(() => render([]));
+  let inlineReviews = null;
+  const inlineNode = document.getElementById("reviews-data");
+  if (inlineNode) {
+    try {
+      const parsed = JSON.parse(inlineNode.textContent || "[]");
+      if (Array.isArray(parsed)) inlineReviews = parsed;
+    } catch (_) { inlineReviews = null; }
+  }
+  if (inlineReviews) {
+    render(inlineReviews);
+  } else {
+    fetch("/assets/reviews.json?v=1")
+      .then((response) => (response.ok ? response.json() : []))
+      .then(render)
+      .catch(() => render([]));
+  }
 
   /* ── Лайтбокс для фото ── */
 

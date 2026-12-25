@@ -355,9 +355,10 @@
       '<div class="agw-lead-head">' +
       '<button class="agw-back" type="button" data-agw-draft-back><svg class="agw-back-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад</button>' +
       '<h3 class="agw-lead-title">Проверьте, правильно ли я понял задачу</h3>' +
-      '<p class="agw-lead-sub" data-agw-draft-sub>Поправьте текст, если нужно. Отправка — только по вашей команде в форме заявки; контакты сюда не попадают.</p>' +
+      '<p class="agw-lead-sub" data-agw-draft-sub>Проверьте сообщение. Комментарий ниже попадёт в заявку дословно. Отправка — только по вашей команде в форме заявки; контакты сюда не попадают.</p>' +
       "</div>" +
-      '<label class="agw-field"><span class="sr-only">Черновик задачи</span><textarea class="agw-draft-input" data-agw-draft rows="6" maxlength="1500"></textarea></label>' +
+      '<div class="agw-draft-preview-wrap"><span class="agw-draft-label">Сообщение заявки</span><pre class="agw-draft-preview" data-agw-draft-preview></pre></div>' +
+      '<label class="agw-field"><span class="sr-only">Комментарий к заявке</span><textarea class="agw-draft-input" data-agw-draft rows="3" maxlength="1500" placeholder="Комментарий к заявке — необязательно"></textarea></label>' +
       '<p class="agw-draft-note" data-agw-draft-note role="status" aria-live="polite"></p>' +
       '<div class="agw-draft-actions">' +
       '<button class="agw-submit" type="button" data-agw-draft-send>Перенести в форму заявки</button>' +
@@ -373,7 +374,7 @@
       '<div class="agw-foot" data-agw-foot>' +
       '<span class="agw-note">ИИ-помощник. <a href="/privacy.html" target="_blank" rel="noopener">Политика</a></span>' +
       '<a class="agw-lead-link" href="' + CONTACTS + '">Оставить заявку без чата</a>' +
-      '<button class="agw-mode" type="button" data-agw-mode aria-pressed="false">Без модели</button>' +
+      '<button class="agw-mode" type="button" data-agw-mode aria-pressed="false" aria-label="Переключить ответы по каталогу без ИИ-модели">Ответы по каталогу</button>' +
       "</div>" +
       "</section>";
 
@@ -393,6 +394,8 @@
     ui.foot = root.querySelector("[data-agw-foot]");
     ui.mode = root.querySelector("[data-agw-mode]");
     ui.draft = root.querySelector("[data-agw-draft]");
+    ui.draftPreview = root.querySelector("[data-agw-draft-preview]");
+    ui.draftSub = root.querySelector("[data-agw-draft-sub]");
     ui.draftNote = root.querySelector("[data-agw-draft-note]");
     ui.draftSend = root.querySelector("[data-agw-draft-send]");
     ui.draftBack = root.querySelector("[data-agw-draft-back]");
@@ -428,6 +431,7 @@
       }
     });
     ui.draftSend.addEventListener("click", transferDraft);
+    ui.draft.addEventListener("input", updateDraftPreview);
     ui.draftBack.addEventListener("click", function () {
       showView(state.messages.length ? "chat" : "home");
     });
@@ -458,7 +462,7 @@
   function syncMode() {
     if (!ui.mode) return;
     ui.mode.setAttribute("aria-pressed", state.simple ? "true" : "false");
-    ui.mode.textContent = state.simple ? "Простой режим: вкл" : "Без модели";
+    ui.mode.textContent = state.simple ? "Ответы по каталогу: вкл" : "Ответы по каталогу";
     if (ui.root) ui.root.dataset.mode = state.simple ? "simple" : "model";
   }
 
@@ -693,10 +697,23 @@
     ui.launch.setAttribute("aria-expanded", "false");
     syncViewport();
     if (scheduleAvoid) scheduleAvoid();
+    var target = state.lastFocus;
+    var usable = function (el) {
+      return !!(el && el !== document.body && document.contains(el) && el.offsetParent !== null && !(ui.panel && ui.panel.contains(el)) && !el.hidden);
+    };
+    if (!usable(target)) {
+      var headerTriggers = [".sn-toggle", ".fin-burger", ".dy-nav-toggle"];
+      for (var hi = 0; hi < headerTriggers.length && !usable(target); hi++) {
+        var cand = document.querySelector(headerTriggers[hi]);
+        if (usable(cand)) target = cand;
+      }
+    }
+    if (!usable(target)) target = ui.launch;
+    state.lastFocus = null;
     try {
-      ui.launch.focus({ preventScroll: true });
+      target.focus({ preventScroll: true });
     } catch (_) {
-      ui.launch.focus();
+      try { target.focus(); } catch (_e) {}
     }
   }
 
@@ -735,10 +752,20 @@
     ui.log.innerHTML = "";
   }
 
+  function scrollToNodeTop(node) {
+    if (!ui.body || !node) return;
+    var bodyRect = ui.body.getBoundingClientRect();
+    var nodeRect = node.getBoundingClientRect();
+    var routeH = ui.route ? ui.route.offsetHeight : 0;
+    var top = nodeRect.top - bodyRect.top + ui.body.scrollTop;
+    var overlap = bodyRect.top < (ui.route ? ui.route.getBoundingClientRect().bottom : 0) ? routeH : 0;
+    ui.body.scrollTop = Math.max(0, Math.round(top - overlap - 8));
+  }
+
   function appendUser(text) {
     var node = make("div", "agw-msg agw-msg--user", text);
     ui.log.appendChild(node);
-    scrollBottom(true);
+    scrollToNodeTop(node);
   }
 
   function appendBot(opts) {
@@ -803,7 +830,7 @@
     row.appendChild(face);
     row.appendChild(body);
     ui.log.appendChild(row);
-    scrollBottom(true);
+    scrollToNodeTop(row);
     return row;
   }
 
@@ -991,21 +1018,54 @@
     });
   }
 
+  function askDocs() {
+    appendBot({
+      text: "Что нужно сделать с документами?",
+      actions: [
+        optionButton("Собрать таблицу", function () { docsAnswer("smeta"); }, true),
+        optionButton("Сверить акт", function () { docsAnswer("03-stroyka-ks-panel"); }),
+        optionButton("Подготовить комплект КС", function () { docsAnswer("ks23"); }),
+        optionButton("Другое", function () { askManualWork(); }),
+      ],
+    });
+  }
+
+  /* Заголовок, пример, ссылка и задание берутся из одной записи каталога. */
+  function docsAnswer(slug) {
+    var t = taskFor(slug);
+    if (!t) {
+      askManualWork();
+      return;
+    }
+    appendBot({
+      text: "Подойдёт решение «" + t.title + "». Покажу пример и передам задачу — без обещаний по срокам и цене.",
+      card: { tag: "решение", title: t.title },
+      actions: [
+        { label: "Открыть пример", href: t.demo },
+        optionButton("Добавить в заявку", function () { addTaskToDraft(t.slug); }, true),
+        optionButton("Другой вариант", function () { askDocs(); }),
+      ],
+    });
+  }
+
   function constructionAnswer(kind) {
-    var slug = kind === "volume" ? "03-stroyka-ks-panel" : "ks23";
+    if (kind === "docs") {
+      askDocs();
+      return;
+    }
+    var slug = "03-stroyka-ks-panel";
     var t = taskFor(slug);
     var p = pairFor("construction", "automation");
-    var demo = t ? t.demo : "/showcase/03-stroyka-ks-panel/";
     appendBot({
-      text: kind === "volume" ? "Для сверки объёмов откройте панель 03: там смета, КС-2 и КС-3." : "Для документов подойдут инструменты КС-2/КС-3 и смета.",
+      text: "Для сверки объёмов откройте панель 03: там смета, КС-2 и КС-3.",
       card: {
         tag: "решение",
         title: t ? t.title : "Сверка объёмов и документы",
         lines: [p && p.card ? p.card : "", p && p.hint ? p.hint : ""].filter(Boolean),
       },
       actions: [
-        { label: "Открыть пример", href: demo },
-        optionButton("Добавить в заявку", function () { addTaskToDraft(slug); }, true),
+        { label: "Открыть пример", href: t ? t.demo : "/showcase/03-stroyka-ks-panel/" },
+        optionButton("Добавить в заявку", function () { addTaskToDraft(t ? t.slug : slug); }, true),
         optionButton("Назад", function () { askConstruction(); }),
       ],
     });
@@ -1046,14 +1106,17 @@
       booking: { sector: "general", service: "interfaces", slug: "04-service-booking-ai", demo: "/demo/ny-record/" },
       docs: { sector: "general", service: "automation", slug: "ks23", demo: "/showcase/03-stroyka-ks-panel/" },
     };
+    if (key === "docs") {
+      askDocs();
+      return;
+    }
     var item = map[key] || map.orders;
     var p = pairFor(item.sector, item.service);
     var t = taskFor(item.slug);
     var lines = [];
     if (p && p.hint) lines.push(p.hint);
-    if (t && t.title) lines.push("Пример: " + t.demo);
     appendBot({
-      text: key === "orders" ? "Рекомендую собрать заявки из всех каналов в одном окне." : key === "booking" ? "Рекомендую онлайн-запись: клиент выбирает время сам." : "Рекомендую сверку и подготовку документов: смета, КС-2 и КС-3.",
+      text: key === "orders" ? "Рекомендую собрать заявки из всех каналов в одном окне." : "Рекомендую онлайн-запись: клиент выбирает время сам.",
       card: {
         tag: "рекомендация",
         title: p ? p.serviceTitle : "Решение",
@@ -1235,7 +1298,7 @@
       return;
     }
     appendBot({
-      text: "Вставьте ссылку и нажмите «Старт». Проверка бесплатная, одна в сутки.",
+      text: "Вставьте ссылку и нажмите «Старт». Бесплатно · 1 проверка в сутки.",
       actions: [
         optionButton("Перейти к полю", openAuditField, true),
         optionButton("Обсудить проект", function () { flowProject(); }),
@@ -1318,19 +1381,50 @@
     openDraft();
   }
 
+  function hasLeadSelection(st) {
+    return !!(st && (st.card || st.task || st.pkg || st.calc || st.audit || st.brief));
+  }
+
+  function draftCommentValue(snap) {
+    var st = snap && snap.state;
+    if (st && st.text && st.text.manual) return String(st.text.value || "");
+    if (hasLeadSelection(st)) return "";
+    return "";
+  }
+
+  function updateDraftPreview() {
+    if (!ui.draftPreview) return;
+    var L = leadApi();
+    if (!L) return;
+    var comment = String(ui.draft.value || "").trim();
+    var snap = leadSnapshot();
+    var hasSel = hasLeadSelection(snap.state);
+    if (!comment && !hasSel) {
+      ui.draftPreview.textContent = "Заявка с сайта ai-deryabin.ru\nЗадача: " + (String(ui.draft.value || "").trim() || "…");
+      return;
+    }
+    try {
+      ui.draftPreview.textContent = L.composeDraft(comment);
+    } catch (_) {
+      ui.draftPreview.textContent = snap.draft || "";
+    }
+  }
+
   function openDraft(opts) {
     opts = opts || {};
     var snap = leadSnapshot();
-    var text = snap.draft || "";
-    if (opts.audit && !text) {
-      text = "Разобрать результаты проверки ссылки и обсудить, что исправить первым.";
+    var st = snap.state;
+    var value = draftCommentValue(snap);
+    if (!value && !hasLeadSelection(st)) {
+      value = state.messages.filter(function (m) { return m.role === "user"; }).slice(-3).map(function (m) { return m.content; }).join("\n");
     }
-    if (!text) {
-      text = state.messages.filter(function (m) { return m.role === "user"; }).slice(-3).map(function (m) { return m.content; }).join("\n");
+    if (opts.audit && !value && !hasLeadSelection(st)) {
+      value = "Разобрать результаты проверки ссылки и обсудить, что исправить первым.";
     }
-    ui.draft.value = text;
-    ui.draftNote.textContent = snap.state && snap.state.calc
-      ? "В черновике есть актуальный демонстрационный расчёт. Контакты заполняются только в форме заявки."
+    ui.draft.value = value;
+    updateDraftPreview();
+    ui.draftNote.textContent = st && st.calc
+      ? "В сообщении есть актуальный демонстрационный расчёт. Контакты заполняются только в форме заявки."
       : "Отправка — только по вашей команде в форме заявки. Контакты сюда не попадают.";
     showView("draft");
     try {
@@ -1342,13 +1436,22 @@
 
   function transferDraft() {
     var value = String(ui.draft.value || "").trim();
-    if (!value) {
+    var L = leadApi();
+    var snap = leadSnapshot();
+    var hasSel = hasLeadSelection(snap.state);
+    var wasManual = !!(snap.state && snap.state.text && snap.state.text.manual);
+    if (!value && !hasSel) {
       ui.draftNote.textContent = "Добавьте описание задачи — хотя бы одну строку.";
       ui.draft.focus();
       return;
     }
-    var L = leadApi();
-    if (L) L.setText(value.slice(0, 1500), true);
+    if (L) {
+      if (value && (!wasManual || snap.text.trim() !== value)) {
+        L.setText(value.slice(0, 1500), true);
+      } else if (!value && wasManual) {
+        L.setText("", false);
+      }
+    }
     var onContacts = /^\/contacts(\/|$)/.test(location.pathname || "");
     if (onContacts) {
       close();
@@ -1505,7 +1608,7 @@
     var t = String(rawText || "").toLowerCase().replace(/ё/g, "е");
     if (!opts.quiet) {
       appendBot({
-        text: "Простой режим: отвечаю по каталогу без ИИ-модели.",
+        text: "Режим «Ответы по каталогу»: отвечаю без ИИ-модели.",
         actions: [
           optionButton("Подобрать решение", function () { startRoute("solution"); }, true),
           optionButton("Проверить сайт", function () { startRoute("audit"); }),

@@ -364,12 +364,25 @@
       lines.push("Расчёт (демонстрационный): " + calcText(s.calc));
     }
     if (s.audit) {
-      lines.push("Аудит: разобрать результаты проверки ссылки.");
+      lines.push("Аудит: проверка ссылки, результаты и замечания.");
     }
     const text = s.text && s.text.value ? s.text.value.trim() : "";
-    if (text) lines.push("Задача: " + text);
+    const manual = !!(s.text && s.text.manual);
+    // Автотекст для расчёта, комплекта и аудита уже выражен отдельными строками выше —
+    // не дублируем его как комментарий. Заголовок задания из карточки/примера/брифа добавляем один раз.
+    const autoCovered = !manual && (!!s.calc || !!s.pkg || !!s.audit);
+    if (text && (!autoCovered || manual)) lines.push("Задача: " + text);
     const draft = ["Заявка с сайта ai-deryabin.ru", ...lines].join("\n");
     return { draft, text, lines, meta };
+  }
+
+  function composeDraft(comment) {
+    const clone = JSON.parse(JSON.stringify(state));
+    const value = String(comment || "").trim();
+    const orig = clone.text || { value: "", manual: false };
+    if (value) clone.text = { value, manual: true };
+    else if (orig.manual) clone.text = { value: "", manual: false };
+    return compose(clone).draft;
   }
 
   const api = {
@@ -392,6 +405,7 @@
     hasSelection,
     hasManual,
     compose: () => compose(state),
+    composeDraft,
     findPair,
     findPackage,
     formatRub,

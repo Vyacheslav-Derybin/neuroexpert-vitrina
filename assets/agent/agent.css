@@ -1856,3 +1856,9 @@ html body #about.fin-about .fin-portrait-fallback {
     grid-row: 4;
   }
 }
+
+/* F1 (25.12.2026): предпросмотр сообщения и отдельный комментарий клиента. */
+.agw-draft-preview-wrap { display: flex; flex-direction: column; gap: 6px; margin: 0 0 var(--sp-3); }
+.agw .agw-draft-label { font: 700 12px/1.3 "Manrope", system-ui, "Segoe UI", sans-serif; letter-spacing: .02em; color: #32383B; }
+.agw .agw-draft-preview { margin: 0; padding: 12px 14px; max-height: 168px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #32383B; border-radius: 14px; background: #FEFEFE; color: #32383B; font: 500 13px/1.45 "Manrope", system-ui, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.agw .agw-draft-input { min-height: 84px; }

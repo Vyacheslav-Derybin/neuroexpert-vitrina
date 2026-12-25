@@ -100,8 +100,11 @@
       return ok;
     }
     if (key === "description") {
-      const ok = descInput.value.trim().length >= 3;
-      setError("description", ok ? "" : messages.description);
+      const value = descInput.value.trim();
+      const st = Lead.get();
+      const hasSel = !!(st.card || st.task || st.pkg || st.calc || st.audit || st.brief);
+      const ok = value.length >= 3 || (hasSel && value.length === 0);
+      setError("description", ok ? "" : (hasSel ? "Комментарий к выбранному расчёту — хотя бы несколько слов или оставьте поле пустым." : messages.description));
       return ok;
     }
     if (key === "consent") {
@@ -192,7 +195,7 @@
       rows.push(["Ориентир стоимости", Lead.formatRub(s.calc.price) + " (демонстрационный расчёт, уточняется после проверки задачи)"]);
       if (s.calc.revision) rows.push(["Редакция расчёта", s.calc.revision]);
     }
-    if (s.audit) rows.push(["Аудит", "Разобрать результаты проверки ссылки — добавьте короткое описание задачи."]);
+    if (s.audit) rows.push(["Аудит", "Проверка ссылки: результаты и список замечаний"]);
     if (s.brief && !s.pkg && s.brief.modules.length) rows.push(["Модули", s.brief.modules.join(", ")]);
 
     const has = rows.length > 0;

@@ -284,3 +284,30 @@
   .ds-booking-actions .dy-btn { flex: 1 1 100%; }
   .ds-table { min-width: 38rem; }
 }
+
+
+/* M3 (приёмка 25.12.2026): единая сетка каталога, один переключатель меню. */
+.ds-shell .ds-container,
+.ds-page .ds-container {
+  width: 100%;
+  max-width: var(--dy-container);
+  margin-inline: auto;
+  padding-inline: var(--dy-gutter);
+  box-sizing: border-box;
+}
+.ds-shell .dy-nav-toggle { display: none; }
+.ds-shell .dy-nav__link,
+.ds-shell .dy-nav__action { font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) {
+  .ds-shell .dy-nav-toggle { display: inline-flex; }
+}
+
+/* QA 25.12.2026: подписи, номера и теги в каталоге — Manrope + табличные цифры. */
+.fin-sec-num,
+.fin-svc-num,
+.fin-sec-num.dy-eyebrow,
+.in-tag,
+.in-stack li {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+}

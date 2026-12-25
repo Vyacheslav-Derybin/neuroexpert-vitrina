@@ -30,7 +30,7 @@ const quota = {used: 1, limit: 1, reset_at: '2026-12-26T00:00:00'};
     body = JSON.parse(init.body);
     return jsonRes(200, {ok: true, audit_id: report.id, url: report.url, demo: report, quota, price_rub: 500, retry_after_sec: 3600});
   }});
-  assert.equal(api.limitText, 'Бесплатно · 1 проверка в сутки');
+  assert.equal(api.limitText, 'Бесплатно · 1 проверка в сутки. Доступно сегодня: 1.');
   const res = await api.start('https://example.ru/', {requestKey: 'k-1'});
   assert.equal(res.state, 'done');
   assert.equal(res.report.verdict, report.verdict);
@@ -110,7 +110,7 @@ const quota = {used: 1, limit: 1, reset_at: '2026-12-26T00:00:00'};
   const second = await api.start('https://example.ru/', {requestKey: 'b'});
   assert.ok(second.sequence > first.sequence);
   assert.equal(api.exhausted, false);
-  assert.match(api.limitText, /Осталось сегодня: 4/);
+  assert.match(api.limitText, /Доступно сегодня: 4/);
 }
 
 console.log('OK · адаптер: успех, квота 1/1 и 429, 400/502/сеть/тайм-аут, GET 404, восстановление, порядок ответов');

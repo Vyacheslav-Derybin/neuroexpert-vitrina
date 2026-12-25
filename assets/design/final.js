@@ -2,70 +2,245 @@
 (() => {
   "use strict";
 
-  /* ── Шапка и подсветка активного раздела ─────────────── */
+  /* ── Шапка: три колонки, компактный режим, мобильное меню, активный якорь ── */
 
   const head = document.querySelector(".fin-head");
-  if (head) {
-    const onScroll = () => head.classList.toggle("is-stuck", window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  const navLinks = Array.from(document.querySelectorAll('.fin-nav a[href^="#"]'));
-  if (navLinks.length && "IntersectionObserver" in window) {
-    const map = new Map();
-    navLinks.forEach((a) => {
-      const id = a.getAttribute("href").slice(1);
-      const sec = document.getElementById(id);
-      if (sec) map.set(sec, a);
-    });
-    const navIO = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        const link = map.get(en.target);
-        if (!link) return;
-        if (en.isIntersecting) {
-          navLinks.forEach((l) => l.removeAttribute("aria-current"));
-          link.setAttribute("aria-current", "true");
-        }
-      });
-    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
-    map.forEach((_, sec) => navIO.observe(sec));
-  }
-
+  const headIn = head ? head.querySelector(".fin-head-in") : null;
+  const finNav = head ? head.querySelector(".fin-nav") : null;
   const burger = document.querySelector(".fin-burger");
   const mnav = document.getElementById("fin-mnav");
-  if (burger && mnav) {
-    let menuTimer = 0;
-    const setMenu = (open) => {
-      clearTimeout(menuTimer);
-      burger.setAttribute("aria-expanded", String(open));
-      if (open) {
-        mnav.hidden = false;
-        mnav.classList.remove("is-closing");
-        mnav.classList.add("is-open");
-      } else {
-        mnav.classList.remove("is-open");
-        mnav.classList.add("is-closing");
-        menuTimer = setTimeout(() => {
+  const html = document.documentElement;
+
+  const headHeight = () => (head ? Math.round(head.getBoundingClientRect().height) : 0);
+  const instantScroll = (y) => {
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    if (prev) html.style.scrollBehavior = prev;
+    else html.style.scrollBehavior = "";
+  };
+
+  const syncHeadVars = () => {
+    html.style.setProperty("--fin-head-h", headHeight() + "px");
+  };
+
+  if (head) {
+    const onHeadScroll = () => head.classList.toggle("is-stuck", window.scrollY > 12);
+    onHeadScroll();
+    window.addEventListener("scroll", onHeadScroll, { passive: true });
+  }
+
+  let menuOpen = false;
+  let lockY = 0;
+  let menuTimer = 0;
+  let lastMenuTrigger = null;
+
+  const menuFocusables = () =>
+    mnav ? Array.from(mnav.querySelectorAll('a[href], button:not([disabled]):not([hidden])')).filter((el) => el.offsetParent !== null) : [];
+
+  const updateMnavMetrics = () => {
+    if (!mnav || !head) return;
+    const top = Math.round(head.getBoundingClientRect().bottom + 8);
+    const vh = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
+    const maxH = Math.max(140, vh - top - 12);
+    mnav.style.setProperty("--fin-mnav-top", top + "px");
+    mnav.style.maxHeight = maxH + "px";
+  };
+
+  const lockScroll = () => {
+    lockY = window.scrollY || window.pageYOffset || 0;
+    html.classList.add("fin-menu-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = "-" + lockY + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+  };
+
+  const unlockScroll = () => {
+    html.classList.remove("fin-menu-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    instantScroll(lockY);
+  };
+
+  const setMenu = (open, restoreFocus) => {
+    if (!burger || !mnav || open === menuOpen) return;
+    clearTimeout(menuTimer);
+    if (open) {
+      menuOpen = true;
+      lastMenuTrigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : burger;
+      lockScroll();
+      updateMnavMetrics();
+      mnav.hidden = false;
+      mnav.classList.remove("is-closing");
+      mnav.classList.add("is-open");
+      burger.setAttribute("aria-expanded", "true");
+      burger.setAttribute("aria-label", "Закрыть меню");
+      const first = menuFocusables()[0];
+      if (first) {
+        try { first.focus({ preventScroll: true }); } catch (_) { first.focus(); }
+      }
+    } else {
+      menuOpen = false;
+      mnav.classList.remove("is-open");
+      mnav.classList.add("is-closing");
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Открыть меню");
+      menuTimer = setTimeout(() => {
+        if (!menuOpen) {
           mnav.hidden = true;
           mnav.classList.remove("is-closing");
-        }, 160);
+        }
+      }, 160);
+      unlockScroll();
+      if (restoreFocus) {
+        const target = lastMenuTrigger && document.contains(lastMenuTrigger) && lastMenuTrigger.offsetParent !== null ? lastMenuTrigger : burger;
+        try { target.focus({ preventScroll: true }); } catch (_) { target.focus(); }
       }
-    };
-    burger.addEventListener("click", () => setMenu(mnav.hidden));
+    }
+  };
+
+  if (burger && mnav) {
+    burger.addEventListener("click", () => setMenu(!menuOpen, false));
     mnav.addEventListener("click", (e) => {
-      if (e.target.closest("a, button")) setMenu(false);
+      if (e.target.closest("a, button")) setMenu(false, false);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !mnav.hidden) {
-        setMenu(false);
-        burger.focus();
+      if (!menuOpen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMenu(false, true);
+        return;
       }
+      if (e.key !== "Tab") return;
+      const list = (burger ? [burger] : []).concat(menuFocusables());
+      if (!list.length) return;
+      const idx = list.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = idx === -1 ? (e.shiftKey ? list.length - 1 : 0) : (idx + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+      list[next].focus();
     });
     document.addEventListener("click", (e) => {
-      if (mnav.hidden) return;
-      if (!mnav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+      if (!menuOpen) return;
+      if (!mnav.contains(e.target) && !burger.contains(e.target)) setMenu(false, true);
     });
+    const onViewport = () => {
+      if (menuOpen) {
+        if (getComputedStyle(burger).display === "none") setMenu(false, false);
+        else updateMnavMetrics();
+      }
+    };
+    window.addEventListener("resize", onViewport);
+    window.addEventListener("orientationchange", () => setTimeout(onViewport, 120));
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", onViewport);
+  }
+
+  /* Подгонка шапки: сначала сокращаем подпись автора, затем переходим в компактный режим. */
+  const fitHead = () => {
+    if (!head || !headIn || !finNav) return;
+    if (window.innerWidth <= 1080) {
+      head.classList.remove("is-tight");
+      head.classList.add("is-compact");
+      syncHeadVars();
+      updateMnavMetrics();
+      return;
+    }
+    const measure = () => {
+      const logo = headIn.querySelector(".fin-logo");
+      const id = headIn.querySelector(".fin-id");
+      const links = finNav.querySelectorAll("a");
+      if (!logo || !id || !links.length) return 0;
+      const navW = links[links.length - 1].getBoundingClientRect().right - links[0].getBoundingClientRect().left;
+      const style = getComputedStyle(headIn);
+      const available = headIn.clientWidth - parseFloat(style.paddingLeft || 0) - parseFloat(style.paddingRight || 0);
+      const gap = parseFloat(style.columnGap || style.gap || 14) || 14;
+      const need = logo.getBoundingClientRect().width + navW + id.getBoundingClientRect().width + gap * 2;
+      return need - available;
+    };
+    head.classList.remove("is-tight", "is-compact");
+    void headIn.offsetWidth;
+    if (measure() > 0.5) {
+      head.classList.add("is-tight");
+      void headIn.offsetWidth;
+      if (measure() > 0.5) {
+        head.classList.remove("is-tight");
+        head.classList.add("is-compact");
+      }
+    }
+    syncHeadVars();
+    updateMnavMetrics();
+  };
+
+  let fitRaf = 0;
+  const scheduleFit = () => {
+    if (fitRaf) return;
+    fitRaf = requestAnimationFrame(() => {
+      fitRaf = 0;
+      fitHead();
+    });
+  };
+  if (head) {
+    scheduleFit();
+    window.addEventListener("resize", scheduleFit);
+    window.addEventListener("load", scheduleFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit).catch(() => {});
+    if ("ResizeObserver" in window && headIn) {
+      new ResizeObserver(() => { syncHeadVars(); scheduleFit(); }).observe(headIn);
+    }
+  }
+
+  /* Активный пункт для якорей главной: считается по видимой секции, при #about снимается. */
+  const trackedNav = Array.from(document.querySelectorAll('.fin-nav a[href^="#"], .fin-mnav a[href^="#"]'))
+    .map((a) => ({ a, sec: document.getElementById(a.getAttribute("href").slice(1)) }))
+    .filter((x) => x.sec);
+  if (trackedNav.length) {
+    let navRaf = 0;
+    const updateActive = () => {
+      navRaf = 0;
+      const hh = headHeight();
+      const line = hh + Math.min(240, Math.round(window.innerHeight * 0.28));
+      let active = null;
+      // #quick-audit вложен в #about: на якоре #quick-audit подсвечивается сам аудит,
+      // на #about и при обычной прокрутке по секции about пункт снимается.
+      if (location.hash === "#quick-audit") {
+        const q = document.getElementById("quick-audit");
+        if (q) {
+          const qr = q.getBoundingClientRect();
+          if (qr.top >= hh - 60 && qr.top <= hh + 100 && qr.bottom > hh) {
+            const link = trackedNav.find((x) => x.a.getAttribute("href") === "#quick-audit" && !x.a.closest(".fin-mnav")) || trackedNav.find((x) => x.a.getAttribute("href") === "#quick-audit");
+            active = link ? link.a : null;
+          }
+        }
+      }
+      if (!active) {
+        trackedNav.forEach((item) => {
+          const r = item.sec.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) active = item.a;
+        });
+        const about = document.getElementById("about");
+        if (active && about) {
+          const ar = about.getBoundingClientRect();
+          if (ar.top <= line && ar.bottom > line) active = null;
+        }
+      }
+      trackedNav.forEach((item) => {
+        if (item.a === active) item.a.setAttribute("aria-current", "true");
+        else item.a.removeAttribute("aria-current");
+      });
+    };
+    const scheduleActive = () => {
+      if (!navRaf) navRaf = requestAnimationFrame(updateActive);
+    };
+    window.addEventListener("scroll", scheduleActive, { passive: true });
+    window.addEventListener("resize", scheduleActive);
+    window.addEventListener("load", scheduleActive);
+    window.addEventListener("hashchange", () => setTimeout(scheduleActive, 30));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleActive).catch(() => {});
+    updateActive();
   }
 
   /* ── 3D-карусель-кольцо ────────────────────────────── */
@@ -793,7 +968,8 @@
     syncHidden();
   }
 
-  /* ── Прямой переход к якорю открывает свёрнутый конструктор или форму отзыва ── */
+  /* ── Прямой переход к якорю: раскрыть details и стабилизировать позицию ── */
+
   const openHashDetails = () => {
     const hash = location.hash;
     if (hash === "#contacts" || hash === "#brief-fold") {
@@ -805,9 +981,116 @@
       const fold = form && form.closest("details");
       if (fold) fold.open = true;
     }
+    const target = hash && hash !== "#" ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const fold = target && target.closest ? target.closest("details") : null;
+    if (fold) fold.open = true;
   };
   openHashDetails();
-  window.addEventListener("hashchange", openHashDetails);
+
+  /* M5: после загрузки отзывов/шрифтов один раз выравниваем якорь, пока пользователь не скроллил сам. */
+  const STABLE_HASHES = ["quick-audit", "prices", "tasks", "about", "reviews", "price-more", "support-terms", "lead", "verify"];
+  let stab = null;
+
+  const stopStab = () => {
+    if (!stab) return;
+    const st = stab;
+    stab = null;
+    st.stopped = true;
+    cancelAnimationFrame(st.raf);
+    clearTimeout(st.selfTimer);
+    window.removeEventListener("scroll", st.onScroll);
+    window.removeEventListener("wheel", st.onUser);
+    window.removeEventListener("touchstart", st.onUser);
+    window.removeEventListener("keydown", st.onKey);
+    window.removeEventListener("load", st.schedule);
+    window.removeEventListener("dy:reviews-rendered", st.schedule);
+    window.removeEventListener("resize", st.schedule);
+    if (st.ro) st.ro.disconnect();
+    st.timers.forEach(clearTimeout);
+    st.cleanup = null;
+  };
+
+  const startHashStab = () => {
+    stopStab();
+    const raw = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (!raw || STABLE_HASHES.indexOf(raw) === -1) return;
+    const el = document.getElementById(raw);
+    if (!el) return;
+    const st = {
+      id: raw,
+      userMoved: false,
+      stopped: false,
+      raf: 0,
+      selfScroll: false,
+      selfTimer: 0,
+      startedAt: (window.performance && performance.now) ? performance.now() : Date.now(),
+      timers: [],
+      ro: null,
+      schedule: null,
+      onScroll: null,
+      onUser: null,
+      onKey: null,
+      cleanup: null,
+    };
+    const align = () => {
+      if (st.stopped || st.userMoved || stab !== st) return;
+      const target = document.getElementById(st.id);
+      if (!target) return;
+      const headH = headHeight();
+      const y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headH - 12));
+      if (Math.abs(window.scrollY - y) <= 1) return;
+      st.selfScroll = true;
+      instantScroll(y);
+      clearTimeout(st.selfTimer);
+      st.selfTimer = setTimeout(() => { st.selfScroll = false; }, 160);
+    };
+    st.schedule = () => {
+      if (st.stopped || st.userMoved) return;
+      cancelAnimationFrame(st.raf);
+      st.raf = requestAnimationFrame(align);
+    };
+    st.onUser = () => {
+      if (st.stopped) return;
+      st.userMoved = true;
+      stopStab();
+    };
+    st.onScroll = () => {
+      if (st.stopped || st.selfScroll) return;
+      const now = (window.performance && performance.now) ? performance.now() : Date.now();
+      if (now - st.startedAt < 600) {
+        st.schedule();
+        return;
+      }
+      st.onUser();
+    };
+    st.onKey = (e) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].indexOf(e.key) !== -1) st.onUser();
+    };
+    stab = st;
+    window.addEventListener("scroll", st.onScroll, { passive: true });
+    window.addEventListener("wheel", st.onUser, { passive: true });
+    window.addEventListener("touchstart", st.onUser, { passive: true });
+    window.addEventListener("keydown", st.onKey);
+    window.addEventListener("load", st.schedule);
+    window.addEventListener("dy:reviews-rendered", st.schedule);
+    window.addEventListener("resize", st.schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(st.schedule).catch(() => {});
+    if ("ResizeObserver" in window) {
+      st.ro = new ResizeObserver(st.schedule);
+      ["reviews", "quick-audit", "price-more", "prices", "tasks", "about", "faq"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) st.ro.observe(node);
+      });
+    }
+    [60, 180, 400, 900, 1600, 2600].forEach((ms) => st.timers.push(setTimeout(st.schedule, ms)));
+    st.schedule();
+  };
+
+  window.addEventListener("hashchange", () => {
+    openHashDetails();
+    startHashStab();
+  });
+  startHashStab();
 
   /* ── Живые блоки: spotlight за курсором, мягкий tilt с инерцией, reveal ── */
 
@@ -881,15 +1164,19 @@
     }, { threshold: 0.12, rootMargin: "600px 0px 600px 0px" });
     revealEls.forEach((el) => io.observe(el));
   }
-  /* ── Якоря внутри раскрытых блоков: открыть details и доскроллить ── */
+  /* ── Якоря внутри раскрытых блоков: открыть details и доскроллить с учётом шапки ── */
   const openHashFold = () => {
+    openHashDetails();
     const hash = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
     if (hash !== "support-terms" && hash !== "price-more") return;
     const anchor = document.getElementById(hash);
     if (!anchor) return;
     const details = anchor.closest("details");
     if (details) details.open = true;
-    requestAnimationFrame(() => anchor.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => {
+      const y = Math.max(0, Math.round(anchor.getBoundingClientRect().top + window.scrollY - headHeight() - 12));
+      instantScroll(y);
+    });
   };
   window.addEventListener("hashchange", openHashFold);
   document.addEventListener("click", (e) => {

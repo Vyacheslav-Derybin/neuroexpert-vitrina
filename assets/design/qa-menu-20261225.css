@@ -1,0 +1,286 @@
+/* Crystal v2 · приёмка 25.12.2026: шапка, мобильное меню, якоря, типографика. */
+
+/* ── M1: шапка главной — три непересекающиеся колонки ─────────────── */
+body .fin-head-in {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+}
+body .fin-head-in > .fin-logo { grid-column: 1; }
+body .fin-head-in > .fin-nav {
+  grid-column: 2;
+  position: static;
+  left: auto;
+  translate: none;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 4px;
+  max-width: 100%;
+  min-width: 0;
+}
+body .fin-head-in > .fin-id {
+  grid-column: 3;
+  justify-self: end;
+  margin-inline-start: 0;
+  min-height: 48px;
+  white-space: nowrap;
+}
+body .fin-head-in > .fin-burger { display: none; grid-column: 4; justify-self: end; }
+
+body .fin-head .fin-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 7px;
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+body .fin-head .fin-nav a.fin-nav-cta {
+  margin-left: 4px;
+  padding-inline: 12px;
+  min-height: 44px;
+}
+body .fin-head .fin-nav a.fin-nav-audit { color: var(--blue-deep, #32383b); font-weight: 600; }
+body .fin-head .fin-logo { min-height: 44px; }
+body .fin-head .fin-domain {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+body .fin-head .fin-id-txt strong,
+body .fin-head .fin-id-txt span {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+body .fin-head .fin-burger {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+}
+
+/* Сначала сокращаем необязательную подпись, затем переходим в компактный режим. */
+body .fin-head.is-tight .fin-domain { display: none; }
+body .fin-head.is-tight .fin-id-txt span { display: none; }
+body .fin-head.is-tight .fin-id { padding: 6px 6px 6px 12px; }
+body .fin-head.is-tight .fin-id-txt strong { white-space: nowrap; font-size: 14px; }
+body .fin-head.is-compact .fin-head-in { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+body .fin-head.is-compact .fin-nav { display: none !important; }
+body .fin-head.is-compact .fin-burger { display: inline-flex; }
+body .fin-head.is-compact .fin-domain,
+body .fin-head.is-compact .fin-id-txt span { display: none; }
+body .fin-head.is-compact .fin-id { padding: 6px 6px 6px 12px; }
+body .fin-head.is-compact .fin-id-txt strong { font-size: 14px; }
+
+@media (max-width: 1080px) {
+  body .fin-head-in { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  body .fin-head .fin-nav { display: none; }
+  body .fin-head .fin-burger { display: inline-flex; }
+  body .fin-head .fin-domain,
+  body .fin-head .fin-id-txt span { display: none; }
+  body .fin-head .fin-id { padding: 6px 6px 6px 12px; }
+  body .fin-head .fin-id-txt strong { font-size: 14px; }
+}
+@media (max-width: 460px) {
+  body .fin-head.is-compact .fin-id,
+  body .fin-head.is-tight .fin-id { padding: 5px 5px 5px 10px; }
+  body .fin-head.is-compact .fin-id-txt strong,
+  body .fin-head.is-tight .fin-id-txt strong { font-size: 12px; }
+}
+
+/* ── M4: мобильное меню главной с собственной прокруткой ───────────── */
+body .fin-mnav {
+  display: none;
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  top: var(--fin-mnav-top, 72px);
+  z-index: 61;
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  padding: 10px;
+  max-height: calc(100dvh - var(--fin-mnav-top, 72px) - max(12px, env(safe-area-inset-bottom)));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  background: var(--panel, #fefefe);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-m);
+}
+body .fin-mnav.is-open { display: grid; gap: 2px; }
+body .fin-mnav[hidden] { display: none !important; }
+body .fin-mnav a,
+body .fin-mnav button.fin-mnav-chat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+body .fin-mnav a.fin-mnav-cta {
+  margin: 4px 0;
+  border: 1px solid var(--dark);
+  border-radius: 12px;
+  font-weight: 600;
+}
+body .fin-mnav a:last-child,
+body .fin-mnav button.fin-mnav-chat:last-child { border-bottom: 0; }
+body .fin-mnav a span,
+body .fin-mnav button.fin-mnav-chat span {
+  flex: none;
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+html.fin-menu-open,
+html.fin-menu-open body { overflow: hidden !important; overscroll-behavior: none; }
+html.fin-menu-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgba(254, 254, 254, 0.97);
+}
+html.fin-menu-open .fin-portrait,
+html.fin-menu-open .fin-hero-living,
+html.fin-menu-open .agw,
+html.fin-menu-open .agw-launch,
+html.fin-menu-open .fin-float,
+html.fin-menu-open [data-avatar-float] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ── M5 + выравнивание первого экрана ───────────────────────────────── */
+body .fin-sub.dy-lead {
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 44ch;
+  text-align: center;
+}
+body .fin-hero-price { justify-content: center; text-align: center; }
+#quick-audit,
+#reviews,
+#prices,
+#tasks,
+#about,
+#price-more,
+#support-terms,
+#lead,
+.fin-sec[id],
+.fin-about[id] {
+  scroll-margin-top: calc(var(--fin-head-h, 82px) + 12px);
+}
+.fin-reviews { min-height: clamp(260px, 30vw, 420px); }
+.fin-review-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ── Типографика: меню, сроки, подписи контактов — Manrope + tabular-nums ── */
+.fin-head,
+.fin-head *,
+.fin-mnav,
+.fin-mnav *,
+.fin-plan-term,
+.fin-plan-price,
+.fin-price-row b,
+.fin-price-aim,
+.fin-contact-kicker,
+.fin-contact-links,
+.fin-case-kicker,
+.fin-reviews-summary,
+.fin-review-foot,
+.fin-review-who span,
+.fin-review-status,
+.fin-brief-hint,
+.fin-brief-copy,
+.fin-domain,
+.fin-sub i,
+.fin-rec {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+}
+.fin-head .fin-nav a,
+.fin-head .fin-burger,
+.fin-head .fin-id,
+.fin-head .fin-domain,
+.fin-mnav a,
+.fin-mnav button,
+.fin-mnav span,
+.fin-plan-term,
+.fin-plan-price,
+.fin-price-row b,
+.fin-price-aim,
+.fin-contact-kicker,
+.fin-contact-links,
+.fin-case-kicker,
+.fin-reviews-summary,
+.fin-review-foot,
+.fin-review-who span,
+.fin-review-status,
+.fin-brief-hint,
+.fin-brief-copy,
+.fin-rec {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── P2: позиция за 5 000 ₽ сразу в раскрытом блоке ─────────────────── */
+.fin-price-aim {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  background: var(--frame-soft);
+  border: 1px solid var(--frame-line);
+  border-radius: var(--r-sm, 12px);
+}
+.fin-price-aim b { color: var(--ink); white-space: nowrap; }
+
+/* QA 25.12.2026: подписи и номера — общая гарнитура Manrope, табличные цифры. */
+.fin-count,
+.fin-sec-num,
+.fin-svc-num,
+.dy-eyebrow,
+.fin-limits h3,
+.fin-limits h3 + ul,
+.fin-price-note,
+.fin-about summary,
+.fin-brief-title,
+.fin-brief-preview,
+.fin-price-aim,
+.fin-review-preview summary,
+.dy-skip {
+  font-family: var(--dy-font, "Manrope", "Segoe UI", system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+}

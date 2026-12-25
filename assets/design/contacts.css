@@ -42,7 +42,8 @@ button:disabled,
   align-items: center;
   min-height: 32px;
   padding: var(--sp-2) var(--sp-3);
-  font-family: var(--fm);
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-micro);
   font-weight: var(--fw-medium);
   color: var(--blue-deep);
@@ -82,7 +83,8 @@ button:disabled,
 .contacts-hero-note {
   max-width: 58ch;
   margin: var(--sp-4) 0 0;
-  font-family: var(--fm);
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.55;
   color: var(--ink-3);
@@ -344,7 +346,8 @@ button:disabled,
 
 .contacts-doc li::marker {
   color: var(--blue-deep);
-  font-family: var(--fm);
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9em;
 }
 
@@ -375,7 +378,8 @@ button:disabled,
 
 .contacts-legal-meta {
   margin: 0 0 var(--sp-4);
-  font-family: var(--fm);
+  font-family: var(--dy-font, "Manrope", "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.5;
   color: var(--ink-3);

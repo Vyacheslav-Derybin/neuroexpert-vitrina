@@ -888,12 +888,16 @@
     .qty-ctrl button {
       border: 0;
       background: #fff;
-      width: 28px;
-      height: 28px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       cursor: pointer;
+      font-size: 18px;
       font-weight: 700;
+      line-height: 1;
     }
-    .qty-ctrl span { width: 28px; text-align: center; font-size: 13px; font-weight: 600; }
+    .qty-ctrl span { min-width: 32px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
     /* Admin Panel */
     .tabs {
@@ -2133,9 +2137,9 @@
             <div class="cart-item-meta">${esc(item.meta)}</div>
             <div class="qty-row">
               <div class="qty-ctrl">
-                <button onclick="window.changeCartQty(${idx}, -1)">−</button>
+                <button type="button" aria-label="Уменьшить количество: ${esc(item.name)}" onclick="window.changeCartQty(${idx}, -1)">−</button>
                 <span>${item.qty}</span>
-                <button onclick="window.changeCartQty(${idx}, 1)">+</button>
+                <button type="button" aria-label="Увеличить количество: ${esc(item.name)}" onclick="window.changeCartQty(${idx}, 1)">+</button>
               </div>
               <strong>${fmtPrice(item.price * item.qty)}</strong>
             </div>
