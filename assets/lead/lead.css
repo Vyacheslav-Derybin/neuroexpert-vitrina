@@ -1,0 +1,365 @@
+/* Единая заявка: черновик, прайс, форма контактов. Три цвета: #FEFEFE · #32383B · #FF8300.
+   Скоуп только .lead-* внутри .contacts-main и блока [data-brief]; глобальных правил нет. */
+
+.lead-scope {
+  --lead-paper: #FEFEFE;
+  --lead-ink: #32383B;
+  --lead-accent: #FF8300;
+  --lead-line: rgba(50, 56, 59, .28);
+  --lead-soft: rgba(50, 56, 59, .06);
+  --lead-ring: #32383B;
+  color: var(--lead-ink);
+  font-family: Manrope, system-ui, "Segoe UI", sans-serif;
+}
+
+/* Черновик на странице контактов */
+.lead-draft {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--lead-line);
+  border-radius: 18px;
+  background: var(--lead-paper);
+  box-shadow: inset 0 1px 0 rgba(254, 254, 254, .9);
+}
+
+.lead-draft[hidden] { display: none; }
+
+.lead-draft-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.lead-draft-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.lead-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--lead-ink);
+  background: var(--lead-accent);
+  border: 1px solid var(--lead-ink);
+  border-radius: 999px;
+}
+
+.lead-draft-list {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.lead-draft-list dt {
+  color: var(--lead-ink);
+  opacity: .72;
+  font-weight: 600;
+}
+
+.lead-draft-list dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.lead-draft-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: .8;
+}
+
+.lead-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+
+/* Конфликт черновика */
+.lead-conflict {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--lead-accent);
+  border-radius: 16px;
+  background: var(--lead-paper);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.lead-conflict[hidden] { display: none; }
+.lead-conflict p { margin: 0 0 10px; }
+.lead-conflict-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Кнопки */
+.lead-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  font: 700 14.5px/1.25 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+  background: var(--lead-paper);
+  border: 1.5px solid var(--lead-ink);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s ease, transform .12s ease;
+}
+
+.lead-btn:hover { background: var(--lead-soft); }
+.lead-btn:active { transform: translateY(1px); }
+.lead-btn:focus-visible { outline: 3px solid var(--lead-ring); outline-offset: 2px; box-shadow: 0 0 0 5px var(--lead-paper); }
+.lead-btn[disabled], .lead-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+.lead-btn--primary {
+  background: var(--lead-accent);
+  border-color: var(--lead-ink);
+  color: var(--lead-ink);
+}
+.lead-btn--primary:hover { background: #ff972b; }
+.contacts-main .sn-lead.contacts-form button.sn-submit {
+  min-height: 48px;
+  padding: 12px 24px;
+  font: 700 15px/1.25 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+  background: var(--lead-accent);
+  border: 1.5px solid var(--lead-ink);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.contacts-main .sn-lead.contacts-form button.sn-submit:hover { background: #ff972b; color: var(--lead-ink); }
+.contacts-main .sn-lead.contacts-form button.sn-submit:focus-visible { outline: 3px solid var(--lead-ring); outline-offset: 2px; box-shadow: 0 0 0 5px var(--lead-paper); }
+
+.lead-btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 8px;
+}
+
+/* Форма контактов: подписи, подсказки, ошибки, поля */
+.contacts-main form.lead-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.contacts-main form.lead-form .lead-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--lead-ink);
+}
+
+.contacts-main form.lead-form .lead-span { grid-column: 1 / -1; }
+
+.contacts-main form.lead-form .lead-input,
+.contacts-main form.lead-form input:not([type="checkbox"]):not([type="hidden"]),
+.contacts-main form.lead-form textarea,
+.contacts-main form.lead-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  font: 500 16px/1.4 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+  background: var(--lead-paper);
+  border: 1.5px solid var(--lead-ink);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.contacts-main form.lead-form textarea { min-height: 120px; resize: vertical; }
+
+.contacts-main form.lead-form :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--lead-ring);
+  outline-offset: 2px;
+  border-color: var(--lead-ink);
+}
+
+.contacts-main form.lead-form :is(input, textarea, select)[aria-invalid="true"] {
+  border-color: var(--lead-ink);
+  border-width: 2.5px;
+  background: #fff7ef;
+}
+
+.contacts-main form.lead-form .lead-hint {
+  margin: 0;
+  font: 500 13.5px/1.4 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+  opacity: .72;
+}
+
+.contacts-main form.lead-form .lead-err {
+  display: block;
+  margin: 0;
+  font: 700 13.5px/1.4 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+}
+.contacts-main form.lead-form .lead-err::before { content: "▲ "; font-size: 10px; }
+.contacts-main form.lead-form .lead-err[hidden] { display: none; }
+
+/* Чекбокс согласия: кликабельный весь label */
+.contacts-main form.lead-form .lead-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 4px;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.contacts-main form.lead-form .lead-consent input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--lead-ink);
+}
+.contacts-main form.lead-form .lead-consent a { color: var(--lead-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Служебное поле: вне видимого потока и вне Tab */
+.contacts-main .lead-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contacts-main .lead-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 4px;
+}
+
+.contacts-main .lead-response {
+  margin: 0;
+  font: 500 14px/1.45 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+}
+.contacts-main .lead-response[data-state="ok"]::before { content: "✓ "; font-weight: 800; }
+.contacts-main .lead-response[data-state="error"]::before { content: "▲ "; font-size: 11px; }
+.contacts-main .lead-response[data-state="busy"]::before { content: "◔ "; }
+
+/* Превью черновика и ручные каналы */
+.contacts-main .lead-handoff {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lead-line);
+  display: grid;
+  gap: 10px;
+}
+.contacts-main .lead-handoff[hidden] { display: none; }
+.contacts-main .lead-handoff-title {
+  margin: 0;
+  font: 700 12.5px/1.4 Manrope, system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.contacts-main .lead-draft-preview {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 220px;
+  overflow: auto;
+  font: 500 14px/1.5 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--lead-paper);
+  border: 1px dashed var(--lead-ink);
+  border-radius: 12px;
+  user-select: text;
+}
+.contacts-main .lead-handoff-actions { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.contacts-main .lead-handoff-note { margin: 0; font-size: 13px; line-height: 1.45; opacity: .75; }
+
+/* Прайс на странице контактов */
+.lead-prices-sec {
+  padding: clamp(28px, 5vw, 64px) 0;
+}
+.lead-prices-head { display: grid; gap: 10px; margin-bottom: 22px; max-width: 720px; }
+.lead-prices-head h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; color: var(--lead-ink); }
+.lead-prices-head p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--lead-ink); opacity: .82; }
+.lead-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--lead-ink); opacity: .7; }
+.lead-price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lead-price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--lead-paper);
+  border: 1px solid var(--lead-line);
+  border-radius: 22px;
+}
+.lead-price-card.is-selected { border: 2px solid var(--lead-accent); }
+.lead-price-name { margin: 0; font-size: 18px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+.lead-price-sum { font-size: 20px; font-weight: 800; }
+.lead-price-term { margin: 0; font-size: 14px; font-weight: 700; }
+.lead-price-text { margin: 0; font-size: 14px; line-height: 1.45; opacity: .82; }
+.lead-price-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lead-price-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--lead-line); font-size: 14.5px; line-height: 1.4; }
+.lead-price-list b { white-space: nowrap; }
+.lead-price-sep { margin: 16px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; opacity: .82; }
+
+/* Блок [data-brief] на главной */
+[data-brief] .lead-brief-terms {
+  margin: 10px 0 0;
+  font: 600 13.5px/1.45 Manrope, system-ui, "Segoe UI", sans-serif;
+  color: var(--lead-ink, #32383B);
+}
+[data-brief] .lead-brief-terms:empty { display: none; }
+[data-brief] .lead-brief-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+[data-brief] .lead-brief-terms,
+[data-brief] .lead-brief-actions { color: #32383B; }
+
+@media (max-width: 860px) {
+  .lead-price-grid { grid-template-columns: minmax(0, 1fr); }
+  .contacts-main .lead-draft-list { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .contacts-main .lead-draft-list dd { margin-bottom: 8px; }
+}
+
+@media (max-width: 680px) {
+  .contacts-main form.lead-form { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .contacts-main .lead-send .lead-btn--primary { width: 100%; }
+  .contacts-main .lead-handoff-actions .lead-btn { flex: 1 1 100%; }
+  .lead-draft { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-btn { transition: none; }
+}
+
+@media print {
+  .lead-draft-actions, .lead-handoff-actions { display: none !important; }
+}

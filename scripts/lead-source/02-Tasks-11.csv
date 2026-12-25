@@ -1,0 +1,12 @@
+﻿Код;Демо;Прямая заявка;Ожидаемая задача без расчёта;Дополнительно;ПК после;Телефон после;Доказательство;Ответственный
+01-orders-hub;/showcase/01-orders-hub/;/contacts/?task=01-orders-hub#lead;Собрать заявки из разных каналов в одном окне;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+02-engineering-vitrine;/showcase/02-engineering-vitrine/;/contacts/?task=02-engineering-vitrine#lead;Подобрать состав и срок пилота для компании;После расчёта обязателен полный бриф;Открыто;Открыто;;
+03-stroyka-ks-panel;/showcase/03-stroyka-ks-panel/;/contacts/?task=03-stroyka-ks-panel#lead;Сверять смету, КС-2 и КС-3;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+04-service-booking-ai;/showcase/04-service-booking-ai/;/contacts/?task=04-service-booking-ai#lead;Настроить онлайн-запись с ИИ-секретарём;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+05-executive-kpi-dashboard;/showcase/05-executive-kpi-dashboard/;/contacts/?task=05-executive-kpi-dashboard#lead;Собрать отчёт по выручке и каналам продаж;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+06-procurement-panel;/showcase/06-procurement-panel/;/contacts/?task=06-procurement-panel#lead;Сравнивать предложения поставщиков по заявке;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+ks23;/tools/ks23/;/contacts/?task=ks23#lead;Подготовить комплект КС-2 и КС-3;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+parser;/tools/parser/;/contacts/?task=parser#lead;Собирать данные из открытых источников в таблицу;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+smeta;/tools/smeta/;/contacts/?task=smeta#lead;Перенести смету в таблицу и проверить суммы;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+ny-record;/demo/ny-record/;/contacts/?task=ny-record#lead;Подключить онлайн-запись для клиентов;Проверить фильтр, возврат, доставку;Открыто;Открыто;;
+audit;/app/?start=audit;/contacts/?task=audit#lead;Разобрать результаты проверки ссылки;Проверить фильтр, возврат, доставку;Открыто;Открыто;;

@@ -1381,6 +1381,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
       <details class="fin-fold fin-brief-fold" data-brief-fold>
         <summary>Собрать заявку по модулям</summary>
         <div class="fin-fold-body">
+          <style>[data-brief] .lead-brief-terms{margin:10px 0 0;font:600 13.5px/1.45 Manrope,system-ui,"Segoe UI",sans-serif;color:#32383B}[data-brief] .lead-brief-terms:empty{display:none}[data-brief] .lead-brief-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[data-brief] .lead-brief-continue{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;font:700 14px/1.25 Manrope,system-ui,"Segoe UI",sans-serif;color:#32383B;background:#FF8300;border:1.5px solid #32383B;border-radius:999px;text-decoration:none}[data-brief] .lead-brief-continue:focus-visible{outline:3px solid #32383B;outline-offset:2px;box-shadow:0 0 0 5px #FEFEFE}</style>
           <p class="fin-fold-note">Проверьте текст, затем откроется черновик в Telegram. Отправить его нужно самостоятельно.</p>
           <div class="fin-brief" data-brief>
         <div class="fin-brief-head">
@@ -1388,7 +1389,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           <span class="fin-brief-hint">формирует готовое сообщение в 1 клик</span>
         </div>
         <div class="fin-brief-chips" role="group" aria-label="Выберите модули">
-          <button class="fin-brief-chip" type="button" data-brief-chip="комплект под ключ" aria-pressed="true">Комплект под ключ</button>
+          <button class="fin-brief-chip" type="button" data-brief-chip="комплект под ключ" data-brief-pkg="turnkey" aria-pressed="true">Комплект под ключ</button>
           <button class="fin-brief-chip" type="button" data-brief-chip="интерфейс онлайн-записи" aria-pressed="false">Онлайн-запись</button>
           <button class="fin-brief-chip" type="button" data-brief-chip="интеграция с CRM" aria-pressed="false">CRM и админка</button>
           <button class="fin-brief-chip" type="button" data-brief-chip="ИИ-ассистент в Telegram" aria-pressed="false">ИИ-ассистент</button>
@@ -1405,7 +1406,14 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
             <button class="fin-brief-copy" type="button" data-brief-copy>Скопировать текст</button>
           </div>
         </div>
+        <p class="lead-brief-terms" data-brief-terms aria-live="polite"></p>
+        <div class="lead-brief-actions">
+          <a class="lead-brief-continue" data-brief-continue href="/contacts/#lead">Продолжить в форме</a>
+        </div>
       </div>
+      <script src="/assets/lead/catalog.js?v=20261225s03" defer></script>
+      <script src="/assets/lead/lead-store.js?v=20261225s03" defer></script>
+      <script src="/assets/lead/brief-bridge.js?v=20261225s03" defer></script>
 
       <div class="fin-contact-actions">
             <a class="fin-contact-btn" data-contact-tg href="https://t.me/ai_deryabin_bot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-send"/></svg>Открыть черновик в Telegram</a>
