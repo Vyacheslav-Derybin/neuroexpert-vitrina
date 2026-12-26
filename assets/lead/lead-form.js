@@ -228,7 +228,7 @@
       <article class="lead-price-card${p.id === chosen ? " is-selected" : ""}" data-lead-price="${p.id}">
         <h3 class="lead-price-name"><span>${p.title}</span><b class="lead-price-sum">${p.fromText}</b></h3>
         <p class="lead-price-term">Срок: ${p.term}</p>
-        <p class="lead-price-text">${p.includes}</p>
+        <p class="lead-price-text">${(state.card && window.DySectorPlans?.description(state.card.sector, p.id)) || p.includes}</p>
         <p class="lead-price-text">Границы: ${p.limits}</p>
         <div><button type="button" class="lead-btn" data-lead-pick-pkg="${p.id}">Выбрать комплект</button></div>
       </article>`).join("");
@@ -283,11 +283,16 @@
     const current = Lead.get();
 
     if (pkgSlug && Lead.findPackage(pkgSlug)) {
+      const ctx = { sector: svSector, service: svService };
+      if (svSector === 'other') {
+        try { const x = JSON.parse(sessionStorage.getItem('sv_carousel_v1')); if (x?.sector === 'other') ctx.niche = x.niche; } catch (_) {}
+      }
       applySelection(
-        () => Lead.applyPackage(pkgSlug),
-        () => Lead.applyPackage(pkgSlug, { force: true }),
+        () => Lead.applyPackage(pkgSlug, ctx),
+        () => Lead.applyPackage(pkgSlug, {...ctx, force: true}),
         "комплект"
       );
+      return;
     }
     if (svService && svSector && Lead.findPair(svSector, svService)) {
       let niche = "";
@@ -316,8 +321,8 @@
         // полный бриф конструктора 02 уже сохранён интерфейсом S07 — не заменяем общим текстом
       } else {
         applySelection(
-          () => Lead.applyTask(slug),
-          () => Lead.applyTask(slug, { force: true }),
+          () => Lead.applyTask(slug, {sector: svSector}),
+          () => Lead.applyTask(slug, {sector: svSector, force: true}),
           "пример"
         );
       }
@@ -373,16 +378,23 @@
       if (t.value) {
         const id = t.value;
         applySelection(
-          () => Lead.applyPackage(id),
-          () => Lead.applyPackage(id, { force: true }),
+          () => Lead.applyPackage(id, {keepCard:true}),
+          () => Lead.applyPackage(id, {keepCard:true, force:true}),
           "комплект"
         );
       } else {
-        Lead.clearSelection();
+        const card = Lead.get().card;
+        if (card) Lead.removePackage(); else Lead.clearSelection();
       }
     }
     if (t === nicheInput && Lead.get().card && Lead.get().card.sector === "other") {
-      Lead.applyCard({ sector: "other", service: Lead.get().card.service, niche: nicheInput.value.trim() }, { force: true });
+      const s = Lead.get(), niche = nicheInput.value.trim();
+      if (s.pkg) { const opt = {sector:'other', service:s.card.service, niche};
+        applySelection(() => Lead.applyPackage(s.pkg.id,opt), () => Lead.applyPackage(s.pkg.id,{...opt,force:true}), "ниша");
+      } else {
+        const opt = {sector:'other',service:s.card.service,niche};
+        applySelection(() => Lead.applyCard(opt), () => Lead.applyCard(opt,{force:true}), "ниша");
+      }
     }
   });
   form.addEventListener("focusout", (event) => {
@@ -426,8 +438,8 @@
     if (pick) {
       const id = pick.getAttribute("data-lead-pick-pkg");
       applySelection(
-        () => Lead.applyPackage(id),
-        () => Lead.applyPackage(id, { force: true }),
+        () => Lead.applyPackage(id, {keepCard:true}),
+        () => Lead.applyPackage(id, {keepCard:true, force:true}),
         "комплект"
       );
       if (more) more.open = true;
@@ -445,6 +457,7 @@
     }
     if (event.target.closest("[data-lead-conflict-keep]")) {
       hideConflict();
+      renderAll(Lead.get(), "keep");
       return;
     }
   });
@@ -505,6 +518,7 @@
       source: (sourceInput && sourceInput.value) || "/contacts/",
       page: location.pathname + location.hash,
       sector: c.meta.sector ? c.meta.sector.title : undefined,
+      sectorCode: c.meta.sector?.code,
       service: c.meta.service ? c.meta.service.title : undefined,
       package: c.meta.package ? c.meta.package.title : undefined,
       packageId: c.meta.package ? c.meta.package.id : undefined,
@@ -556,6 +570,10 @@
   });
 
   /* Старт */
+  const nav = performance.getEntriesByType("navigation")[0];
+  // Plain contact entry starts neutral; Back/reload and handwritten drafts retain their state.
+  if (!["package","task","service"].some(k => query.has(k)) && nav?.type === "navigate" &&
+      !Lead.hasManual() && !Lead.get().sent && (Lead.get().card || Lead.get().pkg || Lead.get().task)) Lead.clearSelection();
   applyQuery();
   const initial = Lead.get();
   if (initial.expiredOnLoad && initial.expiredOnLoad()) {

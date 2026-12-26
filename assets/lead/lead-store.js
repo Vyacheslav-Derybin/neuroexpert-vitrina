@@ -33,8 +33,8 @@
     };
   }
 
-  let state = read();
   let expiredOnLoad = false;
+  let state = read();
 
   function read() {
     try {
@@ -101,19 +101,27 @@
     return (c.prices.packages || []).find((p) => p.id === id) || null;
   }
 
-  function setPackage(id) {
+  function setPackage(id, opts = {}) {
     const c = catalog();
     const pkg = findPackage(id);
     if (!pkg) return { ok: false, error: "unknown-package" };
-    const entry = "pkg:" + id;
+    const sector = opts.sector || (opts.keepCard ? state.card?.sector : "");
+    const service = opts.service || (opts.keepCard ? state.card?.service : "");
+    const pair = findPair(sector, service);
+    const niche = sector === "other" ? String(opts.niche || (opts.keepCard && state.card?.niche) || "").trim().slice(0,80) : "";
+    const includes = (pair && window.DySectorPlans?.description(sector, id)) || pkg.includes;
+    const task = pair ? (niche ? niche + ". " : "") + includes : "";
+    const entry = ["pkg", id, sector, service, niche].join(":");
+    if (!opts.force && conflict(entry)) return {ok:false, conflict:true};
     state.pkg = { id: pkg.id, title: pkg.title, from: pkg.from, fromText: pkg.fromText, term: pkg.term, includes: pkg.includes, limits: pkg.limits, revision: c.version };
-    state.card = null;
+    state.pkg.includes = includes;
+    state.card = pair ? {sector, service, sectorTitle: pair.sectorTitle, serviceTitle: pair.serviceTitle, task, niche} : null;
     state.task = null;
     state.calc = null;
     state.audit = null;
     state.brief = null;
     state.entry = entry;
-    setAutoText(`Комплект «${pkg.title}» — ${pkg.fromText}, срок ${pkg.term}. ${pkg.includes}`, false);
+    setAutoText(task || `Комплект «${pkg.title}» — ${pkg.fromText}, срок ${pkg.term}. ${pkg.includes}`, !!opts.force);
     touch();
     emit("package");
     return { ok: true };
@@ -134,7 +142,7 @@
       const niche = String(q.niche).trim().slice(0, 80);
       if (niche) task = niche + ". " + task;
     }
-    state.card = { sector, service, sectorTitle, serviceTitle, task };
+    state.card = { sector, service, sectorTitle, serviceTitle, task, niche: sector === "other" ? String(q.niche || "").slice(0,80) : "" };
     state.pkg = null;
     state.task = null;
     state.calc = null;
@@ -152,11 +160,13 @@
     const c = catalog();
     const item = (c.tasks || {})[slug];
     if (!item) return { ok: false, error: "unknown-task" };
-    const entry = "task:" + slug;
+    const sector = opts?.sector;
+    const pair = sector && findPair(sector, window.DySectorPlans?.profile(sector)[1]);
+    const entry = "task:" + slug + (pair ? ":" + sector : "");
     if (!force && conflict(entry)) return { ok: false, conflict: true };
     state.task = { slug: item.slug, title: item.title, extra: item.extra || "" };
     state.pkg = null;
-    state.card = null;
+    state.card = pair ? {sector, service:pair.service, sectorTitle:pair.sectorTitle, serviceTitle:pair.serviceTitle, task:item.title} : null;
     state.calc = null;
     state.audit = null;
     state.brief = null;
@@ -282,6 +292,15 @@
     emit("text");
   }
 
+  function removePackage() {
+    if (!state.pkg || !state.card) return;
+    const c = state.card;
+    const pair = findPair(c.sector, c.service);
+    const task = (c.niche ? c.niche + ". " : "") + (pair?.task || "");
+    state.card = {...c, task}; state.pkg = null;
+    state.entry = "card:" + c.sector + "|" + c.service;
+    setAutoText(task, false); touch(); emit("remove-package");
+  }
   function clearSelection() {
     state.card = null;
     state.task = null;
@@ -340,6 +359,7 @@
       meta.sector = { code: s.card.sector, title: s.card.sectorTitle };
       meta.service = { code: s.card.service, title: s.card.serviceTitle };
       lines.push("Сфера: " + s.card.sectorTitle);
+      if (s.card.niche) lines.push("Ниша: " + s.card.niche);
       lines.push("Услуга: " + s.card.serviceTitle);
     }
     if (s.task) {
@@ -392,11 +412,12 @@
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     applyCard: (q, opts) => setCard(q || {}, opts),
     applyTask: (slug, opts) => setTask(slug, opts),
-    applyPackage: (id, opts) => setPackage(id, opts && opts.force),
+    applyPackage: (id, opts) => setPackage(id, opts),
     applyCalc: (calc, opts) => setCalc(calc, opts),
     applyAudit: (q, opts) => setAudit(q, opts),
     applyBrief: (b, opts) => setBrief(b, opts),
     setText,
+    removePackage,
     clearSelection,
     clearManualText,
     ensureLeadKey,

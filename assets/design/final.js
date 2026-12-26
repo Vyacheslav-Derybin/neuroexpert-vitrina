@@ -605,6 +605,44 @@
         clearTimeout(readTimer);
         readTimer = setTimeout(() => hold("read", false), 9000);
       };
+      const demos = [...document.querySelectorAll('#tasks .fin-task')];
+      const grid = demos[0]?.parentNode;
+      const originalCase = document.querySelector('#verify');
+      const caseLead = document.querySelector('#reviews .fin-sec-lead');
+      const originalLead = caseLead?.textContent;
+      const demoCase = originalCase?.cloneNode(true);
+      function personalizeOffers(sec) {
+        const plans = window.DySectorPlans;
+        if (!plans) return;
+        const [prefix, service] = plans.profile(sec);
+        const first = demos.find(a => new URL(a.href).pathname.startsWith('/showcase/' + prefix + '-'));
+        const ordered = first ? [first, ...demos.filter(a => a !== first)] : demos;
+        ordered.forEach(a => {
+          const u = new URL(a.href); u.searchParams.set('sector', sec);
+          a.href = u.pathname + u.search; grid.append(a);
+        });
+        document.querySelectorAll('.fin-plan').forEach(el => {
+          const a = el.querySelector('.fin-plan-btn'), u = new URL(a.href);
+          const pkg = u.searchParams.get('package');
+          u.searchParams.set('sector', sec); u.searchParams.set('service', service);
+          a.href = u.pathname + u.search + u.hash;
+          el.querySelector('.fin-plan-desc').textContent = plans.description(sec, pkg);
+        });
+        if (originalCase && demoCase && caseLead) {
+          if (sec === 'general') {
+            if (demoCase.isConnected) demoCase.replaceWith(originalCase);
+            caseLead.textContent = originalLead;
+          } else if (first) {
+            demoCase.querySelector('.fin-case-kicker').textContent = 'Демонстрация / тестовые данные';
+            demoCase.querySelector('h3').textContent = first.querySelector('h3').textContent;
+            demoCase.querySelector('.dy-card__text').textContent = 'Попробуйте сценарий на примере. Это демонстрация интерфейса, а не результат клиентского проекта.';
+            const link = document.createElement('a'); link.href = first.href; link.textContent = 'Открыть демо';
+            demoCase.querySelector('.fin-case-links').replaceChildren(link);
+            if (originalCase.isConnected) originalCase.replaceWith(demoCase);
+            caseLead.textContent = 'Проверьте подходящий сценарий для своей отрасли на демонстрационных данных.';
+          }
+        }
+      }
       const applySector = (code) => {
         if (!cardsData || !cardsData.cards) return;
         const sec = cardsData.sectors && Object.prototype.hasOwnProperty.call(cardsData.sectors, code) ? code : "general";
@@ -631,7 +669,9 @@
               secLink.removeAttribute("aria-hidden");
               secLink.removeAttribute("tabindex");
               secLink.textContent = variant.linkLabel;
-              secLink.setAttribute("href", variant.href);
+              const dest = new URL(variant.href, location.href);
+              if (dest.origin === location.origin && dest.pathname.startsWith("/showcase/")) dest.searchParams.set("sector", sec);
+              secLink.setAttribute("href", dest.href);
             }
           }
           const main = slide.querySelector("[data-primary]");
@@ -653,6 +693,7 @@
           nicheNote.hidden = !(sec === "other" && niche);
           nicheNote.textContent = sec === "other" && niche ? "· " + niche : "";
         }
+        personalizeOffers(sec);
         const sectorLabel = (cardsData.sectors && cardsData.sectors[sec]) || sec;
         document.dispatchEvent(new CustomEvent("sv:sector-change", { detail: { key: sec, label: sectorLabel } }));
         persistState();
@@ -739,15 +780,17 @@
 
       // Клик по боковой карточке плавно поворачивает кольцо к ней;
       // клик по центральной карточке или кнопке .fin-go — переходит по ссылке.
+      let pressed = null;
       viewport.addEventListener("click", (e) => {
         if (e.detail === 0) return;
         if (!suppressClick) {
-          const t = document.elementFromPoint(e.clientX, e.clientY);
+          const point = pressed; pressed = null;
+          const t = point?.target || e.target;
           const slideEl = t && t.closest ? t.closest(".fin-slide") : null;
           const a = t && t.closest ? t.closest("a[href]") : null;
           if (slideEl) {
             const clickedIdx = slides.indexOf(slideEl);
-            if (clickedIdx !== -1 && clickedIdx !== index) {
+            if (clickedIdx !== -1 && clickedIdx !== (point?.center ?? index)) {
               e.preventDefault();
               e.stopPropagation();
               go(0, clickedIdx);
@@ -777,6 +820,7 @@
       let dragVel = 0;
       viewport.addEventListener("pointerdown", (e) => {
         if (!e.isPrimary || e.button !== 0) return;
+        pressed = {target: e.target, center: indexOfSpin(spin)};
         dragging = true;
         suppressClick = false;
         dragStart = e.clientX;
@@ -816,8 +860,10 @@
 
         // Учитываем инерционный импульс при резком свайпе
         if (event.type === 'pointercancel') {
-          suppressClick = false;
+          pressed = null; suppressClick = true;
           go(0, indexOfSpin(dragBaseSpin));
+        } else if (!suppressClick && Math.abs(dragDelta) <= 6) {
+          spinStart();
         } else if (Math.abs(dragDelta) > 12 && Math.abs(dragVel) > 0.45) {
           go(0, indexOfSpin(dragBaseSpin) + (dragDelta < 0 ? 1 : -1));
         } else if (dragDelta < -threshold) {
