@@ -1,0 +1,259 @@
+/* Дерябин · Crystal. Стили стеклянных карточек карусели главной.
+   Цвета, тени и радиусы берутся из общих переменных --dy-* (deryabin.tokens.css).
+   Запасные значения совпадают с этими переменными и нужны только до их подключения. */
+.fin-carousel.sv-carousel {
+  --cr-page: var(--dy-page, #f3f5f8);
+  --cr-paper: var(--dy-paper, #ffffff);
+  --cr-ceramic: var(--dy-ceramic, #f9f8f6);
+  --cr-ink: var(--dy-ink, #14171c);
+  --cr-copy: var(--dy-copy, #3e4855);
+  --cr-muted: var(--dy-muted, #566270);
+  --cr-line: var(--dy-line, #dce1e8);
+  --cr-action: var(--dy-action, #17191e);
+  --cr-action-hover: var(--dy-action-hover, #313842);
+  --cr-action-down: var(--dy-action-down, #0a0c10);
+  --cr-on-action: var(--dy-on-action, #ffffff);
+  --cr-amber: var(--dy-amber-art, #ff7408);
+  --cr-amber-ink: var(--dy-amber-ink, #a63e00);
+  --cr-focus: var(--dy-focus, #164fc8);
+  --cr-shadow: var(--dy-shadow, inset 0 1px 2px #fff, 0 7px 22px -12px #24364e2e);
+  --cr-raised: var(--dy-raised, 0 24px 44px -24px #253c5950, 0 4px 11px -5px #14213912, inset 0 1px 2px #fff);
+  --cr-r-card: var(--dy-r-card, clamp(1.25rem, 2vw, 1.625rem));
+  --cr-stroke: var(--dy-stroke, rgb(20 33 52 / 14%));
+  --cr-neon: var(--dy-neon, #ff7408);
+  --cr-neon-soft: var(--dy-neon-soft, rgb(255 116 8 / 18%));
+  --cr-neon-halo: var(--dy-neon-halo, rgb(255 116 8 / 42%));
+}
+
+.fin-slide .sv-card.dm-card {
+  --dm-pad: clamp(16px, 2.1vw, 25px);
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(154deg, var(--cr-paper) 15%, color-mix(in srgb, var(--cr-paper) 88%, var(--cr-page)) 54%, var(--cr-page) 100%);
+  border: 1px solid var(--cr-stroke);
+  border-radius: var(--cr-r-card);
+  box-shadow: var(--cr-shadow);
+  color: var(--cr-ink);
+  text-align: left;
+  transition: border-color var(--dy-fast, 160ms) var(--dy-ease), box-shadow var(--dy-change, 240ms) var(--dy-ease);
+}
+.fin-slide .sv-card.dm-card:hover {
+  border-color: var(--cr-neon);
+  box-shadow: var(--cr-raised), 0 0 0 1px var(--cr-neon-soft), 0 0 26px -8px var(--cr-neon-halo);
+}
+.fin-slide.is-active .sv-card.dm-card {
+  background: linear-gradient(159deg, var(--cr-paper) 30%, color-mix(in srgb, var(--cr-paper) 93%, var(--cr-page)) 67%, var(--cr-paper));
+  border-color: color-mix(in srgb, var(--cr-neon) 58%, #fff);
+  box-shadow: var(--cr-raised), 0 0 0 1px var(--cr-neon-soft), 0 16px 36px -20px var(--cr-neon-halo), 0 0 34px -10px var(--cr-neon-soft);
+}
+.fin-slide .sv-card.dm-card :is(.sv-art, .sv-arc) { display: none !important; }
+.fin-slide .sv-card.dm-card .sv-top {
+  position: relative;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: center;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.fin-slide .sv-card.dm-card .sv-head {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 6px;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: var(--dm-pad) var(--dm-pad) 2px;
+  box-sizing: border-box;
+}
+.fin-slide .sv-card.dm-card .sv-num {
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 16px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  color: var(--cr-amber-ink);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  text-shadow: none;
+  position: static;
+  transform: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+.fin-slide .sv-card.dm-card .sv-title {
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-wrap: balance;
+  font-weight: 700;
+}
+.fin-slide .sv-card.dm-card .dm-picture {
+  display: block;
+  position: relative;
+  pointer-events: none;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 440 / 238;
+  max-height: 225px;
+  user-select: none;
+  overflow: hidden;
+}
+.fin-slide .sv-card.dm-card .sv-example {
+  position: static;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.4;
+  letter-spacing: -.018em;
+  color: var(--cr-copy);
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--dm-pad);
+  min-height: 2.8em;
+  display: block;
+  text-wrap: pretty;
+  flex: none;
+}
+.fin-slide .sv-card.dm-card .sv-actions {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  position: static;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 17px var(--dm-pad) var(--dm-pad);
+}
+.fin-slide .sv-card.dm-card .sv-actions a {
+  font-family: inherit;
+  min-width: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.23;
+  font-size: 14px;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  margin: 0;
+  transition: background .22s, color .22s;
+}
+.fin-slide .sv-card.dm-card .sv-actions a:focus-visible {
+  outline: 2px solid var(--cr-neon);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--cr-neon-soft);
+}
+.fin-slide .sv-card.dm-card .sv-actions .sv-cta {
+  color: var(--cr-on-action);
+  background: var(--cr-action);
+  border-radius: var(--dy-r-pill, 999px);
+  font-weight: 650;
+  padding: 0 19px;
+  box-shadow: 0 3px 6px #13203514;
+  white-space: nowrap;
+  flex: none;
+}
+.fin-slide .sv-card.dm-card .sv-actions .sv-link {
+  color: var(--cr-copy);
+  font-weight: 600;
+  background: none;
+  padding: 0;
+  gap: 5px;
+}
+.fin-slide .sv-card.dm-card .sv-link::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  display: block;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a63e00' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13 13 3M4 3h9v9'/%3E%3C/svg%3E");
+}
+.fin-slide .sv-card.dm-card .sv-actions .sv-cta:hover { background: var(--cr-action-hover); }
+.fin-slide .sv-card.dm-card .sv-actions .sv-cta:active { background: var(--cr-action-down); }
+.fin-slide .sv-card.dm-card .sv-actions .sv-link:hover { color: var(--cr-amber-ink); }
+
+@media (max-width: 600px) {
+  .fin-slide .sv-card.dm-card { --dm-pad: 18px; }
+  .fin-slide .sv-card.dm-card .sv-title { font-size: clamp(19px, 5.75vw, 24px); }
+  .fin-slide .sv-card.dm-card .sv-actions .sv-cta { padding: 0 15px; }
+  .fin-slide .sv-card.dm-card .sv-actions a { font-size: 13px; }
+  .fin-slide .sv-card.dm-card .sv-actions { padding-top: 12px; }
+}
+@media (max-width: 359px) {
+  .fin-slide .sv-card.dm-card { --dm-pad: 14px; }
+  .fin-slide .sv-card.dm-card .sv-actions .sv-cta { padding: 0 11px; }
+  .fin-slide .sv-card.dm-card .sv-actions a { font-size: 12px; }
+  .fin-slide .sv-card.dm-card .sv-example { font-size: 14px; }
+}
+
+/* Внутри меняется только вывод. Размер контейнера остаётся прежним. */
+.fin-slide .dm-card .crystal-view {
+  background: var(--cr-paper);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
+}
+.crystal-view > svg,
+.crystal-view > canvas {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  max-width: none;
+  max-height: none;
+}
+.crystal-view > .crystal-live { z-index: 2; }
+.crystal-view > .crystal-still { z-index: 1; }
+.crystal-view:has(.crystal-still) > svg { visibility: hidden; }
+
+/* Тёплый отблеск дуги на стекле и керамике: мягкий оранжевый рефлекс поверх рендера. */
+.fin-slide .dm-card .crystal-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 86% at 82% 70%, rgb(255 116 8 / 13%) 0%, rgb(255 116 8 / 0) 64%),
+    linear-gradient(110deg, rgb(255 255 255 / 38%) 0%, rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 0) 68%, rgb(255 116 8 / 7%) 100%);
+  transition: opacity var(--dy-change, 240ms) var(--dy-ease);
+  opacity: .85;
+}
+.fin-slide.is-active .dm-card .crystal-view::after {
+  opacity: 1;
+  background:
+    radial-gradient(74% 88% at 82% 70%, rgb(255 116 8 / 17%) 0%, rgb(255 116 8 / 0) 64%),
+    linear-gradient(110deg, rgb(255 255 255 / 44%) 0%, rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 0) 68%, rgb(255 116 8 / 9%) 100%);
+}

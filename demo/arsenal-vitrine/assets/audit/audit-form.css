@@ -1,0 +1,150 @@
+/* Форма аудита: только три цвета темы — #FEFEFE, #32383B, #FF8300 (плюс прозрачность графита). */
+#quick-audit {
+  --aq-white:#FEFEFE;
+  --aq-ink:#32383B;
+  --aq-arc:#FF8300;
+  --aq-line:rgba(50,56,59,.28);
+  --aq-soft:rgba(50,56,59,.08);
+  --aq-shadow:0 12px 32px -14px rgba(50,56,59,.24);
+  color:var(--aq-ink);
+  scroll-margin-top:calc(var(--head,96px) + 12px);
+  max-width:48rem;
+}
+#quick-audit [hidden]{display:none!important}
+#quick-audit h2 {
+  margin:0 0 6px;
+  font-family:var(--fd,inherit);
+  font-size:clamp(21px,2.2vw,27px);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  color:var(--aq-ink);
+}
+#quick-audit .dy-audit-lead {margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--aq-ink)}
+#quick-audit form {display:grid;gap:6px;margin:0}
+#quick-audit label {display:block;margin:0;font-size:13.5px;font-weight:700;color:var(--aq-ink)}
+#quick-audit .dy-audit-row {display:flex;gap:.75rem;flex-wrap:wrap}
+#quick-audit input,#quick-audit button {
+  box-sizing:border-box;font:inherit;font-size:1rem;min-height:52px;
+  padding:.7rem 1rem;border-radius:14px;
+}
+#quick-audit input {
+  flex:1 1 17rem;min-width:0;width:100%;
+  border:1px solid var(--aq-ink);color:var(--aq-ink);background:var(--aq-white);
+}
+#quick-audit input::placeholder {color:var(--aq-ink);opacity:1;font-weight:400}
+#quick-audit input[aria-invalid=true] {border:2px solid var(--aq-ink);box-shadow:inset 4px 0 0 var(--aq-arc)}
+/* Перекрываем общий слой dy-surface.css, который красит input[type=text] в свои токены. */
+#quick-audit input#audit-url {
+  border:1px solid var(--aq-ink)!important;border-radius:14px!important;
+  background-color:var(--aq-white)!important;box-shadow:none!important;color:var(--aq-ink)!important;
+}
+#quick-audit input#audit-url::placeholder {color:var(--aq-ink)!important}
+#quick-audit input#audit-url:hover {border-color:var(--aq-ink)!important}
+#quick-audit input#audit-url:focus,#quick-audit input#audit-url:focus-visible {
+  border-color:var(--aq-ink)!important;outline:3px solid var(--aq-ink)!important;outline-offset:2px!important;
+  box-shadow:0 0 0 2px var(--aq-white)!important;
+}
+#quick-audit input#audit-url[aria-invalid=true] {border:2px solid var(--aq-ink)!important;box-shadow:inset 4px 0 0 var(--aq-arc)!important}
+/* Тексты внутри .fin-sec наследуют смешанный цвет из home.bundle — возвращаем графит темы. */
+#quick-audit p,#quick-audit li,#quick-audit span,#quick-audit strong,#quick-audit b,#quick-audit h2,#quick-audit h4,#quick-audit label,
+#quick-audit a,#quick-audit a:visited {color:var(--aq-ink);text-shadow:none}
+#quick-audit button {
+  flex:0 1 auto;min-width:7rem;max-width:100%;cursor:pointer;font-weight:700;
+  color:var(--aq-ink);background:var(--aq-arc);border:1px solid var(--aq-ink);
+}
+#quick-audit button:hover:enabled {box-shadow:var(--aq-shadow)}
+#quick-audit button:active:enabled {transform:translateY(1px)}
+#quick-audit button:disabled {background:var(--aq-white);border-style:dashed;cursor:not-allowed;opacity:1}
+#quick-audit :focus-visible {outline:3px solid var(--aq-ink);outline-offset:2px;box-shadow:0 0 0 2px var(--aq-white)}
+#quick-audit .dy-audit-format {margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--aq-ink)}
+#quick-audit #audit-hint {margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--aq-ink)}
+#quick-audit #audit-error {
+  margin-top:4px;padding-left:10px;border-left:4px solid var(--aq-arc);
+  font-size:13px;font-weight:600;line-height:1.45;color:var(--aq-ink);
+}
+#quick-audit #audit-error:empty {display:none}
+#quick-audit :is(p,div):empty {display:none}
+#quick-audit .dy-audit-last {margin-top:10px;background:var(--aq-white);color:var(--aq-ink);border:1px solid var(--aq-ink);font-weight:650}
+
+#quick-audit .dy-audit-state {
+  display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:10px 12px;
+  border:1px solid var(--aq-ink);border-radius:14px;background:var(--aq-white);
+}
+#quick-audit .dy-audit-state[data-status="waiting"] {box-shadow:inset 4px 0 0 var(--aq-arc)}
+#quick-audit .dy-audit-state[data-status="done"] {box-shadow:inset 4px 0 0 var(--aq-ink)}
+#quick-audit .dy-audit-state[data-status="error"] {box-shadow:inset 4px 0 0 var(--aq-arc)}
+#quick-audit .dy-audit-state-icon {flex:none;display:inline-flex;margin-top:2px;color:var(--aq-ink)}
+#quick-audit .dy-audit-state [data-icon] {display:none}
+#quick-audit .dy-audit-state[data-status="waiting"] [data-icon="waiting"],
+#quick-audit .dy-audit-state[data-status="done"] [data-icon="done"],
+#quick-audit .dy-audit-state[data-status="error"] [data-icon="error"] {display:block}
+#quick-audit .dy-audit-state-body {flex:1 1 auto;min-width:0}
+#quick-audit .dy-audit-state-title {margin:0;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+#quick-audit .dy-audit-phase {margin:2px 0 0;font-weight:600;line-height:1.4}
+#quick-audit .dy-audit-clock {margin:2px 0 0;font-variant-numeric:tabular-nums}
+#quick-audit .dy-audit-state [data-retry] {flex:none;align-self:center;min-height:44px;padding:.55rem 1rem;background:var(--aq-white);color:var(--aq-ink);border:1px solid var(--aq-ink);font-weight:650}
+
+#quick-audit [data-result] {margin-top:14px;overflow-wrap:anywhere}
+#quick-audit .dy-report {
+  padding:16px;border:1px solid var(--aq-ink);border-radius:18px;
+  background:var(--aq-white);box-shadow:var(--aq-shadow);color:var(--aq-ink);
+}
+#quick-audit .dy-report-url {margin:0 0 4px;font-size:14px}
+#quick-audit .dy-report-meta {margin:0 0 8px;font-size:12.5px;color:var(--aq-ink)}
+#quick-audit .dy-report-verdict {margin:0 0 8px;font-size:14.5px;line-height:1.5}
+#quick-audit .dy-report-score {margin:0 0 8px;font-weight:600}
+#quick-audit .dy-report-note {margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--aq-ink)}
+#quick-audit .dy-report-block {margin-top:12px}
+#quick-audit .dy-report-sub {
+  margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--aq-ink);
+}
+#quick-audit .dy-report-metrics {display:grid;gap:4px;margin:0;padding:0;list-style:none}
+#quick-audit .dy-report-metric {display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:13.5px;line-height:1.4}
+#quick-audit .dy-report-metric-label {font-weight:600}
+#quick-audit .dy-report-metric-value {color:var(--aq-ink)}
+#quick-audit .dy-report-metric-status {
+  padding:1px 7px;border:1px solid var(--aq-ink);border-radius:999px;
+  font-size:11px;font-weight:700;
+}
+#quick-audit .dy-report-findings {display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#quick-audit .dy-report-finding {
+  padding:10px 12px;border:1px solid var(--aq-line);border-radius:12px;
+  background:var(--aq-white);font-size:13.5px;line-height:1.45;
+}
+#quick-audit .dy-report-finding-head {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+#quick-audit .dy-report-sev {
+  padding:1px 8px;border:1px solid var(--aq-ink);border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+}
+#quick-audit .dy-report-finding p {margin:4px 0 0}
+#quick-audit .dy-report-actions {
+  display:grid;gap:4px;margin:0;padding-left:20px;list-style:decimal;
+  font-size:13.5px;line-height:1.45;
+}
+#quick-audit .dy-report-full {margin:8px 0 0;font-size:13.5px}
+#quick-audit .dy-report a,#quick-audit .dy-report a:visited {color:var(--aq-ink);text-decoration:underline;text-underline-offset:.22em}
+#quick-audit .dy-report-cta {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:0 16px;border:1px solid var(--aq-ink);border-radius:14px;
+  background:var(--aq-arc);color:var(--aq-ink);font-size:14px;font-weight:700;text-decoration:none;
+}
+#quick-audit .dy-report a.dy-report-cta,#quick-audit .dy-report a.dy-report-cta:visited {color:var(--aq-ink);text-decoration:none}
+#quick-audit .dy-report-again {
+  flex:0 1 auto;min-height:44px;padding:0 16px;border:1px solid var(--aq-ink);
+  border-radius:14px;background:var(--aq-white);color:var(--aq-ink);font-size:14px;font-weight:650;
+}
+#quick-audit .dy-report-links {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+#quick-audit .dy-report-links .dy-report-note {margin:0}
+#quick-audit [data-backup] {display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--aq-ink);text-decoration:underline;text-underline-offset:.22em}
+#quick-audit .dy-audit-noscript {margin-top:8px;font-size:13px;color:var(--aq-ink)}
+
+@media (max-width:540px) {
+  #quick-audit .dy-audit-row > * {flex-basis:100%}
+  #quick-audit button {min-width:0}
+  #quick-audit .dy-audit-state {flex-wrap:wrap}
+  #quick-audit .dy-audit-state [data-retry] {width:100%}
+}
+@media (prefers-reduced-motion:reduce) {
+  #quick-audit button:active:enabled {transform:none}
+}

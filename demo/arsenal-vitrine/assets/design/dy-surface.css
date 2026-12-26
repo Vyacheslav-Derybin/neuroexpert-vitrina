@@ -1,0 +1,119 @@
+/* Дерябин · Crystal surface — единый визуальный слой витрины.
+   Подключать последним, после собственных стилей страницы.
+   Токены: deryabin.tokens.css (--dy-stroke, --dy-stroke-hover, --dy-neon, тени). */
+
+/* ---------- Живое полотно ---------- */
+html { background-color: var(--dy-canvas, #f3f5f8); }
+body { background-color: transparent !important; background-image: none !important; }
+.dy-live-layer {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: var(--dy-z-canvas, -1);
+  pointer-events: none;
+}
+
+/* ---------- Единая обводка: карточки, панели, таблицы, сообщения, аккордеоны ---------- */
+:is(
+  .dy-card, .dy-doc-panel, .dy-message, .dy-accordion, .dy-table-wrap, .dy-choice,
+  .fin-card, .fin-contact, .fin-task, .fin-plan, .fin-case, .fin-faq, .fin-review-form, .fin-reviews-summary, .fin-step,
+  .ds-card, .ds-feature, .ds-lead-block, .ds-flow li, .ds-panel, .ds-doc, .ds-summary__item, .ds-service, .ds-success, .ds-slot, .ds-steps li,
+  .sc-card, .sc-pilot, .try-card, .try-panel, .try-cta__box, .try-table, .try-sheet,
+  .bl-card, .bl-pub, .bl-toc, .bl-featured, .bl-controls, .bl-empty, .bl-next, .bl-demo-banner, .bl-related-list a, .bl-prose .box, .bl-table-wrap,
+  .ds-table-wrap, .panel, .panel-clean, .card, .card-commerce, .card-lift, .em-box, .ks3-box, .ks-result,
+  .ev-case, .ev-summary, .ev-formula, .ev-module__box, .chart-panel, .ks-a4__doc, .pg-note-box,
+  .pf-case, .pf-stat, .pf-filter, .contacts-card, .contacts-panel, .contacts-doc, .wf-sheet,
+  .bl-prose details, .faq-item, details.acc
+) {
+  border: 1px solid var(--dy-stroke) !important;
+  border-radius: var(--dy-r-card) !important;
+  box-shadow: var(--dy-surface-shadow) !important;
+  transition: border-color var(--dy-fast, 160ms) var(--dy-ease), box-shadow var(--dy-fast, 160ms) var(--dy-ease);
+}
+
+/* Наведение и фокус внутри интерактивных блоков — оранжевая кромка. */
+:is(
+  .dy-card, .dy-doc-panel, .fin-card, .fin-contact, .fin-task, .fin-plan, .fin-case, .fin-faq,
+  .ds-card, .ds-feature, .ds-flow li, .sc-card, .sc-pilot, .try-card, .try-panel, .try-cta__box,
+  .bl-card, .bl-toc, .bl-featured, .bl-related-list a,
+  .card, .card-commerce, .card-lift, .em-box, .ev-case, .ev-summary, .ev-formula, .pf-case, .pf-stat,
+  .contacts-card, .contacts-panel, .panel, .panel-clean, .ds-panel, .ds-doc, .ds-service, .ds-slot,
+  .chart-panel, .ks3-box, .ks-result, .pg-note-box, .wf-sheet, .dy-message, .dy-table-wrap, .ds-table-wrap, .bl-table-wrap,
+  .try-table, .try-sheet, .dy-accordion, .bl-prose details
+):hover {
+  border-color: var(--dy-stroke-hover) !important;
+  box-shadow: var(--dy-surface-shadow-hover) !important;
+}
+
+:is(
+  .dy-card, .dy-doc-panel, .dy-message, .dy-accordion, .dy-table-wrap, .dy-choice,
+  .fin-card, .fin-contact, .fin-task, .fin-plan, .fin-case, .fin-faq, .fin-review-form, .fin-step,
+  .ds-card, .ds-feature, .ds-lead-block, .ds-flow li, .ds-panel, .ds-doc, .ds-summary__item, .ds-service, .ds-success, .ds-slot, .ds-steps li,
+  .sc-card, .sc-pilot, .try-card, .try-panel, .try-cta__box, .try-table, .try-sheet,
+  .bl-card, .bl-pub, .bl-toc, .bl-featured, .bl-controls, .bl-empty, .bl-next, .bl-demo-banner, .bl-related-list a, .bl-prose .box, .bl-table-wrap,
+  .ds-table-wrap, .panel, .panel-clean, .card, .card-commerce, .card-lift, .em-box, .ks3-box, .ks-result,
+  .ev-case, .ev-summary, .ev-formula, .ev-module__box, .chart-panel, .ks-a4__doc, .pg-note-box,
+  .pf-case, .pf-stat, .pf-filter, .contacts-card, .contacts-panel, .contacts-doc, .wf-sheet,
+  .bl-prose details, details.acc
+):focus-within {
+  border-color: var(--dy-stroke-hover) !important;
+  box-shadow: var(--dy-surface-ring), var(--dy-surface-shadow) !important;
+}
+
+/* Выбранная карточка / тариф — тот же неон, что у активного слайда карусели. */
+:is(.dy-card--selected, .fin-plan.is-rec, .dy-choice:has(input:checked)) {
+  border-color: var(--dy-stroke-hover) !important;
+  box-shadow: var(--dy-surface-ring), var(--dy-surface-shadow-hover) !important;
+}
+
+/* ---------- Формы ---------- */
+:is(
+  .dy-field__control, .ds-field__control, .text-input,
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"],
+  input[type="number"], input[type="password"], input[type="date"], select, textarea
+) {
+  border: 1px solid var(--dy-stroke) !important;
+  border-radius: var(--dy-r-control) !important;
+  background-color: var(--dy-paper) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 82%) !important;
+  transition: border-color var(--dy-fast, 160ms) var(--dy-ease), box-shadow var(--dy-fast, 160ms) var(--dy-ease);
+}
+:is(
+  .dy-field__control, .ds-field__control, .text-input,
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"],
+  input[type="number"], input[type="password"], input[type="date"], select, textarea
+):hover {
+  border-color: var(--dy-stroke-strong) !important;
+}
+:is(
+  .dy-field__control, .ds-field__control, .text-input,
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"],
+  input[type="number"], input[type="password"], input[type="date"], select, textarea
+):focus,
+:is(
+  .dy-field__control, .ds-field__control, .text-input,
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"],
+  input[type="number"], input[type="password"], input[type="date"], select, textarea
+):focus-visible {
+  border-color: var(--dy-stroke-hover) !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 2px;
+  box-shadow: var(--dy-surface-ring) !important;
+}
+:is(.dy-field__control, .ds-field__control, .text-input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--dy-error) !important;
+}
+input::placeholder, textarea::placeholder { color: var(--dy-muted); opacity: 1; }
+
+/* ---------- Таблицы без обёртки ---------- */
+:is(.bl-prose table, .card table, .panel table, .ds-panel table) { border-color: var(--dy-stroke); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dy-live-layer { transition: none; }
+}
+@media print {
+  .dy-live-layer { display: none !important; }
+  html { background: #fff !important; }
+}

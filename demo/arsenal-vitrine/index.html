@@ -1,0 +1,893 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><title>АРСЕНАЛ · Демо витрины Дерябин</title><style>
+/* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states
+ * built: the project / redesign: full */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--dy-focus, #164fc8); outline-offset: 2px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+</style>
+<link rel="stylesheet" href="assets/agent/agent.css">
+<link rel="stylesheet" href="assets/design/home.bundle.20261216a.css">
+<link rel="stylesheet" href="assets/design/services.css">
+<link rel="stylesheet" href="assets/design/deryabin.tokens.css">
+<link rel="stylesheet" href="assets/design/dy-base.css">
+<link rel="stylesheet" href="assets/design/dy-components.css">
+<link rel="stylesheet" href="assets/audit/audit-form.css">
+<link rel="stylesheet" href="assets/audit/author-block.css">
+<link rel="stylesheet" href="assets/services/crystal.css">
+<style>
+/* Recommended package + portrait framing */
+.fin-price-row.is-rec {
+  background: color-mix(in srgb, var(--frame-soft) 70%, transparent);
+  border: 1px solid var(--frame-strong);
+  border-radius: 10px;
+  padding: 12px 12px;
+  margin-inline: -12px;
+  box-shadow: 0 0 0 1px var(--sheen-65) inset, var(--frame-shadow);
+}
+.fin-price-row.is-rec b {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+  color: var(--white);
+}
+.fin-rec {
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--blue-deep);
+  color: var(--white);
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.fin-about {
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  align-items: start;
+}
+.fin-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+.fin-portrait img,
+.fin-portrait video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.fin-portrait video {
+  cursor: pointer;
+  filter: saturate(0.96) contrast(1.02);
+}
+.fin-portrait-media {
+  position: relative;
+}
+.fin-portrait-subs {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--white) 88%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 10px 26px -18px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.fin-portrait-sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 90%, transparent);
+  color: var(--ink);
+  font: 600 11.5px/1 var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -12px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.fin-portrait-sound:hover { background: var(--white); border-color: var(--line-2); }
+.fin-portrait-sound:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fin-portrait-actions {
+  margin-top: 12px;
+}
+.fin-portrait-cta {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 12px;
+}
+.fin-portrait-cta svg { flex: none; }
+
+/* Живой бело-стеклянный фон hero: только белый и холодно-серый, без свечений */
+.fin-hero-in { z-index: 1; }
+.fin-hero-living {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 44% at 14% 6%, color-mix(in srgb, var(--white) 62%, transparent) 0%, transparent 72%),
+    radial-gradient(44% 38% at 86% 18%, color-mix(in srgb, var(--white) 48%, transparent) 0%, transparent 74%),
+    radial-gradient(46% 36% at 52% 96%, color-mix(in srgb, var(--steel) 16%, transparent) 0%, transparent 76%);
+}
+.fin-hero-living::before,
+.fin-hero-living::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.fin-hero-living::before {
+  top: -34%;
+  left: -8%;
+  width: 58vw;
+  height: 148%;
+  background: linear-gradient(112deg, transparent 24%, color-mix(in srgb, var(--white) 64%, transparent) 47%, color-mix(in srgb, var(--steel) 14%, transparent) 55%, transparent 76%);
+  filter: blur(46px);
+  opacity: .34;
+  animation: fin-living-wave 34s var(--ease) infinite alternate;
+}
+.fin-hero-living::after {
+  right: -12%;
+  bottom: -22%;
+  width: 62vw;
+  height: 46vw;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--white) 66%, transparent) 0%, color-mix(in srgb, var(--steel) 12%, transparent) 48%, transparent 72%);
+  filter: blur(34px);
+  opacity: .38;
+  animation: fin-living-drift 38s var(--ease) infinite alternate;
+}
+@keyframes fin-living-wave {
+  0% { transform: translate3d(-5%, -2%, 0) rotate(10deg); }
+  100% { transform: translate3d(7%, 3%, 0) rotate(19deg); }
+}
+@keyframes fin-living-drift {
+  0% { transform: translate3d(-3%, 2%, 0) scale(1); }
+  100% { transform: translate3d(5%, -4%, 0) scale(1.06); }
+}
+@media (max-width: 860px) {
+  .fin-about { grid-template-columns: minmax(0, 1fr); }
+  .fin-portrait { max-width: 340px; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none; }
+  .fin-hero-living::before {
+    opacity: .26;
+    filter: blur(30px);
+    transform: rotate(12deg);
+  }
+  .fin-hero-living::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none !important; }
+  .fin-hero-living::before { transform: rotate(12deg); }
+  .fin-hero-living::after { transform: none; }
+}
+</style>
+<style>
+#tasks {
+  padding-top: 32px;
+}
+.fin-hero-cta .fin-contact-btn {
+  white-space: nowrap;
+}
+.fin-hero-cta {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.fin-hero-audit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--frame-line);
+  text-underline-offset: 4px;
+}
+.fin-hero-audit:hover {
+  color: var(--blue-deep);
+}
+.fin-go--alt {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--line);
+}
+@media (max-width: 1500px) {
+  .fin-nav a {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1340px) {
+  .fin-nav a {
+    padding-inline: 8px;
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 700px) {
+  #tasks-title {
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+}
+.fin-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.fin-task {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 44px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color .16s var(--ease), background-color .16s var(--ease);
+}
+.fin-task:hover {
+  background: var(--paper);
+  border-color: var(--accent);
+}
+.fin-task:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fin-task-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.fin-task h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.fin-task p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fin-task-go {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.fin-tasks-all {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .fin-tasks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .fin-tasks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<style id="mobile-first">
+/* ai-deryabin.ru — мобильный первый экран и сокращённая главная (2026-12-24) */
+.fin-wrap { padding-inline: var(--pad); }
+
+.fin-sec { padding-top: clamp(34px, 4.4vw, 60px); padding-bottom: clamp(34px, 4.4vw, 60px); }
+.fin-sec-head { margin-bottom: clamp(16px, 2.4vw, 28px); }
+.fin-sec--tasks { padding-top: 26px; }
+.fin-anchor { display: block; height: 0; scroll-margin-top: calc(var(--head) + 12px); }
+
+.fin-nav a.fin-nav-cta {
+  margin-left: 4px;
+  padding-inline: 16px;
+  color: var(--paper-2);
+  font-weight: 600;
+  background: var(--dark);
+  border: 1px solid var(--dark);
+}
+.fin-nav a.fin-nav-cta:hover {
+  color: var(--white);
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+}
+
+.fin-mnav button.fin-mnav-chat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.fin-mnav button.fin-mnav-chat span { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-3); }
+.fin-mnav button.fin-mnav-chat:hover { background: var(--frame-soft); }
+
+.fin-hero-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 10px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fin-hero-price a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.fin-hero-price-sep { color: var(--dy-muted, #566270); }
+.fin-hero-cta {
+  margin-top: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fin-hero-cta .fin-contact-btn {
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.fin-hero-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fin-hero-demo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fin-sub { text-align: center; }
+.fin-sub span { display: block; max-width: 36ch; margin-inline: auto; }
+
+@media (max-width: 760px) {
+  .fin-hero-audit { display: none; }
+  .fin-hero-price { flex-direction: column; gap: 0; }
+  .fin-hero-price-sep { display: none; }
+  .fin-hero { padding-top: calc(var(--head) + 6px); }
+  .fin-title { font-size: clamp(29px, min(10.4vw, 11vh), 82px); }
+  .fin-sub { margin-top: 8px; font-size: 14px; line-height: 1.42; }
+  .fin-hero-price { margin-top: 6px; font-size: 13.5px; gap: 0 8px; }
+  .fin-hero-price a { min-height: 36px; }
+  .fin-hero-cta { margin-top: 4px; gap: 8px; }
+  .fin-hero-cta .fin-contact-btn,
+  .fin-hero-cta .fin-hero-demo { flex: 1 1 auto; min-height: 48px; padding-inline: 16px; }
+  .fin-hero-cta .fin-contact-btn { min-height: 52px; }
+  .fin-carousel { margin-top: 20px; }
+  .fin-ctrl { gap: 8px; margin-top: 18px; }
+  .fin-sheetline { margin-top: 10px; }
+}
+
+/* Задачи: компактные ссылки */
+.fin-tasks-grid { gap: 10px; }
+.fin-task {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+}
+.fin-task h3 { font-size: 15px; line-height: 1.3; font-weight: 600; }
+.fin-task-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+.fin-task-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fin-tasks-all { margin-top: 12px; }
+.fin-tasks-all .fin-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.fin-tasks-all .fin-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* Цены: три комплекта с действиями */
+.fin-prices--plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.fin-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+.fin-plan h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 0 4px;
+  font-size: 18px;
+  border-bottom: 0;
+}
+.fin-plan.is-rec {
+  background: color-mix(in srgb, var(--frame-soft) 60%, transparent);
+  border-color: var(--frame-strong);
+  box-shadow: var(--frame-shadow);
+}
+.fin-plan-price {
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+.fin-plan .fin-rec { margin: 0 0 4px; }
+.fin-plan-term { margin: 2px 0 0; font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-3); }
+.fin-plan-desc { margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); flex: 1; }
+.fin-plan-btn { justify-content: center; width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
+
+/* Раскрывающиеся блоки на главной */
+.fin-fold {
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+}
+.fin-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.fin-fold > summary::-webkit-details-marker { display: none; }
+.fin-fold > summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  border: 1px solid var(--frame-line);
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease);
+}
+.fin-fold[open] > summary::after { transform: rotate(45deg); color: var(--paper-2); background: var(--blue-deep); border-color: var(--blue-deep); }
+.fin-fold-body { padding: 2px 14px 16px; }
+.fin-fold-body .fin-prices { gap: 12px; }
+.fin-fold-body .fin-price-col { padding: 6px 14px 14px; }
+.fin-fold-body .fin-limits { margin-top: 12px; gap: 12px; }
+.fin-subhead { margin-top: 16px; }
+.fin-fold-note { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+/* Этапы */
+.fin-ai-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--frame-line);
+  border-radius: var(--r-s);
+}
+.fin-ai-line p { margin: 0; max-width: 76ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.fin-ai-line .fin-go { display: inline-flex; align-items: center; min-height: 44px; flex: none; font-size: 13.5px; color: var(--blue-deep); font-weight: 600; }
+
+/* Доверие: кейс, отзывы, коротко о Вячеславе */
+.fin-trust {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+.fin-case {
+  padding: 18px;
+  border: var(--bw-frame) solid var(--frame);
+  border-radius: var(--r);
+  box-shadow: var(--frame-aura);
+}
+.fin-case-kicker { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--blue-deep); }
+.fin-case h3 { margin: 8px 0; font-size: 19px; line-height: 1.25; }
+.fin-case p { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.fin-case-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
+.fin-case-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 600; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+.fin-reviews { gap: 12px; }
+.fin-reviews-summary { margin: 0; }
+.fin-reviews-list { gap: 12px; }
+.fin-review-card { padding: 15px 16px 13px; }
+.fin-review-txt { font-size: 14.5px; line-height: 1.55; }
+.fin-review-media { gap: 8px; margin-top: 8px; }
+.fin-review-photo { width: 88px; }
+.fin-review-photo img { border-radius: 8px; height: auto; aspect-ratio: auto; object-fit: contain; }
+.fin-review-fold { margin-top: 2px; }
+.fin-review-fold .fin-review-form {
+  margin-top: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.fin-about--short {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--frame-line);
+}
+.fin-about--short .fin-portrait { max-width: 180px; margin: 0; padding: 8px; }
+.fin-about--short .fin-portrait-sound { min-height: 36px; padding: 0 10px; }
+.fin-about--short .fin-portrait-subs { font-size: 11px; }
+.fin-about-txt h3 { margin: 0 0 8px; font-size: 19px; }
+.fin-about-txt p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.fin-about-links { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); }
+.fin-about-links a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 4px; color: var(--blue-deep); font-weight: 600; }
+
+/* FAQ */
+.fin-faq { gap: 8px; }
+.fin-faq details { padding-inline: 14px; }
+.fin-faq summary { min-height: 52px; padding: 12px 2px; font-size: 15px; }
+.fin-faq details p { font-size: 14.5px; line-height: 1.55; padding-bottom: 14px; }
+
+/* Контакты и свёрнутый конструктор */
+.fin-contact { padding: clamp(22px, 4.2vw, 48px); }
+.fin-contact h2 { font-size: clamp(25px, 4vw, 42px); }
+.fin-contact-lead { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+.fin-contact .fin-contact-actions { margin-top: 14px; }
+.fin-brief-fold { margin-top: 14px; }
+.fin-brief-fold .fin-brief { margin-top: 10px; border: 0; padding: 0; box-shadow: none; background: transparent; }
+.fin-contact-links { margin-top: 14px; gap: 4px 14px; font-size: 13px; }
+.fin-contact-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.fin-contact .fin-legal { margin-top: 12px; font-size: 12px; line-height: 1.5; }
+
+.fin-foot { padding-top: 24px; padding-bottom: 28px; }
+.fin-foot-in { gap: 8px 20px; font-size: 12px; }
+.fin-foot-links { gap: 4px 14px; }
+.fin-foot-links a { display: inline-flex; align-items: center; min-height: 36px; }
+
+/* Пауза фоновых анимаций вне экрана и в фоновой вкладке */
+.fin-hero.is-paused .fin-gear,
+.fin-hero.is-paused .fin-sheen,
+.fin-hero.is-paused .fin-mote,
+.fin-hero.is-paused .fin-guides path,
+.fin-hero.is-paused .fin-hero-living::before,
+.fin-hero.is-paused .fin-hero-living::after,
+.fin-hero.is-paused .fin-ai-tag,
+html.is-page-hidden .fin-gear,
+html.is-page-hidden .fin-sheen,
+html.is-page-hidden .fin-mote,
+html.is-page-hidden .fin-guides path,
+html.is-page-hidden .fin-hero-living::before,
+html.is-page-hidden .fin-hero-living::after,
+html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
+
+@media (max-width: 860px) {
+  .fin-prices--plans { grid-template-columns: 1fr; gap: 10px; }
+  .fin-plan { padding: 13px 15px 15px; }
+  .fin-plan h3 { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+  .fin-plan-desc { margin-bottom: 10px; }
+  .fin-trust { grid-template-columns: 1fr; }
+  .fin-case h3 { font-size: 17px; }
+}
+
+@media (max-width: 700px) {
+  .fin-sec { padding-top: 28px; padding-bottom: 28px; }
+  .fin-sec h2 { font-size: clamp(24px, 7.4vw, 34px); }
+  .fin-sec-head { gap: 8px; }
+  .fin-sec-lead { font-size: 14px; line-height: 1.45; }
+  .fin-tasks-grid { grid-template-columns: 1fr; gap: 8px; }
+  .fin-task { min-height: 48px; padding: 10px 12px; }
+  .fin-task h3 { font-size: 14.5px; }
+  .fin-fold > summary { min-height: 48px; padding: 10px 12px; font-size: 14.5px; }
+  .fin-fold-body { padding: 2px 12px 14px; }
+  .fin-fold-body .fin-prices { grid-template-columns: 1fr; }
+  .fin-fold-body .fin-limits { grid-template-columns: 1fr; }
+  .fin-about--short { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; margin-top: 14px; padding-top: 14px; }
+  .fin-about--short .fin-portrait { max-width: 112px; padding: 6px; }
+  .fin-about--short .fin-portrait-subs { display: none; }
+  .fin-about--short .fin-portrait-sound { min-height: 32px; padding: 0 6px; top: 5px; right: 5px; }
+  .fin-about--short .fin-portrait-sound span { display: none; }
+  .fin-about--short .fin-portrait-sound svg { width: 15px; height: 15px; }
+  .fin-about--short figcaption { padding: 4px 0 0; font-size: 8px; }
+  .fin-about-txt h3 { font-size: 17px; margin-bottom: 5px; }
+  .fin-about-txt p { font-size: 13.5px; line-height: 1.5; }
+  .fin-review-card { padding: 13px 14px 12px; }
+  .fin-review-txt { font-size: 13.5px; line-height: 1.5; }
+  .fin-contact { padding: 18px 14px; border-radius: 16px; }
+  .fin-contact h2 { font-size: clamp(23px, 6.8vw, 30px); }
+  .fin-contact .fin-contact-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .fin-contact .fin-contact-btn,
+  .fin-contact .fin-contact-ghost { width: 100%; justify-content: center; min-height: 48px; }
+  .fin-brief-fold .fin-brief-chips { gap: 6px; }
+  .fin-brief-chip { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+  .fin-contact-links { gap: 2px 10px; font-size: 12.5px; }
+  .fin-foot-links { gap: 2px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-fold > summary::after { transition: none; }
+}
+
+/* Фон листа не должен смещаться при росте страницы: фиксируем верхнюю кромку */
+.wf-atmosphere { inset: 0 0 -6% 0; }
+html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
+
+</style>
+<link rel="stylesheet" href="assets/design/home-ds-tokens.css">
+<link rel="stylesheet" href="assets/design/home-ds.css">
+<link rel="stylesheet" href="assets/design/dy-surface.css">
+<link rel="stylesheet" href="assets/design/crystal-theme.css">
+<link rel="stylesheet" href="assets/design/qa-menu-20261225.css">
+<link rel="stylesheet" href="assets/design/head-fix-20261226.css">
+<link rel="stylesheet" href="assets/monitor/metrika.css">
+<link rel="stylesheet" href="arsenal.css"></head><body>
+
+
+
+<a class="skip dy-skip" href="#main">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18M7 4.5v5M7 14h4M7 17h7"/><circle cx="17" cy="14.7" r="1.5"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3.5V7M8 12h.01M16 12h.01M8.5 16h7"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5.5 19v-3.5H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="m18.4 15.8.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6M9 19h4"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3.5"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.5v4.2h-4.2"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 6.5h5M16 10h5M17.5 13.5H21"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.7-5 2.7 1-5.6-4.1-4 5.6-.8z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="fin-gear" viewBox="0 0 400 400">
+    <g fill="none" stroke="currentColor" stroke-width="2.2">
+      <rect x="191" y="16" width="18" height="36" rx="2"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(30 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(60 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(90 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(120 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(150 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(180 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(210 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(240 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(270 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(300 200 200)"/>
+      <rect x="191" y="16" width="18" height="36" rx="2" transform="rotate(330 200 200)"/>
+      <circle cx="200" cy="200" r="150"/>
+      <circle cx="200" cy="200" r="128"/>
+      <circle cx="200" cy="200" r="64"/>
+      <circle cx="200" cy="200" r="42"/>
+      <g stroke-width="9">
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(0 200 200)"/>
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(60 200 200)"/>
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(120 200 200)"/>
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(180 200 200)"/>
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(240 200 200)"/>
+        <line x1="200" y1="138" x2="200" y2="64" transform="rotate(300 200 200)"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<header class="fin-head" id="fin-head">
+  <div class="fin-head-in">
+    <a class="fin-logo" href="#main" aria-label="Арсенал, на главную"><span class="fin-mark" aria-hidden="true">А</span><span class="fin-domain">АРСЕНАЛ</span></a>
+    <nav class="fin-nav" aria-label="Разделы"><a href="#main">Витрина</a><a href="#tasks">Категории</a><a href="#catalog">Каталог</a><a href="#brief">Подбор</a><a class="fin-nav-audit" href="#about">О демо</a><a class="fin-nav-cta" href="#brief">Собрать заявку</a></nav>
+    <a class="fin-id" href="#about" aria-label="Арсенал, демонстрационная концепция"><span class="fin-id-txt"><strong>ООО «Арсенал»</strong><span>Промышленные материалы<br>Демонстрационная концепция</span></span><img src="products/photos/opt/adv-13-marka-1-400.webp" alt="Визуализация упаковки" width="54" height="54"></a>
+    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav" aria-label="Открыть меню"><i aria-hidden="true"></i><span>Меню</span></button>
+  </div>
+</header>
+<div class="fin-mnav" id="fin-mnav" hidden><a href="#main">Витрина <span>01</span></a><a href="#tasks">Категории <span>02</span></a><a href="#catalog">Каталог <span>03</span></a><a href="#brief">Подбор <span>04</span></a><a href="#about">О демо <span>05</span></a><a class="fin-mnav-cta fin-mnav-primary" href="#brief">Собрать заявку <span>06</span></a></div>
+
+<main id="main">
+<div class="wf-sheet">
+  <div class="wf-field" aria-hidden="true"><div class="wf-atmosphere"></div></div>
+
+<section class="fin-hero" aria-labelledby="fin-title">
+  <div class="fin-hero-bg" aria-hidden="true">
+    <div class="fin-motion">
+      <svg class="fin-gear g1" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
+      <svg class="fin-gear g2" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
+      <svg class="fin-gear g3" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><use href="#fin-gear"/></svg>
+      <span class="fin-sheen"></span>
+      <span class="fin-mote" style="--mx:18%;--my:64%;--mdx:26px;--mdy:-16px;--mdur:23s;--mdelay:-4s"></span>
+      <span class="fin-mote" style="--mx:72%;--my:22%;--mdx:-22px;--mdy:20px;--mdur:31s;--mdelay:-11s"></span>
+      <span class="fin-mote" style="--mx:84%;--my:71%;--mdx:-30px;--mdy:-24px;--mdur:27s;--mdelay:-2s"></span>
+      <span class="fin-mote" style="--mx:34%;--my:30%;--mdx:18px;--mdy:26px;--mdur:35s;--mdelay:-17s"></span>
+      <span class="fin-mote" style="--mx:56%;--my:82%;--mdx:-16px;--mdy:-20px;--mdur:29s;--mdelay:-8s"></span>
+      <span class="fin-mote" style="--mx:9%;--my:26%;--mdx:24px;--mdy:14px;--mdur:33s;--mdelay:-13s"></span>
+    </div>
+    <svg class="fin-guides" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+      <path d="M-30 720 640 -40" vector-effect="non-scaling-stroke"/>
+      <path d="M1470 680 880 -40" vector-effect="non-scaling-stroke"/>
+      <path d="M1000 920 1180 560 H1340" vector-effect="non-scaling-stroke"/>
+      <path d="M1180 560 l-6 -10 m6 10 -10 6" vector-effect="non-scaling-stroke"/>
+      <circle cx="1180" cy="560" r="3.5" vector-effect="non-scaling-stroke"/>
+      <path d="M140 800 H430" vector-effect="non-scaling-stroke"/>
+      <circle cx="430" cy="800" r="3.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="fin-dim d3">М 1:10</span>
+  </div>
+  <div class="fin-hero-living" aria-hidden="true"></div>
+
+  <div class="fin-wrap fin-hero-in">
+    <h1 class="fin-title" id="fin-title" aria-label="Промышленные материалы"><span><span class="fin-ai-tag">B2B-</span></span><span><b class="wf-letter wf-send">м</b>ат<b class="wf-letter wf-call">е</b>риал<b class="wf-letter wf-done">ы</b></span><span>для <b class="wf-record">производства</b></span></h1>
+
+    <p class="fin-sub dy-lead"><span>Компаунды, герметики, составы для полов и разделительные смазки.</span></p>
+    <p class="fin-hero-price"><a href="#catalog">40 материалов в каталоге · 4 категории</a><span class="fin-hero-price-sep" aria-hidden="true">·</span><a href="#about">Демонстрационный прототип</a></p>
+    <p class="fin-hero-cta">
+      <a class="dy-btn dy-btn--primary fin-contact-btn" href="#brief">Собрать подбор <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="dy-btn dy-btn--secondary fin-hero-demo" href="#catalog">Смотреть каталог <svg class="dy-icon dy-icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="fin-hero-audit dy-link" href="#tasks">Выбрать категорию</a>
+    </p>
+
+    <div class="sv-sector sv-sector--hero" data-sector-ui><label class="sv-sector-label" for="sv-sector-select">Группа товаров</label><span class="sv-sector-dot" aria-hidden="true">·</span><select class="sv-sector-select" id="sv-sector-select" data-sector><option value="0">01 · Обзор (8 товаров)</option><option value="1">02 · Товары 9–16</option><option value="2">03 · Товары 17–24</option><option value="3">04 · Товары 25–32</option><option value="4">05 · Товары 33–40</option></select><span class="sv-niche-note">40 материалов</span><a class="dy-link" href="#catalog">Все товары</a></div>
+
+    <div class="fin-carousel sv-carousel" data-carousel data-start="0" role="region" aria-roledescription="карусель" aria-label="Карусель товаров: пять групп по восемь">
+      <h2 class="sr-only">Карусель материалов</h2>
+
+      <div class="fin-viewport" data-viewport tabindex="0" role="group" aria-label="Карточки товаров. Листайте стрелками, мышью или свайпом">
+        <ul class="fin-track" data-track>
+<li class="fin-slide" data-service="1" aria-roledescription="слайд" aria-label="1 из 8: АДВ-13 марка 1">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">01</span><h3 class="sv-title">АДВ-13 марка 1</h3></div><img class="sv-art" src="products/photos/opt/adv-13-marka-1-400.webp" width="256" height="256" alt="АДВ-13 марка 1 — компаунд, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Компаунды · Барабаны 5, 10, 20, 50 л · бочки 200 л</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-1">В подбор</a><a class="sv-link" data-secondary href="#product-1">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="18" aria-roledescription="слайд" aria-label="2 из 8: ВИЛАДЕКС 25">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">18</span><h3 class="sv-title">ВИЛАДЕКС 25</h3></div><img class="sv-art" data-src="products/gallery/viladeks-25-kartridzh-290.webp" width="256" height="256" alt="ВИЛАДЕКС 25 — клей-герметик, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Герметики · Туба 600 / 400 мл · картридж 290 мл</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-18">В подбор</a><a class="sv-link" data-secondary href="#product-18">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="36" aria-roledescription="слайд" aria-label="3 из 8: АДВ-63">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">36</span><h3 class="sv-title">АДВ-63</h3></div><img class="sv-art" data-src="products/photos/opt/adv-63-400.webp" width="256" height="256" alt="АДВ-63 — лак полиуретановый финишный, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Полы · Комплект 9 кг: ведро 7,53 кг + банка 1,47 кг</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-36">В подбор</a><a class="sv-link" data-secondary href="#product-36">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="25" aria-roledescription="слайд" aria-label="4 из 8: ВИЛАДЕКС 60">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">25</span><h3 class="sv-title">ВИЛАДЕКС 60</h3></div><img class="sv-art" data-src="products/gallery/viladeks-60-tuba-600.webp" width="256" height="256" alt="ВИЛАДЕКС 60 — клей-герметик, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Герметики · Туба 600 / 400 мл · картридж 290 мл · под заказ ведро 10 л, бочка 195 л</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-25">В подбор</a><a class="sv-link" data-secondary href="#product-25">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="34" aria-roledescription="слайд" aria-label="5 из 8: СМАЗКА ВОСКОВАЯ">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">34</span><h3 class="sv-title">СМАЗКА ВОСКОВАЯ</h3></div><img class="sv-art" data-src="products/photos/opt/smazka-voskovaya-400.webp" width="256" height="256" alt="СМАЗКА ВОСКОВАЯ — разделительная смазка, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Разделительные смазки · Барабаны 1–20 кг · бочки 50–200 кг</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-34">В подбор</a><a class="sv-link" data-secondary href="#product-34">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="32" aria-roledescription="слайд" aria-label="6 из 8: ВИЛАД 30.1">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">32</span><h3 class="sv-title">ВИЛАД 30.1</h3></div><img class="sv-art" data-src="products/photos/opt/vilad-30-1-400.webp" width="256" height="256" alt="ВИЛАД 30.1 — шовный герметик, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Герметики · Комплект А+Б 14,3 кг</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-32">В подбор</a><a class="sv-link" data-secondary href="#product-32">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="27" aria-roledescription="слайд" aria-label="7 из 8: ВИЛАДЕКС 3104">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">27</span><h3 class="sv-title">ВИЛАДЕКС 3104</h3></div><img class="sv-art" data-src="products/photos/opt/viladeks-3104-400.webp" width="256" height="256" alt="ВИЛАДЕКС 3104 — распыляемый клей-герметик, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Герметики · Картридж 290 мл</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-27">В подбор</a><a class="sv-link" data-secondary href="#product-27">Подробнее</a></div></article></li>
+<li class="fin-slide" data-service="37" aria-roledescription="слайд" aria-label="8 из 8: АДВ-53">
+ <article class="fin-card sv-card"><svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
+ <div class="sv-top"><div class="sv-head"><span class="sv-num" aria-hidden="true">37</span><h3 class="sv-title">АДВ-53</h3></div><img class="sv-art" data-src="products/photos/opt/adv-53-400.webp" width="256" height="256" alt="АДВ-53 — наливной пол, визуализация упаковки" decoding="async" draggable="false"></div>
+ <p class="sv-example" data-example>Полы · Комплект 25 кг: ведро 20 кг + канистра 5 кг</p><div class="sv-actions"><a class="sv-cta" data-primary href="#add-37">В подбор</a><a class="sv-link" data-secondary href="#product-37">Подробнее</a></div></article></li>
+</ul>
+      </div>
+
+      <div class="fin-ctrl">
+        <div class="fin-arrows">
+          <button class="fin-arrow" type="button" data-prev aria-label="Предыдущий товар"><svg aria-hidden="true"><use href="#i-arrow" style="transform:rotate(180deg);transform-origin:12px 12px"/></svg></button>
+          <span class="fin-count" data-count aria-live="polite">01 / 08</span>
+          <button class="fin-arrow" type="button" data-next aria-label="Следующий товар"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="fin-arrow fin-pause" type="button" data-pause aria-pressed="false" aria-label="Остановить вращение"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+        <div class="fin-ticks" data-ticks role="group" aria-label="Выбор товара"></div>
+      </div>
+    </div>
+  </div>
+</section><section class="fin-sec fin-sec--tasks dy-three" id="tasks" aria-labelledby="tasks-title"><div class="fin-wrap"><div class="fin-sec-head"><h2 id="tasks-title" class="dy-h2">Материалы по категориям</h2><span class="fin-sec-num dy-eyebrow">01 / Подбор</span><p class="fin-sec-lead dy-lead">Выберите направление, перейдите к товару и соберите черновик запроса.</p></div><div class="fin-tasks-grid" id="categoryCards"></div></div></section>
+<section class="fin-sec" id="catalog"><div class="fin-wrap"><div class="fin-sec-head"><h2 class="dy-h2">Каталог материалов</h2><span class="fin-sec-num dy-eyebrow" id="resultCount" aria-live="polite">40 из 40 материалов</span><p class="fin-sec-lead dy-lead">Поиск по названию и подтверждённости фасовки. Изображения — условные 3D-визуализации упаковок.</p></div><div class="ars-filters dy-card"><label>Поиск<input id="search" type="search" placeholder="Например, ВИЛАДЕКС 60"></label><label>Категория<select id="category"><option value="">Все категории</option></select></label><label>Фасовка<select id="pack"><option value="">Любой статус</option><option value="known">Есть сведения</option><option value="confirmed">Подтверждена</option><option value="weight_only">Только масса</option><option value="unverified">Уточняется</option></select></label><button class="dy-btn dy-btn--secondary" type="button" id="reset">Сбросить</button></div><div class="ars-grid" id="grid"></div><div class="ars-more"><button type="button" class="dy-btn dy-btn--secondary" id="showMore">Показать ещё</button></div></div></section>
+<section class="fin-sec" id="brief"><div class="fin-wrap"><div class="fin-sec-head"><h2 class="dy-h2">Бриф на подбор</h2><span class="fin-sec-num dy-eyebrow">03 / Мой проект</span><p class="fin-sec-lead dy-lead">Сформируйте локальный черновик. Отправки и оплаты нет.</p></div><div class="ars-brief dy-card"><div class="ars-summary"><h3>Мой список</h3><span id="briefCount">0 позиций</span><span id="counter" hidden>0</span></div><div id="selected"></div><label>Задача и условия<textarea id="task" rows="3" placeholder="Объект, основание, условия эксплуатации"></textarea></label><div class="ars-fields"><label>Количество / объём<input id="quantity" placeholder="Например, 50 кг"></label><label>Срок<input id="deadline" placeholder="Например, 2 недели"></label></div><p>Стоимость, наличие и применимость нужно уточнить по паспорту. Это не заказ и не коммерческое предложение.</p><button id="generate" class="dy-btn dy-btn--primary" type="button">Сформировать черновик</button><div id="output" hidden><pre id="result"></pre><button class="dy-btn dy-btn--secondary" type="button" id="download">Скачать TXT</button></div></div></div></section>
+<section class="fin-sec" id="about"><div class="fin-wrap"><div class="fin-sec-head"><h2 class="dy-h2">О демонстрации</h2><span class="fin-sec-num dy-eyebrow">04 / Проект</span><p class="fin-sec-lead dy-lead">Демонстрационная копия витрины Дерябин, адаптированная к каталогу «Арсенал». Не действующий сайт. Изображения — 3D-визуализации, этикетки условные. Фасовка указана только по данным переданного каталога. Наличие, цены и характеристики производителя требуют проверки.</p></div></div></section>
+</div></main><footer class="fin-foot"><div class="fin-wrap"><p>АРСЕНАЛ · Демонстрационный прототип · Без платежей и отправок.</p></div></footer><dialog id="details"><div class="dialog-shell"><button type="button" class="close" id="close" aria-label="Закрыть">×</button><div id="detailBody"></div></div></dialog><div class="agw ars-engineer" id="agw" data-state="closed">
+<button class="agw-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="agw-panel" aria-label="Открыть ИИ-инженера Арсенала">
+<svg class="agw-launch-face ars-bot-face" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#FFF2E5"/><g stroke="#F0440A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="13" width="28" height="23" rx="6"/><path d="M24 7v6M15 22h2M31 22h2M19 30h10M7 22v8M41 22v8"/></g></svg>
+<span class="agw-launch-txt"><span class="agw-launch-name">Спросить инженера</span><span class="agw-launch-sub">ИИ-инженер Арсенала · демо</span></span><span class="agw-launch-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+<section class="agw-panel" id="agw-panel" role="dialog" aria-modal="false" aria-labelledby="agw-title" tabindex="-1" data-view="chat" hidden>
+<header class="agw-head"><svg class="agw-face ars-bot-face" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#FFF2E5"/><g stroke="#F0440A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="13" width="28" height="23" rx="6"/><path d="M24 7v6M15 22h2M31 22h2M19 30h10M7 22v8M41 22v8"/></g></svg><div class="agw-head-txt"><h2 class="agw-title" id="agw-title">ИИ-инженер Арсенала</h2><p class="agw-role">Локальный демо-помощник · 40 товаров</p></div><button class="agw-close" type="button" aria-label="Закрыть помощника"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="agw-route" aria-label="Этапы разговора"><span data-agw-step="1" class="is-on">01 Вопрос</span><span data-agw-step="2">02 Подбор</span><span data-agw-step="3">03 Бриф</span></div>
+<div class="agw-body" id="ars-engineer-body"><div class="agw-view" data-agw-view="chat"><div class="agw-log" id="ars-engineer-log" role="log" aria-live="polite" aria-relevant="additions text"></div><div class="agw-tasks" id="ars-engineer-quick" role="group" aria-label="Быстрые вопросы">
+<button class="agw-task" type="button" data-engineer-question="Помоги подобрать материал"><span class="agw-task-main"><span class="agw-task-title">Подбор материала</span><span class="agw-task-sub">Опишите задачу и условия эксплуатации</span></span><span class="agw-task-ic">↗</span></button>
+<button class="agw-task" type="button" data-engineer-question="Какие условия доставки?"><span class="agw-task-main"><span class="agw-task-title">Условия доставки</span><span class="agw-task-sub">Что необходимо уточнить у поставщика</span></span><span class="agw-task-ic">↗</span></button>
+<button class="agw-task" type="button" data-engineer-question="Сравнить два продукта"><span class="agw-task-main"><span class="agw-task-title">Сравнить продукты</span><span class="agw-task-sub">На основании сведений каталога</span></span><span class="agw-task-ic">↗</span></button>
+<button class="agw-task" type="button" data-engineer-question="Какие категории товаров есть?"><span class="agw-task-main"><span class="agw-task-title">Каталог</span><span class="agw-task-sub">4 категории, 40 материалов</span></span><span class="agw-task-ic">↗</span></button>
+</div></div></div>
+<div class="agw-compose"><label class="sr-only" for="ars-engineer-input">Ваш вопрос</label><textarea class="agw-input" id="ars-engineer-input" rows="1" maxlength="1000" placeholder="Например, герметик для шва" autocomplete="off" enterkeyhint="send"></textarea><button class="agw-send" id="ars-engineer-send" type="button" aria-label="Принять вопрос локально"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+<div class="agw-foot"><span class="agw-note">Поиск по каталогу, без доступа к модели. Данные не отправляются.</span><button type="button" class="agw-back" id="ars-engineer-reset">Новый диалог</button></div></section></div><script src="data.js" defer></script><script src="display.js" defer></script><script src="app.js" defer></script><script src="engineer.js" defer></script><script src="assets/design/title-build.js" defer></script><script src="assets/design/dy-canvas.js" defer></script><script src="assets/design/arsenal-ring.js" defer></script></body></html>

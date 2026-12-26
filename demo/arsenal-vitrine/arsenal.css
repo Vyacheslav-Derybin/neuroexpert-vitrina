@@ -1,0 +1,85 @@
+/* Additions only for product contents; original hero/carousel styles remain intact. */
+:root{--ars-ink:#292521;--ars-muted:#746e67;--ars-line:#e4ddd4;--ars-accent:#f0440a}
+.sv-carousel .sv-art{mix-blend-mode:multiply;object-fit:contain}
+.sv-carousel .sv-title{overflow-wrap:anywhere}
+.sv-carousel .sv-example{overflow-wrap:anywhere}
+#main .fin-hero-price a:last-child{font-weight:550}
+#catalog .ars-filters{display:grid;grid-template-columns:2fr 1.2fr 1.2fr auto;gap:12px;align-items:end;padding:18px;margin:20px 0}
+#catalog label,.ars-brief label{display:flex;flex-direction:column;gap:6px;color:var(--ars-muted);font-size:13px;font-weight:650}
+#catalog input,#catalog select,.ars-brief input,.ars-brief textarea{min-width:0;width:100%;border:1px solid var(--ars-line);padding:12px;border-radius:12px;background:#fff9;color:var(--ars-ink);font:inherit;min-height:44px}
+.ars-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{border:1px solid var(--ars-line);background:#fff9;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;min-width:0;box-shadow:0 12px 30px #2925210b}
+.image-btn{position:relative;width:100%;border:0;background:#f8f6f2;aspect-ratio:1.2;padding:0;overflow:hidden;cursor:pointer}
+.image-btn img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tag{position:absolute;top:10px;left:10px;border-radius:6px;padding:4px 8px;background:#fffc;font-size:10px;font-weight:650}
+.product-info{padding:16px;flex:1;display:flex;flex-direction:column}
+.product-category{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ars-accent);font-weight:700}
+.product h3{margin:8px 0;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.product .packaging{font-size:13px;color:var(--ars-muted);min-height:38px;line-height:1.4;margin:0 0 15px}
+.product-actions{display:flex;align-items:stretch;gap:8px;margin-top:auto}
+.product-actions button,.selected-row button,.gallery button,.close{cursor:pointer;min-height:42px;border:1px solid var(--ars-line);border-radius:8px;background:#fff;padding:6px 9px;font:inherit;font-size:12px;font-weight:650}
+.product-actions button{flex:1}
+.product-actions .add{background:var(--ars-accent);color:#fff;border-color:var(--ars-accent)}
+.product-actions .chosen{background:#ffeadf;color:var(--ars-accent)}
+.ars-more{text-align:center;margin:24px 0}
+.ars-brief{max-width:760px;margin:24px auto;padding:24px}
+.ars-brief label{margin:12px 0}
+.ars-summary,.selected-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ars-summary h3{margin:0}
+.selected-row{padding:9px 0;border-bottom:1px solid var(--ars-line)}
+.selected-row small{display:block;color:var(--ars-muted)}
+.ars-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ars-brief pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;padding:16px;background:#f7f3ed}
+.ars-brief .dy-btn{margin:10px 0}
+.empty{padding:18px;border-radius:12px;background:#f7f3ed;color:var(--ars-muted)}
+#details{border:0;border-radius:24px;max-width:900px;width:calc(100% - 24px);max-height:90dvh;padding:0;overflow:auto;background:#fff;box-shadow:0 24px 80px #2925214d;margin:auto}
+#details::backdrop{background:#24211dbf;backdrop-filter:blur(4px)}
+.dialog-shell{padding:24px;position:relative}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:22px;z-index:5}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.detail-main{width:100%;aspect-ratio:1;object-fit:contain;background:#f8f6f3;border-radius:16px}
+.gallery{display:flex;gap:8px;overflow:auto;padding:8px 0}
+.gallery button{min-width:62px;width:62px;height:62px;padding:3px}
+.gallery button[aria-pressed=true]{border:2px solid var(--ars-accent)}
+.gallery img{width:100%;height:100%;object-fit:contain}
+.detail-grid h2{font-size:32px;line-height:1.1;margin:16px 0}
+.detail-grid dl{background:#f7f3ed;padding:15px;border-radius:12px}
+.detail-grid dt{font-size:11px;font-weight:700;color:var(--ars-muted)}
+.detail-grid dd{margin:4px 0 12px}
+.detail-grid .note{font-size:12px;color:var(--ars-muted)}
+.detail-grid .button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:10px 14px;border:1px solid var(--ars-accent);border-radius:12px;background:var(--ars-accent);color:#fff;text-decoration:none;font-weight:650;cursor:pointer;margin:8px 0}
+.detail-grid .outline{background:#fff;color:var(--ars-accent)}
+.detail-grid .wide{width:100%}
+[hidden]{display:none!important}
+@media(max-width:980px){.ars-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#catalog .ars-filters{grid-template-columns:1fr 1fr;padding:12px;gap:8px}#catalog .ars-filters label:first-child,#catalog .ars-filters button{grid-column:span 2}.ars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-info{padding:10px}.product h3{font-size:14px}.product .packaging{font-size:11px}.product-actions{flex-direction:column;gap:5px}.ars-brief{padding:14px}.detail-grid{grid-template-columns:1fr;gap:8px}.dialog-shell{padding:14px}.detail-main{max-height:220px}.detail-grid h2{font-size:24px}}
+
+/* Final E2E: fit real category names and quantities without changing the hero. */
+#tasks .fin-task {gap:12px;flex-wrap:wrap;align-items:flex-start;}
+#tasks .fin-task .dy-card__title {min-width:0;flex:1 1 145px;word-break:normal;overflow-wrap:normal;hyphens:auto;}
+#tasks .fin-task .fin-task-go {flex:0 1 auto;white-space:normal;}
+.selected-row>div {min-width:0;flex:1 1 45%;}
+.ars-amount {flex:0 1 190px;min-width:90px;margin:0!important;}
+.ars-amount input {padding:8px 10px;min-height:42px}
+@media(max-width:650px){.selected-row{flex-wrap:wrap;gap:6px;}.selected-row>div{flex:1 1 100%;}.ars-amount{flex:1 1 60%;}.selected-row button{flex:0 0 auto}}
+
+/* Actual Deryabin agw classes are retained. The demo uses an original engineering pictogram instead of a portrait. */
+.ars-engineer .agw-msg-text{white-space:pre-line}
+.ars-engineer .ars-chat-card{display:flex;align-items:flex-start;gap:8px;margin:9px 0;padding:8px;border:1px solid var(--ars-line);border-radius:11px;background:#fff9}
+.ars-engineer .ars-chat-card img{width:64px;height:64px;object-fit:contain;mix-blend-mode:multiply;flex:none;border-radius:6px}
+.ars-engineer .ars-chat-card-info{min-width:0;flex:1}
+.ars-engineer .ars-chat-card-info strong,.ars-engineer .ars-chat-card-info small{display:block;overflow-wrap:anywhere;line-height:1.35}
+.ars-engineer .ars-chat-card-info small{font-size:11px;color:var(--ars-muted)}
+.ars-engineer .agw-chip:disabled{opacity:.7}
+.ars-engineer .agw-note{font-size:10px;line-height:1.3}
+.ars-engineer .agw-task-ic{font-size:18px}
+.ars-engineer #ars-engineer-reset{min-height:36px}
+@media(max-width:640px){.ars-engineer .agw-launch{min-height:44px;padding:5px 8px;gap:6px}.ars-engineer .agw-launch-face{width:30px;height:30px}.ars-engineer .agw-launch-sub{display:none}.ars-engineer .agw-launch-name{font-size:12px}.ars-engineer .agw-launch-ic{display:none}.ars-engineer .agw-panel{max-width:calc(100vw - 16px)}body{padding-bottom:66px}.ars-engineer .agw-panel .agw-body{min-height:0}}
+
+/* Keep the engineer route legible and the mobile floating action compact. */
+.ars-engineer .agw-route{flex:0 0 auto;min-height:36px;align-items:center;padding:6px 12px;}
+@media(max-width:640px){
+ .ars-engineer .agw-launch{min-width:50px;min-height:44px;padding:5px 7px;gap:4px;}
+ .ars-engineer .agw-launch-name{font-size:0;}
+ .ars-engineer .agw-launch-name::after{content:"ИИ";font-size:12px;font-weight:700;}
+}

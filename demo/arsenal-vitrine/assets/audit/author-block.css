@@ -1,0 +1,146 @@
+/* Блок автора #about: аватар, форма аудита ссылки, второстепенные ссылки. */
+#about.fin-about {
+  display: grid;
+  grid-template-columns: minmax(220px, 268px) minmax(0, 1fr);
+  gap: 0 28px;
+  align-items: start;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--frame-line);
+  color: var(--dy-ink);
+  font-family: var(--dy-font);
+}
+#about .fin-about-body { min-width: 0; }
+#about .fin-portrait {
+  width: 100%;
+  max-width: 268px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+#about .fin-portrait-media { position: relative; }
+#about .fin-portrait-fallback[hidden] { display: none !important; }
+#about .fin-portrait video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--dy-r-control);
+  background: var(--dy-page);
+  filter: none;
+  cursor: pointer;
+}
+#about .fin-portrait-fallback:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--dy-r-control);
+  background: var(--dy-page);
+}
+#about .fin-portrait.is-unavailable video,
+#about .fin-portrait.is-unavailable .fin-portrait-ctrl { display: none; }
+#about .fin-portrait-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+#about .fin-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--dy-control-line);
+  border-radius: var(--dy-r-pill);
+  background: var(--dy-paper);
+  color: var(--dy-ink);
+  font: 600 12px/1 var(--dy-font);
+  cursor: pointer;
+  transition: background-color var(--dy-fast) var(--dy-ease), border-color var(--dy-fast) var(--dy-ease);
+}
+#about .fin-avatar-btn:hover { background: var(--dy-ceramic); border-color: var(--dy-ink); }
+#about .fin-avatar-btn:focus-visible { outline: 2px solid transparent; box-shadow: var(--dy-ring); }
+#about .fin-avatar-btn svg { flex: none; width: 16px; height: 16px; }
+#about .fin-avatar-btn .ic-play { display: none; }
+#about .fin-avatar-btn[data-paused="true"] .ic-pause { display: none; }
+#about .fin-avatar-btn[data-paused="true"] .ic-play { display: block; }
+#about .fin-avatar-caption {
+  margin: 8px 0 0;
+  min-height: 2.9em;
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--dy-copy);
+}
+#about .fin-portrait figcaption {
+  padding: 6px 0 0;
+  font-size: 10px;
+}
+
+#about .fin-about-head { min-width: 0; }
+#about .fin-about-head h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--dy-ink);
+}
+#about .fin-about-role {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+#about #quick-audit { margin-top: 16px; max-width: 44rem; }
+
+#about .fin-about-links {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  #about.fin-about {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  #about .fin-about-body { display: contents; }
+  #about .fin-about-head { grid-column: 2; grid-row: 1; align-self: center; }
+  #about #quick-audit { grid-column: 1 / -1; grid-row: 2; }
+  #about .fin-about-links { grid-column: 1 / -1; grid-row: 3; }
+  #about .fin-portrait { max-width: 112px; }
+  #about .fin-portrait video,
+  #about .fin-portrait-fallback:not([hidden]) {
+    aspect-ratio: 1 / 1;
+    object-position: center 12%;
+  }
+  #about .fin-portrait figcaption { display: none; }
+  #about .fin-portrait-ctrl { gap: 4px; margin-top: 6px; }
+  #about .fin-avatar-btn { min-height: 32px; padding: 0 6px; }
+  #about .fin-avatar-btn span { display: none; }
+  #about .fin-about-head { align-self: center; }
+  #about .fin-about-head h3 { margin-bottom: 4px; font-size: 18px; }
+  #about .fin-about-role { font-size: 13px; line-height: 1.45; }
+  #about .fin-avatar-caption { min-height: 0; margin-top: 6px; font-size: 12px; line-height: 1.4; }
+  #about #quick-audit { margin-top: 0; max-width: none; }
+  #about .fin-about-links { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .fin-avatar-btn { transition: none; }
+}
