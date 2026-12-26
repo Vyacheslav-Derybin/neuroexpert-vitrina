@@ -24,7 +24,7 @@
     ["opt-kabinet-v2", "Обсудить кабинет оптового покупателя"],
     ["portfolio", "Обсудить похожий проект"]
   ]);
-  const campaign = new Map();
+  const campaign = new Map(Object.entries(window.DyAttribution?.campaign || {}));
   for (const [key, value] of query) {
     if (/^utm_[a-z0-9_]{1,48}$/i.test(key) && value && campaign.size < 18) campaign.set(key, value.slice(0,250));
   }
@@ -323,6 +323,7 @@
     updateHandoff();
     let busy = false;
     let sent = false;
+    let requestId;
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (busy || sent || field("hp").value) return;
@@ -338,6 +339,7 @@
       const chosenModules = moduleInputs.filter(item => item.checked).map(item => item.value);
       const payload = {
         agent:"main",
+        idempotencyKey: requestId ||= crypto.randomUUID(),
         name:field("name").value.trim(), contact:field("contact").value.trim(),
         task:taskText, url:urlField ? urlField.value.trim() : "",
         source:field("source").value, page:location.pathname + location.hash,
@@ -358,12 +360,14 @@
           method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
           body:JSON.stringify(payload), signal:controller.signal, redirect:"error"
         });
-        if (!response.ok || (await response.json()).ok !== true) throw new Error("unconfirmed");
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error("unconfirmed");
         sent = true;
         form.hidden = true;
         form.reset();
         output.textContent = "Заявка отправлена. Отвечу в Telegram в течение рабочего дня.";
         track("lead_success",label);
+        document.dispatchEvent(new CustomEvent("dy:lead-sent", { detail: { id: result.id || requestId } }));
       } catch {
         output.setAttribute("data-error","");
         output.textContent = "Не удалось подтвердить отправку. Проверьте соединение, скопируйте черновик ниже или напишите Вячеславу в Telegram.";

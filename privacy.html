@@ -23,7 +23,7 @@
 <meta name="twitter:image:alt" content="Политика обработки персональных данных — Вячеслав Дерябин">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' wss://ai-deryabin.ru/realtime-relay; media-src 'self'; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://mc.yandex.ru; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru; font-src 'self' data:; connect-src 'self' wss://ai-deryabin.ru/realtime-relay https://mc.yandex.ru; media-src 'self'; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="author" content="Вячеслав Дерябин">
 <meta name="geo.region" content="RU-NIZ">
 <meta name="geo.placename" content="Нижний Новгород">
@@ -53,6 +53,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Политика обработки персональных данных","url":"https://ai-deryabin.ru/privacy.html","description":"Как обрабатываются данные на сайте ai-deryabin.ru: оператор, цели, хранение, удаление по запросу.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","url":"https://ai-deryabin.ru/","name":"Вячеслав Дерябин"},"creator":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"publisher":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"}}</script>
 <link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261225b">
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225b">
+<link rel="stylesheet" href="/assets/monitor/metrika.css">
+<script src="/assets/monitor/metrika.js" defer></script>
 <script src="/assets/design/dy-canvas.js?v=20261225b" defer></script>
 <script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
 </head>
@@ -151,7 +153,9 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <p>Данные не продаются и не передаются третьим лицам для рекламы. Обработка идёт через сервисы, без которых сайт и связь не работают: Telegram (сообщения и заявки), Cloudflare (хостинг, защита, прокси запросов к ИИ-агенту и хранение факта подписки на дайджест), DeepSeek (формирование ответов ИИ-агента по тексту сообщения).</p>
 
 <h2>Cookies и аналитика</h2>
-<p>Сайт не использует cookie для отслеживания и не подключает сторонние рекламные счётчики.</p>
+<p>Сайт ведёт собственную статистику посещений. Метки рекламной кампании сохраняются на время сеанса и передаются с заявкой, чтобы определить её источник.</p>
+<p>С вашего разрешения сайт и мини-приложение подключают Яндекс Метрику. Она использует cookie для статистики визитов, рекламных переходов и подтверждённых заявок. Событие заявки передаётся без имени, контакта и текста обращения. Выбор сохраняется в этом браузере.</p>
+<button type="button" data-metrika-settings>Изменить выбор аналитики</button>
 
 <h2>Сроки и удаление</h2>
 <p>Заявки и переписка хранятся, пока нужна для связи по вашей задаче. Вы можете попросить удалить свои данные: напишите в Telegram или на почту из раздела контактов, и я удалю заявку с перепиской. Срок обработки такого запроса: до 3 рабочих дней.</p>

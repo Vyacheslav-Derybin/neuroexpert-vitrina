@@ -50,7 +50,7 @@
     url: "Укажите адрес вида site.ru или https://site.ru.",
   };
 
-  const campaign = {};
+  const campaign = { ...window.DyAttribution?.campaign };
   for (const [key, value] of query) {
     if (/^utm_[a-z0-9_]{1,48}$/i.test(key) && value) campaign[key] = value.slice(0, 250);
   }
