@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261226a">
 <link rel="stylesheet" href="/assets/monitor/status.css?v=20261226a">
 <script defer src="/assets/design/site-nav.js?v=20261226a"></script>
-<script defer src="/assets/monitor/status.js?v=20261226a"></script>
+<script defer src="/assets/monitor/status.js?v=20261226-metrika-dashboard1"></script>
 <script defer src="/assets/monitor/beacon.js?v=20261226a"></script>
 </head>
 <body class="ds-page dy-three">
@@ -69,7 +69,7 @@
 <section class="st-hero" aria-labelledby="st-title">
  <div class="st-hero-copy">
   <h1 id="st-title" class="st-title">Пульт витрины</h1>
-  <p class="st-lead">Что происходит на сайте: сколько людей заходит, работают ли страницы, приходят ли заявки и что с поиском. Все цифры настоящие, их собирает мониторинг сайта.</p>
+  <p class="st-lead">Что происходит на сайте: сколько людей заходит, работают ли страницы, приходят ли заявки и что с поиском. Метрики отображаются по реальным источникам; отсутствующие данные не заменяются нулём.</p>
  </div>
  <div class="st-hero-side">
   <div id="st-overall" class="st-overall" data-status="loading" aria-live="polite">
@@ -93,16 +93,16 @@
 <section class="st-section" aria-labelledby="st-main-title">
  <div class="st-section-head">
   <h2 id="st-main-title" class="st-section-title">Главное сейчас</h2>
-  <p class="st-section-sub">Каждая метрика на своей карточке. Подробности спрятаны в блоках ниже.</p>
+  <p class="st-section-sub">Каждая метрика на своей карточке. Подробности спрятаны в блоках ниже.</p><p class="st-note" id="st-data-times">Нет данных о времени замера.</p>
  </div>
  <div id="st-cards" class="st-grid st-skeleton" aria-busy="true">
 
   <article class="st-metric" data-accent="arc" aria-labelledby="st-c-visitors">
-   <h3 id="st-c-visitors" class="st-metric-title">Посетители сегодня</h3>
-   <p class="st-metric-value"><span id="st-vis-today-uv">…</span><span class="st-metric-unit">чел.</span></p>
+   <h3 id="st-c-visitors" class="st-metric-title">Уникальные cookie сегодня</h3>
+   <p class="st-metric-value"><span id="st-vis-today-uv">…</span><span class="st-metric-unit">cookie</span></p>
    <p class="st-metric-sub">За 7 дней: <strong id="st-vis-7d-uv">…</strong> чел.</p>
    <svg id="st-spark-visitors" class="st-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
-   <p class="st-metric-foot">Уникальные посетители по собственному счётчику сайта</p>
+   <p class="st-metric-foot">Уникальные cookie по собственному счётчику D1 (не число людей)</p>
   </article>
 
   <article class="st-metric" data-accent="arc" aria-labelledby="st-c-views">
@@ -114,10 +114,10 @@
   </article>
 
   <article class="st-metric" aria-labelledby="st-c-leads">
-   <h3 id="st-c-leads" class="st-metric-title">Заявки с сайта</h3>
+   <h3 id="st-c-leads" class="st-metric-title">Зарегистрированные заявки</h3>
    <p class="st-metric-value"><span id="st-leads-today">…</span><span class="st-metric-unit">сегодня</span></p>
    <p class="st-metric-sub">За 7 дней: <strong id="st-leads-7d">…</strong></p>
-   <p class="st-metric-foot" id="st-leads-note">Заявки приходят в Telegram из формы и чат-ассистента</p>
+   <p class="st-metric-foot" id="st-leads-note">Серверный счётчик KV; уникальность и полнота отдельно не подтверждены</p>
   </article>
 
   <article class="st-metric" id="st-card-routes" aria-labelledby="st-c-routes">
@@ -129,7 +129,7 @@
 
   <article class="st-metric" id="st-card-errors" aria-labelledby="st-c-errors">
    <h3 id="st-c-errors" class="st-metric-title">Ошибки у посетителей</h3>
-   <p class="st-metric-value"><span id="st-errors-24h">…</span><span class="st-metric-unit">за сутки</span></p>
+   <p class="st-metric-value"><span id="st-errors-24h">…</span><span class="st-metric-unit">сегодня</span></p>
    <p class="st-metric-sub">Сбои скриптов в браузере</p>
    <p class="st-metric-foot" id="st-errors-note">…</p>
   </article>
@@ -168,6 +168,27 @@
      <div><h3 class="st-mini-title">Страны</h3><ul id="st-vis-countries" class="st-list"></ul></div>
     </div>
     <p id="st-vis-note" class="st-note"></p>
+   </div>
+  </details>
+
+  <details class="st-panel" id="metrika-panel">
+   <summary class="st-panel-summary">
+    <span class="st-panel-title">Яндекс Метрика: реклама и заявки</span>
+    <span class="st-panel-hint" id="st-metrika-hint">нет данных</span>
+   </summary>
+   <div class="st-panel-body">
+    <p class="st-note" id="st-metrika-meta">Нет данных Reporting API.</p>
+    <div class="st-cards">
+     <div class="st-stat"><span class="st-stat-label">Визиты Метрики</span><span class="st-stat-value" id="st-metrika-visits">нет данных</span></div>
+     <div class="st-stat"><span class="st-stat-label">Достижения lead_confirmed</span><span class="st-stat-value" id="st-metrika-goals">нет данных</span></div>
+     <div class="st-stat"><span class="st-stat-label">Целевые визиты</span><span class="st-stat-value" id="st-metrika-goal-visits">нет данных</span></div>
+     <div class="st-stat"><span class="st-stat-label">Конверсия визитов</span><span class="st-stat-value" id="st-metrika-conversion">нет данных</span><span class="st-stat-foot">целевые визиты / все визиты Метрики одного периода</span></div>
+     <div class="st-stat"><span class="st-stat-label">Уникальные заявки (сервер)</span><span class="st-stat-value" id="st-metrika-unique">нет данных</span></div>
+     <div class="st-stat"><span class="st-stat-label">Mini-app отдельно</span><span class="st-stat-value" id="st-metrika-miniapp">нет данных</span></div>
+    </div>
+    <h3 class="st-mini-title">UTM: источники и кампании</h3>
+    <div class="st-table-wrap"><table class="st-table"><thead><tr><th scope="col">Источник</th><th scope="col">Кампания</th><th scope="col">Визиты</th><th scope="col">Цели</th><th scope="col">Конверсия</th></tr></thead><tbody id="st-metrika-utm"><tr><td colspan="5">Нет данных.</td></tr></tbody></table></div>
+    <p class="st-note">Целевые визиты и достижения цели не равны числу уникальных заявок. Сырые метки, контакты и данные посетителей не публикуются.</p>
    </div>
   </details>
 

@@ -100,9 +100,25 @@
   }
 
   // Форматирование
+  function realNumber(val) {
+    return typeof val === "number" && Number.isFinite(val) && val >= 0;
+  }
+  function countValue(val) {
+    return realNumber(val) && Number.isInteger(val) ? val : null;
+  }
   function formatNum(val) {
-    if (val == null) return "—";
-    return Number(val).toLocaleString("ru-RU");
+    return realNumber(val) ? val.toLocaleString("ru-RU") : "нет данных";
+  }
+  function measuredCounter(value, coverageVerified) {
+    const n = countValue(value);
+    return n === 0 && coverageVerified !== true ? null : n;
+  }
+  function conversionRate(visits, goalVisits) {
+    const v = countValue(visits), g = countValue(goalVisits);
+    return v !== null && v > 0 && g !== null && g <= v ? g / v * 100 : null;
+  }
+  function formatPercent(val) {
+    return realNumber(val) && val <= 100 ? val.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%" : "нет данных";
   }
   function formatSec(ms) {
     if (ms == null) return "—";
@@ -177,8 +193,8 @@
     const svg = el(svgId);
     if (!svg) return;
     clear(svg);
-    if (!values || !values.length) return;
-    const total = values.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+    if (!values || !values.length || !values.every(realNumber)) return;
+    const total = values.reduce(function (a, b) { return a + b; }, 0);
     if (total <= 0) return;
 
     const W = Number(svg.getAttribute("viewBox").split(" ")[2]) || 120;
@@ -188,7 +204,7 @@
     const len = values.length;
     const pts = values.map(function (v, i) {
       const x = P + (i / Math.max(1, len - 1)) * (W - P * 2);
-      const y = H - P - ((Number(v) || 0) / max) * (H - P * 2);
+      const y = H - P - (v / max) * (H - P * 2);
       return x.toFixed(1) + "," + y.toFixed(1);
     });
 
@@ -253,18 +269,18 @@
   }
 
   function renderVisits(v) {
-    const has = v && v.today;
+    const has = v && v.source === "own-counter" && v.today;
     if (!has) {
-      set("st-vis-today-uv", "—");
-      set("st-vis-7d-uv", "—");
-      set("st-vis-today-pv", "—");
-      set("st-vis-7d-pv", "—");
+      ["st-vis-today-uv","st-vis-7d-uv","st-vis-today-pv","st-vis-7d-pv"].forEach(function (id) { set(id, "нет данных"); });
+      const bars = el("st-vis-bars");
+      if (bars) clear(bars);
+      set("st-visits-hint", "Собственный счётчик · нет данных");
       drawSpark("st-spark-visitors", []);
       drawSpark("st-spark-views", []);
       fillList("st-vis-pages", [], "path", "Данных пока нет");
-      fillList("st-vis-refs", [], "host", "Пока только прямые заходы");
+      fillList("st-vis-refs", [], "host", "Нет зарегистрированных внешних источников");
       fillList("st-vis-countries", [], "code", "Данных пока нет", function (c) { return COUNTRY_LABELS[c] || c; });
-      set("st-vis-note", "Счётчик ещё не накопил данные: цифры появятся после первых просмотров страниц витрины.");
+      set("st-vis-note", "Источник недоступен или данные ещё не получены. Ноль не подставляется.");
       return;
     }
     set("st-vis-today-uv", formatNum(v.today.uv));
@@ -272,7 +288,7 @@
     set("st-vis-7d-uv", formatNum(v.last7d ? v.last7d.uv : null));
     set("st-vis-7d-pv", formatNum(v.last7d ? v.last7d.pv : null));
 
-    const daily = Array.isArray(v.daily) ? v.daily : [];
+    const daily = Array.isArray(v.daily) && v.daily.every(d => countValue(d.pv) !== null && countValue(d.uv) !== null) ? v.daily : [];
     drawSpark("st-spark-visitors", daily.map(function (d) { return d.uv; }));
     drawSpark("st-spark-views", daily.map(function (d) { return d.pv; }));
 
@@ -281,18 +297,18 @@
     if (bars) {
       clear(bars);
       if (daily.length) {
-        const max = Math.max(1, Math.max.apply(null, daily.map(function (d) { return Math.max(Number(d.pv) || 0, Number(d.uv) || 0); })));
+        const max = Math.max(1, Math.max.apply(null, daily.map(function (d) { return Math.max(d.pv, d.uv); })));
         daily.forEach(function (d) {
-          const pv = Number(d.pv) || 0;
-          const uv = Number(d.uv) || 0;
+          const pv = d.pv;
+          const uv = d.uv;
           const dateStr = String(d.date || "");
           const col = make("div", "st-vis-col");
           col.title = dateStr + ": просмотров " + pv + ", посетителей " + uv;
           const pair = make("div", "st-vis-pair");
           const bPv = make("span", "st-vis-bar st-vis-bar-pv");
-          bPv.style.height = Math.max(2, Math.round((pv / max) * 100)) + "%";
+          bPv.style.height = Math.round((pv / max) * 100) + "%";
           const bUv = make("span", "st-vis-bar st-vis-bar-uv");
-          bUv.style.height = Math.max(2, Math.round((uv / max) * 100)) + "%";
+          bUv.style.height = Math.round((uv / max) * 100) + "%";
           pair.appendChild(bPv);
           pair.appendChild(bUv);
           col.appendChild(pair);
@@ -304,42 +320,90 @@
     }
 
     fillList("st-vis-pages", v.top_pages, "path", "Данных пока нет");
-    fillList("st-vis-refs", v.top_referrers, "host", "Пока только прямые заходы");
+    fillList("st-vis-refs", v.top_referrers, "host", "Нет зарегистрированных внешних источников");
     fillList("st-vis-countries", v.top_countries, "code", "Данных пока нет", function (c) { return COUNTRY_LABELS[c] || c; });
 
     const notes = [];
     if (v.last_visit_at) notes.push("Последний визит: " + formatRelative(v.last_visit_at));
-    notes.push("Посетитель: уникальное устройство (cookie), без персональных данных.");
+    notes.push("Собственный D1: уникальные cookie (не люди), просмотры страниц; календарные дни по Москве. Это не визиты Яндекс Метрики.");
+    set("st-visits-hint", "Собственный счётчик · " + (countValue(v.period_days) !== null ? v.period_days + " дней" : "период неизвестен"));
     set("st-vis-note", notes.join(" · "));
   }
 
   function renderLeads(leads) {
     const l = leads || {};
-    set("st-leads-today", formatNum(l.today != null ? l.today : 0));
-    set("st-leads-7d", formatNum(l.last7d != null ? l.last7d : 0));
-    if (l.last_lead_at) {
-      set("st-leads-note", "Последняя заявка: " + formatRelative(l.last_lead_at));
-    } else {
-      set("st-leads-note", "Заявок за последние 7 дней пока нет. Форма и чат-ассистент работают.");
+    const today = measuredCounter(l.today, l.coverage_verified);
+    const seven = measuredCounter(l.last7d, l.coverage_verified);
+    set("st-leads-today", formatNum(today));
+    set("st-leads-7d", formatNum(seven));
+    const details = ["Источник: серверный счётчик KV; дни по Москве. Это не уникальные заявки и не цель Метрики."];
+    if (l.last_lead_at) details.push("Последняя зарегистрированная: " + formatDate(l.last_lead_at));
+    if (today === null || seven === null) details.push("Полнота учёта не подтверждена, ноль не подставляется.");
+    set("st-leads-note", details.join(" "));
+  }
+  function renderMetrika(data) {
+    const m = data.metrika;
+    const valid = m && m.source === "yandex-metrika-reporting-api" && m.counter_id === 115762309 &&
+      m.goal_event === "lead_confirmed" && Number.isSafeInteger(m.goal_id) && m.goal_id > 0 &&
+      m.sampled === false && m.period && /^\d{4}-\d{2}-\d{2}$/.test(m.period.date1) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(m.period.date2) && m.period.date1 <= m.period.date2 &&
+      typeof m.fetched_at === "string" && Number.isFinite(Date.parse(m.fetched_at));
+    const t = valid && m.total ? m.total : {};
+    const rate = valid ? conversionRate(t.visits, t.goal_visits) : null;
+    set("st-metrika-visits", formatNum(countValue(t.visits)));
+    set("st-metrika-goals", formatNum(countValue(t.goal_reaches)));
+    set("st-metrika-goal-visits", formatNum(countValue(t.goal_visits)));
+    set("st-metrika-conversion", formatPercent(rate));
+    set("st-metrika-meta", valid ?
+      "Яндекс Метрика 115762309 · lead_confirmed · " + m.period.date1 + " — " + m.period.date2 +
+      " · получено " + formatDate(m.fetched_at) + " · часовой пояс отчёта: " + (m.timezone || "не подтверждён") :
+      "Нет данных: Reporting API не подключён или отчёт не подтверждён. Данные собственной статистики и Cloudflare не подставляются.");
+    set("st-metrika-hint", valid ? "отчёт Яндекс Метрики" : "нет данных");
+    set("st-metrika-miniapp", "нет данных");
+    set("st-metrika-unique", "нет данных");
+    const unique = data.lead_unique;
+    if (unique && unique.source === "server-confirmed-lead-id" && unique.coverage_verified === true &&
+        unique.period && valid && unique.period.date1 === m.period.date1 && unique.period.date2 === m.period.date2) {
+      set("st-metrika-unique", formatNum(countValue(unique.count)));
+    }
+    const body = el("st-metrika-utm");
+    if (body) {
+      clear(body);
+      const rows = valid && m.utm && m.utm.public_safe === true && Array.isArray(m.utm.rows) ? m.utm.rows.filter(row =>
+        row && row.approved === true && typeof row.source === "string" && typeof row.campaign === "string" &&
+        /^[A-Za-z0-9._ -]{1,80}$/.test(row.source) && /^[A-Za-z0-9._ -]{1,80}$/.test(row.campaign) &&
+        countValue(row.visits) !== null && countValue(row.goal_visits) !== null &&
+        countValue(row.goal_reaches) !== null && row.goal_visits <= row.visits) : [];
+      if (rows.length) rows.slice(0, 20).forEach(function (row) {
+        const tr = make("tr");
+        [row.source,row.campaign,formatNum(row.visits),formatNum(row.goal_reaches),formatPercent(conversionRate(row.visits,row.goal_visits))]
+          .forEach(value => tr.appendChild(make("td", null, value)));
+        body.appendChild(tr);
+      });
+      else {
+        const tr = make("tr"), td = make("td", null, "Нет подтверждённых публичных агрегатов UTM. Сырые метки не публикуются.");
+        td.colSpan = 5; tr.appendChild(td); body.appendChild(tr);
+      }
     }
   }
 
   function renderRoutes(data) {
     const checks = Array.isArray(data.checks) ? data.checks.slice() : [];
     const sum = data.summary || {};
-    const total = checks.length || (sum.routes_total != null ? sum.routes_total : 0);
-    const ok = checks.length ? checks.filter(function (c) { return c.ok; }).length : (sum.routes_ok != null ? sum.routes_ok : 0);
-    const failed = sum.failed != null ? sum.failed : Math.max(0, total - ok);
-    const allOk = failed === 0 && total > 0;
+    const total = checks.length || countValue(sum.routes_total);
+    const ok = checks.length ? checks.filter(function (c) { return c.ok === true; }).length : countValue(sum.routes_ok);
+    const failed = countValue(sum.failed) !== null ? sum.failed : (total !== null && ok !== null && total >= ok ? total - ok : null);
+    const known = total !== null && total > 0 && ok !== null && failed !== null && ok + failed === total;
+    const allOk = known && failed === 0;
 
-    set("st-routes-value", ok + " из " + total);
-    set("st-routes-sub", allOk ? "Все страницы открываются" : (failed + " не отвечают"));
+    set("st-routes-value", known ? ok + " из " + total : "нет данных");
+    set("st-routes-sub", allOk ? "Все проверенные страницы открылись" : (known ? failed + " не отвечают" : "Нет подтверждённых проверок"));
     set("st-routes-note", "В среднем отвечают за " + formatSec(sum.avg_ms != null ? sum.avg_ms : null) + " · проверка каждые 30 минут");
 
     const card = el("st-card-routes");
-    if (card) card.setAttribute("data-status", failed === 0 ? "ok" : (ok > 0 ? "warn" : "fail"));
+    if (card) card.setAttribute("data-status", !known ? "warn" : failed === 0 ? "ok" : (ok > 0 ? "warn" : "fail"));
 
-    set("st-routes-summary", ok + " из " + total + " работают");
+    set("st-routes-summary", known ? ok + " из " + total + " проверок успешны" : "нет данных");
 
     const tbody = el("st-checks-body");
     if (tbody) {
@@ -384,15 +448,14 @@
 
   function renderErrors(errors) {
     const e = errors || {};
-    const count = e.client_24h != null ? e.client_24h : (Array.isArray(e.client_last) ? e.client_last.length : 0);
+    const count = measuredCounter(e.client_24h, e.coverage_verified);
     set("st-errors-24h", formatNum(count));
     const card = el("st-card-errors");
-    if (card) card.setAttribute("data-status", count > 0 ? "warn" : "ok");
+    if (card) card.setAttribute("data-status", count === null || count > 0 ? "warn" : "ok");
     if (count > 0 && Array.isArray(e.client_last) && e.client_last.length) {
-      const last = e.client_last[0];
-      set("st-errors-note", "Последняя: " + (last.page || "страница") + " — " + (last.message || "ошибка JS"));
+      set("st-errors-note", "Источник: зарегистрированные /api/client-error, текущий день по Москве.");
     } else {
-      set("st-errors-note", "Сбоев скриптов за сутки нет: сайт открывается без ошибок.");
+      set("st-errors-note", count === null ? "Нет данных о полноте сбора." : "Зарегистрировано наблюдаемых ошибок: " + formatNum(count));
     }
   }
 
@@ -420,14 +483,14 @@
     set("st-gsc-clicks", formatNum(g.clicks));
     set("st-gsc-ctr", g.ctr_pct != null ? String(g.ctr_pct).replace(".", ",") + "%" : "—");
     set("st-gsc-position", g.position != null ? String(g.position).replace(".", ",") : "—");
-    set("st-gsc-period", g.period ? "период: " + g.period : "за месяц");
+    set("st-gsc-period", g.period ? "период: " + g.period : "период неизвестен");
 
     // В причинах показываем «причина — N стр.»
     const reasonsUl = el("st-gsc-reasons");
     if (reasonsUl) {
       clear(reasonsUl);
       if (!Array.isArray(g.reasons) || !g.reasons.length) {
-        reasonsUl.appendChild(make("li", "st-list-empty", "Исключённых страниц нет"));
+        reasonsUl.appendChild(make("li", "st-list-empty", g.not_indexed === 0 && Array.isArray(g.reasons) ? "Исключённых страниц: 0" : "Нет данных о причинах"));
       } else {
         g.reasons.forEach(function (r) {
           const li = make("li");
@@ -444,7 +507,7 @@
       const queries = Array.isArray(g.top_queries) ? g.top_queries : [];
       if (!queries.length) {
         const tr = make("tr");
-        const td = make("td", null, "Запросов пока нет");
+        const td = make("td", null, "Нет данных о запросах");
         td.colSpan = 3;
         tr.appendChild(td);
         tq.appendChild(tr);
@@ -483,35 +546,36 @@
       return;
     }
     const cls = t.status_classes || {};
-    const total = Number(t.requests) || 0;
-    const ok = (Number(cls["2xx"]) || 0) + (Number(cls["3xx"]) || 0);
-    const successPct = total > 0 ? Math.round((ok / total) * 100) : null;
+    const total = countValue(t.requests);
+    const c2 = countValue(cls["2xx"]), c3 = countValue(cls["3xx"]);
+    const ok = c2 !== null && c3 !== null ? c2 + c3 : null;
+    const successPct = total > 0 && ok !== null && ok <= total ? Math.round((ok / total) * 100) : null;
 
     set("st-cf-requests", formatNum(t.requests));
     set("st-cf-success", successPct != null ? successPct + "%" : "—");
     set("st-cf-cache", t.cache_share_pct != null ? String(t.cache_share_pct).replace(".", ",") + "%" : "—");
     set("st-cf-5xx", formatNum(t.status_5xx));
     set("st-cf-4xx", formatNum(t.status_4xx));
-    set("st-traffic-hint", "Cloudflare · " + (t.period_days || 7) + " дней · " + formatNum(t.requests) + " обращений");
+    set("st-traffic-hint", "Cloudflare · " + (countValue(t.period_days) !== null ? t.period_days + " дней" : "период неизвестен") + " · " + formatNum(t.requests) + " обращений");
 
     // Полоса состава ответов
     const bar = el("st-cf-bar");
     const legend = el("st-cf-legend");
     const parts = [
-      { kind: "ok", label: "Успешно", value: Number(cls["2xx"]) || 0 },
-      { kind: "redirect", label: "Перенаправления", value: Number(cls["3xx"]) || 0 },
-      { kind: "client", label: "Ненайденные адреса", value: Number(cls["4xx"]) || 0 },
-      { kind: "server", label: "Ошибки сервера", value: Number(cls["5xx"]) || 0 },
+      { kind: "ok", label: "Успешно", value: countValue(cls["2xx"]) },
+      { kind: "redirect", label: "Перенаправления", value: countValue(cls["3xx"]) },
+      { kind: "client", label: "Ненайденные адреса", value: countValue(cls["4xx"]) },
+      { kind: "server", label: "Ошибки сервера", value: countValue(cls["5xx"]) },
     ];
     if (bar) clear(bar);
     if (legend) clear(legend);
     parts.forEach(function (p) {
-      const share = total > 0 ? (p.value / total) * 100 : 0;
+      const share = total > 0 && p.value !== null && p.value <= total ? (p.value / total) * 100 : null;
       if (bar && share > 0) {
         const seg = make("span", "st-stack-seg");
         seg.setAttribute("data-kind", p.kind);
-        seg.style.width = Math.max(share, 0.6) + "%";
-        seg.title = p.label + ": " + formatNum(p.value) + " (" + Math.round(share) + "%)";
+        seg.style.width = share + "%";
+        seg.title = p.label + ": " + formatNum(p.value) + " (" + (share === null ? "нет данных" : Math.round(share) + "%") + ")";
         bar.appendChild(seg);
       }
       if (legend) {
@@ -519,7 +583,7 @@
         const dot = make("i", "st-legend-dot");
         dot.setAttribute("data-kind", p.kind);
         li.appendChild(dot);
-        li.appendChild(document.createTextNode(p.label + ": " + formatNum(p.value) + " (" + Math.round(share) + "%)"));
+        li.appendChild(document.createTextNode(p.label + ": " + formatNum(p.value) + " (" + (share === null ? "нет данных" : Math.round(share) + "%") + ")"));
         legend.appendChild(li);
       }
     });
@@ -553,11 +617,11 @@
   function renderIncidents(list) {
     const ul = el("st-incidents");
     const arr = Array.isArray(list) ? list : [];
-    set("st-incidents-hint", arr.length ? arr.length + " записей за последние проверки" : "сбоев не было");
+    set("st-incidents-hint", arr.length ? arr.length + " записей за последние проверки" : (Array.isArray(list) ? "сбоев не зафиксировано" : "нет данных"));
     if (!ul) return;
     clear(ul);
     if (!arr.length) {
-      ul.appendChild(make("li", "st-list-empty", "Сбоев не зафиксировано."));
+      ul.appendChild(make("li", "st-list-empty", Array.isArray(list) ? "Сбоев не зафиксировано в журнале." : "Нет данных о журнале."));
       return;
     }
     arr.slice(0, 12).forEach(function (inc) {
@@ -589,6 +653,8 @@
     renderOverall(data);
     renderVisits(data.visits || null);
     renderLeads(data.leads);
+    renderMetrika(data);
+    set("st-data-times", "Снимок мониторинга: " + formatDate(data.generated_at) + " · ответ API: " + formatDate(data.served_at) + " · источники: D1, KV, Cloudflare, SEO");
     renderRoutes(data);
     renderErrors(data.errors);
     renderSeo(data.seo);
@@ -632,6 +698,7 @@
       render(data);
     } catch (err) {
       console.error("[status.js]", err);
+      showStale(true);
       showError("Не удалось загрузить метрики (" + (err && err.message ? err.message : "сеть недоступна") + ")");
     } finally {
       if (btn) {
