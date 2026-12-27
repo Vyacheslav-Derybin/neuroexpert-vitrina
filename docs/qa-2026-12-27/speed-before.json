@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-27",
+  "profile": "390x844, холодный кеш на каждый прогон, latency 150ms, 1.6 Mbit/s, CPU x4, Chromium headless",
+  "runs": [
+    {
+      "lcp": 2848,
+      "cls": 0.16,
+      "transfer": 823,
+      "dcl": 4874,
+      "load": 5664,
+      "wall_load_ms": 5671
+    },
+    {
+      "lcp": 2836,
+      "cls": 0.16,
+      "transfer": 823,
+      "dcl": 4510,
+      "load": 5652,
+      "wall_load_ms": 5654
+    },
+    {
+      "lcp": 2848,
+      "cls": 0.16,
+      "transfer": 823,
+      "dcl": 4581,
+      "load": 5210,
+      "wall_load_ms": 5213
+    }
+  ],
+  "median": {
+    "lcp": 2848,
+    "cls": 0.16,
+    "transfer": 823,
+    "load": 5652,
+    "wall_load_ms": 5654
+  },
+  "targets": {
+    "lcp_ms": 2500,
+    "cls": 0.1,
+    "transfer_kb": 1200
+  },
+  "pass": {
+    "lcp": false,
+    "cls": false,
+    "transfer": true
+  }
+}

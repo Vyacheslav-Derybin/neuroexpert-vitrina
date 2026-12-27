@@ -1,0 +1,1002 @@
+{
+  "url": "/",
+  "median": {
+    "lcp": 2232,
+    "cls": 0.0141,
+    "fcp": 2232,
+    "transfer": 820,
+    "load": 7888
+  },
+  "runs": [
+    {
+      "lcp": 2164,
+      "cls": 0.0395,
+      "lcpEl": {
+        "tag": "SPAN",
+        "cls": "",
+        "id": "",
+        "url": "",
+        "size": 35086,
+        "startTime": 2164,
+        "renderTime": 2164,
+        "loadTime": 0
+      },
+      "shifts": [
+        {
+          "t": 2334,
+          "v": 0.0253,
+          "src": [
+            {
+              "node": "::before.",
+              "prev": [
+                1,
+                66,
+                332,
+                778
+              ],
+              "cur": [
+                1,
+                66,
+                338,
+                778
+              ]
+            },
+            {
+              "node": "DIV.sv-head",
+              "prev": [
+                196,
+                783,
+                193,
+                46
+              ],
+              "cur": [
+                196,
+                777,
+                193,
+                46
+              ]
+            },
+            {
+              "node": "IMG.sv-art",
+              "prev": [
+                196,
+                829,
+                193,
+                15
+              ],
+              "cur": [
+                196,
+                823,
+                193,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "t": 4474,
+          "v": 0.0141,
+          "src": [
+            {
+              "node": "::before.",
+              "prev": [
+                1,
+                66,
+                341,
+                778
+              ],
+              "cur": [
+                1,
+                66,
+                344,
+                778
+              ]
+            }
+          ]
+        }
+      ],
+      "fcp": 2164,
+      "transfer": 820,
+      "dcl": 7849,
+      "load": 7888,
+      "resources": [
+        {
+          "name": "/assets/agent/agent-avatar-20261219-160.webp",
+          "start": 4714,
+          "dur": 193,
+          "end": 4907,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/case-arsenal.webp",
+          "start": 3998,
+          "dur": 438,
+          "end": 4435,
+          "kb": 29.3,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/cards.ru.json",
+          "start": 4004,
+          "dur": 424,
+          "end": 4428,
+          "kb": 26.2,
+          "type": "fetch",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-clock.mjs",
+          "start": 3971,
+          "dur": 198,
+          "end": 4168,
+          "kb": 3.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent.js?v=20261226a",
+          "start": 2380,
+          "dur": 1741,
+          "end": 4121,
+          "kb": 71.5,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/crystal.js?v=20261226a",
+          "start": 2379,
+          "dur": 1582,
+          "end": 3962,
+          "kb": 44.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/final.js?v=20261227a",
+          "start": 2379,
+          "dur": 1567,
+          "end": 3946,
+          "kb": 45.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-form.mjs",
+          "start": 2886,
+          "dur": 955,
+          "end": 3841,
+          "kb": 14.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/catalog.js?v=20261226a",
+          "start": 2373,
+          "dur": 1432,
+          "end": 3805,
+          "kb": 62.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-api.mjs",
+          "start": 2886,
+          "dur": 794,
+          "end": 3680,
+          "kb": 21.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/reviews.js?v=20261226a",
+          "start": 2380,
+          "dur": 929,
+          "end": 3309,
+          "kb": 12.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/title-build.js?v=20261226a",
+          "start": 2378,
+          "dur": 539,
+          "end": 2917,
+          "kb": 2.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/lead-store.js?v=20261227a",
+          "start": 2374,
+          "dur": 480,
+          "end": 2854,
+          "kb": 17,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-boot.mjs?v=20261226a",
+          "start": 2497,
+          "dur": 325,
+          "end": 2822,
+          "kb": 0.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent-audit.mjs?v=20261226a",
+          "start": 2380,
+          "dur": 395,
+          "end": 2775,
+          "kb": 1.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/avatar-fullbody-poster.jpg",
+          "start": 2140,
+          "dur": 604,
+          "end": 2744,
+          "kb": 27.3,
+          "type": "video",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.deferred.20261227.css?v=20261227b",
+          "start": 1930,
+          "dur": 797,
+          "end": 2728,
+          "kb": 54.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/brief-bridge.js?v=20261226a",
+          "start": 2375,
+          "dur": 277,
+          "end": 2652,
+          "kb": 3.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/sector-plans.js?v=sector1",
+          "start": 2373,
+          "dur": 216,
+          "end": 2589,
+          "kb": 2.4,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/px.svg",
+          "start": 2139,
+          "dur": 213,
+          "end": 2352,
+          "kb": 0.4,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/workflow-field.svg",
+          "start": 1957,
+          "dur": 380,
+          "end": 2336,
+          "kb": 1.1,
+          "type": "css",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/dy-canvas.js?v=20261226a",
+          "start": 1930,
+          "dur": 296,
+          "end": 2226,
+          "kb": 5.8,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/metrika.js?v=20261226-metrika1",
+          "start": 1929,
+          "dur": 281,
+          "end": 2211,
+          "kb": 5.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/portrait-20261219-160.webp",
+          "start": 1933,
+          "dur": 263,
+          "end": 2196,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/beacon.js?v=20261226a",
+          "start": 1930,
+          "dur": 265,
+          "end": 2195,
+          "kb": 3.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/site-header.js",
+          "start": 1931,
+          "dur": 234,
+          "end": 2164,
+          "kb": 2.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.critical.20261227.css?v=20261227b",
+          "start": 208,
+          "dur": 1707,
+          "end": 1915,
+          "kb": 231.1,
+          "type": "link",
+          "renderBlocking": "blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-latin.woff2",
+          "start": 206,
+          "dur": 590,
+          "end": 796,
+          "kb": 24.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-cyrillic.woff2",
+          "start": 205,
+          "dur": 435,
+          "end": 640,
+          "kb": 14.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/01-audit.svg",
+          "start": 207,
+          "dur": 216,
+          "end": 423,
+          "kb": 2,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        }
+      ]
+    },
+    {
+      "lcp": 2232,
+      "cls": 0.0141,
+      "lcpEl": {
+        "tag": "SPAN",
+        "cls": "",
+        "id": "",
+        "url": "",
+        "size": 35086,
+        "startTime": 2232,
+        "renderTime": 2232,
+        "loadTime": 0
+      },
+      "shifts": [
+        {
+          "t": 4474,
+          "v": 0.0141,
+          "src": [
+            {
+              "node": "::before.",
+              "prev": [
+                1,
+                66,
+                341,
+                778
+              ],
+              "cur": [
+                1,
+                66,
+                344,
+                778
+              ]
+            }
+          ]
+        }
+      ],
+      "fcp": 2232,
+      "transfer": 820,
+      "dcl": 4751,
+      "load": 7482,
+      "resources": [
+        {
+          "name": "/assets/agent/agent-avatar-20261219-160.webp",
+          "start": 4750,
+          "dur": 196,
+          "end": 4945,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/case-arsenal.webp",
+          "start": 4047,
+          "dur": 467,
+          "end": 4514,
+          "kb": 29.3,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/cards.ru.json",
+          "start": 4048,
+          "dur": 445,
+          "end": 4493,
+          "kb": 26.2,
+          "type": "fetch",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent.js?v=20261226a",
+          "start": 2328,
+          "dur": 1869,
+          "end": 4197,
+          "kb": 71.5,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/crystal.js?v=20261226a",
+          "start": 2201,
+          "dur": 1808,
+          "end": 4008,
+          "kb": 44.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/final.js?v=20261227a",
+          "start": 2200,
+          "dur": 1761,
+          "end": 3961,
+          "kb": 45.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/catalog.js?v=20261226a",
+          "start": 2197,
+          "dur": 1529,
+          "end": 3726,
+          "kb": 62.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-clock.mjs",
+          "start": 3241,
+          "dur": 317,
+          "end": 3557,
+          "kb": 3.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/reviews.js?v=20261226a",
+          "start": 2327,
+          "dur": 1183,
+          "end": 3510,
+          "kb": 12.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-form.mjs",
+          "start": 2639,
+          "dur": 581,
+          "end": 3220,
+          "kb": 14.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-api.mjs",
+          "start": 2561,
+          "dur": 652,
+          "end": 3213,
+          "kb": 21.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/title-build.js?v=20261226a",
+          "start": 2200,
+          "dur": 857,
+          "end": 3057,
+          "kb": 2.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/lead-store.js?v=20261227a",
+          "start": 2197,
+          "dur": 812,
+          "end": 3010,
+          "kb": 17,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/avatar-fullbody-poster.jpg",
+          "start": 2196,
+          "dur": 721,
+          "end": 2917,
+          "kb": 27.3,
+          "type": "video",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.deferred.20261227.css?v=20261227b",
+          "start": 1936,
+          "dur": 918,
+          "end": 2854,
+          "kb": 54.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/brief-bridge.js?v=20261226a",
+          "start": 2198,
+          "dur": 595,
+          "end": 2793,
+          "kb": 3.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-boot.mjs?v=20261226a",
+          "start": 2334,
+          "dur": 302,
+          "end": 2636,
+          "kb": 0.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent-audit.mjs?v=20261226a",
+          "start": 2328,
+          "dur": 214,
+          "end": 2542,
+          "kb": 1.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/sector-plans.js?v=sector1",
+          "start": 2196,
+          "dur": 270,
+          "end": 2466,
+          "kb": 2.4,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/px.svg",
+          "start": 2196,
+          "dur": 260,
+          "end": 2456,
+          "kb": 0.4,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/workflow-field.svg",
+          "start": 1957,
+          "dur": 414,
+          "end": 2371,
+          "kb": 1.1,
+          "type": "css",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/dy-canvas.js?v=20261226a",
+          "start": 1935,
+          "dur": 318,
+          "end": 2253,
+          "kb": 5.8,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/metrika.js?v=20261226-metrika1",
+          "start": 1935,
+          "dur": 312,
+          "end": 2247,
+          "kb": 5.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/portrait-20261219-160.webp",
+          "start": 1938,
+          "dur": 306,
+          "end": 2244,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/beacon.js?v=20261226a",
+          "start": 1935,
+          "dur": 293,
+          "end": 2229,
+          "kb": 3.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/site-header.js",
+          "start": 1936,
+          "dur": 263,
+          "end": 2199,
+          "kb": 2.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.critical.20261227.css?v=20261227b",
+          "start": 219,
+          "dur": 1701,
+          "end": 1919,
+          "kb": 231.1,
+          "type": "link",
+          "renderBlocking": "blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-latin.woff2",
+          "start": 217,
+          "dur": 610,
+          "end": 827,
+          "kb": 24.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-cyrillic.woff2",
+          "start": 215,
+          "dur": 425,
+          "end": 640,
+          "kb": 14.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/01-audit.svg",
+          "start": 218,
+          "dur": 214,
+          "end": 432,
+          "kb": 2,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        }
+      ]
+    },
+    {
+      "lcp": 2240,
+      "cls": 0.0141,
+      "lcpEl": {
+        "tag": "SPAN",
+        "cls": "",
+        "id": "",
+        "url": "",
+        "size": 35086,
+        "startTime": 2240,
+        "renderTime": 2240,
+        "loadTime": 0
+      },
+      "shifts": [
+        {
+          "t": 4131,
+          "v": 0.0141,
+          "src": [
+            {
+              "node": "::before.",
+              "prev": [
+                1,
+                66,
+                341,
+                778
+              ],
+              "cur": [
+                1,
+                66,
+                344,
+                778
+              ]
+            }
+          ]
+        }
+      ],
+      "fcp": 2240,
+      "transfer": 820,
+      "dcl": 4882,
+      "load": 9508,
+      "resources": [
+        {
+          "name": "/assets/agent/agent-avatar-20261219-160.webp",
+          "start": 4726,
+          "dur": 199,
+          "end": 4925,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/case-arsenal.webp",
+          "start": 3979,
+          "dur": 444,
+          "end": 4423,
+          "kb": 29.3,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/cards.ru.json",
+          "start": 3980,
+          "dur": 443,
+          "end": 4423,
+          "kb": 26.2,
+          "type": "fetch",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent.js?v=20261226a",
+          "start": 2287,
+          "dur": 1885,
+          "end": 4173,
+          "kb": 71.5,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/crystal.js?v=20261226a",
+          "start": 2287,
+          "dur": 1682,
+          "end": 3969,
+          "kb": 44.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/final.js?v=20261227a",
+          "start": 2286,
+          "dur": 1635,
+          "end": 3921,
+          "kb": 45.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/catalog.js?v=20261226a",
+          "start": 2284,
+          "dur": 1433,
+          "end": 3716,
+          "kb": 62.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-clock.mjs",
+          "start": 3262,
+          "dur": 268,
+          "end": 3530,
+          "kb": 3.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/reviews.js?v=20261226a",
+          "start": 2287,
+          "dur": 1212,
+          "end": 3499,
+          "kb": 12.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-form.mjs",
+          "start": 2587,
+          "dur": 646,
+          "end": 3234,
+          "kb": 14.3,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-api.mjs",
+          "start": 2522,
+          "dur": 649,
+          "end": 3172,
+          "kb": 21.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/title-build.js?v=20261226a",
+          "start": 2286,
+          "dur": 746,
+          "end": 3032,
+          "kb": 2.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/lead-store.js?v=20261227a",
+          "start": 2284,
+          "dur": 652,
+          "end": 2936,
+          "kb": 17,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/avatar-fullbody-poster.jpg",
+          "start": 2199,
+          "dur": 675,
+          "end": 2873,
+          "kb": 27.3,
+          "type": "video",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.deferred.20261227.css?v=20261227b",
+          "start": 1935,
+          "dur": 892,
+          "end": 2827,
+          "kb": 54.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/brief-bridge.js?v=20261226a",
+          "start": 2285,
+          "dur": 494,
+          "end": 2779,
+          "kb": 3.9,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/audit/audit-boot.mjs?v=20261226a",
+          "start": 2292,
+          "dur": 271,
+          "end": 2563,
+          "kb": 0.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/agent/agent-audit.mjs?v=20261226a",
+          "start": 2287,
+          "dur": 227,
+          "end": 2514,
+          "kb": 1.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/lead/sector-plans.js?v=sector1",
+          "start": 2199,
+          "dur": 219,
+          "end": 2418,
+          "kb": 2.4,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/px.svg",
+          "start": 2198,
+          "dur": 174,
+          "end": 2372,
+          "kb": 0.4,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/workflow-field.svg",
+          "start": 1956,
+          "dur": 382,
+          "end": 2338,
+          "kb": 1.1,
+          "type": "css",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/metrika.js?v=20261226-metrika1",
+          "start": 1933,
+          "dur": 291,
+          "end": 2224,
+          "kb": 5.1,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/dy-canvas.js?v=20261226a",
+          "start": 1934,
+          "dur": 287,
+          "end": 2221,
+          "kb": 5.8,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/portrait-20261219-160.webp",
+          "start": 1937,
+          "dur": 281,
+          "end": 2217,
+          "kb": 3.5,
+          "type": "img",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/monitor/beacon.js?v=20261226a",
+          "start": 1934,
+          "dur": 265,
+          "end": 2199,
+          "kb": 3.2,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/site-header.js",
+          "start": 1935,
+          "dur": 235,
+          "end": 2170,
+          "kb": 2.6,
+          "type": "script",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/design/home.critical.20261227.css?v=20261227b",
+          "start": 212,
+          "dur": 1709,
+          "end": 1921,
+          "kb": 231.1,
+          "type": "link",
+          "renderBlocking": "blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-latin.woff2",
+          "start": 211,
+          "dur": 604,
+          "end": 815,
+          "kb": 24.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/fonts/manrope-400800-cyrillic.woff2",
+          "start": 210,
+          "dur": 434,
+          "end": 644,
+          "kb": 14.3,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        },
+        {
+          "name": "/assets/services/01-audit.svg",
+          "start": 212,
+          "dur": 230,
+          "end": 442,
+          "kb": 2,
+          "type": "link",
+          "renderBlocking": "non-blocking"
+        }
+      ]
+    }
+  ]
+}

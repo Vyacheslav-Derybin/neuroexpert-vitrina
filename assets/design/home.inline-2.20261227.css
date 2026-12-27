@@ -1,0 +1,195 @@
+
+/* Recommended package + portrait framing */
+.fin-price-row.is-rec {
+  background: color-mix(in srgb, var(--frame-soft) 70%, transparent);
+  border: 1px solid var(--frame-strong);
+  border-radius: 10px;
+  padding: 12px 12px;
+  margin-inline: -12px;
+  box-shadow: 0 0 0 1px var(--sheen-65) inset, var(--frame-shadow);
+}
+.fin-price-row.is-rec b {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+  color: var(--white);
+}
+.fin-rec {
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--blue-deep);
+  color: var(--white);
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.fin-about {
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  align-items: start;
+}
+.fin-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+.fin-portrait img,
+.fin-portrait video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.fin-portrait video {
+  cursor: pointer;
+  filter: saturate(0.96) contrast(1.02);
+}
+.fin-portrait-media {
+  position: relative;
+}
+.fin-portrait-subs {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--white) 88%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 10px 26px -18px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.fin-portrait-sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 90%, transparent);
+  color: var(--ink);
+  font: 600 11.5px/1 var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -12px var(--metal-shadow);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.fin-portrait-sound:hover { background: var(--white); border-color: var(--line-2); }
+.fin-portrait-sound:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fin-portrait-actions {
+  margin-top: 12px;
+}
+.fin-portrait-cta {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 12px;
+}
+.fin-portrait-cta svg { flex: none; }
+
+/* Живой бело-стеклянный фон hero: только белый и холодно-серый, без свечений */
+.fin-hero-in { z-index: 1; }
+.fin-hero-living {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 44% at 14% 6%, color-mix(in srgb, var(--white) 62%, transparent) 0%, transparent 72%),
+    radial-gradient(44% 38% at 86% 18%, color-mix(in srgb, var(--white) 48%, transparent) 0%, transparent 74%),
+    radial-gradient(46% 36% at 52% 96%, color-mix(in srgb, var(--steel) 16%, transparent) 0%, transparent 76%);
+}
+.fin-hero-living::before,
+.fin-hero-living::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.fin-hero-living::before {
+  top: -34%;
+  left: -8%;
+  width: 58vw;
+  height: 148%;
+  background: linear-gradient(112deg, transparent 24%, color-mix(in srgb, var(--white) 64%, transparent) 47%, color-mix(in srgb, var(--steel) 14%, transparent) 55%, transparent 76%);
+  filter: blur(46px);
+  opacity: .34;
+  animation: fin-living-wave 34s var(--ease) infinite alternate;
+}
+.fin-hero-living::after {
+  right: -12%;
+  bottom: -22%;
+  width: 62vw;
+  height: 46vw;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--white) 66%, transparent) 0%, color-mix(in srgb, var(--steel) 12%, transparent) 48%, transparent 72%);
+  filter: blur(34px);
+  opacity: .38;
+  animation: fin-living-drift 38s var(--ease) infinite alternate;
+}
+@keyframes fin-living-wave {
+  0% { transform: translate3d(-5%, -2%, 0) rotate(10deg); }
+  100% { transform: translate3d(7%, 3%, 0) rotate(19deg); }
+}
+@keyframes fin-living-drift {
+  0% { transform: translate3d(-3%, 2%, 0) scale(1); }
+  100% { transform: translate3d(5%, -4%, 0) scale(1.06); }
+}
+@media (max-width: 860px) {
+  .fin-about { grid-template-columns: minmax(0, 1fr); }
+  .fin-portrait { max-width: 340px; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none; }
+  .fin-hero-living::before {
+    opacity: .26;
+    filter: blur(30px);
+    transform: rotate(12deg);
+  }
+  .fin-hero-living::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fin-hero-living::before,
+  .fin-hero-living::after { animation: none !important; }
+  .fin-hero-living::before { transform: rotate(12deg); }
+  .fin-hero-living::after { transform: none; }
+}

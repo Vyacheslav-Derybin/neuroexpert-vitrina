@@ -1,0 +1,8 @@
+
+/* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
+ * inline guard layer: focus ring, horizontal containment, press states
+ * built: the project / redesign: full */
+html, body { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--dy-focus, #164fc8); outline-offset: 2px; }
+a:active, button:active { filter: brightness(0.92); }
+button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }

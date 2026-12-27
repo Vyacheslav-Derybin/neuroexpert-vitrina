@@ -39,690 +39,40 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-400800-latin.woff2">
 <link rel="preload" as="image" type="image/svg+xml" fetchpriority="high" href="/assets/services/01-audit.svg">
-<style>
-/* Hallmark / checked: 2026-12-08 / genre: technical / surface: absolute
- * inline guard layer: focus ring, horizontal containment, press states
- * built: the project / redesign: full */
-html, body { overflow-x: clip; }
-:focus-visible { outline: 3px solid var(--dy-focus, #164fc8); outline-offset: 2px; }
-a:active, button:active { filter: brightness(0.92); }
-button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-</style>
-<link rel="stylesheet" href="/assets/agent/agent.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/home.bundle.20261216a.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/services.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/deryabin.tokens.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/dy-base.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/dy-components.css?v=20261226a">
-<link rel="stylesheet" href="/assets/audit/audit-form.css?v=20261226a">
-<link rel="stylesheet" href="/assets/audit/author-block.css?v=20261226a">
-<link rel="stylesheet" href="/assets/services/crystal.css?v=20261226a">
-<style>
-/* Recommended package + portrait framing */
-.fin-price-row.is-rec {
-  background: color-mix(in srgb, var(--frame-soft) 70%, transparent);
-  border: 1px solid var(--frame-strong);
-  border-radius: 10px;
-  padding: 12px 12px;
-  margin-inline: -12px;
-  box-shadow: 0 0 0 1px var(--sheen-65) inset, var(--frame-shadow);
-}
-.fin-price-row.is-rec b {
-  background: var(--blue-deep);
-  border-color: var(--blue-deep);
-  color: var(--white);
-}
-.fin-rec {
-  display: inline-block;
-  margin-right: 8px;
-  margin-bottom: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--blue-deep);
-  color: var(--white);
-  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
-  font-variant-numeric: tabular-nums;
-  font-size: 10.5px;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  vertical-align: 1px;
-  white-space: nowrap;
-}
-.fin-about {
-  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
-  align-items: start;
-}
-.fin-portrait {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-  margin-inline: auto;
-}
-.fin-portrait img,
-.fin-portrait video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 10px;
-  background: var(--paper-2);
-}
-.fin-portrait video {
-  cursor: pointer;
-  filter: saturate(0.96) contrast(1.02);
-}
-.fin-portrait-media {
-  position: relative;
-}
-.fin-portrait-subs {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--white) 88%, transparent);
-  color: var(--ink);
-  font-size: 12.5px;
-  line-height: 1.38;
-  font-weight: 500;
-  text-align: center;
-  box-shadow: 0 10px 26px -18px var(--metal-shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  pointer-events: none;
-}
-.fin-portrait-sound {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--white) 90%, transparent);
-  color: var(--ink);
-  font: 600 11.5px/1 var(--dy-font, Manrope, "Segoe UI", sans-serif);
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  box-shadow: 0 8px 20px -12px var(--metal-shadow);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  transition: background-color .15s ease, border-color .15s ease;
-}
-.fin-portrait-sound:hover { background: var(--white); border-color: var(--line-2); }
-.fin-portrait-sound:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.fin-portrait-actions {
-  margin-top: 12px;
-}
-.fin-portrait-cta {
-  width: 100%;
-  height: auto;
-  min-height: 48px;
-  padding: 12px 16px;
-  justify-content: center;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.25;
-  text-align: center;
-  border-radius: 12px;
-}
-.fin-portrait-cta svg { flex: none; }
+<link rel="stylesheet" href="/assets/design/home.critical.20261227.css?v=20261227b">
 
-/* Живой бело-стеклянный фон hero: только белый и холодно-серый, без свечений */
-.fin-hero-in { z-index: 1; }
-.fin-hero-living {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    radial-gradient(56% 44% at 14% 6%, color-mix(in srgb, var(--white) 62%, transparent) 0%, transparent 72%),
-    radial-gradient(44% 38% at 86% 18%, color-mix(in srgb, var(--white) 48%, transparent) 0%, transparent 74%),
-    radial-gradient(46% 36% at 52% 96%, color-mix(in srgb, var(--steel) 16%, transparent) 0%, transparent 76%);
-}
-.fin-hero-living::before,
-.fin-hero-living::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform;
-}
-.fin-hero-living::before {
-  top: -34%;
-  left: -8%;
-  width: 58vw;
-  height: 148%;
-  background: linear-gradient(112deg, transparent 24%, color-mix(in srgb, var(--white) 64%, transparent) 47%, color-mix(in srgb, var(--steel) 14%, transparent) 55%, transparent 76%);
-  filter: blur(46px);
-  opacity: .34;
-  animation: fin-living-wave 34s var(--ease) infinite alternate;
-}
-.fin-hero-living::after {
-  right: -12%;
-  bottom: -22%;
-  width: 62vw;
-  height: 46vw;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--white) 66%, transparent) 0%, color-mix(in srgb, var(--steel) 12%, transparent) 48%, transparent 72%);
-  filter: blur(34px);
-  opacity: .38;
-  animation: fin-living-drift 38s var(--ease) infinite alternate;
-}
-@keyframes fin-living-wave {
-  0% { transform: translate3d(-5%, -2%, 0) rotate(10deg); }
-  100% { transform: translate3d(7%, 3%, 0) rotate(19deg); }
-}
-@keyframes fin-living-drift {
-  0% { transform: translate3d(-3%, 2%, 0) scale(1); }
-  100% { transform: translate3d(5%, -4%, 0) scale(1.06); }
-}
-@media (max-width: 860px) {
-  .fin-about { grid-template-columns: minmax(0, 1fr); }
-  .fin-portrait { max-width: 340px; margin-inline: auto; }
-}
-@media (max-width: 760px) {
-  .fin-hero-living::before,
-  .fin-hero-living::after { animation: none; }
-  .fin-hero-living::before {
-    opacity: .26;
-    filter: blur(30px);
-    transform: rotate(12deg);
-  }
-  .fin-hero-living::after { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fin-hero-living::before,
-  .fin-hero-living::after { animation: none !important; }
-  .fin-hero-living::before { transform: rotate(12deg); }
-  .fin-hero-living::after { transform: none; }
-}
-</style>
+
+
+
+
+
+
+
+
+
 <script>
 /* title-build.js owns the reveal; a second timer caused a mid-build flash. */
 document.documentElement.classList.add("fin-js");
 </script>
 
-<style>
-#tasks {
-  padding-top: 32px;
-}
-.fin-hero-cta .fin-contact-btn {
-  white-space: nowrap;
-}
-.fin-hero-cta {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-}
-.fin-hero-audit {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 4px 2px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  text-decoration: underline;
-  text-decoration-color: var(--frame-line);
-  text-underline-offset: 4px;
-}
-.fin-hero-audit:hover {
-  color: var(--blue-deep);
-}
-.fin-go--alt {
-  color: var(--ink);
-  background: transparent;
-  box-shadow: none;
-  border-color: var(--line);
-}
-@media (max-width: 700px) {
-  #tasks-title {
-    font-size: clamp(23px, 6.6vw, 32px);
-  }
-}
-.fin-tasks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.fin-task {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 44px;
-  padding: 20px;
-  color: var(--ink);
-  background: var(--paper-3);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  text-decoration: none;
-  transition: border-color .16s var(--ease), background-color .16s var(--ease);
-}
-.fin-task:hover {
-  background: var(--paper);
-  border-color: var(--accent);
-}
-.fin-task:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.fin-task-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-ink);
-}
-.fin-task h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 16px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-.fin-task p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.fin-task-go {
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-.fin-tasks-all {
-  margin: 16px 0 0;
-  font-size: 14px;
-}
-@media (max-width: 900px) {
-  .fin-tasks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 620px) {
-  .fin-tasks-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое аудит и демо до оплаты?","acceptedAnswer":{"@type":"Answer","text":"Аудит: разбор процесса и данных: где теряются заявки, что ведётся руками, какие системы уже есть. Демо: бесплатный рабочий сценарий под вашу нишу на тестовых данных: интерфейс с записью, CRM, ИИ-секретарь или агент поддержки. Вы видите результат до оплаты; перенос ваших данных и запуск: после договора."}},{"@type":"Question","name":"Сколько стоит и как быстро?","acceptedAnswer":{"@type":"Answer","text":"Комплект «Старт» (интерфейс онлайн-записи, админ-панель, уведомления) от 55 000 ₽, срок 7–10 дней; «Бизнес» с CRM, напоминаниями и отчётами: от 90 000 ₽, 2–3 недели; «Под ключ» с ИИ-секретарём, агентами и интеграциями: от 130 000 ₽, 3–4 недели. Отдельные задачи: от 5 000 ₽; ИИ-секретарь и агенты от 35 000 ₽; внедрение ИИ: пилот от 70 000 ₽, внедрение в ваш контур — от 150 000 ₽; обслуживание системы от 3 000 ₽/мес; сопровождение ИИ от 15 000 ₽/мес. Точную смету фиксируем до старта."}},{"@type":"Question","name":"Как договор и оплата?","acceptedAnswer":{"@type":"Answer","text":"Работаю по договору: предоплата 50% после согласования, расчёт наличный или безналичный, чек через «Мой налог». Демо до оплаты. После запуска: отдельный договор на обслуживание с объёмом работ и SLA."}},{"@type":"Question","name":"Что с моими данными и данными клиентов?","acceptedAnswer":{"@type":"Answer","text":"База клиентов в CRM и записи хранятся у вас: на вашем сервере или хостинге, доступ по паролю, согласие на обработку собирается в форме записи (152-ФЗ). Сам персональные данные не собираю и не выгружаю; для парсинга беру только публичные данные и ваши файлы. Если ИИ работает с корпоративными или личными данными, то только локальная модель на вашем сервере: в облачные ИИ-сервисы такие данные не уходят."}}]}</script>
-<style id="mobile-first">
-/* ai-deryabin.ru — мобильный первый экран и сокращённая главная (2026-12-24) */
-.fin-wrap { padding-inline: var(--pad); }
 
-.fin-sec { padding-top: clamp(34px, 4.4vw, 60px); padding-bottom: clamp(34px, 4.4vw, 60px); }
-.fin-sec-head { margin-bottom: clamp(16px, 2.4vw, 28px); }
-.fin-sec--tasks { padding-top: 26px; }
-.fin-anchor { display: block; height: 0; scroll-margin-top: calc(var(--head) + 12px); }
 
-.fin-hero-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 10px;
-  margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: var(--ink);
-}
-.fin-hero-price a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--blue-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-.fin-hero-price-sep { color: var(--dy-muted, #566270); }
-.fin-hero-cta {
-  margin-top: 6px;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.fin-hero-cta .fin-contact-btn {
-  min-height: 52px;
-  padding: 0 20px;
-  font-size: 15px;
-  white-space: nowrap;
-}
-.fin-hero-demo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--panel) 88%, transparent);
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.fin-hero-demo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.fin-sub { text-align: center; }
-.fin-sub span { display: block; max-width: 36ch; margin-inline: auto; }
 
-@media (max-width: 760px) {
-  .fin-hero-audit { display: none; }
-  .fin-hero-price { flex-direction: column; gap: 0; }
-  .fin-hero-price-sep { display: none; }
-  .fin-hero { padding-top: calc(var(--head) + 6px); }
-  .fin-title { font-size: clamp(29px, min(10.4vw, 11vh), 82px); }
-  .fin-sub { margin-top: 8px; font-size: 14px; line-height: 1.42; }
-  .fin-hero-price { margin-top: 6px; font-size: 13.5px; gap: 0 8px; }
-  .fin-hero-price a { min-height: 36px; }
-  .fin-hero-cta { margin-top: 4px; gap: 8px; }
-  .fin-hero-cta .fin-contact-btn,
-  .fin-hero-cta .fin-hero-demo { flex: 1 1 auto; min-height: 48px; padding-inline: 16px; }
-  .fin-hero-cta .fin-contact-btn { min-height: 52px; }
-  .fin-carousel { margin-top: 20px; }
-  .fin-ctrl { gap: 8px; margin-top: 18px; }
-  .fin-sheetline { margin-top: 10px; }
-}
 
-/* Задачи: компактные ссылки */
-.fin-tasks-grid { gap: 10px; }
-.fin-task {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 12px 14px;
-}
-.fin-task h3 { font-size: 15px; line-height: 1.3; font-weight: 600; }
-.fin-task-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  margin: 0;
-  padding: 0;
-  font-size: 12px;
-  color: var(--blue-deep);
-  white-space: nowrap;
-}
-.fin-task-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.fin-tasks-all { margin-top: 12px; }
-.fin-tasks-all .fin-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-.fin-tasks-all .fin-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
-/* Цены: три комплекта с действиями */
-.fin-prices--plans {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch;
-}
-.fin-plan {
-  display: flex;
-  flex-direction: column;
-  padding: 16px 18px 18px;
-}
-.fin-plan h3 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 0 0 4px;
-  font-size: 18px;
-  border-bottom: 0;
-}
-.fin-plan.is-rec {
-  background: color-mix(in srgb, var(--frame-soft) 60%, transparent);
-  border-color: var(--frame-strong);
-  box-shadow: var(--frame-shadow);
-}
-.fin-plan-price {
-  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
-  font-variant-numeric: tabular-nums;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--blue-deep);
-  white-space: nowrap;
-}
-.fin-plan .fin-rec { margin: 0 0 4px; }
-.fin-plan-term { margin: 2px 0 0; font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-3); }
-.fin-plan-desc { margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); flex: 1; }
-.fin-plan-btn { justify-content: center; width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
 
-/* Раскрывающиеся блоки на главной */
-.fin-fold {
-  margin-top: 16px;
-  background: color-mix(in srgb, var(--panel) 55%, transparent);
-  border: 1px solid var(--line);
-  border-radius: var(--r-s);
-}
-.fin-fold > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 12px 14px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.fin-fold > summary::-webkit-details-marker { display: none; }
-.fin-fold > summary::after {
-  content: "+";
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--blue-deep);
-  border: 1px solid var(--frame-line);
-  border-radius: 50%;
-  transition: transform 0.25s var(--ease);
-}
-.fin-fold[open] > summary::after { transform: rotate(45deg); color: var(--paper-2); background: var(--blue-deep); border-color: var(--blue-deep); }
-.fin-fold-body { padding: 2px 14px 16px; }
-.fin-fold-body .fin-prices { gap: 12px; }
-.fin-fold-body .fin-price-col { padding: 6px 14px 14px; }
-.fin-fold-body .fin-limits { margin-top: 12px; gap: 12px; }
-.fin-subhead { margin-top: 16px; }
-.fin-fold-note { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 
-/* Этапы */
-.fin-ai-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--frame-line);
-  border-radius: var(--r-s);
-}
-.fin-ai-line p { margin: 0; max-width: 76ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-.fin-ai-line .fin-go { display: inline-flex; align-items: center; min-height: 44px; flex: none; font-size: 13.5px; color: var(--blue-deep); font-weight: 600; }
 
-/* Доверие: кейс, отзывы, коротко о Вячеславе */
-.fin-trust {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 16px;
-  align-items: start;
-}
-.fin-case {
-  padding: 18px;
-  border: var(--bw-frame) solid var(--frame);
-  border-radius: var(--r);
-  box-shadow: var(--frame-aura);
-}
-.fin-case-kicker { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--blue-deep); }
-.fin-case h3 { margin: 8px 0; font-size: 19px; line-height: 1.25; }
-.fin-case p { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
-.fin-case-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
-.fin-case-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 600; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
-.fin-reviews { gap: 12px; }
-.fin-reviews-summary { margin: 0; }
-.fin-reviews-list { gap: 12px; }
-.fin-review-card { padding: 15px 16px 13px; }
-.fin-review-txt { font-size: 14.5px; line-height: 1.55; }
-.fin-review-media { gap: 8px; margin-top: 8px; }
-.fin-review-photo { width: 88px; }
-.fin-review-photo img { border-radius: 8px; height: auto; aspect-ratio: auto; object-fit: contain; }
-.fin-review-fold { margin-top: 2px; }
-.fin-review-fold .fin-review-form {
-  margin-top: 6px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-
-.fin-about--short {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--frame-line);
-}
-.fin-about--short .fin-portrait { max-width: 180px; margin: 0; padding: 8px; }
-.fin-about--short .fin-portrait-sound { min-height: 36px; padding: 0 10px; }
-.fin-about--short .fin-portrait-subs { font-size: 11px; }
-.fin-about-txt h3 { margin: 0 0 8px; font-size: 19px; }
-.fin-about-txt p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-.fin-about-links { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); }
-.fin-about-links a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 4px; color: var(--blue-deep); font-weight: 600; }
-
-/* FAQ */
-.fin-faq { gap: 8px; }
-.fin-faq details { padding-inline: 14px; }
-.fin-faq summary { min-height: 52px; padding: 12px 2px; font-size: 15px; }
-.fin-faq details p { font-size: 14.5px; line-height: 1.55; padding-bottom: 14px; }
-
-/* Контакты и свёрнутый конструктор */
-.fin-contact { padding: clamp(22px, 4.2vw, 48px); }
-.fin-contact h2 { font-size: clamp(25px, 4vw, 42px); }
-.fin-contact-lead { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
-.fin-contact .fin-contact-actions { margin-top: 14px; }
-.fin-brief-fold { margin-top: 14px; }
-.fin-brief-fold .fin-brief { margin-top: 10px; border: 0; padding: 0; box-shadow: none; background: transparent; }
-.fin-contact-links { margin-top: 14px; gap: 4px 14px; font-size: 13px; }
-.fin-contact-links a { display: inline-flex; align-items: center; min-height: 40px; }
-.fin-contact .fin-legal { margin-top: 12px; font-size: 12px; line-height: 1.5; }
-
-.fin-foot { padding-top: 24px; padding-bottom: 28px; }
-.fin-foot-in { gap: 8px 20px; font-size: 12px; }
-.fin-foot-links { gap: 4px 14px; }
-.fin-foot-links a { display: inline-flex; align-items: center; min-height: 36px; }
-
-/* Пауза фоновых анимаций вне экрана и в фоновой вкладке */
-.fin-hero.is-paused .fin-gear,
-.fin-hero.is-paused .fin-sheen,
-.fin-hero.is-paused .fin-mote,
-.fin-hero.is-paused .fin-guides path,
-.fin-hero.is-paused .fin-hero-living::before,
-.fin-hero.is-paused .fin-hero-living::after,
-.fin-hero.is-paused .fin-ai-tag,
-html.is-page-hidden .fin-gear,
-html.is-page-hidden .fin-sheen,
-html.is-page-hidden .fin-mote,
-html.is-page-hidden .fin-guides path,
-html.is-page-hidden .fin-hero-living::before,
-html.is-page-hidden .fin-hero-living::after,
-html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
-
-@media (max-width: 860px) {
-  .fin-prices--plans { grid-template-columns: 1fr; gap: 10px; }
-  .fin-plan { padding: 13px 15px 15px; }
-  .fin-plan h3 { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
-  .fin-plan-desc { margin-bottom: 10px; }
-  .fin-trust { grid-template-columns: 1fr; }
-  .fin-case h3 { font-size: 17px; }
-}
-
-@media (max-width: 700px) {
-  .fin-sec { padding-top: 28px; padding-bottom: 28px; }
-  .fin-sec h2 { font-size: clamp(24px, 7.4vw, 34px); }
-  .fin-sec-head { gap: 8px; }
-  .fin-sec-lead { font-size: 14px; line-height: 1.45; }
-  .fin-tasks-grid { grid-template-columns: 1fr; gap: 8px; }
-  .fin-task { min-height: 48px; padding: 10px 12px; }
-  .fin-task h3 { font-size: 14.5px; }
-  .fin-fold > summary { min-height: 48px; padding: 10px 12px; font-size: 14.5px; }
-  .fin-fold-body { padding: 2px 12px 14px; }
-  .fin-fold-body .fin-prices { grid-template-columns: 1fr; }
-  .fin-fold-body .fin-limits { grid-template-columns: 1fr; }
-  .fin-about--short { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; margin-top: 14px; padding-top: 14px; }
-  .fin-about--short .fin-portrait { max-width: 112px; padding: 6px; }
-  .fin-about--short .fin-portrait-subs { display: none; }
-  .fin-about--short .fin-portrait-sound { min-height: 32px; padding: 0 6px; top: 5px; right: 5px; }
-  .fin-about--short .fin-portrait-sound span { display: none; }
-  .fin-about--short .fin-portrait-sound svg { width: 15px; height: 15px; }
-  .fin-about--short figcaption { padding: 4px 0 0; font-size: 8px; }
-  .fin-about-txt h3 { font-size: 17px; margin-bottom: 5px; }
-  .fin-about-txt p { font-size: 13.5px; line-height: 1.5; }
-  .fin-review-card { padding: 13px 14px 12px; }
-  .fin-review-txt { font-size: 13.5px; line-height: 1.5; }
-  .fin-contact { padding: 18px 14px; border-radius: 16px; }
-  .fin-contact h2 { font-size: clamp(23px, 6.8vw, 30px); }
-  .fin-contact .fin-contact-actions { flex-direction: column; align-items: stretch; gap: 8px; }
-  .fin-contact .fin-contact-btn,
-  .fin-contact .fin-contact-ghost { width: 100%; justify-content: center; min-height: 48px; }
-  .fin-brief-fold .fin-brief-chips { gap: 6px; }
-  .fin-brief-chip { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
-  .fin-contact-links { gap: 2px 10px; font-size: 12.5px; }
-  .fin-foot-links { gap: 2px 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fin-fold > summary::after { transition: none; }
-}
-
-/* Фон листа не должен смещаться при росте страницы: фиксируем верхнюю кромку */
-.wf-atmosphere { inset: 0 0 -6% 0; }
-html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
-
-</style>
-<link rel="stylesheet" href="/assets/design/home-ds-tokens.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/home-ds.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/dy-surface.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/qa-menu-20261225.css?v=20261226a">
-<link rel="stylesheet" href="/assets/design/head-fix-20261226.css?v=20261227a">
-<link rel="stylesheet" href="/assets/monitor/metrika.css?v=20261226-metrika1">
 <script src="/assets/monitor/metrika.js?v=20261226-metrika1" defer></script>
 <script src="/assets/design/dy-canvas.js?v=20261226a" defer></script>
 <script src="/assets/monitor/beacon.js?v=20261226a" defer></script>
-<link rel="stylesheet" href="/assets/design/site-header.css">
-<link rel="stylesheet" href="/assets/design/qa-2026-12-27.css?v=20261227a">
+
+
+<link rel="stylesheet" href="/assets/design/home.deferred.20261227.css?v=20261227b" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/design/home.deferred.20261227.css?v=20261227b"></noscript>
+
 <script defer src="/assets/design/site-header.js"></script>
 </head>
 <body>
@@ -797,6 +147,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </button>
  </div>
 </header>
+<script>if(matchMedia("(max-width:68rem)").matches){var __sh=document.querySelector(".site-head");if(__sh){var __sn=__sh.querySelector("nav"),__sb=__sh.querySelector(".site-toggle");if(__sn)__sn.hidden=true;if(__sb)__sb.hidden=false;}}</script>
 
 <main id="main">
 <div class="wf-sheet">
@@ -870,7 +221,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
         <ul class="fin-track" data-track>
 
           <li class="fin-slide" data-service="audit" aria-roledescription="слайд" aria-label="1 из 8: Аудит">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -888,7 +239,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="interfaces" aria-roledescription="слайд" aria-label="2 из 8: Интерфейсы">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -906,7 +257,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="crm" aria-roledescription="слайд" aria-label="3 из 8: CRM">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -924,7 +275,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="automation" aria-roledescription="слайд" aria-label="4 из 8: Автоматизация">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -942,7 +293,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="ai" aria-roledescription="слайд" aria-label="5 из 8: Внедрение ИИ">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -960,7 +311,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="analytics" aria-roledescription="слайд" aria-label="6 из 8: Аналитика">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -978,7 +329,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="support" aria-roledescription="слайд" aria-label="7 из 8: Сопровождение">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">
@@ -996,7 +347,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
           </li>
 
           <li class="fin-slide" data-service="turnkey" aria-roledescription="слайд" aria-label="8 из 8: Под ключ">
-            <article class="fin-card sv-card">
+            <article class="fin-card sv-card dm-card">
               <svg class="sv-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M18 176 C52 128 70 42 138 24"/></svg>
               <div class="sv-top">
                 <div class="sv-head">

@@ -3,36 +3,36 @@
   "profile": "390x844, холодный кеш на каждый прогон, latency 150ms, 1.6 Mbit/s, CPU x4, Chromium headless",
   "runs": [
     {
-      "lcp": 2848,
-      "cls": 0.16,
-      "transfer": 823,
-      "dcl": 4874,
-      "load": 5664,
-      "wall_load_ms": 5671
+      "lcp": 2888,
+      "cls": 0.0141,
+      "transfer": 820,
+      "dcl": 7836,
+      "load": 7842,
+      "wall_load_ms": 8497
     },
     {
-      "lcp": 2836,
-      "cls": 0.16,
-      "transfer": 823,
-      "dcl": 4510,
-      "load": 5652,
-      "wall_load_ms": 5654
+      "lcp": 2128,
+      "cls": 0.0391,
+      "transfer": 820,
+      "dcl": 4336,
+      "load": 5063,
+      "wall_load_ms": 5065
     },
     {
-      "lcp": 2848,
-      "cls": 0.16,
-      "transfer": 823,
-      "dcl": 4581,
-      "load": 5210,
-      "wall_load_ms": 5213
+      "lcp": 2168,
+      "cls": 0.0141,
+      "transfer": 820,
+      "dcl": 4343,
+      "load": 4986,
+      "wall_load_ms": 4989
     }
   ],
   "median": {
-    "lcp": 2848,
-    "cls": 0.16,
-    "transfer": 823,
-    "load": 5652,
-    "wall_load_ms": 5654
+    "lcp": 2168,
+    "cls": 0.01,
+    "transfer": 820,
+    "load": 5063,
+    "wall_load_ms": 5065
   },
   "targets": {
     "lcp_ms": 2500,
@@ -40,8 +40,8 @@
     "transfer_kb": 1200
   },
   "pass": {
-    "lcp": false,
-    "cls": false,
+    "lcp": true,
+    "cls": true,
     "transfer": true
   }
 }

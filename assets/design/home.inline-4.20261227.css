@@ -1,0 +1,347 @@
+
+/* ai-deryabin.ru — мобильный первый экран и сокращённая главная (2026-12-24) */
+.fin-wrap { padding-inline: var(--pad); }
+
+.fin-sec { padding-top: clamp(34px, 4.4vw, 60px); padding-bottom: clamp(34px, 4.4vw, 60px); }
+.fin-sec-head { margin-bottom: clamp(16px, 2.4vw, 28px); }
+.fin-sec--tasks { padding-top: 26px; }
+.fin-anchor { display: block; height: 0; scroll-margin-top: calc(var(--head) + 12px); }
+
+.fin-hero-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 10px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fin-hero-price a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.fin-hero-price-sep { color: var(--dy-muted, #566270); }
+.fin-hero-cta {
+  margin-top: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fin-hero-cta .fin-contact-btn {
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.fin-hero-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fin-hero-demo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fin-sub { text-align: center; }
+.fin-sub span { display: block; max-width: 36ch; margin-inline: auto; }
+
+@media (max-width: 760px) {
+  .fin-hero-audit { display: none; }
+  .fin-hero-price { flex-direction: column; gap: 0; }
+  .fin-hero-price-sep { display: none; }
+  .fin-hero { padding-top: calc(var(--head) + 6px); }
+  .fin-title { font-size: clamp(29px, min(10.4vw, 11vh), 82px); }
+  .fin-sub { margin-top: 8px; font-size: 14px; line-height: 1.42; }
+  .fin-hero-price { margin-top: 6px; font-size: 13.5px; gap: 0 8px; }
+  .fin-hero-price a { min-height: 36px; }
+  .fin-hero-cta { margin-top: 4px; gap: 8px; }
+  .fin-hero-cta .fin-contact-btn,
+  .fin-hero-cta .fin-hero-demo { flex: 1 1 auto; min-height: 48px; padding-inline: 16px; }
+  .fin-hero-cta .fin-contact-btn { min-height: 52px; }
+  .fin-carousel { margin-top: 20px; }
+  .fin-ctrl { gap: 8px; margin-top: 18px; }
+  .fin-sheetline { margin-top: 10px; }
+}
+
+/* Задачи: компактные ссылки */
+.fin-tasks-grid { gap: 10px; }
+.fin-task {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+}
+.fin-task h3 { font-size: 15px; line-height: 1.3; font-weight: 600; }
+.fin-task-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+.fin-task-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fin-tasks-all { margin-top: 12px; }
+.fin-tasks-all .fin-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.fin-tasks-all .fin-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* Цены: три комплекта с действиями */
+.fin-prices--plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.fin-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+.fin-plan h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 0 4px;
+  font-size: 18px;
+  border-bottom: 0;
+}
+.fin-plan.is-rec {
+  background: color-mix(in srgb, var(--frame-soft) 60%, transparent);
+  border-color: var(--frame-strong);
+  box-shadow: var(--frame-shadow);
+}
+.fin-plan-price {
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+.fin-plan .fin-rec { margin: 0 0 4px; }
+.fin-plan-term { margin: 2px 0 0; font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-3); }
+.fin-plan-desc { margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); flex: 1; }
+.fin-plan-btn { justify-content: center; width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
+
+/* Раскрывающиеся блоки на главной */
+.fin-fold {
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+}
+.fin-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.fin-fold > summary::-webkit-details-marker { display: none; }
+.fin-fold > summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  border: 1px solid var(--frame-line);
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease);
+}
+.fin-fold[open] > summary::after { transform: rotate(45deg); color: var(--paper-2); background: var(--blue-deep); border-color: var(--blue-deep); }
+.fin-fold-body { padding: 2px 14px 16px; }
+.fin-fold-body .fin-prices { gap: 12px; }
+.fin-fold-body .fin-price-col { padding: 6px 14px 14px; }
+.fin-fold-body .fin-limits { margin-top: 12px; gap: 12px; }
+.fin-subhead { margin-top: 16px; }
+.fin-fold-note { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+/* Этапы */
+.fin-ai-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--frame-line);
+  border-radius: var(--r-s);
+}
+.fin-ai-line p { margin: 0; max-width: 76ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.fin-ai-line .fin-go { display: inline-flex; align-items: center; min-height: 44px; flex: none; font-size: 13.5px; color: var(--blue-deep); font-weight: 600; }
+
+/* Доверие: кейс, отзывы, коротко о Вячеславе */
+.fin-trust {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+.fin-case {
+  padding: 18px;
+  border: var(--bw-frame) solid var(--frame);
+  border-radius: var(--r);
+  box-shadow: var(--frame-aura);
+}
+.fin-case-kicker { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--blue-deep); }
+.fin-case h3 { margin: 8px 0; font-size: 19px; line-height: 1.25; }
+.fin-case p { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.fin-case-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px !important; }
+.fin-case-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 600; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+.fin-reviews { gap: 12px; }
+.fin-reviews-summary { margin: 0; }
+.fin-reviews-list { gap: 12px; }
+.fin-review-card { padding: 15px 16px 13px; }
+.fin-review-txt { font-size: 14.5px; line-height: 1.55; }
+.fin-review-media { gap: 8px; margin-top: 8px; }
+.fin-review-photo { width: 88px; }
+.fin-review-photo img { border-radius: 8px; height: auto; aspect-ratio: auto; object-fit: contain; }
+.fin-review-fold { margin-top: 2px; }
+.fin-review-fold .fin-review-form {
+  margin-top: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.fin-about--short {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--frame-line);
+}
+.fin-about--short .fin-portrait { max-width: 180px; margin: 0; padding: 8px; }
+.fin-about--short .fin-portrait-sound { min-height: 36px; padding: 0 10px; }
+.fin-about--short .fin-portrait-subs { font-size: 11px; }
+.fin-about-txt h3 { margin: 0 0 8px; font-size: 19px; }
+.fin-about-txt p { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.fin-about-links { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); }
+.fin-about-links a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 4px; color: var(--blue-deep); font-weight: 600; }
+
+/* FAQ */
+.fin-faq { gap: 8px; }
+.fin-faq details { padding-inline: 14px; }
+.fin-faq summary { min-height: 52px; padding: 12px 2px; font-size: 15px; }
+.fin-faq details p { font-size: 14.5px; line-height: 1.55; padding-bottom: 14px; }
+
+/* Контакты и свёрнутый конструктор */
+.fin-contact { padding: clamp(22px, 4.2vw, 48px); }
+.fin-contact h2 { font-size: clamp(25px, 4vw, 42px); }
+.fin-contact-lead { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+.fin-contact .fin-contact-actions { margin-top: 14px; }
+.fin-brief-fold { margin-top: 14px; }
+.fin-brief-fold .fin-brief { margin-top: 10px; border: 0; padding: 0; box-shadow: none; background: transparent; }
+.fin-contact-links { margin-top: 14px; gap: 4px 14px; font-size: 13px; }
+.fin-contact-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.fin-contact .fin-legal { margin-top: 12px; font-size: 12px; line-height: 1.5; }
+
+.fin-foot { padding-top: 24px; padding-bottom: 28px; }
+.fin-foot-in { gap: 8px 20px; font-size: 12px; }
+.fin-foot-links { gap: 4px 14px; }
+.fin-foot-links a { display: inline-flex; align-items: center; min-height: 36px; }
+
+/* Пауза фоновых анимаций вне экрана и в фоновой вкладке */
+.fin-hero.is-paused .fin-gear,
+.fin-hero.is-paused .fin-sheen,
+.fin-hero.is-paused .fin-mote,
+.fin-hero.is-paused .fin-guides path,
+.fin-hero.is-paused .fin-hero-living::before,
+.fin-hero.is-paused .fin-hero-living::after,
+.fin-hero.is-paused .fin-ai-tag,
+html.is-page-hidden .fin-gear,
+html.is-page-hidden .fin-sheen,
+html.is-page-hidden .fin-mote,
+html.is-page-hidden .fin-guides path,
+html.is-page-hidden .fin-hero-living::before,
+html.is-page-hidden .fin-hero-living::after,
+html.is-page-hidden .fin-ai-tag { animation-play-state: paused !important; }
+
+@media (max-width: 860px) {
+  .fin-prices--plans { grid-template-columns: 1fr; gap: 10px; }
+  .fin-plan { padding: 13px 15px 15px; }
+  .fin-plan h3 { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+  .fin-plan-desc { margin-bottom: 10px; }
+  .fin-trust { grid-template-columns: 1fr; }
+  .fin-case h3 { font-size: 17px; }
+}
+
+@media (max-width: 700px) {
+  .fin-sec { padding-top: 28px; padding-bottom: 28px; }
+  .fin-sec h2 { font-size: clamp(24px, 7.4vw, 34px); }
+  .fin-sec-head { gap: 8px; }
+  .fin-sec-lead { font-size: 14px; line-height: 1.45; }
+  .fin-tasks-grid { grid-template-columns: 1fr; gap: 8px; }
+  .fin-task { min-height: 48px; padding: 10px 12px; }
+  .fin-task h3 { font-size: 14.5px; }
+  .fin-fold > summary { min-height: 48px; padding: 10px 12px; font-size: 14.5px; }
+  .fin-fold-body { padding: 2px 12px 14px; }
+  .fin-fold-body .fin-prices { grid-template-columns: 1fr; }
+  .fin-fold-body .fin-limits { grid-template-columns: 1fr; }
+  .fin-about--short { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; margin-top: 14px; padding-top: 14px; }
+  .fin-about--short .fin-portrait { max-width: 112px; padding: 6px; }
+  .fin-about--short .fin-portrait-subs { display: none; }
+  .fin-about--short .fin-portrait-sound { min-height: 32px; padding: 0 6px; top: 5px; right: 5px; }
+  .fin-about--short .fin-portrait-sound span { display: none; }
+  .fin-about--short .fin-portrait-sound svg { width: 15px; height: 15px; }
+  .fin-about--short figcaption { padding: 4px 0 0; font-size: 8px; }
+  .fin-about-txt h3 { font-size: 17px; margin-bottom: 5px; }
+  .fin-about-txt p { font-size: 13.5px; line-height: 1.5; }
+  .fin-review-card { padding: 13px 14px 12px; }
+  .fin-review-txt { font-size: 13.5px; line-height: 1.5; }
+  .fin-contact { padding: 18px 14px; border-radius: 16px; }
+  .fin-contact h2 { font-size: clamp(23px, 6.8vw, 30px); }
+  .fin-contact .fin-contact-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .fin-contact .fin-contact-btn,
+  .fin-contact .fin-contact-ghost { width: 100%; justify-content: center; min-height: 48px; }
+  .fin-brief-fold .fin-brief-chips { gap: 6px; }
+  .fin-brief-chip { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+  .fin-contact-links { gap: 2px 10px; font-size: 12.5px; }
+  .fin-foot-links { gap: 2px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-fold > summary::after { transition: none; }
+}
+
+/* Фон листа не должен смещаться при росте страницы: фиксируем верхнюю кромку */
+.wf-atmosphere { inset: 0 0 -6% 0; }
+html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
+
