@@ -46,6 +46,7 @@
   var compactHits = [];
   var compactMedia = [];
   var compactFallbackQueued = false;
+  var scrolledCompact = false;
   var scheduleAvoid = null;
   var viewportBound = false;
 
@@ -148,7 +149,7 @@
 
   function syncCompact() {
     if (!ui.root) return;
-    var compact = isCompactForced() || compactHits.length > 0;
+    var compact = isCompactForced() || compactHits.length > 0 || scrolledCompact;
     if (compact === state.compact) return;
     state.compact = compact;
     if (compact) ui.root.classList.add("is-compact");
@@ -205,6 +206,14 @@
       window.addEventListener("resize", compactFallback);
       compactFallback();
     }
+    var onScroll = function () {
+      var scrolled = (window.scrollY || document.documentElement.scrollTop || 0) > 120;
+      if (scrolled === scrolledCompact) return;
+      scrolledCompact = scrolled;
+      syncCompact();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     syncCompact();
   }
 
@@ -762,6 +771,22 @@
     ui.body.scrollTop = Math.max(0, Math.round(top - overlap - 8));
   }
 
+  /* Безопасные ссылки каталога в ответе: только внутренние адреса вида /path. */
+  function appendRichText(node, text) {
+    var value = String(text || "");
+    var re = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+    var last = 0;
+    var match;
+    while ((match = re.exec(value))) {
+      if (match.index > last) node.appendChild(document.createTextNode(value.slice(last, match.index)));
+      var a = make("a", "agw-msg-link", match[1]);
+      a.href = match[2];
+      node.appendChild(a);
+      last = match.index + match[0].length;
+    }
+    if (last < value.length) node.appendChild(document.createTextNode(value.slice(last)));
+  }
+
   function appendUser(text) {
     var node = make("div", "agw-msg agw-msg--user", text);
     ui.log.appendChild(node);
@@ -779,7 +804,8 @@
     var body = make("div", "agw-msg-body");
     body.appendChild(make("p", "agw-msg-who", LABEL));
     if (opts.text) {
-      var p = make("p", "agw-msg-text", opts.text);
+      var p = make("p", "agw-msg-text");
+      appendRichText(p, opts.text);
       body.appendChild(p);
     }
     if (opts.card) {
@@ -1620,7 +1646,25 @@
       startRoute("audit");
       return;
     }
-    if (/кс|кс-2|кс-3|смет|строй|объем|документ/.test(t)) {
+    if (/кс\s*-?\s*[23]|сверк[а-я]*.*смет|смет.*сверк/.test(t)) {
+      var ksTask = taskFor("03-stroyka-ks-panel");
+      var pkgs = packagesFor();
+      var startPkg = pkgs.find(function (x) { return x.id === "start"; });
+      var priceText = startPkg
+        ? "В строительном комплекте «Старт» такой интерфейс с уведомлениями стоит " + startPkg.fromText + ", ориентир " + startPkg.term + "."
+        : "В строительном комплекте «Старт» такой интерфейс с уведомлениями стоит от 55 000 ₽, ориентир 7–10 дней.";
+      appendBot({
+        text: "Открыть сверку КС-2 со сметой: /showcase/03-stroyka-ks-panel/. " + priceText + " Стоимость отдельной сверки уточню по объёму документов.",
+        card: { tag: "каталог", title: ksTask ? ksTask.title : "Сверять смету, КС-2 и КС-3" },
+        actions: [
+          { label: "Открыть сверку КС-2 со сметой", href: "/showcase/03-stroyka-ks-panel/", primary: true },
+          optionButton("Добавить в заявку", function () { addTaskToDraft("03-stroyka-ks-panel"); }),
+          optionButton("Обсудить мою задачу", function () { flowProject(); }),
+        ],
+      });
+      return;
+    }
+    if (/кс|смет|строй|объем|документ/.test(t)) {
       recommend("docs");
       return;
     }

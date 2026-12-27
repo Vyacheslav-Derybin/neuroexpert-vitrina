@@ -149,7 +149,13 @@
     }
     const total = rated.reduce((sum, item) => sum + Math.max(1, Math.min(5, parseInt(item.rating, 10))), 0);
     const average = (total / rated.length).toFixed(1).replace(".", ",");
-    summary.textContent = average + " из 5 · " + reviews.length + " " + plural(reviews.length);
+    summary.textContent = "";
+    const stars = starRow(total / rated.length);
+    stars.classList.add("fin-reviews-summary-stars");
+    summary.appendChild(stars);
+    const label = document.createElement("span");
+    label.textContent = average + " из 5 · " + reviews.length + " " + plural(reviews.length);
+    summary.appendChild(label);
     summary.hidden = false;
   };
 
@@ -172,12 +178,35 @@
     return wrap;
   };
 
+  const photoLink = (src, item, className) => {
+    const link = document.createElement("a");
+    link.className = className || "fin-review-photo";
+    link.href = src;
+    link.setAttribute("data-review-photo", "");
+    link.setAttribute("aria-label", "Открыть фото из отзыва");
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Фото проекта" + (clean(item.project) ? ": " + clean(item.project) : "");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 480;
+    img.height = 640;
+    link.appendChild(img);
+    return link;
+  };
+
   const buildCard = (item) => {
     const card = document.createElement("article");
     card.className = "fin-review-card";
 
+    const photos = Array.isArray(item.photos) ? item.photos.filter(safeSrc) : [];
+    const videos = Array.isArray(item.videos) ? item.videos.filter(safeSrc) : [];
+
     const top = document.createElement("div");
     top.className = "fin-review-top";
+    const ident = document.createElement("div");
+    ident.className = "fin-review-ident";
+    if (photos.length) ident.appendChild(photoLink(photos[0], item, "fin-review-avatar"));
     const who = document.createElement("div");
     who.className = "fin-review-who";
     const name = document.createElement("b");
@@ -188,7 +217,8 @@
       project.textContent = clean(item.project);
       who.appendChild(project);
     }
-    top.appendChild(who);
+    ident.appendChild(who);
+    top.appendChild(ident);
     top.appendChild(starRow(item.rating));
     card.appendChild(top);
 
@@ -199,28 +229,12 @@
       card.appendChild(text);
     }
 
-    const photos = Array.isArray(item.photos) ? item.photos.filter(safeSrc) : [];
-    const videos = Array.isArray(item.videos) ? item.videos.filter(safeSrc) : [];
-    if (photos.length || videos.length) {
+    const extraPhotos = photos.slice(1);
+    if (extraPhotos.length || videos.length) {
       const media = document.createElement("div");
       media.className = "fin-review-media";
 
-      photos.forEach((src) => {
-        const link = document.createElement("a");
-        link.className = "fin-review-photo";
-        link.href = src;
-        link.setAttribute("data-review-photo", "");
-        link.setAttribute("aria-label", "Открыть фото из отзыва");
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "Фото проекта" + (clean(item.project) ? ": " + clean(item.project) : "");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.width = 480;
-        img.height = 640;
-        link.appendChild(img);
-        media.appendChild(link);
-      });
+      extraPhotos.forEach((src) => media.appendChild(photoLink(src, item)));
 
       videos.forEach((src) => {
         const wrap = document.createElement("div");

@@ -56,8 +56,54 @@ function resetText(quota){
   const retry=Number(quota?.retry_after_sec);
   if(Number.isFinite(retry)&&retry>0)return formatWhen(Date.now()+retry*1000);
   const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(quota?.reset_at||''));
-  if(m)return `${m[4]}:${m[5]} ${m[3]}.${m[2]} (время сервера)`;
+  if(m)return `${m[4]}:${m[5]} ${m[3]}.${m[2]} (МСК)`;
   return '';
+}
+const FINDING_GROUPS=[
+  {key:'isolation',re:/(coop|cross-origin|\bcors\b|\bcorp\b|\bcsp\b|изоляц|заголовк.*безопасн)/i,title:'Заголовки безопасности'},
+  {key:'speed',re:/(скорост|lcp|cls|fcp|ttfb|загрузк|размер|оптимиз|медленн|сжат)/i,title:'Скорость загрузки'},
+  {key:'index',re:/(robots|sitemap|canonical|индекс|мета|title|description|\bseo\b|поиск)/i,title:'Индексация и SEO'},
+  {key:'conversion',re:/(кнопк|форм|\bcta\b|заявк|контакт|телефон|звон|запис)/i,title:'Путь заявки'},
+  {key:'domain_age',re:/(возраст.*домен|домен.*возраст|whois)/i,title:'Возраст домена'},
+];
+export function groupFindings(findings){
+  const list=Array.isArray(findings)?findings.filter(item=>item&&typeof item==='object'):[];
+  const out=[]; const byKey=new Map();
+  for(const item of list){
+    const text=[item.title,item.what,item.recommendation].filter(Boolean).join(' ');
+    const def=FINDING_GROUPS.find(g=>g.re.test(String(text)));
+    const key=def?def.key:'other:'+(String(item.title||'').trim()||'прочее');
+    const title=def?def.title:(String(item.title||'').trim()||'Замечание');
+    if(!byKey.has(key)){ const group={key,title,items:[]}; byKey.set(key,group); out.push(group); }
+    byKey.get(key).items.push(item);
+  }
+  return out.map(group=>{
+    const order={critical:4,high:3,medium:2,low:1};
+    const top=group.items.reduce((best,it)=>((order[String(it.severity||'').toLowerCase()]||0)>(order[String(best.severity||'').toLowerCase()]||0)?it:best),group.items[0]);
+    const what=[...new Set(group.items.map(it=>String(it.what||'').trim()).filter(Boolean))].join(' ');
+    const rec=[...new Set(group.items.map(it=>String(it.recommendation||'').trim()).filter(Boolean))][0]||'';
+    return {key:group.key,title:group.title,count:group.items.length,severity:top.severity||'',what,recommendation:rec,items:group.items};
+  });
+}
+function normalizedAction(text){
+  return String(text||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+}
+function actionsSimilar(a,b){
+  const na=normalizedAction(a),nb=normalizedAction(b);
+  if(!na||!nb)return false;
+  if(na===nb)return true;
+  const wa=new Set(na.split(' ').filter(w=>w.length>3)),wb=nb.split(' ').filter(w=>w.length>3);
+  if(!wa.size||!wb.size)return false;
+  const common=wb.filter(w=>wa.has(w)).length;
+  return common/Math.min(wa.size,wb.length)>=0.6;
+}
+export function priorityActions(report,groups=groupFindings(report?.findings)){
+  const out=[];
+  const add=text=>{const value=String(text||'').trim(); if(!value)return; if(out.some(x=>actionsSimilar(x,value)))return; out.push(value);};
+  for(const raw of Array.isArray(report?.recommendations_top3)?report.recommendations_top3:[])add(raw);
+  const sorted=[...groups].sort((a,b)=>(b.severity?({critical:4,high:3,medium:2,low:1}[String(b.severity).toLowerCase()]||0):0)-(a.severity?({critical:4,high:3,medium:2,low:1}[String(a.severity).toLowerCase()]||0):0));
+  for(const group of sorted){ if(group.key==='domain_age')continue; if(group.recommendation)add(group.recommendation); if(out.length>=3)break; }
+  return out.slice(0,3);
 }
 const SEVERITY={critical:'Критично',high:'Важно',medium:'Средне',low:'Мелочь'};
 const METRIC_STATUS={ok:'норма',warn:'внимание',fail:'проблема',info:'инфо'};
@@ -263,6 +309,7 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
         score.append(h('b',null,String(scores.total)+' из 100'));
         if(scores.grade)score.append(' · '+clip(scores.grade,4));
         wrap.append(score);
+        wrap.append(h('p','dy-report-note','Оценка — ориентир по проверкам страницы, а не прогноз продаж. Краткий отчёт бесплатный; полный отчёт — по запросу.'));
       }
 
       const metrics=Array.isArray(report.metrics)?report.metrics.filter(m=>m&&typeof m==='object').slice(0,5):[];
@@ -284,26 +331,18 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
       }
 
       const findings=Array.isArray(report.findings)?report.findings: [];
-      const seenFinding=new Set();
-      const shownFindings=[];
-      for(const item of findings){
-        if(!item||typeof item!=='object')continue;
-        const key=[String(item.title||'').trim(),String(item.recommendation||'').trim()].join('|');
-        if(seenFinding.has(key))continue;
-        seenFinding.add(key);
-        shownFindings.push(item);
-        if(shownFindings.length>=5)break;
-      }
-      if(shownFindings.length){
+      const grouped=groupFindings(findings).slice(0,5);
+      if(grouped.length){
         const block=h('section','dy-report-block');
         block.append(h('h4','dy-report-sub','Что нашёл'));
         const list=h('ul','dy-report-findings');
-        for(const item of shownFindings){
+        for(const item of grouped){
           const li=h('li','dy-report-finding');
           const title=h('div','dy-report-finding-head');
           const sev=SEVERITY[String(item.severity||'').toLowerCase()];
           if(sev)title.append(h('span','dy-report-sev',sev));
           title.append(h('strong',null,clip(item.title,200)));
+          if(item.count>1)title.append(h('span','dy-report-count',item.count+' замечания'));
           li.append(title);
           if(item.what)li.append(h('p',null,clip(item.what,600)));
           if(item.recommendation){
@@ -312,22 +351,14 @@ export function createAuditApi({fetchImpl=null,storage=globalThis.sessionStorage
             rec.append(clip(item.recommendation,500));
             li.append(rec);
           }
+          if(item.key==='domain_age')li.append(h('p','dy-report-note','Возраст домена — справочный факт: сам по себе он не доказывает потерю заявок.'));
           list.append(li);
         }
         block.append(list);
         wrap.append(block);
       }
 
-      const seenAction=new Set();
-      const actions=[];
-      for(const raw of Array.isArray(report.recommendations_top3)?report.recommendations_top3:[]){
-        if(typeof raw!=='string')continue;
-        const text=raw.trim();
-        if(!text||seenAction.has(text))continue;
-        seenAction.add(text);
-        actions.push(text);
-        if(actions.length>=3)break;
-      }
+      const actions=priorityActions(report,grouped);
       if(actions.length){
         const block=h('section','dy-report-block');
         block.append(h('h4','dy-report-sub','Что сделать в первую очередь'));

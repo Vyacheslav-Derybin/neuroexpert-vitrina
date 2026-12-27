@@ -1,0 +1,188 @@
+/* QA 27.12.2026 · второй заход: F2–F8, доступность и ритм главной. */
+
+/* F2 · первый экран: цена и основное действие заметнее, аудит — отдельной ссылкой */
+.fin-hero-price { font-size: 15px; font-weight: 700; gap: 0 12px; }
+.fin-hero-price a { font-size: 14px; min-height: 44px; }
+.fin-hero-cta { gap: 8px 14px; }
+.fin-hero-cta .fin-contact-btn { min-width: 232px; min-height: 54px; font-size: 16px; font-weight: 700; }
+.fin-hero-demo { min-height: 46px; padding: 0 16px; font-size: 14px; }
+.fin-hero-audit {
+  display: inline-flex;
+  flex: 1 0 100%;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--frame-line);
+  text-underline-offset: 4px;
+}
+
+/* F3 · боковые грани карусели: только название, номер и иллюстрация */
+.sv-carousel .fin-slide:not(.is-active) .sv-example,
+.sv-carousel .fin-slide:not(.is-active) .sv-actions {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sv-carousel .fin-slide:not(.is-active) .sv-top { opacity: 1 !important; }
+
+/* F4 · одна компактная группа управления под каруселью */
+.fin-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--cr-shadow, 0 8px 20px -16px rgb(50 56 59 / 24%));
+}
+.fin-arrows { justify-self: auto; gap: 4px; }
+.fin-arrow { width: 44px; height: 44px; box-shadow: none; }
+.fin-count { min-width: 54px; padding: 0; border: 0; font-size: 12px; }
+.fin-ticks { display: flex !important; border: 0; padding: 0 4px; gap: 0; justify-self: auto; }
+.fin-tick { width: 26px; height: 44px; }
+.fin-tick::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-3);
+  transform: translate(-50%, -50%);
+}
+.fin-tick:hover::before { transform: translate(-50%, -50%); opacity: .75; }
+.fin-tick[aria-current="true"]::before {
+  width: 22px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+}
+.fin-viewport::before { opacity: .42; }
+.fin-viewport::after { opacity: .22; }
+
+/* F5 · тарифы: плашка отдельно от названия, цена — главный акцент */
+.fin-prices--plans .fin-plan { position: relative; padding: 46px 20px 20px; }
+.fin-plans .fin-plan h3,
+.fin-prices--plans .fin-plan h3,
+.fin-prices--plans .fin-plan-name { align-items: flex-start; gap: 8px; }
+.fin-prices--plans .fin-plan-name > span { display: block; }
+.fin-prices--plans .fin-plan .fin-rec {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 11px;
+  line-height: 1.3;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cr-arc-soft);
+  color: var(--ink);
+}
+.fin-prices--plans .fin-plan .fin-plan-price {
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.fin-prices--plans .fin-plan-term { margin-top: 4px; font-size: 13.5px; font-weight: 600; }
+.fin-prices--plans .fin-plan-desc { min-height: 3.1em; font-size: 14.5px; }
+.fin-prices--plans .fin-plan-btn { min-height: 48px; font-size: 14px; font-weight: 700; }
+
+/* F6 · отзывы: рейтинг компактной плашкой, фото рядом с автором */
+.fin-reviews { min-height: 0; }
+.fin-reviews-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.fin-reviews-summary-stars { display: inline-flex; gap: 2px; color: var(--accent); }
+.fin-reviews-summary-stars svg { width: 13px; height: 13px; fill: currentColor; }
+.fin-review-top { align-items: center; }
+.fin-review-ident { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fin-review-avatar {
+  flex: none;
+  display: block;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 50%;
+  background: var(--paper-2);
+}
+.fin-review-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fin-review-who { min-width: 0; }
+.fin-case { align-self: start; }
+.fin-case-shot { margin: 12px 0 0; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 12px; background: var(--paper-2); }
+.fin-case-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+
+.agw-msg-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* F7 · плашка ИИ сворачивается на прокрутке, футер и отчёт не перекрываются */
+.agw.is-compact .agw-launch { box-shadow: 0 8px 22px -12px rgb(50 56 59 / 42%); }
+.fin-foot { padding-bottom: max(80px, calc(env(safe-area-inset-bottom) + 64px)); }
+#quick-audit { padding-bottom: 8px; }
+#quick-audit .dy-report { margin-bottom: 56px; }
+#about .fin-about-body { padding-bottom: 20px; }
+html { scroll-padding-bottom: 96px; }
+
+/* F8 · аудит без вложенных рамок, заметнее результат и действия */
+#quick-audit .dy-report { border: 1px solid var(--aq-ink); box-shadow: none; }
+#quick-audit .dy-report-score { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.2; }
+#quick-audit .dy-report-verdict { margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.45; }
+#quick-audit .dy-report-sub { margin: 0 0 8px; }
+#quick-audit .dy-report-finding {
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--aq-line);
+  border-radius: 0;
+}
+#quick-audit .dy-report-finding:first-child { border-top: 0; padding-top: 2px; }
+#quick-audit .dy-report-actions { gap: 8px; padding-left: 22px; font-size: 14px; }
+#quick-audit .dy-report-actions li::marker { font-weight: 800; }
+#quick-audit .dy-audit-state { box-shadow: none; }
+
+/* F8 · на малой ширине портрет крупнее: по пояс, лицо читается */
+@media (max-width: 700px) {
+  #about .fin-portrait video,
+  #about .fin-portrait-fallback:not([hidden]) {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 14%;
+  }
+  .fin-plan h3 { flex-direction: column; align-items: flex-start; }
+  .fin-reviews-summary { align-self: flex-start; }
+}
+
+@media (max-width: 420px) {
+  .fin-hero-cta .fin-contact-btn { width: 100%; min-width: 0; }
+  .fin-hero-demo { flex: 1 1 auto; }
+  .fin-ctrl { gap: 4px 6px; padding: 5px 7px; }
+  .fin-arrow { width: 42px; height: 42px; }
+  .fin-count { min-width: 46px; }
+  .fin-tick { width: 18px; }
+  .fin-tick[aria-current="true"]::before { width: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-tick::before, .fin-arrow { transition: none; }
+}

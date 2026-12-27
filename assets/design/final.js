@@ -398,6 +398,8 @@
           u.searchParams.set('sector', sec); u.searchParams.set('service', service);
           a.href = u.pathname + u.search + u.hash;
           el.querySelector('.fin-plan-desc').textContent = plans.description(sec, pkg);
+          const badge = el.querySelector('.fin-rec');
+          if (badge && typeof plans.reason === 'function') badge.textContent = plans.reason(sec);
         });
         if (originalCase && demoCase && caseLead) {
           if (sec === 'general') {
@@ -414,6 +416,38 @@
           }
         }
       }
+      const APPOINTMENT_NICHE = /(ветеринар|клиник|стоматолог|медиц|врач|салон|барбер|парикмахер|автосервис|массаж|маникюр|при[её]м)/i;
+      const appointmentVariants = {
+        interfaces: { text: "Запись на приём, напоминания и повторные визиты.", linkLabel: "Похожий пример", href: "/demo/ny-record/" },
+        crm: { text: "Карточка клиента, напоминания и повторные визиты.", linkLabel: "Похожий пример", href: "/demo/ny-record/" },
+        ai: { text: "ИИ-секретарь отвечает на вопросы и записывает на приём.", linkLabel: "Похожий пример", href: "/showcase/04-service-booking-ai/" }
+      };
+      const applyNicheHint = (sec, niche) => {
+        if (sec !== "other" || !niche || !nicheApplied) return;
+        if (APPOINTMENT_NICHE.test(niche)) {
+          Object.keys(appointmentVariants).forEach((id) => {
+            const slide = serviceSlides.get(id);
+            const v = appointmentVariants[id];
+            if (!slide) return;
+            slide.querySelectorAll("[data-example]").forEach((el) => { el.textContent = v.text; });
+            const secLink = slide.querySelector("[data-secondary]");
+            if (secLink) {
+              secLink.hidden = false;
+              secLink.removeAttribute("hidden");
+              secLink.removeAttribute("aria-hidden");
+              secLink.style.display = "";
+              secLink.textContent = v.linkLabel;
+              secLink.setAttribute("href", v.href);
+              secLink.tabIndex = slide.classList.contains("is-active") ? 0 : -1;
+            }
+          });
+          return;
+        }
+        const active = slides.find((s) => s.classList.contains("is-active"));
+        const ex = active && active.querySelector("[data-example]");
+        if (ex) ex.textContent = "Опишите процесс — подберу подходящий сценарий после короткого разбора.";
+        if (nicheNote) nicheNote.textContent = "· уточним процесс";
+      };
       const applySector = (code) => {
         if (!cardsData || !cardsData.cards) return;
         const sec = cardsData.sectors && Object.prototype.hasOwnProperty.call(cardsData.sectors, code) ? code : "general";
@@ -465,6 +499,7 @@
           nicheNote.hidden = !(sec === "other" && niche);
           nicheNote.textContent = sec === "other" && niche ? "· " + niche : "";
         }
+        applyNicheHint(sec, niche);
         personalizeOffers(sec);
         const sectorLabel = (cardsData.sectors && cardsData.sectors[sec]) || sec;
         document.dispatchEvent(new CustomEvent("sv:sector-change", { detail: { key: sec, label: sectorLabel } }));

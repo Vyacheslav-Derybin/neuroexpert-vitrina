@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert';
-import {createAuditApi} from './audit-api.mjs';
+import {createAuditApi,groupFindings,priorityActions} from './audit-api.mjs';
 
 function storage(){
   const map = new Map();
@@ -113,4 +113,30 @@ const quota = {used: 1, limit: 1, reset_at: '2026-12-26T00:00:00'};
   assert.match(api.limitText, /Доступно сегодня: 4/);
 }
 
-console.log('OK · адаптер: успех, квота 1/1 и 429, 400/502/сеть/тайм-аут, GET 404, восстановление, порядок ответов');
+// 6. Группировка замечаний и три разные приоритетные рекомендации.
+{
+  const grouped = groupFindings([
+    {severity:'medium', title:'Нет COOP', what:'COOP не задан', recommendation:'Добавьте заголовки безопасности'},
+    {severity:'medium', title:'Нет CORP', what:'CORP не задан', recommendation:'Добавьте заголовки безопасности'},
+    {severity:'low', title:'Возраст домена', what:'Домен зарегистрирован недавно', recommendation:'Подождите'},
+    {severity:'high', title:'Нет кнопки', what:'Кнопка не найдена', recommendation:'Добавьте кнопку заявки'},
+  ]);
+  assert.equal(grouped.length, 3, 'COOP и CORP объединены в одну группу');
+  assert.equal(grouped.find(g => g.key === 'isolation').count, 2);
+  const actionFindings = [
+    {severity:'medium', title:'COOP', recommendation:'Добавьте заголовки безопасности'},
+    {severity:'medium', title:'CORP', recommendation:'Добавьте заголовки безопасности'},
+    {severity:'high', title:'Кнопка', recommendation:'Добавьте кнопку заявки'},
+    {severity:'high', title:'Скорость загрузки', recommendation:'Сожмите изображения'},
+    {severity:'low', title:'Возраст домена', recommendation:'Укажите возраст домена'},
+  ];
+  const actions = priorityActions({
+    findings: actionFindings,
+    recommendations_top3: ['Добавьте заголовки безопасности', 'Добавьте заголовки безопасности', 'Добавьте кнопку заявки'],
+  }, groupFindings(actionFindings));
+  assert.equal(actions.length, 3);
+  assert.equal(new Set(actions).size, 3, 'три разные рекомендации');
+  assert.ok(!actions.some(a => /возраст/i.test(a)), 'возраст домена не в приоритете');
+}
+
+console.log('OK · адаптер: успех, квота 1/1 и 429, 400/502/сеть/тайм-аут, GET 404, восстановление, порядок ответов; группировка и топ-3');

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-27",
+  "sitemap_urls": 39,
+  "checked": 39,
+  "issues": [],
+  "robots": {
+    "has_sitemap": true,
+    "sitemap_line": "Sitemap: https://ai-deryabin.ru/sitemap.xml",
+    "disallow_count": 34
+  },
+  "home_internal_links_checked": 31,
+  "home_internal_broken": []
+}
