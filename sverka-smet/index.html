@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сверка сметы и КС-2 без ручного сличения: пилот для ПТО</title>
+<meta name="description" content="Сверяю смету и акт КС-2: расхождения по позициям, объёмам и суммам, протокол и справка КС-3. Демо на тестовых данных, пилот от 5 000 ₽.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://ai-deryabin.ru/sverka-smet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Вячеслав Дерябин">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Сверка сметы и КС-2 без ручного сличения">
+<meta property="og:description" content="Расхождения между сметой и актом КС-2 по позициям, объёмам и суммам. Демо на тестовых данных, пилот от 5 000 ₽.">
+<meta property="og:url" content="https://ai-deryabin.ru/sverka-smet/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Сверка сметы и КС-2 без ручного сличения">
+<meta name="twitter:description" content="Расхождения между сметой и актом КС-2 по позициям, объёмам и суммам. Демо на тестовых данных, пилот от 5 000 ₽.">
+<meta name="author" content="Вячеслав Дерябин">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f5f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Сверка сметы и акта КС-2","url":"https://ai-deryabin.ru/sverka-smet/","description":"Сверка сметы и акта КС-2: расхождения по позициям, объёмам и суммам, справка КС-3 и протокол расхождений.","areaServed":"Россия","inLanguage":"ru-RU","audience":{"@type":"BusinessAudience"},"provider":{"@type":"Person","name":"Вячеслав Дерябин","url":"https://ai-deryabin.ru/"},"offers":{"@type":"Offer","name":"Пилот: отдельная задача по документу или смете","price":"5000","priceCurrency":"RUB","url":"https://ai-deryabin.ru/contacts/?service=sverka-smet#lead"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что нужно для пилота?","acceptedAnswer":{"@type":"Answer","text":"Пришлите один комплект: смету и акт КС-2 в Excel или PDF. Для демо данные тестовые и вымышленные, ваши файлы показываются только после договорённости."}},{"@type":"Question","name":"Сколько стоит и сколько занимает?","acceptedAnswer":{"@type":"Answer","text":"Отдельная задача по документу или смете в таблицу от 5 000 ₽. Комплект «Старт» с интерфейсом, админ-панелью и уведомлениями от 55 000 ₽, срок от 7 до 10 дней. Сверки и отчёты по расписанию от 10 000 ₽/мес. Точную смету фиксируем в договоре до старта."}},{"@type":"Question","name":"Какие данные обрабатываются и где?","acceptedAnswer":{"@type":"Answer","text":"Сверка идёт по вашим файлам: смета, КС-2, КС-3. Корпоративные и личные данные не передаются в облачные сервисы; при работе с ИИ используются только локальные модели на вашем контуре. Итоговые КС-2 и КС-3 проверяет и подписывает пользователь."}},{"@type":"Question","name":"Что получаю на выходе?","acceptedAnswer":{"@type":"Answer","text":"Ведомость расхождений по позициям, объёмам и суммам с подсветкой, справку КС-3 с НДС, протокол расхождений для печати А4 и выгрузку в табличный файл."}}]}</script>
+<style>
+/* Hallmark · shape: landing · posture: restrained · nav: header · footer: note · tokens: ecosystem/design/DESIGN_SYSTEM.md */
+:root{
+  --paper:#f4f5f6; --surface:#fcfcfb; --ink:#15171a; --ink-2:#4a4f57; --line:#dfe2e6;
+  --accent:#c2410c; --accent-hover:#a8380a; --accent-press:#8f2f08; --accent-ink:#fffaf6; --accent-soft:#fbe9df;
+  --ok:#2f6b3a; --ok-soft:#e3efe5; --warn:#8a5a00; --warn-soft:#f6ecd6;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r:8px;
+  --font:"Onest",system-ui,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --fs-small:13px; --fs-body:15px; --fs-lead:17px; --fs-h2:24px; --fs-h1:28px;
+  --dur:.18s;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.55 var(--font);text-rendering:optimizeLegibility}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:var(--fs-h1);line-height:1.15}
+h2{font-size:var(--fs-h2);line-height:1.2}
+h3{font-size:var(--fs-lead);line-height:1.3}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:active{color:var(--accent-press)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+.skip{position:absolute;left:var(--s4);top:calc(-1 * var(--s7));background:var(--surface);color:var(--ink);padding:var(--s2) var(--s3);border-radius:var(--r);z-index:5}
+.skip:focus{top:var(--s2)}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;gap:var(--s5);min-height:64px}
+.brand{font-weight:700;font-size:var(--fs-lead);color:var(--ink);text-decoration:none}
+.brand:hover{color:var(--accent)}
+.nav{display:flex;gap:var(--s4);margin-left:auto}
+.nav a{color:var(--ink-2);text-decoration:none;font-size:var(--fs-small)}
+.nav a:hover{color:var(--ink);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font:500 var(--fs-body)/1 var(--font);padding:var(--s3) var(--s4);border-radius:var(--r);border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;transition:background-color var(--dur),border-color var(--dur),color var(--dur)}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-ink)}
+.btn:active{background:var(--accent-press);border-color:var(--accent-press);color:var(--accent-ink)}
+.btn--secondary{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn--secondary:hover{background:var(--paper);border-color:var(--ink-2);color:var(--ink)}
+.btn--secondary:active{background:var(--line);color:var(--ink)}
+.btn--ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn--ghost:hover{background:var(--surface);border-color:var(--ink-2);color:var(--ink)}
+.btn--ghost:active{background:var(--line);color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;color:var(--ink-2);background:var(--paper);border-color:var(--line)}
+.hero{padding:var(--s7) 0}
+.link-cta{display:inline-flex;align-items:center;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;padding:var(--s2) var(--s1)}
+.link-cta:hover{color:var(--accent)}
+.link-cta:active{color:var(--accent-press)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s7);align-items:center}
+.eyebrow{font-size:var(--fs-small);color:var(--ink-2);margin-bottom:var(--s3)}
+.lead{font-size:var(--fs-lead);color:var(--ink-2);margin-top:var(--s4);max-width:56ch}
+.checks{display:grid;gap:var(--s2);margin-top:var(--s5)}
+.checks li{position:relative;padding-left:var(--s5);color:var(--ink)}
+.checks li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.money{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5);font-size:var(--fs-small);color:var(--ink-2)}
+.money b{color:var(--ink);font-weight:500}
+.visual{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
+.visual figcaption{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--s3)}
+.diagram{display:block;width:100%;height:auto}
+.diagram text{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.diagram .diagram__head{font-family:var(--font);font-size:12px;font-weight:700;fill:var(--ink)}
+.diagram .diagram__row{fill:var(--paper);stroke:var(--line)}
+.diagram .diagram__row--bad{fill:var(--warn-soft);stroke:var(--warn)}
+.diagram .diagram__val{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.diagram .diagram__warn{font-family:var(--font);font-size:11px;font-weight:500;fill:var(--warn)}
+.diagram .diagram__link{stroke:var(--accent);stroke-width:1.5;fill:none}
+.section{padding:var(--s7) 0;border-top:1px solid var(--line)}
+.section__lead{color:var(--ink-2);margin-top:var(--s3);max-width:70ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.pain{background:transparent;border:0;border-top:2px solid var(--accent);border-radius:0;padding:var(--s4) 0 0}
+.pain p{margin-top:var(--s3);color:var(--ink-2);font-size:var(--fs-small);max-width:38ch}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.step{background:transparent;border:0;border-left:2px solid var(--line);border-radius:0;padding:var(--s2) 0 var(--s2) var(--s4)}
+.step__n{font:500 var(--fs-small)/1 var(--mono);color:var(--ink-2);display:block;margin-bottom:var(--s2)}
+.step p{color:var(--ink-2);font-size:var(--fs-small);margin-top:var(--s2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:start;margin-top:var(--s6)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
+.kpi span{display:block;font-size:var(--fs-small);color:var(--ink-2)}
+.kpi b{display:block;font:500 var(--fs-h2)/1.2 var(--mono);margin-top:var(--s1);font-variant-numeric:tabular-nums}
+.kpi--warn{border-color:var(--warn);background:var(--warn-soft)}
+.kpi--warn b{color:var(--warn)}
+.tag{display:inline-block;font-size:var(--fs-small);padding:var(--s1) var(--s2);border-radius:var(--s1);background:var(--accent-soft);color:var(--accent-press);margin-bottom:var(--s3)}
+.tag--ok{background:var(--ok-soft);color:var(--ok)}
+.demo-art{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
+.demo-art ul{display:grid;gap:var(--s2);margin-top:var(--s3);font-size:var(--fs-small);color:var(--ink-2)}
+.demo-art li{position:relative;padding-left:var(--s4)}
+.demo-art li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.demo-art .actions{margin-top:var(--s5)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);margin-top:var(--s6)}
+.case dl{display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:var(--s2) var(--s4);margin:var(--s4) 0 0}
+.case dt{color:var(--ink-2);font-size:var(--fs-small)}
+.case dd{margin:0}
+.case__note{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--s4)}
+.table-wrap{overflow-x:auto;margin-top:var(--s6);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:var(--fs-small);font-weight:500;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--ink-2);font-size:var(--fs-small);margin-top:var(--s1)}
+.note{font-size:var(--fs-small);color:var(--ink-2);margin-top:var(--s4)}
+.faq{margin-top:var(--s6);display:grid;gap:var(--s2)}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s4)}
+.faq summary{cursor:pointer;list-style:none;padding:var(--s4) 0;font-weight:500;display:flex;justify-content:space-between;gap:var(--s4);align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 var(--fs-lead)/1 var(--mono);color:var(--accent)}
+.faq details[open] summary::after{content:"−";color:var(--ink-2)}
+.faq summary:hover{color:var(--accent)}
+.faq details p{padding:0 0 var(--s4);color:var(--ink-2);font-size:var(--fs-small);max-width:70ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s5);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s6);margin-top:var(--s7)}
+.cta p{color:var(--ink-2);margin-top:var(--s2);max-width:60ch}
+.foot{border-top:1px solid var(--line);margin-top:var(--s7);padding:var(--s6) 0;color:var(--ink-2);font-size:var(--fs-small)}
+.foot__in{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;justify-content:space-between}
+.foot a{color:var(--ink-2);margin-right:var(--s3)}
+@media (max-width:1000px){
+  .hero__grid,.split{grid-template-columns:1fr;gap:var(--s6)}
+  .grid3{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--fs-h1:24px;--fs-h2:24px}
+  .wrap{padding:0 var(--s4)}
+  .top__in{flex-wrap:wrap;padding:var(--s3) 0;gap:var(--s3)}
+  .nav{margin-left:0;order:3;width:100%;overflow-x:auto}
+  .top__in .btn{margin-left:auto}
+  .hero{padding:var(--s6) 0}
+  .section{padding:var(--s6) 0}
+  .flow,.kpis{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .cta{padding:var(--s5)}
+  .case dl{grid-template-columns:1fr;gap:var(--s1)}
+  .case dt{margin-top:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms;animation-duration:.01ms}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" aria-label="Дерябин, на главную">ДЕРЯБИН</a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="/showcase/">Решения</a>
+      <a href="/portfolio/#sverka">Кейс</a>
+      <a href="/#prices">Цены</a>
+      <a href="/contacts/">Контакты</a>
+    </nav>
+    <a class="btn" href="/contacts/?service=sverka-smet#lead">Обсудить задачу</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 id="hero-title">Сверка сметы и КС-2: расхождения видны до оплаты</h1>
+        <p class="lead">Показываю, где акт КС-2 расходится со сметой: по позициям, объёмам и суммам. Вместо ручного сличения двух таблиц вы получаете ведомость расхождений, справку КС-3 и протокол для подписи.</p>
+        <ul class="checks">
+          <li>расхождения по позициям, количеству и цене подсвечены</li>
+          <li>пропущенные и лишние строки видны отдельно</li>
+          <li>КС-3 с НДС и протокол расхождений А4 собираются из ведомости</li>
+          <li>файлы обрабатываются локально, без передачи в облачные сервисы</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="/contacts/?service=sverka-smet#lead">Заказать пилот</a>
+          <a class="link-cta" href="/showcase/03-stroyka-ks-panel/">Открыть демо сверки</a>
+          <a class="link-cta" href="https://t.me/Deryabin_ai" rel="noopener">Написать в Telegram</a>
+        </div>
+        <p class="money">
+          <span>Пилот: документ или смета в таблицу <b>от 5 000 ₽</b></span>
+          <span>Комплект «Старт» <b>от 55 000 ₽</b>, от 7 до 10 дней</span>
+        </p>
+      </div>
+
+      <figure class="visual">
+        <svg class="diagram" viewBox="0 0 520 320" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Схема сверки сметы и акта КС-2</title>
+          <desc id="diagram-desc">Две таблицы рядом: смета и акт КС-2. Две позиции расходятся по сумме и количеству, они подсвечены и вынесены в протокол.</desc>
+          <text x="16" y="26" class="diagram__head">Смета</text>
+          <text x="286" y="26" class="diagram__head">Акт КС-2</text>
+          <rect x="16" y="40" width="222" height="32" rx="8" class="diagram__row"/>
+          <text x="28" y="60">Монтаж каркаса, м²</text>
+          <text x="198" y="60" class="diagram__val">640 000</text>
+          <rect x="282" y="40" width="222" height="32" rx="8" class="diagram__row"/>
+          <text x="294" y="60">Монтаж каркаса, м²</text>
+          <text x="464" y="60" class="diagram__val">640 000</text>
+          <rect x="16" y="80" width="222" height="32" rx="8" class="diagram__row"/>
+          <text x="28" y="100">Бетон B25, м³</text>
+          <text x="198" y="100" class="diagram__val">480 000</text>
+          <rect x="282" y="80" width="222" height="32" rx="8" class="diagram__row diagram__row--bad"/>
+          <text x="294" y="100">Бетон B25, м³</text>
+          <text x="464" y="100" class="diagram__val">512 000</text>
+          <rect x="16" y="120" width="222" height="32" rx="8" class="diagram__row"/>
+          <text x="28" y="140">Арматура, т</text>
+          <text x="198" y="140" class="diagram__val">310 000</text>
+          <rect x="282" y="120" width="222" height="32" rx="8" class="diagram__row diagram__row--bad"/>
+          <text x="294" y="140">Арматура, т</text>
+          <text x="464" y="140" class="diagram__val">342 000</text>
+          <rect x="16" y="160" width="222" height="32" rx="8" class="diagram__row"/>
+          <text x="28" y="180">Гидроизоляция, м²</text>
+          <text x="198" y="180" class="diagram__val">126 000</text>
+          <path d="M244 96 C258 96 262 96 276 96" class="diagram__link"/>
+          <path d="M244 136 C258 136 262 136 276 136" class="diagram__link"/>
+          <text x="16" y="222" class="diagram__warn">+32 000 и +32 000: расхождение в акте</text>
+          <rect x="16" y="240" width="488" height="64" rx="8" class="diagram__row"/>
+          <text x="28" y="262" class="diagram__head">Ведомость расхождений</text>
+          <text x="28" y="284">2 позиции, отклонение +64 000, протокол А4 и КС-3</text>
+        </svg>
+        <figcaption>Схема работы: две таблицы сводятся построчно, расхождения уходят в протокол. Демо на тестовых данных доступно <a href="/showcase/03-stroyka-ks-panel/">по ссылке</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="pains" aria-labelledby="pains-title">
+    <div class="wrap">
+      <h2 id="pains-title">Где болит ручная сверка</h2>
+      <p class="section__lead">Сметчик и ПТО сравнивают позиции, количества и суммы построчно. Ошибки всплывают поздно, когда акт уже подписан или оплачен.</p>
+      <div class="grid3">
+        <article class="pain">
+          <h3>Ручное сличение двух таблиц</h3>
+          <p>Строки, объёмы и расценки сверяются глазами. На длинной смете теряется внимание, а арифметика отнимает часы.</p>
+        </article>
+        <article class="pain">
+          <h3>Расхождения в объёмах и ценах</h3>
+          <p>Пропущенные строки, лишние позиции, завышенный объём или цена. В демо на 8 позициях нашлось 5 расхождений на +209 400 ₽ (тестовые данные).</p>
+        </article>
+        <article class="pain">
+          <h3>Документы после сверки</h3>
+          <p>После правок заново собирают справку КС-3 с НДС, протокол расхождений и выгрузку в таблицу вручную и с риском опечатки.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Как проходит сверка</h2>
+      <p class="section__lead">Четыре шага от двух файлов до ведомости и документов.</p>
+      <ol class="flow">
+        <li class="step">
+          <span class="step__n">01</span>
+          <h3>Смета и акт КС-2</h3>
+          <p>Загружаете смету и акт КС-2 в Excel или PDF. Данные остаются на вашем устройстве.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">02</span>
+          <h3>Построчная сверка</h3>
+          <p>Позиции сопоставляются по шифру и наименованию, проверяются количество, цена и сумма.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">03</span>
+          <h3>Ведомость расхождений</h3>
+          <p>Расхождения и отсутствующие строки подсвечены. Каждую позицию можно принять, исправить или отклонить.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">04</span>
+          <h3>КС-3 и протокол</h3>
+          <p>Справка КС-3 с НДС, протокол А4 и реестр CSV собираются из согласованной ведомости.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title">Демо: 8 позиций, 5 расхождений</h2>
+      <p class="section__lead">Прототип пульта ПТО на тестовых данных: можно открыть позицию, согласовать объём и цену, пересобрать КС-3 и протокол.</p>
+      <div class="split">
+        <div class="kpis" aria-label="Ключевые суммы демо">
+          <div class="kpi">
+            <span>По смете, без НДС</span>
+            <b>2 744 880 ₽</b>
+          </div>
+          <div class="kpi">
+            <span>Заявлено подрядчиком</span>
+            <b>2 954 280 ₽</b>
+          </div>
+          <div class="kpi kpi--warn">
+            <span>Отклонение, без НДС</span>
+            <b>+209 400 ₽</b>
+          </div>
+          <div class="kpi">
+            <span>К оплате после ПТО</span>
+            <b>2 744 880 ₽</b>
+          </div>
+        </div>
+        <div class="demo-art">
+          <h3>Пульт ПТО: сверка смет и актов КС-2 / КС-3</h3>
+          <span class="tag tag--ok">Демо на тестовых данных</span>
+          <ul>
+            <li>ведомость позиций с подсветкой расхождений</li>
+            <li>карточка правки: согласовать, исправить, отклонить</li>
+            <li>справка КС-3 с НДС и печатный протокол А4</li>
+            <li>выгрузка реестра в CSV</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="/showcase/03-stroyka-ks-panel/">Открыть демо</a>
+            <a class="btn btn--ghost" href="/contacts/?service=sverka-smet#lead">Обсудить на своих файлах</a>
+          </div>
+        </div>
+      </div>
+      <p class="note">Цифры выше: вымышленные данные демо-прототипа, а не результат клиента. Реальные подтверждения в кейсе ниже.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pilot" aria-labelledby="pilot-title">
+    <div class="wrap">
+      <h2 id="pilot-title">Формат пилота и цены</h2>
+      <p class="section__lead">Начать можно с одного комплекта документов, затем перенести процесс в рабочий контур. Цены взяты из действующего прайса витрины.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Формат</th><th scope="col">Что входит</th><th scope="col">Стоимость</th><th scope="col">Срок</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Пилот на файле</b><small>отдельная задача</small></td>
+              <td>Разбор одного комплекта: документ или смета в таблицу, расхождения по позициям.</td>
+              <td class="num">от 5 000 ₽</td>
+              <td>по объёму</td>
+            </tr>
+            <tr>
+              <td><b>Комплект «Старт»</b><small>рабочий контур</small></td>
+              <td>Интерфейс сверки, админ-панель, уведомления, выгрузка отчёта.</td>
+              <td class="num">от 55 000 ₽</td>
+              <td>от 7 до 10 дней</td>
+            </tr>
+            <tr>
+              <td><b>Комплект «Бизнес»</b><small>для команды</small></td>
+              <td>«Старт» + CRM, напоминания и отчёты.</td>
+              <td class="num">от 90 000 ₽</td>
+              <td>от 2 до 3 недель</td>
+            </tr>
+            <tr>
+              <td><b>Сверки по расписанию</b><small>после запуска</small></td>
+              <td>Регулярные сверки и отчёты по расписанию.</td>
+              <td class="num">от 10 000 ₽/мес</td>
+              <td>по договору</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Есть готовое приложение «КС-2 / КС-3: полный комплект»: 7 дней бесплатно, потом 1 490 ₽/мес, <a href="/tools/ks23/">страница приложения</a>. Точную смету фиксируем в договоре до старта; демо на тестовых данных доступно до оплаты.</p>
+    </div>
+  </section>
+
+  <section class="section" id="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <h2 id="case-title">Кейс вместо отзывов</h2>
+      <p class="section__lead">Отдельного отзыва по стройке на витрине пока нет, отзывы с других направлений сюда не переношу. Вместо них показываю реальный кейс из портфолио.</p>
+      <article class="case">
+        <span class="tag tag--ok">Кейс: инструмент сметчика, 2026</span>
+        <h3>Сверка сметы и КС-2</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Сметчик вручную сверяет позиции, количества и суммы. Ошибки всплывают при оплате, когда исправлять поздно.</dd></div>
+          <div><dt>Решение</dt><dd>Интерфейс сверки в браузере: две таблицы рядом, расхождения по позициям, количествам и суммам подсвечены, отчёт выгружается в табличный файл. Плюс программа на Python для файлов Excel на рабочем компьютере.</dd></div>
+          <div><dt>Подтверждение</dt><dd>Демо на шести позициях находит расхождение и две отсутствующие строки. Программа проверена на пяти позициях: два расхождения, пропуск и лишняя строка.</dd></div>
+        </dl>
+        <p class="case__note">Технологии: HTML, JS, Python, pandas, openpyxl. <a href="/portfolio/#sverka">Кейс в портфолио</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq">
+        <details>
+          <summary>Что нужно для пилота?</summary>
+          <p>Один комплект документов: смета и акт КС-2 в Excel или PDF. Для демо данные тестовые и вымышленные; ваши файлы разбираются только после договорённости.</p>
+        </details>
+        <details>
+          <summary>Сколько стоит и сколько занимает?</summary>
+          <p>Отдельная задача по документу или смете в таблицу от 5 000 ₽. Комплект «Старт» от 55 000 ₽, срок от 7 до 10 дней. Сверки и отчёты по расписанию от 10 000 ₽/мес. Точную смету фиксируем в договоре до старта.</p>
+        </details>
+        <details>
+          <summary>Где обрабатываются данные?</summary>
+          <p>Сверка идёт по вашим файлам: смета, КС-2, КС-3. Корпоративные и личные данные не передаются в облачные сервисы; при работе с ИИ используются только локальные модели на вашем контуре.</p>
+        </details>
+        <details>
+          <summary>Что получаю на выходе?</summary>
+          <p>Ведомость расхождений по позициям, объёмам и суммам с подсветкой, справку КС-3 с НДС, протокол расхождений А4 и выгрузку в табличный файл. Итоговые КС-2 и КС-3 проверяет и подписывает пользователь.</p>
+        </details>
+        <details>
+          <summary>Заменяет ли сервис работу ПТО?</summary>
+          <p>Нет. Сервис снимает ручное сличение и готовит ведомость и документы, а решение по спорным позициям принимает специалист ПТО.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="cta-title">
+    <div class="cta">
+      <div>
+        <h2 id="cta-title">Разберу один ваш комплект сметы и КС-2</h2>
+        <p>Пришлите файлы в Telegram или опишите задачу в форме. Скажу, что найдётся автоматической сверкой и сколько займёт пилот.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/contacts/?service=sverka-smet#lead">Оставить заявку</a>
+        <a class="btn btn--ghost" href="https://t.me/Deryabin_ai" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© 2026 Вячеслав Дерябин, самозанятый, Нижний Новгород</span>
+    <span>
+      <a href="/showcase/">Решения</a> <a href="/portfolio/#sverka">Кейс</a> <a href="/contacts/">Контакты</a> <a href="/privacy.html">Политика</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
