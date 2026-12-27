@@ -294,7 +294,20 @@
       );
       return;
     }
-    if (svService && svSector && Lead.findPair(svSector, svService)) {
+    // Страницы /uslugi/ передают свой slug без пары sector/service из карусели.
+    const servicePage = new Map([
+      ['online-zapis', { service: 'interfaces', task: 'Настроить онлайн-запись клиентов.' }],
+      ['crm-admin-panel', { service: 'crm', task: 'Обсудить CRM и админ-панель для работы с клиентами.' }],
+      ['telegram-bot', { service: 'automation', task: 'Настроить Telegram-бота для приёма заявок.' }]
+    ]).get(svService);
+    if (servicePage && !svSector && !slug) {
+      const card = { sector: 'general', ...servicePage };
+      applySelection(
+        () => Lead.applyCard(card),
+        () => Lead.applyCard(card, { force: true }),
+        'услуга'
+      );
+    } else if (svService && svSector && Lead.findPair(svSector, svService)) {
       let niche = "";
       if (svSector === "other") {
         try {

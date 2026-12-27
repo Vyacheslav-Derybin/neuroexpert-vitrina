@@ -32,6 +32,17 @@
 .sc-shell__reset { min-height: var(--dy-target); padding-inline: var(--dy-s3); }
 .sc-shell__cta { min-height: var(--dy-target); padding-inline: var(--dy-s4); }
 
+.prototype-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dy-s2);
+  max-width: var(--dy-container);
+  margin-inline: auto;
+  padding-right: var(--dy-gutter);
+}
+.prototype-controls .sc-crumbs { flex: 1 1 24rem; min-width: 0; }
+.prototype-controls [data-sc-reset] { margin-left: auto; min-height: var(--dy-target); }
 .sc-crumbs { padding-block: var(--dy-s2) 0; }
 .sc-crumbs .dy-container { padding-inline: var(--dy-gutter); }
 .sc-crumbs ol { margin: 0; padding: 0; list-style: none; }

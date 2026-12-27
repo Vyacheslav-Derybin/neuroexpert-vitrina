@@ -212,21 +212,31 @@ h1{font-size:18px}
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225b">
 <link rel="stylesheet" href="/showcase/assets/demo-theme.css?v=20261225b">
 <script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
+<link rel="stylesheet" href="/assets/design/site-header.css">
+<script defer src="/assets/design/site-header.js"></script>
 </head>
 <body class="dy-three">
-<header class="dy-header sc-shell">
-  <div class="dy-container dy-header__inner sc-shell__inner">
-    <a class="dy-brand" href="/showcase/"><span class="dy-brand__mark" aria-hidden="true"></span>Дерябин<span class="sc-shell__tag">прототип 04</span></a>
-    <button class="dy-icon-btn dy-nav-toggle" type="button" aria-controls="sc-nav-04" aria-expanded="false" aria-label="Открыть меню" data-dy-nav-toggle><svg class="dy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="dy-nav sc-shell__nav" id="sc-nav-04" aria-label="Навигация витрины">
-      <a class="dy-nav__link" href="/showcase/">Решения</a>
-      <a class="dy-nav__link" href="/try/"><span class="dy-tag dy-tag--amber">Демо</span></a>
-      <a class="dy-nav__link sc-shell__back" href="/try/">← Назад к примерам</a>
-      <button class="dy-btn dy-btn--ghost dy-btn--small-label sc-shell__reset" type="button" data-sc-reset>Сбросить демо</button>
-      <a class="dy-btn sc-shell__cta" href="/contacts/?task=04-service-booking-ai#lead">Хочу такой же пилот</a>
-    </nav>
-  </div>
+<header class="site-head">
+ <div class="site-bar">
+  <a class="site-logo" href="/" aria-label="Дерябин, на главную" data-event="cta_click" data-label="ДЕРЯБИН">ДЕРЯБИН</a>
+  <nav id="site-sections" aria-label="Разделы сайта">
+   <a href="/showcase/" data-event="cta_click" data-label="Решения" aria-current="location">Решения</a>
+   <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+   <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
+   <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+  </nav>
+  <a class="site-cta" href="/contacts/?task=04-service-booking-ai#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-contact" href="/contacts/" aria-label="Контакты Вячеслава Дерябина" data-event="cta_click" data-label="Контакты">
+   <img src="/assets/portrait-20261219-160.webp" width="36" height="36" alt=""><span>Контакты</span>
+  </a>
+  <button type="button" class="site-toggle" aria-controls="site-sections" aria-expanded="false" aria-label="Открыть меню" hidden>
+   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+ </div>
 </header>
+<div class="prototype-controls">
 <nav class="dy-breadcrumbs sc-crumbs" aria-label="Хлебные крошки">
   <div class="dy-container"><ol>
     <li><a href="/">Главная</a></li>
@@ -235,6 +245,8 @@ h1{font-size:18px}
     <li aria-current="page">Онлайн-запись и ИИ-секретарь</li>
   </ol></div>
 </nav>
+  <button class="dy-btn dy-btn--ghost dy-btn--small-label" type="button" data-sc-reset>Сбросить демо</button>
+</div>
 
 <div class="sn-panel-header top"><div class="bar">
 <a data-event="cta_click" data-label="← Назад к примерам" class="back-link" href="/try/">← Назад к примерам</a>

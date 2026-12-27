@@ -32,38 +32,6 @@
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event, label });
   }
-  function menu() {
-    const button = document.querySelector(".sn-toggle");
-    const panel = document.getElementById("sn-menu");
-    if (!button || !panel) return;
-    const narrow = matchMedia("(max-width:1220px)");
-    const opened = () => panel.hasAttribute("data-open");
-    const getLinks = () => Array.from(panel.querySelectorAll('a[href],button:not([disabled]):not([hidden])')).filter(el => el.offsetParent !== null);
-    const change = (open, restore = false) => {
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-      panel.toggleAttribute("data-open", open);
-      if (open) { const first = getLinks()[0]; if (first) first.focus(); }
-      else if (restore) button.focus();
-    };
-    button.addEventListener("click", () => change(!opened(), opened()));
-    document.addEventListener("keydown", event => {
-      if (!opened()) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        change(false, true);
-      } else if (event.key === "Tab") {
-        const choices = [button].concat(getLinks());
-        const index = choices.indexOf(document.activeElement);
-        event.preventDefault();
-        choices[(index + (event.shiftKey ? -1 : 1) + choices.length) % choices.length].focus();
-      }
-    });
-    document.addEventListener("click", event => {
-      if (opened() && !button.contains(event.target) && (!panel.contains(event.target) || event.target.closest("a"))) change(false);
-    });
-    narrow.addEventListener("change", () => change(false));
-  }
   function searchPages() {
     const search = document.querySelector("#sn-search");
     if (!search) return;
@@ -493,12 +461,11 @@
     schedule();
   }
   function start() {
-    if (config?.dataset.shell && !document.querySelector(".sn-head")) {
+    if (config?.dataset.shell && !document.querySelector(".site-head")) {
       const html = JSON.parse(config.dataset.shell);
       document.body.insertAdjacentHTML("afterbegin",html.top);
       document.body.insertAdjacentHTML("beforeend",html.bottom);
     }
-    menu();
     searchPages();
     lead();
     prepareLinks();

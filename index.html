@@ -291,18 +291,6 @@ document.documentElement.classList.add("fin-js");
   box-shadow: none;
   border-color: var(--line);
 }
-@media (max-width: 1500px) {
-  .fin-nav a {
-    padding-inline: 8px;
-    font-size: 13px;
-  }
-}
-@media (max-width: 1340px) {
-  .fin-nav a {
-    padding-inline: 8px;
-    font-size: 12.5px;
-  }
-}
 @media (max-width: 700px) {
   #tasks-title {
     font-size: clamp(23px, 6.6vw, 32px);
@@ -383,38 +371,6 @@ document.documentElement.classList.add("fin-js");
 .fin-sec-head { margin-bottom: clamp(16px, 2.4vw, 28px); }
 .fin-sec--tasks { padding-top: 26px; }
 .fin-anchor { display: block; height: 0; scroll-margin-top: calc(var(--head) + 12px); }
-
-.fin-nav a.fin-nav-cta {
-  margin-left: 4px;
-  padding-inline: 16px;
-  color: var(--paper-2);
-  font-weight: 600;
-  background: var(--dark);
-  border: 1px solid var(--dark);
-}
-.fin-nav a.fin-nav-cta:hover {
-  color: var(--white);
-  background: var(--blue-deep);
-  border-color: var(--blue-deep);
-}
-
-.fin-mnav button.fin-mnav-chat {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: 16px;
-  text-align: left;
-  color: var(--ink);
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-.fin-mnav button.fin-mnav-chat span { font-family: var(--dy-font, Manrope, "Segoe UI", sans-serif); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-3); }
-.fin-mnav button.fin-mnav-chat:hover { background: var(--frame-soft); }
 
 .fin-hero-price {
   display: flex;
@@ -765,6 +721,8 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 <script src="/assets/monitor/metrika.js?v=20261226-metrika1" defer></script>
 <script src="/assets/design/dy-canvas.js?v=20261226a" defer></script>
 <script src="/assets/monitor/beacon.js?v=20261226a" defer></script>
+<link rel="stylesheet" href="/assets/design/site-header.css">
+<script defer src="/assets/design/site-header.js"></script>
 </head>
 <body>
 
@@ -818,48 +776,26 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
   </symbol>
 </svg>
 
-<header class="fin-head" id="fin-head">
-  <div class="fin-head-in">
-    <a class="fin-logo" href="/" aria-label="ai-deryabin.ru, на главную">
-      <span class="fin-mark" aria-hidden="true">AI</span>
-      <span class="fin-domain">ДЕРЯБИН</span>
-    </a>
-
-    <nav class="fin-nav" aria-label="Разделы">
-      <a href="/showcase/">Решения</a>
-      <a href="#prices">Цены</a>
-      <a href="/try/">Демо</a>
-      <a href="/portfolio/">Кейсы</a>
-      <a href="/blog/">Блог</a>
-      <a href="/contacts/">Контакты</a>
-      <a class="fin-nav-audit" href="#quick-audit">Аудит за 60 секунд</a>
-      <a class="fin-nav-cta" href="/contacts/#lead">Обсудить задачу</a>
-    </nav>
-
-    <a class="fin-id" href="#about" aria-label="Обо мне: Вячеслав Дерябин, Нижний Новгород, разработчик">
-      <span class="fin-id-txt">
-        <strong>Вячеслав Дерябин</strong>
-        <span>Нижний Новгород / разработчик<br>инженер / автоматизация</span>
-      </span>
-      <img src="/assets/portrait-20261219-160.webp" alt="Вячеслав Дерябин" width="54" height="54" decoding="async">
-    </a>
-
-    <button class="fin-burger" type="button" aria-expanded="false" aria-controls="fin-mnav" aria-label="Открыть меню"><i aria-hidden="true"></i><span>Меню</span></button>
-  </div>
+<header class="site-head">
+ <div class="site-bar">
+  <a class="site-logo" href="/" aria-label="Дерябин, на главную" data-event="cta_click" data-label="ДЕРЯБИН" aria-current="page">ДЕРЯБИН</a>
+  <nav id="site-sections" aria-label="Разделы сайта">
+   <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
+   <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+   <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
+   <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
+  </nav>
+  <a class="site-cta" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-contact" href="/contacts/" aria-label="Контакты Вячеслава Дерябина" data-event="cta_click" data-label="Контакты">
+   <img src="/assets/portrait-20261219-160.webp" width="36" height="36" alt=""><span>Контакты</span>
+  </a>
+  <button type="button" class="site-toggle" aria-controls="site-sections" aria-expanded="false" aria-label="Открыть меню" hidden>
+   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+ </div>
 </header>
-
-<div class="fin-mnav" id="fin-mnav" hidden>
-  <a href="/showcase/">Решения <span>01</span></a>
-  <a href="#prices">Цены <span>02</span></a>
-  <a href="/try/">Демо <span>03</span></a>
-  <a href="/portfolio/">Кейсы <span>04</span></a>
-  <a href="/blog/">Блог <span>05</span></a>
-  <a href="/contacts/">Контакты <span>06</span></a>
-  <a href="/tools/">Инструменты <span>07</span></a>
-  <a class="fin-mnav-cta fin-mnav-audit" href="#quick-audit">Аудит за 60 секунд <span>08</span></a>
-  <a class="fin-mnav-cta fin-mnav-primary" href="/contacts/#lead">Обсудить задачу <span>09</span></a>
-  <button class="fin-mnav-chat" type="button" data-agw-open="main">Чат с агентом <span>10</span></button>
-</div>
 
 <main id="main">
 <div class="wf-sheet">
@@ -1556,7 +1492,7 @@ html.is-page-hidden .wf-atmosphere { animation-play-state: paused !important; }
 
 <script type="application/json" id="reviews-data">[{"name": "Илья Крутцов", "project": "Арсенал, arsenalcom.ru", "text": "Нужен был портал, где каталог работает как инструмент, а не лежит мертвым списком: фильтры, подбор продукции по отрасли и форма заявки. Получилось именно так. Покупатель сам находит нужный компаунд или клей, а заявка приходит к нам уже с понятным составом. Отдельно отмечу скорость правок: задачи по порталу закрывали быстро и без бесконечных согласований.", "rating": 5, "photos": ["/assets/reviews/kruttcov.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}, {"name": "Татьяна Конева", "project": "Arbarea Workshop, приложение мастерской", "text": "Для мастерской сделали приложение: каталог изделий из дерева, онлайн-оплата и доставка, которую клиент видит на карте. Заказы теперь собираются в одном месте, а не теряются в переписках. Удобно, что приложение открывается по ссылке на телефоне, ничего устанавливать не нужно. Клиенты стали чаще доходить до оформления заказа.", "rating": 5, "photos": ["/assets/reviews/koneva.webp"], "source": "Отзыв клиента", "date": "2026-12-14"}]</script>
 <script src="/assets/design/title-build.js?v=20261226a" defer></script>
-<script src="/assets/design/final.js?v=sector1" defer></script>
+<script src="/assets/design/final.js?v=nav2" defer></script>
 <script src="/assets/services/crystal.js?v=20261226a" defer></script>
 <script src="/assets/design/reviews.js?v=20261226a" defer></script>
 <script src="/assets/agent/agent.js?v=20261226a" defer></script>

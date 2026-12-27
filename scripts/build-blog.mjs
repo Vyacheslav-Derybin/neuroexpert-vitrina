@@ -34,22 +34,10 @@ export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>`;
 
-export function renderHeader() {
-  return `<header class="sn-head">
- <div class="sn-box">
-  <a class="sn-mark" href="/" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
-  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
-   <a href="/showcase/">Решения</a>
-   <a href="/try/">Демо</a>
-   <a href="/portfolio/">Кейсы</a>
-   <a href="/tools/">Инструменты</a>
-   <a href="/blog/" aria-current="page">Блог</a>
-   <a href="/contacts/">Контакты</a>
-  </nav>
-  <a class="sn-audit" href="/#quick-audit">Аудит за 60 секунд</a>
- </div>
-</header>`;
+import { headerAssets, siteHeader } from './site-header.mjs';
+
+export function renderHeader(path = '/blog/') {
+  return siteHeader(path);
 }
 
 export function renderFooter() {
@@ -340,6 +328,7 @@ ${FAVICON}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 <script defer src="/assets/blog/blog-feed.js?v=${ASSET_V}"></script>
+${headerAssets}
 </head>
 <body class="bl-feed-page dy-three">
 <a class="skip" href="#main">К содержанию</a>
@@ -547,11 +536,12 @@ ${FAVICON}
 <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
 <script defer src="/assets/design/site-nav.js?v=20261224c"></script>
 <script defer src="/assets/blog/blog-article.js?v=${ASSET_V}"></script>
+${headerAssets}
 </head>
 <body class="bl-pub-page dy-three${isExample ? " bl-example-page" : ""}">
 <a class="skip" href="#main">К содержанию</a>
 ${SPRITE}
-${renderHeader()}
+${renderHeader(pub.url)}
 <nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/blog/">Блог</a></li><li aria-current="page"><span>${esc(pub.themeLabel || pub.typeLabel)}</span></li></ol></nav>
 <main id="main" class="bl-pub">
   <article class="bl-pub-article">

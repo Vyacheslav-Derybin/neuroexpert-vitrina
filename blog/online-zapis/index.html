@@ -45,6 +45,8 @@
 <script defer src="/assets/design/site-nav.js?v=20261226-metrika1"></script>
 <script defer src="/assets/blog/blog-article.js?v=20261225b"></script>
 <script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
+<link rel="stylesheet" href="/assets/design/site-header.css">
+<script defer src="/assets/design/site-header.js"></script>
 </head>
 <body class="bl-pub-page dy-three">
 <a class="skip" href="#main">К содержанию</a>
@@ -57,24 +59,24 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 11.3 20.6 3.7c.7-.3 1.3.3 1 1l-7.6 17.2c-.3.7-1.3.7-1.6 0l-2.2-5.8-5.8-2.2c-.7-.3-.7-1.3-.1-1.6z"/></symbol>
 </svg>
-<header class="sn-head">
- <div class="sn-box">
-  <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
-  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+<header class="site-head">
+ <div class="site-bar">
+  <a class="site-logo" href="/" aria-label="Дерябин, на главную" data-event="cta_click" data-label="ДЕРЯБИН">ДЕРЯБИН</a>
+  <nav id="site-sections" aria-label="Разделы сайта">
    <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
-   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
-   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
    <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
-   <a href="/blog/" data-event="cta_click" data-label="Блог" aria-current="page">Блог</a>
-   <a href="/contacts/" data-event="cta_click" data-label="Контакты">Контакты</a>
-   <a class="sn-mobile-only" href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
-   <a class="sn-mobile-only" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
-   <a class="sn-mobile-only" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
-   <button type="button" class="sn-mobile-only" data-agw-open="main" data-event="cta_click" data-label="Чат с агентом">Чат с агентом</button>
+   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+   <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
+   <a href="/blog/" data-event="cta_click" data-label="Блог" aria-current="location">Блог</a>
   </nav>
-  <a class="sn-audit" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
-  <a class="sn-cta" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-cta" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-contact" href="/contacts/" aria-label="Контакты Вячеслава Дерябина" data-event="cta_click" data-label="Контакты">
+   <img src="/assets/portrait-20261219-160.webp" width="36" height="36" alt=""><span>Контакты</span>
+  </a>
+  <button type="button" class="site-toggle" aria-controls="site-sections" aria-expanded="false" aria-label="Открыть меню" hidden>
+   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
  </div>
 </header>
 <nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/blog/">Блог</a></li><li aria-current="page"><span>Онлайн-запись</span></li></ol></nav>

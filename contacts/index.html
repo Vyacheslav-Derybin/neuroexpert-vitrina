@@ -62,6 +62,8 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <link rel="stylesheet" href="/assets/lead/contacts-theme.css?v=20261225s03b">
 <script src="/assets/design/dy-canvas.js?v=20261225b" defer></script>
 <script src="/assets/monitor/beacon.js?v=20261225a" defer></script>
+<link rel="stylesheet" href="/assets/design/site-header.css">
+<script defer src="/assets/design/site-header.js"></script>
 </head>
 <body class="ds-page ds-contacts dy-three">
 
@@ -77,24 +79,24 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14"/></symbol>
 </svg>
 
-<header class="sn-head">
- <div class="sn-box">
-  <a class="sn-mark" href="/" data-event="cta_click" data-label="ДЕРЯБИН" aria-label="ДЕРЯБИН, на главную">ДЕРЯБИН</a>
-  <button type="button" class="sn-toggle" aria-label="Открыть меню" aria-controls="sn-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <nav id="sn-menu" class="sn-menu" aria-label="Разделы сайта">
+<header class="site-head">
+ <div class="site-bar">
+  <a class="site-logo" href="/" aria-label="Дерябин, на главную" data-event="cta_click" data-label="ДЕРЯБИН">ДЕРЯБИН</a>
+  <nav id="site-sections" aria-label="Разделы сайта">
    <a href="/showcase/" data-event="cta_click" data-label="Решения">Решения</a>
-   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
-   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
    <a href="/portfolio/" data-event="cta_click" data-label="Кейсы">Кейсы</a>
+   <a href="/try/" data-event="demo_open" data-label="Демо">Демо</a>
+   <a href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
+   <a href="/#prices" data-event="cta_click" data-label="Цены">Цены</a>
    <a href="/blog/" data-event="cta_click" data-label="Блог">Блог</a>
-   <a href="/contacts/" data-event="cta_click" data-label="Контакты" aria-current="page">Контакты</a>
-   <a class="sn-mobile-only" href="/tools/" data-event="cta_click" data-label="Инструменты">Инструменты</a>
-   <a class="sn-mobile-only" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
-   <a class="sn-mobile-only" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
-   <button type="button" class="sn-mobile-only" data-agw-open="main" data-event="cta_click" data-label="Чат с агентом">Чат с агентом</button>
   </nav>
-  <a class="sn-audit" href="/#quick-audit" data-event="audit_start" data-label="Аудит за 60 секунд">Аудит за 60 секунд</a>
-  <a class="sn-cta" href="/contacts/#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-cta" href="#lead" data-event="cta_click" data-label="Обсудить задачу">Обсудить задачу</a>
+  <a class="site-contact" href="/contacts/" aria-label="Контакты Вячеслава Дерябина" data-event="cta_click" data-label="Контакты" aria-current="page">
+   <img src="/assets/portrait-20261219-160.webp" width="36" height="36" alt=""><span>Контакты</span>
+  </a>
+  <button type="button" class="site-toggle" aria-controls="site-sections" aria-expanded="false" aria-label="Открыть меню" hidden>
+   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
  </div>
 </header>
 <nav class="sn-crumb" aria-label="Хлебные крошки"><ol><li><a href="/" data-event="cta_click" data-label="Главная">Главная</a></li><li aria-current="page"><span title="Контакты">Контакты</span></li></ol></nav>
@@ -379,6 +381,6 @@ button:disabled, [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 <script defer src="/assets/lead/sector-plans.js?v=sector1"></script>
 <script src="/assets/lead/catalog.js?v=20261225s12" defer></script>
 <script src="/assets/lead/lead-store.js?v=sector1" defer></script>
-<script src="/assets/lead/lead-form.js?v=sector1" defer></script>
+<script src="/assets/lead/lead-form.js?v=nav2" defer></script>
 </body>
 </html>
