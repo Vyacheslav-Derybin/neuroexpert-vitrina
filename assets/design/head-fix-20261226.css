@@ -244,6 +244,9 @@ body .fin-mnav a.fin-mnav-cta {
   color: #32383b;
   background: #fefefe;
 }
+/* QA 27.12 F1: компактный верхний отступ hero, чтобы первый экран помещал оффер и карусель */
+body .fin-hero { padding-top: clamp(18px, 3vh, 40px); }
+
 body .fin-mnav a.fin-mnav-primary {
   border-color: #ff8300;
   color: #1b1b1b;

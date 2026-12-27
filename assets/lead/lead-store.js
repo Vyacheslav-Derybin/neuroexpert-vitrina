@@ -30,6 +30,7 @@
       leadKey: "",
       sent: false,
       sentAt: 0,
+      receipt: null,
     };
   }
 
@@ -80,6 +81,16 @@
     return !!(state.entry && state.entry !== newEntry && hasManual());
   }
 
+  // Новая логическая заявка: другой продукт/комплект/услуга или ручная правка после отправки.
+  function beginNewRequest(newEntry) {
+    if (state.entry !== newEntry) {
+      state.leadKey = "";
+      state.sent = false;
+      state.sentAt = 0;
+      state.receipt = null;
+    }
+  }
+
   function setAutoText(value, force) {
     if (hasManual() && !force) return false;
     state.text = { value: String(value || "").slice(0, 1500), manual: false };
@@ -113,6 +124,7 @@
     const task = pair ? (niche ? niche + ". " : "") + includes : "";
     const entry = ["pkg", id, sector, service, niche].join(":");
     if (!opts.force && conflict(entry)) return {ok:false, conflict:true};
+    beginNewRequest(entry);
     state.pkg = { id: pkg.id, title: pkg.title, from: pkg.from, fromText: pkg.fromText, term: pkg.term, includes: pkg.includes, limits: pkg.limits, revision: c.version };
     state.pkg.includes = includes;
     state.card = pair ? {sector, service, sectorTitle: pair.sectorTitle, serviceTitle: pair.serviceTitle, task, niche} : null;
@@ -137,6 +149,7 @@
     const serviceTitle = pair ? pair.serviceTitle : ((c.services || {})[service] || service);
     const entry = "card:" + sector + "|" + service;
     if (!force && conflict(entry)) return { ok: false, conflict: true };
+    beginNewRequest(entry);
     let task = (q.task || (pair && pair.task) || "").trim().slice(0, 1500);
     if (sector === "other" && q.niche) {
       const niche = String(q.niche).trim().slice(0, 80);
@@ -164,6 +177,7 @@
     const pair = sector && findPair(sector, window.DySectorPlans?.profile(sector)[1]);
     const entry = "task:" + slug + (pair ? ":" + sector : "");
     if (!force && conflict(entry)) return { ok: false, conflict: true };
+    beginNewRequest(entry);
     state.task = { slug: item.slug, title: item.title, extra: item.extra || "" };
     state.pkg = null;
     state.card = pair ? {sector, service:pair.service, sectorTitle:pair.sectorTitle, serviceTitle:pair.serviceTitle, task:item.title} : null;
@@ -181,6 +195,7 @@
     const force = !!(opts && opts.force);
     const entry = "audit";
     if (!force && conflict(entry)) return { ok: false, conflict: true };
+    beginNewRequest(entry);
     const ref = String((q && q.ref) || "").replace(/[^\w.-]/g, "").slice(0, 64);
     state.audit = { ref };
     state.pkg = null;
@@ -243,6 +258,7 @@
     if (!calc) return { ok: false, error: "bad-calc" };
     const entry = "calc:" + (calc.niche || "calc");
     if (!force && conflict(entry)) return { ok: false, conflict: true };
+    beginNewRequest(entry);
     state.calc = calc;
     state.pkg = null;
     state.card = null;
@@ -264,6 +280,7 @@
     const niche = String(raw.niche || "").trim().slice(0, 80);
     const entry = pkg ? "pkg:" + pkg.id : "brief";
     if (!force && conflict(entry)) return { ok: false, conflict: true };
+    beginNewRequest(entry);
     state.brief = { packageId: pkg ? pkg.id : "", modules: mods, niche };
     if (pkg) {
       state.pkg = { id: pkg.id, title: pkg.title, from: pkg.from, fromText: pkg.fromText, term: pkg.term, includes: pkg.includes, limits: pkg.limits, revision: catalog().version };
@@ -287,6 +304,7 @@
   }
 
   function setText(value, manual) {
+    if (state.sent) beginNewRequest("__new-draft__");
     state.text = { value: String(value || "").slice(0, 1500), manual: !!manual };
     touch();
     emit("text");
@@ -332,9 +350,14 @@
     return state.leadKey;
   }
 
-  function markSent() {
+  function markSent(meta) {
     state.sent = true;
     state.sentAt = Date.now();
+    state.receipt = {
+      id: String((meta && meta.id) || "").slice(0, 40),
+      text: String((meta && meta.text) || "").slice(0, 4000),
+      at: state.sentAt,
+    };
     touch();
     emit("sent");
   }
@@ -343,6 +366,7 @@
     state.leadKey = "";
     state.sent = false;
     state.sentAt = 0;
+    state.receipt = null;
     touch();
     emit("new-lead");
   }

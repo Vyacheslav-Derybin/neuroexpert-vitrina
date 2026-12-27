@@ -120,6 +120,15 @@
   function formatPercent(val) {
     return realNumber(val) && val <= 100 ? val.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%" : "нет данных";
   }
+  function plural(n, one, few, many) {
+    const abs = Math.abs(Number(n) || 0) % 100;
+    const last = abs % 10;
+    if (abs > 10 && abs < 20) return many;
+    if (last === 1) return one;
+    if (last >= 2 && last <= 4) return few;
+    return many;
+  }
+
   function formatSec(ms) {
     if (ms == null) return "—";
     const s = Number(ms) / 1000;
@@ -261,7 +270,7 @@
       : { total: sum.routes_total, ok: sum.routes_ok };
     const parts = [];
     if (data.generated_at) parts.push("замер " + formatDate(data.generated_at));
-    if (totals.total != null) parts.push(totals.ok + " из " + totals.total + " проверок отвечают");
+    if (totals.total != null) parts.push("проверки: " + totals.ok + " из " + totals.total);
     set("st-overall-sub", parts.join(" · ") || "—");
 
     const stale = data.stale === true || isStale(data.generated_at);
@@ -397,13 +406,13 @@
     const allOk = known && failed === 0;
 
     set("st-routes-value", known ? ok + " из " + total : "нет данных");
-    set("st-routes-sub", allOk ? "Все проверенные страницы открылись" : (known ? failed + " не отвечают" : "Нет подтверждённых проверок"));
+    set("st-routes-sub", allOk ? "Все проверенные страницы открылись" : (known ? failed + " " + plural(failed, "не отвечает", "не отвечают", "не отвечают") : "Нет подтверждённых проверок"));
     set("st-routes-note", "В среднем отвечают за " + formatSec(sum.avg_ms != null ? sum.avg_ms : null) + " · проверка каждые 30 минут");
 
     const card = el("st-card-routes");
     if (card) card.setAttribute("data-status", !known ? "warn" : failed === 0 ? "ok" : (ok > 0 ? "warn" : "fail"));
 
-    set("st-routes-summary", known ? ok + " из " + total + " проверок успешны" : "нет данных");
+    set("st-routes-summary", known ? "Успешных проверок: " + ok + " из " + total : "нет данных");
 
     const tbody = el("st-checks-body");
     if (tbody) {

@@ -320,7 +320,7 @@
       applySelection(
         () => Lead.applyCard(cardInput),
         () => Lead.applyCard(cardInput, { force: true }),
-        "услуга"
+        `услуга «${(cat.services || {})[svService] || svService}»`
       );
     } else if (slug && (cat.tasks || {})[slug]) {
       if (slug === "audit") {
@@ -336,7 +336,7 @@
         applySelection(
           () => Lead.applyTask(slug, {sector: svSector}),
           () => Lead.applyTask(slug, {sector: svSector, force: true}),
-          "пример"
+          (cat.tasks[slug] && cat.tasks[slug].title) || slug
         );
       }
     }
@@ -476,6 +476,12 @@
   });
 
   Lead.subscribe((state, reason) => {
+    if (!state.sent && submitBtn && submitBtn.hidden && reason !== "sent") {
+      submitBtn.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Отправить заявку";
+      setResult("", "");
+    }
     if (reason === "text") {
       renderSummary(state);
       renderHandoff();
@@ -489,6 +495,9 @@
       Lead.clearSelection();
       Lead.clearManualText();
       if (descInput) descInput.value = "";
+      if (urlInput) urlInput.value = "";
+      if (nicheInput) nicheInput.value = "";
+      if (consentInput) { consentInput.checked = false; setError("consent", ""); }
       Lead.resetLeadKey();
       form.hidden = false;
       if (submitBtn) { submitBtn.hidden = false; submitBtn.disabled = false; submitBtn.textContent = "Отправить заявку"; }
@@ -560,14 +569,32 @@
       });
       let data = null;
       try { data = await response.json(); } catch (_) {}
-      if (!response.ok || !data || data.ok !== true) throw new Error("unconfirmed");
+      if (!response.ok || !data || data.ok !== true) {
+        const err = new Error("unconfirmed");
+        err.status = response.status;
+        err.code = data && data.error;
+        throw err;
+      }
       confirmed = true;
-      Lead.markSent();
-      setResult("ok", "Заявка отправлена. Отвечу в течение рабочего дня.");
+      Lead.markSent({ id: data.id || leadKey, text: draft });
+      const ticket = data.id ? String(data.id) : "";
+      setResult("ok", ticket
+        ? `Заявка принята. Номер обращения: ${ticket}. Отвечу в течение рабочего дня.`
+        : "Заявка отправлена. Отвечу в течение рабочего дня.");
       if (submitBtn) { submitBtn.hidden = true; }
-      document.dispatchEvent(new CustomEvent("dy:lead-sent", { detail: { id: data.id || leadKey } }));
-    } catch (_) {
-      setResult("error", "Не удалось подтвердить отправку. Проверьте соединение и нажмите «Повторить», либо скопируйте задачу и напишите Вячеславу в Telegram.");
+      document.dispatchEvent(new CustomEvent("dy:lead-sent", { detail: { id: ticket || leadKey } }));
+    } catch (err) {
+      const code = err && err.code;
+      const status = err && err.status;
+      if (status === 429 || code === "limit") {
+        setResult("error", "Слишком много заявок подряд. Подождите около часа и нажмите «Повторить» или напишите в Telegram — текст сохранён.");
+      } else if (status >= 500) {
+        setResult("error", "Сервер не подтвердил приём заявки. Текст сохранён: нажмите «Повторить» или скопируйте задачу и напишите Вячеславу в Telegram.");
+      } else if (status === 400 || status === 403) {
+        setResult("error", "Заявка не принята: проверьте поля формы и согласие. Текст сохранён.");
+      } else {
+        setResult("error", "Не удалось подтвердить отправку. Проверьте соединение и нажмите «Повторить», либо скопируйте задачу и напишите Вячеславу в Telegram.");
+      }
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Повторить"; }
       document.dispatchEvent(new CustomEvent("dy:lead-error"));
     } finally {
@@ -596,7 +623,10 @@
   renderAll(Lead.get(), "init");
   if (initial.hasSelection && initial.hasSelection()) renderSummary(initial);
   if (Lead.get().sent) {
-    setResult("ok", "Эта заявка уже отправлена.");
+    const rec = Lead.get().receipt;
+    setResult("ok", rec && rec.id
+      ? `Заявка уже отправлена. Номер обращения: ${rec.id}. Чтобы отправить новую, измените текст или нажмите «Создать новую заявку».`
+      : "Заявка уже отправлена. Чтобы отправить новую, измените текст или нажмите «Создать новую заявку».");
     if (submitBtn) submitBtn.hidden = true;
   }
 })();

@@ -443,6 +443,7 @@
               const dest = new URL(variant.href, location.href);
               if (dest.origin === location.origin && dest.pathname.startsWith("/showcase/")) dest.searchParams.set("sector", sec);
               secLink.setAttribute("href", dest.href);
+              secLink.tabIndex = slide.classList.contains("is-active") ? 0 : -1;
             }
           }
           const main = slide.querySelector("[data-primary]");
