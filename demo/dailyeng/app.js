@@ -109,7 +109,7 @@ levels.forEach((el,i)=>el.onclick=()=>{
  ['topic','line','ru','exercise'].forEach((id,j)=>$('#'+id).textContent=examples[i][j]);
  if(!reduce.matches)$('.ticketText').animate([{opacity:.25,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:280});
 });
-const plans=$$('[name=plan]'),format=$('#format'),form=$('form'),result=$('.success'),fields=[$('#name'),$('#contact')];
+const plans=$$('[name=plan]'),format=$('#format'),form=$('#signup form'),result=$('.success'),fields=[$('#name'),$('#contact')];
 function choose(i){
   if(form.hidden){form.hidden=false;result.hidden=true}
   plans[i].checked=true;format.value=String(i);
