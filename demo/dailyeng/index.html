@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#041316">
+<meta name="description" content="Разберите реплику из сериала, проверьте себя и выберите формат занятий английским с dailyeng.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>dailyeng: Английский в каждом кадре</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23ff7300' fill-rule='evenodd' d='M4 7Q4 0 12 3L35 15Q43 21 35 27L12 39Q4 42 4 35ZM15 14V28L28 21Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+<symbol id="mark" viewBox="0 0 44 44"><path fill="currentColor" fill-rule="evenodd" d="M3 8Q3 1 11 3L33 13Q44 18 40 27Q38 31 33 33L11 42Q3 44 3 36ZM15 16Q15 13 18 14L29 21Q31 22 29 24L18 30Q15 32 15 29Z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M21.87 3.04c.7.39.44 1.58.32 2.45l-2.78 13.72c-.22 1.16-.8 1.53-1.82.87l-7.4-5.31c-.74-.53-.76-.91.02-1.63l7.35-6.57c.37-.37.13-.71-.31-.46L7.08 12.52c-.78.49-1 .52-1.93.23l-3.68-1.18C.53 11.28.46 10.51 1.59 10L20.47 3c.5-.22 1.04-.19 1.4.04Z"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z" fill="currentColor"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5M7 12h10"/></symbol>
+<symbol id="language" viewBox="0 0 24 24"><path d="M2 5h11M7.5 2v3M4 8.5q2.5 5.2 7.5 7.5M11 5q-1 8-9 12m10 4 5-12 5 12m-8-4h6"/></symbol>
+</svg>
+<a class="skip" href="#lesson">К мини-уроку</a>
+<div class="hero" id="start">
+<header class="wrap">
+ <a class="brand" href="#start" aria-label="Dailyeng, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>dailyeng</a>
+ <nav id="nav" aria-label="Основное меню">
+  <a href="#lesson">Мини-урок</a><a href="#program">Программа</a><a href="#formats">Форматы</a><a href="#tutor">ИИ-репетитор</a>
+  <a href="#faq" class="mobile">Вопросы</a><a href="#signup" class="mobile">Записаться</a>
+  <a class="mobile" href="https://t.me/dailyeng" rel="noopener noreferrer" target="_blank">Telegram</a>
+ </nav>
+ <a class="social" target="_blank" rel="noopener noreferrer" href="https://t.me/dailyeng"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
+ <button class="burger mobile" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<section class="heroBody wrap" aria-labelledby="headline">
+ <div class="headline"><h1 id="headline">Английский<br>в каждом<br><em>кадре</em></h1>
+ <p>Разбираем знакомые сцены<br>и учимся отвечать без субтитров.</p></div>
+ <div class="cinema" role="group" aria-label="Сцены на киноплёнке">
+  <canvas aria-hidden="true" id="ribbon"></canvas>
+  <div class="subtitles"><button id="titleLine" aria-pressed="false" aria-label="Показать перевод реплики"><span lang="en">Friends don’t lie.</span></button></div>
+  <div class="reelButtons">
+   <button id="rewind" class="circle" aria-label="Предыдущий кадр"><svg class="icon flip" aria-hidden="true"><use href="#angle"/></svg></button>
+   <button id="motion" class="circle" aria-pressed="true" aria-label="Остановить анимацию"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+   <button id="forward" class="circle" aria-label="Следующий кадр"><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></button>
+  </div>
+ </div>
+ <a href="#signup" class="cta" id="trial">Записаться на пробный урок</a>
+</section>
+</div>
+<main>
+<section class="part wrap" id="lesson">
+ <div class="lead">
+  <h2>Сцена знакома.<br><em>А смысл понятен?</em></h2>
+  <p>В сериале вы узнаёте фразу по интонации и жестам. Попробуйте понять её без подсказки, а потом проверьте перевод.</p>
+ </div>
+ <div class="lab">
+  <div class="projector">
+   <div class="still">
+    <img id="image0" src="assets/friends.avif" alt="Девушка в рыжем плаще на вечерней улице Лондона" fetchpriority="high" width="1440" height="810">
+    <img id="image1" src="assets/london.avif" alt="Красный автобус на Вестминстерском мосту под дождём" fetchpriority="high" width="1056" height="594" hidden>
+    <img id="image2" src="assets/coffee.avif" alt="Двое друзей разговаривают за чашкой кофе" fetchpriority="high" width="1024" height="576" hidden>
+    <div class="captions"><span id="quote" lang="en">Friends don’t lie.</span><span id="translation" hidden></span></div>
+   </div>
+   <div class="playbar">
+    <div class="sequence"><button class="circle" id="prev" aria-label="Предыдущая реплика"><svg class="icon flip" aria-hidden="true"><use href="#angle"/></svg></button><span><b id="number">01</b> / 03</span><button class="circle" id="next" aria-label="Следующая реплика"><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></button></div>
+    <button id="show" aria-expanded="false" aria-controls="translation"><svg class="icon" aria-hidden="true"><use href="#language"/></svg><span>Показать перевод</span></button>
+   </div>
+  </div>
+  <div class="quiz">
+   <h3 id="question">Что значит эта фраза?</h3>
+   <div id="options" role="group" aria-labelledby="question">
+    <button>Друзья не лгут.</button><button>Друзья не спорят.</button><button>Друзья не уходят.</button>
+   </div>
+   <div id="reply" aria-live="polite"></div>
+   <div id="again" hidden><button id="retry">Ещё раз</button><button id="another">Другая сцена</button></div>
+  </div>
+ </div>
+</section>
+<section id="tutor" class="wrap part tutor" aria-labelledby="tutor-title">
+ <div class="lead tutorLead">
+  <h2 id="tutor-title">ИИ-<em>репетитор</em></h2>
+  <p>Спросите о слове, фразе или сцене: AI-помощник объяснит и предложит короткое упражнение.</p>
+ </div>
+ <div class="tutorBox">
+  <div class="tutorLog" id="tutorLog" role="log" aria-live="polite" aria-label="Диалог с ИИ-репетитором">
+   <div class="tutorMsg tutorMsg--ai"><span class="tutorWho">Кира · ИИ-репетитор</span><p>Привет! Я Кира, помогу разобрать фразу из сцены, объясню слово и проверю ваш английский. Спросите что-нибудь, например: «В чём разница между live и leave?»</p></div>
+  </div>
+  <div class="tutorChips" aria-label="Примеры вопросов">
+   <button type="button" class="tutorChip">В чём разница между live и leave?</button>
+   <button type="button" class="tutorChip">Проверь фразу: I am agree</button>
+   <button type="button" class="tutorChip">Как ответить на How do you spell it?</button>
+   <button type="button" class="tutorChip">Составь мини-диалог про утро</button>
+  </div>
+  <form class="tutorForm" id="tutorForm" novalidate>
+   <label class="sr" for="tutorInput">Ваш вопрос ИИ-репетитору</label>
+   <input class="tutorInput" id="tutorInput" type="text" name="question" maxlength="500" autocomplete="off" placeholder="Спросите о слове или фразе..." aria-describedby="tutorStatus">
+   <button class="cta tutorSend" id="tutorSend" type="submit">Спросить</button>
+  </form>
+  <p class="tutorNote" id="tutorStatus" role="status" aria-live="polite">Демо: Кира отвечает с помощью ИИ, возможны ошибки.</p>
+ </div>
+</section>
+<section class="how" aria-labelledby="how-title">
+ <div class="wrap part">
+  <h2 id="how-title">Как проходит <em>урок</em></h2>
+  <div class="acts">
+   <article><svg viewBox="0 0 96 76" aria-hidden="true"><g transform="rotate(-8,48,38)"><rect x="12" y="12" width="72" height="52" rx="7"/><path d="m42 27 16 11-16 10Z" class="solid"/><path d="M22 13v50m52-50v50M12 25h10M12 38h10M12 51h10M74 25h10M74 38h10M74 51h10"/></g></svg><h3>Смотрим сцену</h3><p>Кто говорит и что произошло? Сначала смотрим короткий отрывок без перевода и обсуждаем догадки.</p></article>
+   <article><svg aria-hidden="true" viewBox="0 0 96 76" class="wave"><path d="M8 34v8m8-16v24m8-31v38m8-49v60m8-45v30m8-25v20m8-34v48m8-52v56m8-45v34m8-26v18m8-14v10"/></svg><h3>Слушаем реплику</h3><p>Отмечаем ударения и паузы. Произносим фразу по частям, затем целиком в темпе героя.</p></article>
+   <article><svg aria-hidden="true" viewBox="0 0 96 76"><path d="M10 24q0-16 22-16h10q22 0 22 18T42 44H32L16 54l3-14Q10 35 10 24Z"/><path d="M65 25q20 1 20 18 0 10-10 15l4 10-14-6H54q-15 0-19-17"/><path d="M25 25h1m10 0h1m10 0h1" stroke-width="5"/></svg><h3>Меняемся ролями</h3><p>Разыгрываем диалог с преподавателем. Меняем детали сюжета и придумываем собственную концовку.</p></article>
+  </div>
+ </div>
+</section>
+<section id="program" class="wrap part program">
+ <div class="lead">
+  <h2>Что будем <em>разбирать</em></h2>
+  <p>Выберите свой уровень, чтобы посмотреть пример задания. Если сомневаетесь, начнём с одной реплики на пробном уроке.</p>
+ </div>
+ <div class="programGrid">
+  <div id="levels" role="group" aria-label="Уровень английского">
+   <button data-level="0" aria-pressed="true">A1-A2 <span>Начальный</span></button><button data-level="1" aria-pressed="false">B1 <span>Средний</span></button><button data-level="2" aria-pressed="false">B2 <span>Выше среднего</span></button>
+  </div>
+  <article class="ticket" aria-live="polite">
+    <div class="ticketText"><h3 id="topic">Как переспросить</h3>
+    <blockquote lang="en" id="line">How do you spell it?</blockquote><p id="ru">Как оно пишется?</p>
+    <p id="exercise">Вы записываете имя собеседника. Попросите его произнести имя по буквам, а затем назовите своё.</p></div>
+    <span class="stub" aria-hidden="true">dailyeng</span>
+  </article>
+ </div>
+</section>
+<section id="formats" class="wrap part">
+ <div class="lead"><h2>Форматы <em>занятий</em></h2><p>Занятия проходят онлайн. Цены и состав форматов приведены для примера.</p></div>
+ <fieldset><legend class="sr">Выберите формат занятия</legend>
+  <label class="price"><input type="radio" name="plan" value="0" checked><span class="check"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>
+   <strong>Пробный урок</strong><span>Разберём сцену и выберем уровень для следующих занятий.</span><b>0 ₽<small>за урок</small></b></label>
+  <label class="price"><input type="radio" name="plan" value="1"><span class="check"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>
+   <strong>Индивидуально</strong><span>Подберём сцены под вашу цель и отработаем сложные реплики один на один.</span><b>1 500 ₽<small>за урок</small></b></label>
+  <label class="price"><input type="radio" name="plan" value="2"><span class="check"><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>
+   <strong>Разговорный клуб</strong><span>Обсудим эпизод в небольшой группе и сыграем его по ролям.</span><b>700 ₽<small>за встречу</small></b></label>
+ </fieldset>
+ <div class="proceed"><span>Тестовые данные</span><a class="cta" href="#signup" id="continue">Выбрать пробный урок</a></div>
+</section>
+<section id="faq" class="wrap part faq">
+ <h2>Частые<br><em>вопросы</em></h2>
+ <div class="faqList">
+  <details><summary>Я только начинаю. Получится ли заниматься?</summary><p>Начнём с короткой фразы, проверим её смысл по-русски и подберём простой ответ. Для первых диалогов дадим подсказки.</p></details>
+  <details><summary>Нужно смотреть весь сериал?</summary><p>Для урока достаточно одной сцены. Перед просмотром обсудим, кто герои и что происходит в эпизоде.</p></details>
+  <details><summary>Могу я предложить свой сериал?</summary><p>Да. Запомните название или реплику, которая вас зацепила. Вместе выберем отрывок под ваш уровень и задачу.</p></details>
+  <details><summary>В чём разница между клубом и личным уроком?</summary><p>В клубе вы меняетесь ролями с другими участниками. На личном уроке всё время посвящено вашим вопросам, произношению и обратной связи преподавателя.</p></details>
+  <details><summary>Как подготовиться к онлайн-занятию?</summary><p>Понадобятся стабильный интернет, микрофон и наушники или тихое место. Подключиться можно с компьютера или телефона.</p></details>
+ </div>
+</section>
+<section class="outro" id="signup">
+ <div class="wrap part enrollment">
+  <div class="closeText"><h2>Теперь<br><em>ваша реплика</em></h2><p>Выберите формат и проверьте, как проходит запись на онлайн-занятие.</p></div>
+  <div class="paper">
+   <form autocomplete="off" novalidate>
+    <h3>Запись на занятие</h3>
+    <p>Это демо. Введите тестовые данные. Они не сохраняются и никуда не отправляются.</p>
+    <label for="format">Формат занятия</label>
+    <div class="select"><select id="format"><option value="0">Пробный урок (0 ₽)</option><option value="1">Индивидуально (1 500 ₽)</option><option value="2">Разговорный клуб (700 ₽)</option></select><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></div>
+    <label for="name">Имя</label><input id="name" required minlength="2" maxlength="60" placeholder="Ваше имя" aria-describedby="name-err"><span class="error" id="name-err"></span>
+    <label for="contact">Telegram или электронная почта</label><input id="contact" required maxlength="120" spellcheck="false" autocapitalize="off" placeholder="@username или mail@example.com" aria-describedby="contact-err"><span class="error" id="contact-err"></span>
+    <button class="cta" type="submit">Проверить заявку</button>
+   </form>
+   <div class="success" tabindex="-1" hidden><svg class="icon" aria-hidden="true"><use href="#tick"/></svg><h3>Заявка заполнена</h3><strong id="done"></strong><p>Проверка пройдена. Это демо, запись не создана и данные не отправлены.</p><button class="cta" id="reset">Заполнить заново</button></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+ <a class="brand" href="#start" aria-label="Dailyeng, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>dailyeng</a>
+ <span>Демо на тестовых данных</span>
+ <a class="channel" href="https://t.me/dailyeng" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>@dailyeng <small>72 648 подписчиков на 30.12.2026</small></a>
+</footer>
+<script src="film.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
