@@ -310,7 +310,7 @@ export function mountAudit(root,api,video=null){
       if(job&&!poll)poll=setTimeout(()=>sync(),0);
     }
   },options);
-  if(video){video.defaultPlaybackRate=.85;video.playbackRate=.85;video.preservesPitch=true}
+  if(video){video.defaultPlaybackRate=1;video.playbackRate=1;video.preservesPitch=true}
   if(typeof api.savedUrl==='string'&&api.savedUrl&&!field.value)field.value=api.savedUrl;
   show(hint,api.limitText||'');
   show(formatHint,FORMAT_HINT);

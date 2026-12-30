@@ -5,7 +5,7 @@
 // только прошедшее время до ответа. Ключ запроса передаётся как request_id.
 
 const STORE_KEY='dy-audit-session-v1';
-const DEFAULT_LIMIT_TEXT='Бесплатно · 1 проверка в сутки. Доступно сегодня: 1.';
+const DEFAULT_LIMIT_TEXT='Бесплатно · 1 проверка в сутки.';
 const REQUEST_TIMEOUT_MS=95000;
 
 function readStore(storage){

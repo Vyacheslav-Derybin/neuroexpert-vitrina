@@ -30,7 +30,7 @@ const quota = {used: 1, limit: 1, reset_at: '2026-12-26T00:00:00'};
     body = JSON.parse(init.body);
     return jsonRes(200, {ok: true, audit_id: report.id, url: report.url, demo: report, quota, price_rub: 500, retry_after_sec: 3600});
   }});
-  assert.equal(api.limitText, 'Бесплатно · 1 проверка в сутки. Доступно сегодня: 1.');
+  assert.equal(api.limitText, 'Бесплатно · 1 проверка в сутки.');
   const res = await api.start('https://example.ru/', {requestKey: 'k-1'});
   assert.equal(res.state, 'done');
   assert.equal(res.report.verdict, report.verdict);

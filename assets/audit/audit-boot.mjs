@@ -1,5 +1,5 @@
-import {mountAudit} from './audit-form.mjs';
-import {createAuditApi} from './audit-api.mjs';
+import {mountAudit} from './audit-form.mjs?v=20261230b';
+import {createAuditApi} from './audit-api.mjs?v=20261230b';
 
 const root = document.getElementById('quick-audit');
 if (root) {

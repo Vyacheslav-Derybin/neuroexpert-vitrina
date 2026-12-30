@@ -612,11 +612,11 @@ document.documentElement.classList.add("fin-js");
     <div class="fin-about" id="about">
       <figure class="fin-portrait">
         <div class="fin-portrait-media">
-          <video id="fin-avatar" muted loop playsinline poster="/assets/avatar-fullbody-poster.jpg" width="1080" height="1920" disablepictureinpicture preload="none" aria-label="Вячеслав Дерябин, видео-аватар в полный рост">
-            <source data-src="/assets/avatar-fullbody-mobile-hq.mp4" type="video/mp4" media="(max-width: 600px)">
-            <source data-src="/assets/avatar-fullbody-hq.mp4" type="video/mp4">
+          <video id="fin-avatar" muted loop playsinline poster="/assets/avatar-fullbody-poster-v2.jpg" width="720" height="1280" disablepictureinpicture preload="metadata" aria-label="Вячеслав Дерябин, видео-аватар в полный рост">
+            <source src="/assets/avatar-fullbody-mobile-hd.mp4" type="video/mp4" media="(max-width: 600px)">
+            <source src="/assets/avatar-fullbody-hd.mp4" type="video/mp4">
           </video>
-          <img class="fin-portrait-fallback" data-avatar-fallback src="/assets/avatar-fullbody-poster.jpg" alt="Вячеслав Дерябин" width="1080" height="1920" hidden>
+          <img class="fin-portrait-fallback" data-avatar-fallback src="/assets/avatar-fullbody-poster-v2.jpg" alt="Вячеслав Дерябин" width="720" height="1280" hidden>
         </div>
         <div class="fin-portrait-ctrl" role="group" aria-label="Управление видео-аватаром">
           <button type="button" class="fin-avatar-btn" data-avatar-sound aria-pressed="false" aria-label="Включить звук" title="Включить звук">
@@ -888,7 +888,7 @@ document.documentElement.classList.add("fin-js");
   var pauseBtn=about.querySelector("[data-avatar-pause]");
   var replayBtn=about.querySelector("[data-avatar-replay]");
   var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
-  var RATE=0.85;
+  var RATE=1;
   var cues=[
     {s:0,e:1.2,t:"Привет, я Вячеслав."},
     {s:1.2,e:6.45,t:"Вставьте ссылку на сайт или открытый канал. Покажу, что исправить первым."},
@@ -1052,27 +1052,27 @@ document.documentElement.classList.add("fin-js");
     if(p&&!v.getAttribute("poster")) v.setAttribute("poster",p);
   }
   if("IntersectionObserver" in window){
-    var wasInView=false;
+    var wasInView=false, warmed=false;
     var io=new IntersectionObserver(function(entries){
       var e=entries[entries.length-1]; if(!e) return;
       var ratio=e.intersectionRatio||0;
       if(e.isIntersecting) ensurePoster();
+      if(e.isIntersecting&&!warmed){ warmed=true; try{ v.preload="auto"; }catch(err){} }
       if(ratio>=0.35){
         wasInView=true;
         if(failed||reduced()) return;
-        if(autoplayAllowed&&v.paused) playMuted();
+        if(!v.paused) return;
+        if(autoplayAllowed) playMuted();
       } else if(ratio<0.1){
-        if(wasInView){
-          autoplayAllowed=false;
-          stop();
-        }
+        if(wasInView) stop();
         wasInView=false;
       }
-    },{threshold:[0,0.1,0.2,0.35,0.6],rootMargin:"160px 0px"});
+    },{threshold:[0,0.1,0.2,0.35,0.6],rootMargin:"400px 0px"});
     io.observe(figure);
   }
   document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ autoplayAllowed=false; stop(); }
+    if(document.hidden){ stop(); return; }
+    if(!failed&&!reduced()&&wasInView&&v.paused&&autoplayAllowed) playMuted();
   });
   if(mq){
     var onMq=function(){
@@ -1084,7 +1084,7 @@ document.documentElement.classList.add("fin-js");
   }
 })();
 </script>
-<script type="module" src="/assets/audit/audit-boot.mjs?v=20261230a"></script>
+<script type="module" src="/assets/audit/audit-boot.mjs?v=20261230b"></script>
 <script>
 /* Возврат с демо: восстановить выбранную карточку и сферу после подгрузки cards.ru.json. */
 (function () {
