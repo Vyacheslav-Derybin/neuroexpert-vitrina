@@ -6,6 +6,12 @@ const TG_USERNAME=/^[A-Za-z0-9_]{4,32}$/;
 const PAGE_DOMAINS=['youtube.com','youtu.be','youtube-nocookie.com','vk.com','vk.ru','rutube.ru','dzen.ru','zen.yandex.ru','ok.ru','avito.ru','ozon.ru','wildberries.ru','wb.ru','market.yandex.ru','instagram.com','facebook.com','tiktok.com','x.com','twitter.com','twitch.tv','pinterest.com'];
 const KIND_LABEL={site:'Сайт / лендинг',page:'Публичная страница',tg_channel:'Telegram-канал',tg_bot:'Telegram-бот'};
 const FORMAT_HINT='Сайт или публичный Telegram-канал. Приватные приглашения, IP-адреса и ссылки с логином не проверяются.';
+const SCAN_CHECKS={
+  site:['Доступность страницы','DNS и домен','TLS/SSL и сертификат','Редиректы и HTTPS','Заголовки безопасности','SEO-база','Доступность (a11y)','Ссылки на странице','Открытые порты','Почтовая защита','Стек технологий','Защита периметра'],
+  page:['Доступность страницы','Заголовки и meta','Тексты и ссылки','Изображения и alt','Ответ сервера','Оценка'],
+  tg_channel:['Страница канала','Название и описание','Подписчики и охват','Посты и регулярность','Ссылки в канале','Оценка'],
+  tg_bot:['Страница бота','Название и описание','Запуск и сценарий','Ссылки и Mini App','Оценка'],
+};
 
 function hostLooksValid(host){
   if(!host||host.length>253)return false;
@@ -89,6 +95,36 @@ export function mountAudit(root,api,video=null){
   const stage=q('[data-phase]'), clockNode=q('[data-clock]'), result=q('[data-result]');
   const events=new AbortController(), options={signal:events.signal};
   let timer,poll,pending=false,running=false,job=null,clock=null,requestKey=null,disposed=false,touched=false;
+  let scanTimer=null,scanItems=[],scanStep=0;
+  const reduced=()=>!!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scanBox=(()=>{
+    const box=document.createElement('div');
+    box.className='dy-audit-scan';box.hidden=true;box.setAttribute('aria-hidden','true');
+    box.innerHTML='<div class="dy-audit-scan-head"><span class="dy-audit-scan-pulse"></span><span data-scan-label>Идёт проверка…</span></div><div class="dy-audit-scan-bar"><i></i></div><ul class="dy-audit-scan-list"></ul>';
+    (q('.dy-audit-state-body')||stateBox||root).appendChild(box);
+    return box;
+  })();
+  const scanLabel=scanBox.querySelector('[data-scan-label]'),scanList=scanBox.querySelector('.dy-audit-scan-list');
+  function paintScan(idx){
+    scanItems.forEach((li,i)=>{li.dataset.s=i<idx?'done':i===idx?'now':'wait'});
+    show(scanLabel,idx<0?'Идёт проверка…':idx<scanItems.length?scanItems[idx].textContent+'…':'Свожу результаты…');
+  }
+  function runScanTick(){
+    if(scanTimer||disposed)return;
+    if(reduced()){paintScan(-1);show(scanLabel,'Идёт проверка: '+scanItems.length+' проверок…');return}
+    const stepMs=Math.max(240,Math.min(480,Math.round(4200/Math.max(1,scanItems.length))));
+    scanTimer=setInterval(()=>{
+      if(scanStep<scanItems.length){paintScan(scanStep);scanStep+=1}
+      else{clearInterval(scanTimer);scanTimer=null;paintScan(scanItems.length)}
+    },stepMs);
+  }
+  function startScan(kind){
+    const items=SCAN_CHECKS[kind]||SCAN_CHECKS.site;
+    scanItems=items.map(t=>{const li=document.createElement('li');li.className='dy-audit-scan-item';const mark=document.createElement('span');mark.className='dy-audit-scan-mark';li.append(mark,document.createTextNode(t));return li});
+    scanList.replaceChildren(...scanItems);scanStep=0;
+    scanBox.hidden=false;paintScan(0);runScanTick();
+  }
+  function stopScan(){clearInterval(scanTimer);scanTimer=null;scanBox.hidden=true}
 
   function show(node,text){if(node&&node.textContent!==text)node.textContent=text}
   function setStatus(status,title,phase='',clockText=''){
@@ -125,6 +161,7 @@ export function mountAudit(root,api,video=null){
   function stopClock(){
     clearInterval(timer);timer=null;
     clearTimeout(poll);poll=null;
+    clearInterval(scanTimer);scanTimer=null;
   }
   function tick(){
     if(running&&clock)show(clockNode,clock.view().text);
@@ -150,6 +187,7 @@ export function mountAudit(root,api,video=null){
 
   function finish(event,view){
     stopClock();
+    stopScan();
     running=false;job=null;
     field.readOnly=false;
     form.setAttribute('aria-busy','false');
@@ -207,6 +245,7 @@ export function mountAudit(root,api,video=null){
     }catch{
       if(!disposed){
         stopClock();
+        stopScan();
         running=false;field.readOnly=false;
         form.setAttribute('aria-busy','false');show(start,'Старт');
         setStatus('error','Ошибка','Не удалось получить состояние. Проверьте соединение и повторите запрос.');
@@ -216,7 +255,7 @@ export function mountAudit(root,api,video=null){
     }finally{pending=false}
   }
 
-  function launch(url,key){
+  function launch(url,key,kind){
     running=true;job=null;requestKey=key||crypto.randomUUID();
     clock=auditClock();clock.begin();
     field.readOnly=true;start.disabled=true;
@@ -225,6 +264,7 @@ export function mountAudit(root,api,video=null){
     result.replaceChildren();show(error,'');
     setStatus('waiting','Ожидание','Запускаю проверку…',clock.view().text);
     stopClock();timer=setInterval(tick,250);
+    startScan(kind||'site');
     sync(url);
   }
 
@@ -237,7 +277,7 @@ export function mountAudit(root,api,video=null){
     const check=validate({loud:true});
     if(!check.ok||api.exhausted){if(!check.ok)field.focus();return}
     pause();
-    launch(check.url);
+    launch(check.url,undefined,check.kind);
   },options);
   retry.addEventListener('click',()=>{
     if(running||disposed)return;
@@ -245,7 +285,7 @@ export function mountAudit(root,api,video=null){
     const check=validate({loud:true});
     if(!check.ok){field.focus();return}
     pause();
-    launch(check.url,requestKey);
+    launch(check.url,requestKey,check.kind);
   },options);
   if(openLast)openLast.addEventListener('click',()=>{
     if(typeof api.lastResult!=='function')return;
@@ -265,6 +305,7 @@ export function mountAudit(root,api,video=null){
     if(document.hidden){stopClock();pause()}
     else if(running){
       if(!timer)timer=setInterval(tick,250);
+      if(!scanBox.hidden)runScanTick();
       tick();
       if(job&&!poll)poll=setTimeout(()=>sync(),0);
     }
