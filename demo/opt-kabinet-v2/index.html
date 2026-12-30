@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="ml-root">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src data: 'self'; img-src data:">
@@ -484,8 +484,11 @@ dialog.quote-modal{width:min(812px,100% - 32px);max-height:90dvh;padding-top:16p
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225b">
 <link rel="stylesheet" href="/showcase/assets/demo-theme.css?v=20261225b">
 <link rel="canonical" href="https://ai-deryabin.ru/demo/opt-kabinet-v2/">
+<link rel="stylesheet" href="/assets/design/monolith.css?v=20261230">
+<link rel="stylesheet" href="/assets/design/monolith-embedded.css?v=20261230">
 </head>
-<body class="dy-three">
+<body class="dy-three ml-page">
+<div class="dy-live-layer ml-field" aria-hidden="true"></div>
 <div id="screen"></div>
 <div class="mark" aria-hidden="true"></div>
 <dialog id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName"></dialog>
@@ -1687,6 +1690,12 @@ function boot(){
  paint()
 }
 boot();
+</script>
+<button type="button" class="ml-toggle">Остановить движение фона</button>
+<script>
+document.querySelector('.ml-toggle').addEventListener('click',function(){
+  this.textContent=document.body.classList.toggle('ml-still')?'Включить движение фона':'Остановить движение фона';
+});
 </script>
 </body>
 </html>

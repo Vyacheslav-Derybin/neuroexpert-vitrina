@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru" class="ml-root" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -211,8 +211,11 @@ dialog::backdrop{background:var(--veil)}
 <link rel="stylesheet" href="/assets/design/crystal-theme.css?v=20261225b">
 <link rel="stylesheet" href="/showcase/assets/demo-theme.css?v=20261225b">
 <link rel="canonical" href="https://ai-deryabin.ru/demo/opt-kabinet/">
+<link rel="stylesheet" href="/assets/design/monolith.css?v=20261230">
+<link rel="stylesheet" href="/assets/design/monolith-embedded.css?v=20261230">
 </head>
-<body class="dy-three">
+<body class="dy-three ml-page">
+<div class="dy-live-layer ml-field" aria-hidden="true"></div>
 <div id="app"></div>
 <input hidden type="file" accept=".csv,text/csv" id="upload" aria-label="Выбрать CSV">
 <dialog id="modal" class="panel" aria-labelledby="modal-title"></dialog>
@@ -608,6 +611,12 @@ input,select{user-select:text;-webkit-user-select:text}
 for(const event of ['contextmenu','dragstart'])document.addEventListener(event,e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
   if(e.key==='F12'||(e.ctrlKey||e.metaKey)&&(['KeyS','KeyU'].includes(e.code)||e.shiftKey&&['KeyI','KeyJ','KeyC'].includes(e.code)))e.preventDefault();
+});
+</script>
+<button type="button" class="ml-toggle">Остановить движение фона</button>
+<script>
+document.querySelector('.ml-toggle').addEventListener('click',function(){
+  this.textContent=document.body.classList.toggle('ml-still')?'Включить движение фона':'Остановить движение фона';
 });
 </script>
 </body>
