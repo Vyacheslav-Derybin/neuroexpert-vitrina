@@ -406,7 +406,8 @@
             if (demoCase.isConnected) demoCase.replaceWith(originalCase);
             caseLead.textContent = originalLead;
           } else if (first) {
-            demoCase.querySelector('.fin-case-kicker').textContent = 'Демонстрация / тестовые данные';
+            const kicker = demoCase.querySelector('.fin-case-kicker');
+            if (kicker) kicker.textContent = 'Демонстрация / тестовые данные';
             demoCase.querySelector('h3').textContent = first.querySelector('h3').textContent;
             demoCase.querySelector('.dy-card__text').textContent = 'Попробуйте сценарий на примере. Это демонстрация интерфейса, а не результат клиентского проекта.';
             const link = document.createElement('a'); link.href = first.href; link.textContent = 'Открыть демо';
