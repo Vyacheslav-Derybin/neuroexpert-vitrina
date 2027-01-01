@@ -298,7 +298,8 @@
     const servicePage = new Map([
       ['online-zapis', { service: 'interfaces', task: 'Настроить онлайн-запись клиентов.' }],
       ['crm-admin-panel', { service: 'crm', task: 'Обсудить CRM и админ-панель для работы с клиентами.' }],
-      ['telegram-bot', { service: 'automation', task: 'Настроить Telegram-бота для приёма заявок.' }]
+      ['telegram-bot', { service: 'automation', task: 'Настроить Telegram-бота для приёма заявок.' }],
+      ['sverka-smet', { service: 'automation', sector: 'construction', task: 'Обсудить сверку сметы и акта КС-2 / КС-3 на пилоте.' }]
     ]).get(svService);
     if (servicePage && !svSector && !slug) {
       const card = { sector: 'general', ...servicePage };

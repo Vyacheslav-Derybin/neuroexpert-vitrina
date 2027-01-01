@@ -382,16 +382,26 @@
       const caseLead = document.querySelector('#reviews .fin-sec-lead');
       const originalLead = caseLead?.textContent;
       const demoCase = originalCase?.cloneNode(true);
+      const DEMO_BY_PREFIX = {
+        '01': { slug: '01-orders-hub', title: 'Собрать заявки в одном месте', img: '/assets/og/og-01-orders-hub.jpg', alt: 'Демо-пример: очередь заявок из четырёх каналов' },
+        '02': { slug: '02-engineering-vitrine', title: 'Собрать пилот из модулей', img: '/assets/og/og-02-engineering-vitrine.jpg', alt: 'Демо-пример: витрина B2B и конфигуратор пилота' },
+        '03': { slug: '03-stroyka-ks-panel', title: 'Сверять смету и акты КС-2 / КС-3', img: '/assets/og/og-03-stroyka-ks-panel.jpg', alt: 'Демо-пример: панель ПТО и сверка КС-2' },
+        '04': { slug: '04-service-booking-ai', title: 'Записать клиента и ответить с ИИ', img: '/assets/og/og-04-service-booking-ai.jpg', alt: 'Демо-пример: онлайн-запись и ИИ-секретарь' },
+        '05': { slug: '05-executive-kpi-dashboard', title: 'Увидеть выручку и прибыль', img: '/assets/og/og-05-executive-kpi-dashboard.jpg', alt: 'Демо-пример: пульт директора с KPI' },
+        '06': { slug: '06-procurement-panel', title: 'Сравнить предложения поставщиков', img: '/assets/og/og-06-procurement-panel.jpg', alt: 'Демо-пример: панель снабженца и сверка КП' }
+      };
       function personalizeOffers(sec) {
         const plans = window.DySectorPlans;
         if (!plans) return;
         const [prefix, service] = plans.profile(sec);
-        const first = demos.find(a => new URL(a.href).pathname.startsWith('/showcase/' + prefix + '-'));
-        const ordered = first ? [first, ...demos.filter(a => a !== first)] : demos;
-        ordered.forEach(a => {
-          const u = new URL(a.href); u.searchParams.set('sector', sec);
-          a.href = u.pathname + u.search; grid.append(a);
-        });
+        const demo = DEMO_BY_PREFIX[prefix] || DEMO_BY_PREFIX['04'];
+        const demoHref = '/showcase/' + demo.slug + '/?sector=' + encodeURIComponent(sec);
+        const taskCard = document.querySelector('#tasks .fin-task');
+        if (taskCard) {
+          taskCard.href = demoHref;
+          const h = taskCard.querySelector('h3');
+          if (h) h.textContent = demo.title;
+        }
         document.querySelectorAll('.fin-plan').forEach(el => {
           const a = el.querySelector('.fin-plan-btn'), u = new URL(a.href);
           const pkg = u.searchParams.get('package');
@@ -405,15 +415,22 @@
           if (sec === 'general') {
             if (demoCase.isConnected) demoCase.replaceWith(originalCase);
             caseLead.textContent = originalLead;
-          } else if (first) {
-            const kicker = demoCase.querySelector('.fin-case-kicker');
-            if (kicker) kicker.textContent = 'Демонстрация / тестовые данные';
-            demoCase.querySelector('h3').textContent = first.querySelector('h3').textContent;
-            demoCase.querySelector('.dy-card__text').textContent = 'Попробуйте сценарий на примере. Это демонстрация интерфейса, а не результат клиентского проекта.';
-            const link = document.createElement('a'); link.href = first.href; link.textContent = 'Открыть демо';
-            demoCase.querySelector('.fin-case-links').replaceChildren(link);
+          } else {
+            let kicker = demoCase.querySelector('.fin-case-kicker');
+            if (!kicker) {
+              kicker = document.createElement('p');
+              kicker.className = 'fin-case-kicker';
+              demoCase.insertBefore(kicker, demoCase.firstElementChild);
+            }
+            kicker.textContent = 'Демо · тестовые данные';
+            demoCase.querySelector('h3').textContent = demo.title;
+            demoCase.querySelector('.dy-card__text').textContent = 'Пример сценария на демонстрационных данных: не результат клиентского проекта.';
+            const img = demoCase.querySelector('.fin-case-shot img');
+            if (img) { img.src = demo.img; img.alt = demo.alt; }
+            const links = demoCase.querySelector('.fin-case-links');
+            if (links) { const a = document.createElement('a'); a.href = demoHref; a.textContent = 'Открыть демо'; links.replaceChildren(a); }
             if (originalCase.isConnected) originalCase.replaceWith(demoCase);
-            caseLead.textContent = 'Проверьте подходящий сценарий для своей отрасли на демонстрационных данных.';
+            caseLead.textContent = 'Демо-сценарий для выбранной отрасли. Реальные кейсы и отзывы — в этом же разделе.';
           }
         }
       }
